@@ -3,7 +3,7 @@
 Items left out of the chapter or hedged in it, with the reason.
 
 ## Left out (no verified source or ledger row marked unverified)
-1. Artificial Analysis tokens per second per provider: only time per task, cost per task and latency were readable (6A, 6E). Search-snippet figures (Cerebras about 1,900, SambaNova about 700 tokens/s) are not used. Needed: a dated chart read in a browser.
+1. Artificial Analysis output speed per provider: READ in round 2 from the data embedded in the page (6Y-01) and used. Still open: the decode-isolating metric (inter-token latency of the decode phase alone) is not on the page; the page does not define its headline speed; no archived snapshot of the page was kept, so the figures cannot be re-read after the rolling average moves.
 2. Artificial Analysis methodology overview page (disclaimer that results are not maximum hardware performance, 6E-04) has no bibliography number; the claim was dropped.
 3. Cerebras 405B wafer count: the chapter's 19 wafers is the book's arithmetic (E5); no vendor or independent figure. The Llama 3.1 405B result (969 tokens/s, source 606) was cut for length and source 606 pruned.
 4. Cerebras IPO share price, market value, lock-up; February 2026 funding round (USD 1 billion at 23 billion); G42 and MBZUAI revenue shares (press only, 6A-30, 6A-31).
@@ -30,8 +30,20 @@ Items left out of the chapter or hedged in it, with the reason.
 - Table 6.2 is a rolling five-day average captured once; hardware attribution of providers is the vendors', not the benchmarker's (E5).
 
 ## Added in round 1 (2026-12-04)
-21. Gimlet Labs article (gimletlabs.ai, 11 Mar 2026) read by the fact-check but has no bibliography number; the chapter cites only d-Matrix's release (648) for it. Add as a source (title, URL verified) in round 2.
-22. SambaNova European capacity (OVHcloud AI Endpoints, 20 Nov 2025; Argyll UK sovereign cloud) has no bibliography number; the chapter says SambaNova's European capacity was not examined.
-23. Source 602 (Lie): year 2025 rests on PDF metadata; the printed document is undated.
-24. Not used after trimming in round 1: sources 603, 645, 651, 652, 671, 672, 690, 694 (removed from Sources; bibliography fragment unchanged).
+21. Gimlet Labs article: added as source 603 in round 2 and cited. Author affiliations are not on the page; a web search describes Sudeep Bhoja as d-Matrix co-founder and CTO, not verified on a d-Matrix page (403). The chapter says "vendor co-authored".
+22. SambaNova European capacity (OVHcloud AI Endpoints, 20 Nov 2025; Argyll UK sovereign cloud) was seen, not verified, and has no bibliography number; the chapter says it "was not verified".
+23. Source 602 (Lie): the document is undated; the chapter cites it as n.d. and the PDF file metadata (CreationDate 10 October 2025, file assembly) are the only date evidence.
+24. Numbers 603, 645 and 651 were free (dropped in round 1) and now hold the Gimlet article, the gpt-oss model card and the AMD MI355X page. The NVIDIA H200 page is cited as source 716, which lives in bibliography_07.md (same address as the entry first made as 652 here); the integrators must keep 716 as long as Chapter 6 cites it. Entries 643, 650, 671, 672, 690 and 694 were removed from the fragment as uncited in round 2 (643 Tenstorrent Galaxy and 650 Etched were cut for length and scope).
 25. Open: independent tokens per second per provider for one model; a batch sweep for one model on one system; Graphcore present product status; whether 2 GB of Corsair performance memory is SRAM.
+
+## Added in round 2 (2026-12-04)
+26. NVIDIA B200 or B300 datasheet: not obtained; the NVIDIA HGX page opened lists Rubin. The Blackwell-generation baseline is stated through the H200 (716) and the AMD MI355X (651) and, with the label "competitor's statement", AMD's table value for the B200 (7.7 TB/s). Needed: a GB200 or B300 datasheet.
+27. Availability date of the MI355X and the H200 in service were not established; they are used as specifications.
+28. LPX: fraction of parameters in feed-forward and expert layers is not stated by NVIDIA; the LP30 counts are upper bounds. The NVIDIA 8-bit or 16-bit configuration behind 3,431 tokens/s, the model type of Gemma 4 31B and the rack share are not stated.
+29. CS-4: no statement that shipments began; the Q3 release says "will soon be in full production". CS-5 (target early summer 2027, "up to 10,000 tokens per second per user") is a vendor target not used. SN50 shipping: not confirmed.
+30. Etched (undated banner, no figure) and Tenstorrent Galaxy (source 643) removed from the chapter; Blackhole kept only in Tables 6.2 and 6.4.
+31. FPGA literature: no systematic search; multi-FPGA text-generation systems and commercial FPGA inference services not examined; the chapter says so.
+32. IEEE Spectrum (660): one density (38.1 Mb/mm2) is given for the two firms; the ISSCC papers were not opened, so each firm's own value is unverified; 0.021 um2 per cell suggests the figure is a macro density.
+33. Identifiers: HWD-NR-0601 and HWD-HM-0601 are introduced by this chapter as hardware demand profiles; no TKL identifier is used. Other chapters that cite them should agree.
+34. Table 6.3 now shows all 14 providers; the Artificial Analysis page data were read by curl on 2026-12-04 and no archived copy exists.
+35. Groq 2020 and 2022 papers (622, 623): abstracts only (ACM and IEEE return 403); read the PDFs before print.

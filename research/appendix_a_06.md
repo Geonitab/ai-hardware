@@ -1,17 +1,18 @@
-## Appendix A fragment: Chapter 6, latency-versus-capacity screening
+## Appendix A fragment: Chapter 6, latency-versus-capacity screening (section of hardware demand profile HWD-NR-0601)
 
 Illustrative. Inputs are cited specifications (source numbers in the chapter); every derived value is E5. Run with Python 3 and PyYAML; the script prints the units needed and the decode ceiling for each candidate and checks them against a target.
 
 ```yaml
-screening_record:
-  id: HWD-NR-0602
+screening:
+  profile: HWD-NR-0601
   as_of: 2026-12-04
   workload: {class: "W3 Decode", model_parameters: 70000000000, bytes_per_weight: 1, kv_cache_included: false}
-  target: {tokens_per_second_per_user: 20}
+  target: {tokens_per_second_per_user: 20}   # assumption, set in the profile
   candidates:
     - {name: hbm_gpu_h100_sxm,  memory_gb_per_unit: 80,    bandwidth_gb_s_per_unit: 3350,     source: 677}
     - {name: wafer_scale_wse3,  memory_gb_per_unit: 44,    bandwidth_gb_s_per_unit: 21000000, source: 601}
-    - {name: sram_rack_lpx,     memory_gb_per_unit: 128,   bandwidth_gb_s_per_unit: 40000000, source: 624}
+    - {name: hbm_gpu_mi355x,    memory_gb_per_unit: 288,   bandwidth_gb_s_per_unit: 8000,     source: 651}
+    - {name: sram_rack_lpx,     memory_gb_per_unit: 128,   bandwidth_gb_s_per_unit: 38400000, source: 624}   # 16 trays x 2.4 PB/s (tray table); rack table states 40 PB/s; upper bound, attention sits on GPUs
     - {name: lp30_chip,         memory_gb_per_unit: 0.5,   bandwidth_gb_s_per_unit: 150000,   source: 624}
     - {name: groq_gen1_chip,    memory_gb_per_unit: 0.2307, bandwidth_gb_s_per_unit: null,    source: 622}
     - {name: graphcore_gc200,   memory_gb_per_unit: 0.9,   bandwidth_gb_s_per_unit: null,     source: 637}
@@ -25,7 +26,7 @@ screening_record:
 
 ```python
 import math, yaml, sys
-rec = yaml.safe_load(open(sys.argv[1]))["screening_record"]
+rec = yaml.safe_load(open(sys.argv[1]))["screening"]
 w = rec["workload"]
 for bytes_per_weight in (1, 2):
     gb = w["model_parameters"] * bytes_per_weight / 1e9
