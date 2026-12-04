@@ -93,3 +93,8 @@ Date 2026-12-04. Numbers 1226 to 1259 used; 1260 free.
 - The Kubernetes DRA page says nothing about NVLink or ComputeDomains; that link is made only by NVIDIA documents (vendor sources, E4).
 - Chapter 13 of *AI Platform and Security* contains no mention of Article 42, CADA, SEAL or the Cloud Sovereignty Framework (grep count 0), so Chapter 12 can add these without repeating it.
 - Directive 2014/24/EU text offers no explicit rule on open source or open standards; the open-source language comes from the Commission's June 2026 non-binding strategy. The claim "Article 42 requires open standards" would be wrong: it requires functional or standards-based specifications with "or equivalent".
+
+## Round 1 update (2026-12-04)
+- Resolved by fact-check round 1: the dagger quotations were re-compared with raw text and found verbatim (apart from trademark symbols and non-breaking hyphens); UXL membership read from the home page logos; Kubernetes v1.37.3 confirmed as the latest release on 2026-12-04.
+- Still open: MLCommons result tables for v6.0 and v6.1 (HTTP 403 in this environment); the UXL members page (HTTP 403); the state of the PyTorch/XLA repository after 15 November 2026 (github.com blocked); OEM rack power for GB200 NVL72 (datasheets not opened); the scheduling literature (not searched); AMD and Intel counterparts of the NVIDIA GPU Operator and ComputeDomain components; Swedish LOU 2016:1145 against its text.
+- Integration note for Chapter 13: `integrate_refs.py` reports that bibliography_13.md sources 1359 (same address as 1203) and 1375 (same address as 1283) duplicate Chapter 12 entries; use the Chapter 12 numbers or drop the duplicates before merging.
