@@ -5,7 +5,7 @@ This is the long version of the record in the practical guide of Chapter 22. The
 ```yaml
 # DCDR (data-centre disclosure record): illustrative format of Chapter 22.
 # The chapter block is an excerpt of this record; the keys are the same.
-record: DCDR-NR-22-01
+record: DCDR-NR-2201
 as_of: 2026-12-04
 reporting_year: 2027                 # assumption: first full year of operation
 status: planned                      # planned | operating
@@ -31,7 +31,7 @@ eed_data:                            # Delegated Regulation 2024/1364, Annexes I
   period: {from: 2027-01-01, to: 2027-12-31}
   energy_mwh:
     e_dc: null                       # at the input, before the supply transfer switchgear
-    e_it: null                       # at the UPS (EN 50600-4-2 category 1)
+    e_it: null                       # summed over every UPS connected to IT equipment (EN 50600-4-2 category 1)
     e_reuse: null                    # only energy leaving the data-centre boundary
     e_res_tot: null                  # renewable energy
     e_res_guarantees_of_origin: null # guarantees of origin shown separately

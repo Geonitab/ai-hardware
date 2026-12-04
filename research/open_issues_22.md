@@ -40,7 +40,7 @@ Status of the draft: 2026-12-04. Items are grouped by what was done with them in
 
 ## Decisions for the integrators
 
-28. **Record identifier.** `DCDR-NR-22-01` (changed from DCDR-NR-2201, which repeated the number of source 2201) is this chapter's own illustrative format and is not in the identifier list of section 5 of the writing plan or in `docs/EXAMPLE_ORGANISATIONS.md`. If it is kept, add "DCDR-NR-NN-SS and DCDR-HM-NN-SS (data-centre disclosure record)" to the profile in the same change.
+28. **Record identifier.** `DCDR-NR-2201` follows the profile pattern (chapter 22, sequence 01) after round 2; round 1 had changed it to a hyphenated form because it repeats the number of source 2201 (the AI Act), which is a coincidence of numbering, not a reference. It is this chapter's own illustrative format and is not in the identifier list of section 5 of the writing plan or in `docs/EXAMPLE_ORGANISATIONS.md`. If it is kept, add "DCDR-NR-NN-SS and DCDR-HM-NN-SS (data-centre disclosure record)" to the profile in the same change.
 29. **Consistency with Chapter 25.** The record assumes 1,200 kW installed IT power and 1.8 MW rated energy input for the Nordvik candidate site (marked as assumptions). Chapter 25 sets site values and should either adopt them or overwrite the Appendix A example. The register states no distance or temperature for the heat network.
 30. **Cross-references to be checked when neighbouring chapters are written:** Chapter 2 (definition of the token ledger), Chapter 19 (PUE, WUE, ERF and REF definitions with limits), Chapter 23 (DORA, NIS 2 controls, confidential computing), Chapter 24 (exit conditions), Chapter 25 (Nordvik site values, obligation register for Chapter 22).
 31. **Figure.** `docs/images/diagram_22_obligation_map.png` is referenced and is made by the graphic designer from a `.mmd` source: instrument, addressee (provider, operator, manufacturer), layers L1 to L5.
@@ -55,3 +55,11 @@ Status of the draft: 2026-12-04. Items are grouped by what was done with them in
 37. Reduced energy tax on data-hall electricity after 1 July 2023: the chapter no longer states it; re-check before print.
 38. The dense FP8 peak of the H100 (1,979 teraFLOPS) is the book's halving of the page's sparse figure; a datasheet that prints the dense value would replace the assumption.
 39. Ownership of the obligation registers: Chapter 25's brief says it holds an obligation register for Chapter 22; Chapter 22 keeps the two registers as the worked example and Chapter 25 should either reuse or drop its own. Likewise Chapter 19 and Chapter 22 both touch Article 26: Chapter 22 reads the duty, Chapter 19 the engineering; Chapter 23 keeps CRA controls, Chapter 22 the scope and Article 14, 69(3) facts.
+
+
+## Added in round 2
+
+40. **Boundary identifiers across Chapters 22 and 23 (lead decision).** Chapter 22 uses `it_at_ups`, `wall`, `meter`; Chapter 23 (line 80) says its names follow Chapter 22 and then uses `facility_at_wall` and `facility_at_meter`. One side must change; Chapter 22 is not changed here.
+41. **Ex-ante analysis duration.** No measured duration of the Article 26(7)(d) cost-benefit analysis or of Swedish permitting and connection (ledger 22D-60, 22D-64 hold no duration for data centres).
+42. **Article 26(6) scope.** The text read does not settle whether the duty reaches existing data centres; the Commission's infringement practice and any Court ruling were not checked.
+43. **Dropped from the fragment (round 2).** Entries 2208, 2209, 2210, 2231, 2241, 2250, 2253, 2254, 2258, 2279, 2284, 2286, 2287 were uncited by the chapter and removed from `research/bibliography_22.md`.
