@@ -7,7 +7,7 @@ Three artefacts: the full script behind Table 5.7 of Chapter 5 (what a chip-hour
 ```python
 """Chapter 5 worked example: what a chip-hour list price buys.
 
-Reads the YAML block of the worked example (saved as ch05_chip_hour.yaml) and prints Table 5.7.
+Reads the YAML block of the worked example (saved as ch05_chip_hour.yaml), prints Table 5.7 and checks each AWS per-chip price against instance price over chips.
 Boundary: chip-hour at list price; memory only; no interconnect, utilisation, power or staff.
 The result is a ratio of two vendor numbers and a memory-fit count. It is not a price per token:
 that needs a measured throughput at a stated model and latency.
@@ -34,11 +34,15 @@ def main(path):
         ratio = math.floor(c["hbm_gb_s"] / c["usd"] + 0.5)   # round half up, as in Table 5.7
         fit = math.floor((c["hbm_gb"] - m["weight_gb"]) / per_seq)
         print(f"{c['block']:20s} {c['name']:16s} {c['hbm_gb_s']:6d} {c['usd']:8.4f} {ratio:15.0f} {fit:10d}")
+        if "instance_usd" in c:   # the per-chip price must equal instance price over chips, as AWS prints it
+            per_chip = c["instance_usd"] / c["chips"]
+            flag = "ok" if abs(per_chip - c["usd"]) / c["usd"] < 0.002 else "CHECK"
+            print(f"{'':20s} {c['instance']} {c['instance_usd']} / {c['chips']} chips = {per_chip:.4f} {flag}")
     # Regional premium: same product, a European region against US East (Ohio) or us-central1.
     pairs = (("inf2.48xlarge Stockholm", 14.2793900, 12.9812700), ("inf2.48xlarge Ireland", 16.2265800, 12.9812700),
              ("inf2.48xlarge Frankfurt", 19.4719000, 12.9812700), ("p5.48xlarge Stockholm", 58.8928, 55.04),
              ("p5.48xlarge Frankfurt", 68.80, 55.04), ("Ironwood europe-west2", 13.20, 12.00),
-             ("Trillium europe-west4", 2.97, 2.70), ("v5e europe-west4", 1.56, 1.20))
+             ("Trillium europe-west4", 2.97, 2.70), ("v5e europe-west1", 1.32132, 1.20), ("v5e europe-west4", 1.56, 1.20))
     for name, eu, base in pairs:
         print(f"{name}: list premium {100 * (eu / base - 1):.0f}%")
 

@@ -2,17 +2,18 @@
 
 As of 2026-12-04. Ledger IDs are rows of `research/claims_05.md` (05a to 05d) and, for GPU-side figures, `research/claims_04.md` (04a, 04c). "Derived" numbers are the book's arithmetic (E5) from the rows named.
 
-## Propositions (round 2, 2026-12-04)
+## Propositions (round 3, 2026-12-04; eight propositions, stated in Table 5.9)
 
-| Proposition | Ledger rows |
-|---|---|
-| 1. Energy case; separation from a GPU tensor core is not measured (verdict: open) | 05d-01, 05d-02, 05d-03, 05d-06, 05d-07, 05d-08; 05a-01, 05a-02; 05e-10 (Hopper 30% operand delivery power, Blackwell TMEM); 04a-34 (SIMT, 423); 05a-20 (MXU sizes, 506) |
-| 2. Per-chip arithmetic grew faster than bandwidth in both TPU lines except v4 to v5p; pods stopped growing (verdict: first framing weakened, restated version supported) | 05a-13 to 05a-19, 05a-33; 05e-12 (multiples per line); derived GB/s per TFLOPS from 05a-14, 05a-16 to 05a-19; derived 8i against 8t from 05a-33 |
-| 3. Chip-hour list price tracks bandwidth within a vendor and purchase model; purchase model dominates; not a token price (verdict: supported for list prices; T2 untested) | 05a-29, 05b-18, 05b-19, 05b-20, 05d-33, 05d-34; 05e-07 (AWS on-demand), 05e-13 (Table 5.7 inputs); bandwidths 05a-16 to 05a-19, 05b-08, 05b-12, 04a-13 (407), 04a-19 (412); InferenceX 05d-39 with its price basis |
-| 4. Financing and volume decision; customer pays NRE by milestone, supplier carries volume risk in the design-services model; no primary NRE figure (verdict: supported as to who pays, open as to size) | 05b-33 to 05b-39, 05b-41, 05b-42, 05b-43, 05b-45; 05e-04 (Broadcom 10-Q read in full); 05d-31; 05d-13 |
-| 5. Audited inference evidence is thin (verdict: supported, narrower: one TPU SDXL entry in v5.0, none in v5.1 to v6.1; rounds before v5.0 not searched) | 05e-01, 05e-02, 05e-03; 05d-35, 05d-36, 05d-37, 05d-38, 05d-39, 05d-40, 04c-28 (465); 05a-38, 05a-39 |
-| 6. Segmentation fits, displacement not shown, neither tested (verdict: open) | 05d-10 to 05d-13, 05d-16, 05d-18, 05d-21, 05d-23, 05d-24, 05d-26, 05d-27, 05d-29, 05d-41, 05d-42, 05d-44; 05e-05, 05e-06 (level against trajectory); 05a-35, 05a-36; 05b-43 |
-| 7. Europe: rented service, regional premium mostly a regional price level, no European inference result, common US design dependency (verdict: supported, qualified) | 05b-04, 05b-05, 05b-24, 05a-29, 05c-23 to 05c-29, 05c-31 to 05c-35; 05e-07 (GPU baseline); 05e-11 (DORA Articles 2, 6(9), 28, 29) |
+| Proposition | Verdict | Ledger rows |
+|---|---|---|
+| 1. Energy case; separation from a GPU tensor core not measured | Not testable on the record | 05d-01, 05d-02, 05d-03, 05d-06 to 05d-08; 05a-01, 05a-02; 05e-10, 05f-15 (N7); 04a-34; 05a-20 |
+| 2. Arithmetic faster than bandwidth v5e to Trillium and, on the printed peak, v5p to Ironwood; v4 to v5p the reverse; pods stopped at v5p | Supported; Ironwood step on the printed reading only | 05a-13 to 05a-19, 05a-33; 05e-12; 05f-01 to 05f-05 |
+| 3. List price tracks bandwidth in a block; purchase model dominates; not a token price | Supported for list prices; "not a token price" untested (T2 open) | 05a-29, 05b-18 to 05b-20, 05d-33, 05d-34; 05e-07, 05e-13; 05f-06 to 05f-10 |
+| 4. Financing and volume decision; no primary NRE figure | Supported as to who pays; size not testable | 05b-33 to 05b-39, 05b-41 to 05b-45; 05e-04; 05f-11 |
+| 5. Audited inference evidence thin, v5.0 to v6.1 | Supported; earlier rounds not searched | 05e-01 to 05e-03; 05d-35 to 05d-40; 04c-28; 05a-38, 05a-39; 05f-13 |
+| 6. Segmentation fits; neither threshold shown | Not testable on the record | 05d-10 to 05d-13, 05d-16, 05d-18, 05d-21, 05d-23, 05d-24, 05d-26, 05d-27, 05d-29, 05d-41, 05d-42, 05d-44; 05e-05, 05e-06; 05f-11, 05f-12; 05a-35, 05a-36; 05b-43 |
+| 7. European access as a rented service at GPU-like premiums | Supported, qualified | 05b-04, 05b-05, 05b-24, 05a-29, 05c-23 to 05c-29, 05c-31 to 05c-35; 05e-07; 05f-07, 05f-09, 05f-15 (N3, N8) |
+| 8. No European inference result among programmes examined; second sources US-designed | Not found; search limited | 05c-23 to 05c-29, 05c-31 to 05c-35; gaps_05c 19; 05f-13 |
 
 ## Table rows (round 2 numbering)
 
@@ -66,3 +67,22 @@ As of 2026-12-04. Ledger IDs are rows of `research/claims_05.md` (05a to 05d) an
 - 05c-08, 05c-16, 05c-30, 05c-38: see round 1; the Chinese section was cut to one paragraph in round 2 and uses only 05c-10, 05c-11 and the BIS GP10 row; not used any more: 05c-06 (SuperPod counts), 05c-12 to 05c-14 (efficiency per TFLOPS, analyst estimate, Epoch output estimate), the Cambricon, Alibaba and Baidu rows, and the sources [553], [554], [555], [557], [558], [559], [560], [561], which Chapter 5 no longer cites.
 - 05d-14, 05d-15 (except PyTorch preview), 05d-17, 05d-19, 05d-22, 05d-04, 05d-05, 05d-09.
 - Meta and Google TPU deal reported by press: omitted (gap 3 of 05a).
+
+## Round 3 changes (2026-12-04)
+
+| Item | Ledger rows |
+|---|---|
+| Table 5.1 Ironwood row: two compute dies, FP8 headline, no basis stated | 05f-01 to 05f-03 |
+| Table 5.2 half-reading rows: 4,614/2 = 2,307 printed; half 1,153.5; 1,153.5/459 = 2.51; 1,153.5/275 = 4.19; 7,380/1,153.5 = 6.40; 1,000/3.2 = 312; 1,000/6.4 = 156 | 05f-05 |
+| "10X" is 4,614/459 = 10.05; bf16 step 5.03 | 05f-04 |
+| Trillium 34.4 GB (32 GiB), 49 sequences; usable 33.6 GB, 47 | 05f-10 |
+| B200 192 GB reading: 342 against 320 sequences | 05f-10 |
+| Trainium instance prices and chips (171.928/16; 35.7608/16; 286.08/64); fee ratios 0.868, 0.998, 0.416 | 05f-06 to 05f-08 |
+| Table 5.7 Europe column | 05f-07, 05f-09 |
+| Level and trajectory boundary of the Broadcom and NVIDIA lines | 05f-11, 05f-12 |
+| Financing: USD 29 billion maximum backstop exposure; 55% and 50% top-five concentration "through all channels" | 05f-11 |
+| Labels rule and Table 5.5 labels (Google 8t and 8i expected; Qualcomm, Huawei 950PR and 950DT, OpenAI speculation; SiPearl and Axelera server expected on a dated year with milestones; Broadcom outlook expected, not observable) | 05d-15, 05d-20, 05d-21, 05c-36, 05c-37, 05b-33, 05e-04 |
+| DORA wording (Articles 2(1)(n), 2(3)(b), 28(2), 29(1), 6(9), 16(1)) | 05f-14 |
+| MLPerf 4.1 Trillium entry (reported by Google, not searched) | 05f-13 |
+
+Derived numbers removed from the text in round 3: the 8t and 8i ratios stay (33%, 32%, three times, 20%) in one sentence; the USD 35 billion per gigawatt bound is dropped in favour of the filing's USD 29 billion; the Marvell USD 94 and 55.4 billion market estimate is no longer quoted in the text (still in [549]).
