@@ -1,22 +1,33 @@
-# Open issues, Chapter 20 (Round 1 revision, 2026-12-04)
+# Open issues, Chapter 20 (Round 2 revision, 2026-12-04)
 
-Items the evidence record could not settle. None is stated as fact in the chapter.
+Items the evidence record could not settle or that lie outside the files the writer may edit. None is stated as fact in the chapter.
 
-1. **NVIDIA 10-Q of 26 July 2026 (source 2049), MD&A and risk factors not readable.** Removed from the chapter: the US$0.4 billion H200 charge in the first half of fiscal 2027, H200 shipments below 1% of Data Center revenue, Data Center revenue of US$89.0 billion, the Chinese government's restriction of sales, and the statement that NVIDIA's customer table has no European line. The Europe-listing sentence is cited to the 10-K (2080), which carries the same wording. Re-read the 10-Q, and consider the Q3 figure from the call of 17 November 2026 (US$2.4 billion of licensed Hopper sales to China; no further shipments), before any of this returns.
-2. **ASML "capacity planned to rise 30% in 2027" (ledger 20A-40, source 2008).** Used in the counter-position; the fact-check verified only the supply-shortfall sentence of the release. Verify the 30% sentence in the 6-K.
-3. **TSMC "three new N3 fabs" (ledger 20A-11, source 2002).** Used in the counter-position; fact-check verified the Arizona and Japan sentences, not the Tainan fabs.
-4. **HPC platform definition (20A-03).** The sentence defining HPC was deleted from the chapter; the 20-F definition is unread.
-5. **Intel 18A "mainly own products".** Replaced by the 10-K sentence on Intel Foundry as a whole; no 18A-specific statement found.
-6. **BCG and SIA 87% against 89%.** Exhibit 10 text shows about 89%; the chapter reports both. Check the exhibit image in the PDF.
-7. **Article 40(1) Chips Act report (due 20 September 2026).** Not located; removed from prose. Re-check the Commission's pages before the next round.
-8. **Chips Act 2.0 and the Cloud and AI Development Act, legislative stage.** Not verified; the chapter calls the first a proposal and no longer mentions the second.
-9. **Netherlands national authorisation, later status; Amkor agreement capacity or start date; Silicon Box CoWoS-class status.** Not found.
-10. **Cybersäkerhetslag (2025:1506), section carrying the supply-chain measure.** `fetch_eu_law sfs get cybersakerhetslag` failed in this session. The chapter states scope as the profile does and cites Directive (EU) 2022/2555 for the measure. Verify the section and the Swedish procurement act (LOU) before Chapter 25 relies on it.
-11. **Directive 2014/24/EU Articles 18, 42 and 67.** Verified with `fetch_eu_law get 32014L0024`; the Directive has no bibliography entry, so the chapter names the instrument and articles in plain text without a link. The lead should add the entry and the citation.
-12. **Decision (EU) 2022/2481, Article 4(1)(2)(b)** carries the 20% target; the chapter attributes it to the Digital Decade programme via the auditors. Add the Decision to the bibliography if the lead wants the primary citation.
-13. **US CHIPS Act investment credit.** The sentence (25% credit, possibly 35% for property placed in service after 2025) was deleted with the foreign-programmes paragraph; no ledger row supports 35%.
-14. **Interim rule and ECCN 3A090 and 4A090.** The "unchanged" statement was deleted. A diff against the 2025 CCL text is needed before any statement on thresholds.
-15. **Errata for *AI Export Control*, Chapter 14.** The chapter recorded the Commission act of 14 September 2026 as unpublished on 17 November 2026; it was published as Delegated Regulation (EU) 2026/2288 on 19 November 2026. Removed from the body of Chapter 20; belongs in a dated errata note.
-16. **European facility lead times.** No source for a European transformer, switchgear or grid-connection lead time was found; the chapter defers to Chapters 17 to 19 and marks T3 open for Europe.
-17. **Realised disruption and Taiwan contingency.** The evidence base holds no dated episode of loss or interruption of a layer; the chapter says so.
-18. **Nordvik "buys capacity, not racks in 2027".** A new statement on the profile's terms; flag to the integrator for consistency with Chapter 25. The register id "SDR-ILLUSTRATIVE-01" is marked as not a profile identifier.
+## Resolved in Round 2
+
+- ASML 30%: now "plan to raise 2026 low-NA EUV and DUV immersion capacity by 30% in 2027" (*expected*). Ledger row 20A-40 still quotes no 30% sentence and should be fixed by the ledger owner.
+- TSMC "three N3 fabs": verified in the 3Q26 call; the chapter says TSMC does not itemise them.
+- Directive 2014/24/EU (source 2059) and Decision (EU) 2022/2481 (source 2078) are cited and listed; articles as verified (Directive Articles 18, 42, 42(4), 67; Decision Article 4(1)(2)(b)).
+- STMicroelectronics claim dropped; Micron's 26 are agreements; "no activation found in the sources read".
+- "Tiered most member states" deleted; the 2045 and 2046 statements added to P5 with their ledger rows (20C-23 to 20C-25).
+- T5 quotation of Chapter 1 replaced by the thesis as in WRITING_PLAN section 0.1, labelled as the book's.
+
+## Still open
+
+1. **NVIDIA 10-Q of 26 July 2026 (source 2049), MD&A and risk factors not readable.** P5's scope sentence now says so. Re-read before any H200 or Data Center figure returns.
+2. **Chapter numbers of *AI Export Control* (6, 8, 14, 24).** Taken from WRITING_PLAN section 6 and the digest in claims_20C Notes; the fact-checker could not check them against the published book. Confirm against exportcontrol.geon.se before print.
+3. **Exact title of the TSMC 6-K (source 2003).** Confirm against the filing index.
+4. **European facility lead times (L4, L5).** No European source for transformers, switchgear or grid connection; T3 is stated as open for Europe and deferred to Chapters 17 to 19. Check at integration that those chapters carry European figures.
+5. **Effect of controls on a European buyer; realised disruption; Taiwan contingency.** No dated source; the chapter says so. Settling observation named in the Summary and "What this means".
+6. **Diagram `docs/images/diagram_20_supply_chain.mmd` (critic C7).** Not editable by the writer. It still draws tariffs into board and rack makers (the Section 232 duty is on imports into the United States), has no legend for the accent class, and marks HBM as concentrated although Proposition 1 says it is split among three makers. Change the diagram, re-render the PNG and commit both.
+7. **Swedish procurement act (LOU) and Cybersäkerhetslag section.** `fetch_eu_law sfs get` failed in Round 1; the chapter names the act as the profile does (a reading) and cites no section. Verify before Chapter 25 relies on it; add a bibliography entry if the chapter is to cite it.
+8. **Procurement regime for a call-off or framework route.** The guide says counsel confirms which regime applies; no source read states it.
+9. **Digital Decade review of 30 June 2026 (Decision 2022/2481, Article 4(2)).** Status not checked; the chapter does not mention it.
+10. **Chips Act 2.0 and Cloud and AI Development Act, legislative stage.** Not verified; Chips Act 2.0 is called a proposal.
+11. **Article 40(1) Chips Act report (due 20 September 2026), Netherlands authorisation status, Amkor capacity or start date, Silicon Box CoWoS-class status.** Not found.
+12. **BCG and SIA 87% against 89%, and the zero in Exhibit 6.** Check the exhibit images in the PDF.
+13. **NVIDIA 10-Q Note 10 (US$279 billion).** Read in a machine extract; re-read before print.
+14. **Nordvik "buys capacity, not racks in 2027".** New statement on the profile's terms; flag to the integrator for consistency with Chapter 25.
+15. **Errata for *AI Export Control*, Chapter 14.** Commission act of 14 September 2026 was published as Delegated Regulation (EU) 2026/2288 on 19 November 2026; belongs in a dated errata note.
+16. **Intel 18A.** No source read states its node class against N2 or where its wafers are made; Proposition 4 says so and does not count it.
+17. **Ledger row 20A-09 (TSMC 30% of 2 nm in Arizona).** Given only as a restated analyst question in the January 2026 call; check the original March 2025 TSMC statement before the sentence is strengthened.
+18. **Word count.** About 6,470 prose words by a strict count (headings and Refuted-if lines included, citation labels, tables, code and Sources excluded); the critic's method gave 6,112 for the previous draft. Within 5,800 to 6,500 but near the top.
