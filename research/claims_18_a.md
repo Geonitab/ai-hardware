@@ -74,3 +74,4 @@ Denominators to state in the chapter. IEA global: share of world electricity (ab
 - C18-A23: the Statnett release contains no national peak; no comparison with a national peak is made.
 - C18-A24: the Danish article speaks of "projects", not "all large projects"; the ledger limitation that they are not data centres alone stands.
 - C18-A29: the downward revision concerns the 2023 and 2024 values only; the 2030 reference case lies toward the upper end of the earlier range. C18-A32 (one third of load growth) is conditional on the NERC values including data-centre use.
+- C18-A17 (round 5): 15% of 2,980 MW is about 450 MW; the source says "knapp 500 MW" and the chapter gives both. The Ember label "provisional" is not on the pages quoted in the ledger and is no longer used.
