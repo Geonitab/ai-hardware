@@ -1,6 +1,6 @@
 # Open issues, Chapter 19 (heat reuse and efficiency)
 
-As of 2026-12-04. Written with the chapter draft `docs/19_heat_reuse_and_efficiency.md`. Prose count 6,860 words by the counting rule below (about 6,900 including headings; tables, code, figure caption, citations and Sources excluded).
+As of 2026-12-04. Written with the chapter draft `docs/19_heat_reuse_and_efficiency.md`. Round 2 prose count 6,380 words by the counting rule in section 9 (round 1: 6,860). Section 10 records round 2.
 
 ## 1. Unresolved status (stated as such in the chapter)
 
@@ -88,3 +88,22 @@ C19-A03 and A04 (ISO 30134-2 edition and scope), A07 (ISO 30134-5 scope: acceler
 ## 9. Counting rule
 
 Prose words are counted after removing fenced code, table lines, the figure line, inline citations, HTML comments and the Sources section; headings, list items, the research-question box and bold labels are counted.
+
+## 10. Round 2 (critic_19_r1, factcheck_19_r1)
+
+**Changed.** T4 restated in three parts and used in the research question, answer in brief, T4 section and Summary: reuse reduces the heat a district's plants must produce; not shown to lower the data centre's own electricity demand (the 210.2 GWh is an assumption of the example); a pump on the same connection raises the combined demand (29.9 GWh a year, 4.57 MW, about 19 % of the 24 MW input, derived). Primary energy and emissions stated as not computed (no ledger row for a displaced plant or a marginal electricity source); boiler sentence deleted. Counter-position restated with four legs (scale, additionality, operator margin, physics) and answered or conceded. ERF compared like with like (23.5 % among reusers, size averages 0.20 to 0.26; C19-C29, C31). Grades: Stockholm case study E4; Mäntsälä "reported by an undated Sitra page", not "delivered"; Bahnhof inconsistency in Limitation; Rjukan and Val d'Europe kept as direct-use counterexamples; heat-pump claim limited to networks at 70 C or above; the Lenovo tier corrected (80 to 85 % is the middle tier, supply 27 to 32 C, so the 40 C return is now above the supply); sensitivity on summer share and heat price (Espoo EUR 14.3 to 50) added to chapter and appendix script; Fjärrvärmelag status stated as current to SFS 2022:334; search scope for "no Swedish reuse duty found in force" stated; Summary stripped of new claims. Cut from 6,860 to about 6,380 words: Swedish and Finnish tax detail, taxonomy, coolant rows (ASHRAE, 4GDH), Uptime PUE means, RISE scale check (Chapter 18 owns it), Danish price-cap prose, Ingeniøren 1938, Falsafi.
+
+**Fact-check corrections applied:** Lenovo tiers; Swedish tax rate (now only "abolished 1 July 2023"; the 36.0 öre is labelled 2026 and recalculated from 2027); Exergi "invites contact"; DENEFF wording; Lag 2025:570 3 § and 4 §; Helen "in return" and Telia 14,000 apartments as Helen's page states; EnEfG share dates; Tallaght; Val d'Europe; Capes/Haddon sentence deleted with the CES passage; Article 12(4) wording; Article 26(1)(b); Ei translation marked "own translation"; "mostly air-cooled" dropped; Borealis year dropped; Drucksache date now "Bundestag notice of 2026-09-17"; Prop. 2026/27:20 4 a § named as in the act on cost-benefit analyses (2014:268); "Commission" no longer attributed to the technical report; "survey" for Wahlroos dropped with the sentence.
+
+**Bibliography fragments.** Edited: 1908 title, 1909 (Ray 2010, arXiv:1208.0593), 1929 title, 1937 title, 1941 (Gross 2021), 1972 note, 1985 (Bjerre Milling Eriksen). Duplicate lines deleted: 1950, 1951, 1956, 1958, 1959 (bibliography_19_c), 1963, 1971 (bibliography_19_d), 1986 (bibliography_19_b). Ledger rows that cite a deleted number map as: 1950 to 1921; 1951 to 1920; 1956 to 1960; 1958 to 1928; 1959 to 1933; 1963 to 1914; 1971 to 1955; 1986 to 1979. Cited-in-draft but dropped from the chapter in round 2 (fragment lines kept, uncited): 1911, 1913, 1919, 1938, 1941, 1943, 1944, 1946, 1954, 1967, 1984; the integrators' renumbering removes uncited entries.
+
+**Ledger errors found by the fact-check, for the ledger owners:** C19-C04 (Lenovo columns: 95 to 100 % is Gold, 80 to 85 % is Silver, 70 % is Bronze); C19-C08 (the 40 C remark is LiquidStack's; "chillers not going away" is the article author's); C19-B07 and B08 (Helen: 14,000 apartments is current consumption of the Telia heat, not a potential); C19-B25 (Tallaght apartments connect in early 2025); C19-B35 (page names no heat pump); C19-D23 (36.0 öre is the 2022 rate); C19-B01 (no "on request" on the Exergi page); C19-B29 (survey percentages are obstacles named by all respondents).
+
+**Objections not accepted or only partly accepted (reasons).**
+1. Critic item 4(i) asserts that displaced heat in Stockholm and Helsinki is largely CHP, incineration or biomass. No ledger row supports it, so the chapter states the additionality leg conditionally and says what evidence would settle it.
+2. Critic item 2 offers computing a bounded net with stated plants. Not done: it would need plant efficiencies and an electricity emission factor that are in no ledger row; the chapter says "not computed".
+3. Critic item 18 asks for the transposition deadline of the Directive (11 October 2025): not in a ledger row and not verified here; left out.
+4. Critic item 20 asks to move the two legal readings to a conclusions section: kept in place under a heading that marks them as the chapter's readings.
+5. Critic item 34: the usage-mode table stays as the book's reading, with the training sentence labelled *speculation*.
+6. Fact-check: Patterson et al. year left at 2013 (conference year, as the ledger); the PDF shows a 2011 copyright mark; confirm before print.
+7. Word cut is about 480 words, below the 600 to 900 requested, because round 2 added the additionality leg, the connection-capacity line, the like-for-like ERF and the sensitivities.
