@@ -1,0 +1,15 @@
+**Systolic array** — A grid of multiply-accumulate cells through which operands flow from cell to cell, so that each value read from memory is reused many times before a result leaves the array; the matrix unit of the TPU is one (Chapter 5).
+**Matrix multiply unit (MXU)** — Google's name for the systolic matrix unit of a TPU core; 128 by 128 on v5p and earlier, 256 by 256 on v6e and the seventh generation (Chapter 5).
+**Custom accelerator** — An accelerator designed by or for a single large buyer for its own workloads, in contrast to a merchant GPU sold to any buyer; also called a custom ASIC or, in the vocabulary of design partners, an XPU (Chapter 5).
+**XPU** — The design partners' term for a customer-specific accelerator built to the customer's specification; used by Broadcom and Marvell (Chapter 5).
+**Design partner** — A semiconductor company that supplies intellectual property, physical design, packaging and manufacturing management for a customer's custom accelerator and earns a margin on it (Chapter 5).
+**Design win** — The award of a custom-accelerator project to a design partner after a competitive bid; the unit in which design partners describe their pipeline (Chapter 5).
+**Non-recurring engineering (NRE)** — The one-off cost of designing, verifying and preparing a chip for manufacture, as distinct from the cost per unit; in the ASIC model described by Marvell the customer pays it by milestone (Chapter 5).
+**Inter-chip interconnect (ICI)** — Google's name for the direct links between TPU chips that form a pod, arranged as a torus (Chapter 5; the fabric is treated in Chapter 11).
+**Optical circuit switch (OCS)** — A switch that connects links by steering light with mirrors, used in TPU v4 and later pods to reconfigure the topology and route around failed parts (Chapter 5).
+**SparseCore** — A dataflow processor on a TPU that accelerates embedding lookups for recommendation models (Chapter 5).
+**Pod, superpod, UltraServer** — The vendors' names for the largest scale-up unit of a custom accelerator family: a TPU pod or superpod of up to 9,216 chips (Ironwood), a Trainium UltraServer of up to 144 chips (Chapter 5).
+**Chip-hour** — The unit of a cloud list price for an accelerator: US dollars per chip per hour; not a price per token (Chapter 5).
+**On-demand, committed and Capacity Block pricing** — Three purchase models for the same chip: pay as used, commit to one or three years, or reserve a block of capacity for a fixed period at a reservation fee; prices under different models are not like for like (Chapter 5).
+**Bandwidth ceiling of decode** — The upper bound on tokens per second per chip when every generated token reads all weights once: memory bandwidth divided by weight bytes, multiplied by batch size while the step stays bandwidth-bound (Chapter 5; the roofline is defined in Chapter 2).
+**AI XPV platform** — Broadcom's financing programme, announced in its 10-Q for the quarter ended 2 August 2026, under which financial partners lease Broadcom XPU racks to AI labs, with a Broadcom backstop of lease obligations (Chapter 5).

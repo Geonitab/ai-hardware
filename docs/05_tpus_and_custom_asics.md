@@ -71,7 +71,7 @@ Fourth, Google's comparisons with GPUs are dated and self-selected. The v4 paper
 
 For training there is audited evidence. MLCommons records TPU entries in MLPerf Training v5.0 of 4 June 2025 ([524, MLCommons, 2025](29_references.md#source-524)) and Ironwood in v6.1 of 16 November 2026 ([451, MLCommons, 2026](29_references.md#source-451)). Google's post reports that 8,192 Ironwood chips reached the target quality of one benchmark in 1.70 minutes and 256 Blackwell Ultra GPUs one in 31.96 minutes ([459, Google Cloud, 2026](29_references.md#source-459)). The chip counts differ and the benchmarks may too, so the times do not compare the parts. The post is vendor-published, the audited table was not opened, and energy and cost are not stated. These are W1 results.
 
-For inference the picture is thinner. The announcement of MLPerf Inference v6.1 of 16 September 2026 lists Google among 30 submitters and names five new accelerators, none a TPU, Trainium, Maia or MTIA ([450, MLCommons, 2026](29_references.md#source-450)). Google's supplemental statement describes a DeepSeek-R1 submission on A4X (NVIDIA GB200) with NVIDIA Dynamo and names no TPU ([592, MLCommons, 2026](29_references.md#source-592)). The results database was not searched, so the finding is that no audited TPU inference result was identified, not that none exists.
+For inference the picture is thinner. The announcement of MLPerf Inference v6.1 of 16 September 2026 lists Google among 30 submitters and names five new accelerators, none a TPU, Trainium, Maia or MTIA ([450, MLCommons, 2026](29_references.md#source-450)). Google's supplemental statement describes a DeepSeek-R1 submission using A4X and NVIDIA Dynamo and names no TPU ([592, MLCommons, 2026](29_references.md#source-592)). The results database was not searched, so the finding is that no audited TPU inference result was identified, not that none exists.
 
 ### The eighth generation: announced, not available
 
@@ -287,7 +287,7 @@ Table 5.8 lists what a reader would need for the token ledger and does not find.
 |---|---|---|
 | NRE per design, break-even volume | Milestone-paid NRE described in a filing; lifetime revenue per socket in an investor deck; secondary estimates not used | The book states no figure ([548, Marvell, 2026](29_references.md#source-548)) ([549, Marvell, 2025](29_references.md#source-549)) |
 | Workload share on custom silicon | Chip counts (Meta), efficiency claims (Microsoft), qualitative statements (Amazon), no split (Alphabet) | Displacement cannot be measured |
-| Audited inference result for TPU, Trainium, Maia or MTIA | MLPerf Inference v6.1 announcement names none; Google's statement names GPUs; results database not searched | The ledger cannot be filled for these parts at E1 for inference |
+| Audited inference result for TPU, Trainium, Maia or MTIA | MLPerf Inference v6.1 announcement names none; Google's statement names A4X and NVIDIA Dynamo, no TPU; results database not searched | The ledger cannot be filled for these parts at E1 for inference |
 | Joules per token and euro per million tokens | Vendor ratios with unstated baselines (Trn3 5x tokens per megawatt, Maia 1.7x tokens per watt) | No ledger term at the wall or the meter |
 | Die size, clock, TDP and process of TPU v5e onward | Peaks and memory figures only | Efficiency per watt cannot be derived |
 | Absolute specifications of MTIA 300 to 500 | Relative gains only | No ledger entry |

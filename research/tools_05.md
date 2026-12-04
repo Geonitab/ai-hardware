@@ -1,0 +1,5 @@
+| Name | Purpose | Chapter | Artefact |
+|---|---|---|---|
+| Decode ceiling and chip-hour calculator | Turns a list price per chip-hour and a memory bandwidth into a bandwidth-bound ceiling and a lower bound on chip cost per million tokens, with the boundary stated; shows why a chip-hour price is not a token price | 5 (worked example) | YAML assumptions block in the chapter (24 lines); Python script in Appendix A.5.1 (`research/appendix_a_05.md`) |
+| Custom-silicon figure intake record | Records, for each figure that enters a decision, scope, precision, dense or sparse basis, evidence grade, baseline of any ratio, price basis, measured throughput and vendor support lifetime; blocks comparison until the basis is stated | 5 (practical guide) | YAML template in Appendix A.5.2 |
+| AI Decision Record for custom silicon as a service property | Illustrative AIDR-1700 for Nordvik Region: no direct purchase of custom-silicon capacity, supplier disclosure requirements and exit conditions | 5 (Nordvik and Hansa), 24, 25 | YAML in Appendix A.5.3 |
