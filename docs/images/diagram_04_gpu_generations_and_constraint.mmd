@@ -9,10 +9,10 @@ flowchart TB
     end
     subgraph NV["NVIDIA generations"]
         direction TB
-        A["V100 and A100<br/>L1 Silicon: arithmetic"]:::geon-primary
-        B["H100 and H200<br/>L2 Memory: bandwidth"]:::geon-accent
-        C["B200 and B300<br/>L3 Interconnect, L2 Memory"]:::geon-highlight
-        D["Rubin<br/>L4 Facility: rack power"]:::geon-pattern
+        A["V100 and A100<br/>L1 Silicon: tensor cores"]:::geon-primary
+        B["H100 and H200<br/>L2 Memory: bandwidth rises"]:::geon-accent
+        C["B200 and B300<br/>L2 capacity, L3 72-GPU rack"]:::geon-highlight
+        D["Rubin (preview)<br/>L4 Facility: expected"]:::geon-pattern
         A --> B
         B --> C
         C --> D

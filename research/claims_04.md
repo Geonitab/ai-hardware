@@ -210,3 +210,14 @@ Quotes marked (raw) were checked against the downloaded text of the source; quot
 
 ## F. Cross-reference note
 *AI Export Control* is Book 15 of the series. Rows 04d-01 to 04d-08 record only external primary text; none summarises the book's chapters.
+
+## G. Addendum, round 2 (2026-12-04): corrections and new rows
+
+| ID | Claim | Source | URL | Quote | Grade | Limitation |
+|---|---|---|---|---|---|---|
+| 04a-38 | NVIDIA blog of 15 April 2025: CoreWeave "became one of the first cloud providers to bring NVIDIA GB200 NVL72 systems online for customers at scale"; "thousands" of Blackwell GPUs, no count. | 496 | https://blogs.nvidia.com/blog/coreweave-grace-blackwell-gb200-nvl72/ | "CoreWeave today became one of the first cloud providers to bring NVIDIA GB200 NVL72 systems online for customers at scale." | E4 | Vendor blog; no independent record; no delivery date of the first rack. |
+| 04c-39 | Intel's oneAPI overview: "SYCL-based C++ language extensions" with libraries; oneAPI and UXL use SYCL (Khronos) as the abstraction layer; open-standards effort under the Linux Foundation's Joint Development Foundation. | 497 | https://www.intel.com/content/www/us/en/developer/tools/oneapi/overview.html | "SYCL-based C++ language extensions" | E3 | Undated page, read through a summariser; no performance claim used. |
+| 04a-35 (corrected) | Maximum shared memory per SM: 164 KB (8.0), 228 KB (9.0), 228 KB (10.0); 328 KB only for 10.7, with opt-in. | 424 | CUDA Programming Guide v13.5 | per fact-check item 4 | E3 | Replaces the 328 KB reading for 10.0. |
+| 04c-37 (corrected) | 161.2 TFLOPS is per MI250X module (figure label "TFLOPS per MI250X"); 42 per cent of 383; blog: "768 nodes are 6144 virtual GPUs". | 474 | https://www.lumi-supercomputer.eu/scaling-the-pre-training-of-large-language-models-of-100b-parameters-to-thousands-of-amd-mi250x-gpus-on-lumi/ | "As the peak BF16 performance of MI250X is 383 TFLOPS, the 161.2 TFLOPS of the 48-node setup" | E1 | Read through a summariser, 2026-12-04. |
+| 04a-26 (corrected) | Rubin page: FP8/FP6 17.5, FP16/BF16 4 and NVFP4 training 35 PFLOPS per GPU carry footnote 3 (dense); NVFP4 inference 50 carries footnote 2 (sparse); "Available Now"; "ramping into full production"; page undated, retrieved 2026-12-04. | 419 | https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/ | "Available Now" | E3, E4 | Order of HTML and markdown copy not established. |
+| 04d-12/13 (corrected) | TOP500 Nov 2026 top 50, European GPU sites: ranks 5, 6, 8 (HPC6 Rmax 477.90), 10, 11, 13, 15 (Isambard-AI phase 2, 216.50), 17, 18, 32 (CEA-HE 90.79), 34 (DAEDALUS 85.69), 38 (Njoerd 78.20), 45 (Arrhenius GPU 66.82), 46, 49. | 477 | https://top500.org/lists/top500/list/2026/11/ | table re-read 2026-12-04 | E1 | Accelerators from system descriptions; voluntary list. |

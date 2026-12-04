@@ -8,6 +8,8 @@
 
 **Tensor core** — The hardware unit that performs a small matrix multiply-accumulate, D = A x B + C, as one operation; its supported formats widened from FP16 on Volta to FP4 on Blackwell (Chapter 4).
 
+**Specification and delivered** — The vendor's stated figure for a part (precision, sparsity basis, scope, date) and the figure measured on a stated workload; the ratio of the second to the first is utilisation, and for training MFU (Chapter 2 defines MFU; Chapter 4).
+
 **Dense and sparse peak** — The two ways a vendor states a tensor-core peak: dense, for any operands, and sparse, which assumes a pattern such as 2:4 structured sparsity and is attainable only on a network pruned to it; the sparse figure is twice the dense one on the vendors' pages read for this book (Chapter 4; Chapter 10 treats sparsity).
 
 **Ridge point** — The arithmetic intensity, in operations per byte of memory traffic, at which a part's peak arithmetic rate equals its peak bandwidth; below it a kernel is bandwidth-bound (Chapter 4 uses it for decode; Chapter 2 defines the roofline model).
@@ -20,4 +22,4 @@
 
 **Preview (MLPerf category)** — A submission for a system that did not qualify as Available at the previous submission date and is expected to qualify at the next; a commitment by the submitter and not a result on a shipping product (Chapter 4).
 
-**CUDA, ROCm and HIP** — NVIDIA's programming platform for its GPUs, AMD's open software platform for Instinct GPUs, and AMD's CUDA-like programming interface within ROCm, which AMD states is not a drop-in replacement for CUDA (Chapter 4; Chapter 12 develops the software stack).
+**CUDA, ROCm, HIP and oneAPI** — NVIDIA's programming platform for its GPUs, AMD's open software platform for Instinct GPUs, AMD's CUDA-like programming interface within ROCm, which AMD states is not a drop-in replacement for CUDA, and Intel's multi-vendor programming layer built on SYCL (Chapter 4; Chapter 12 develops the software stack).

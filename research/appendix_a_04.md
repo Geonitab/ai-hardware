@@ -1,6 +1,6 @@
 ## Appendix A: Chapter 4, ridge points, decode bounds and generation steps
 
-The long version of the artefact of Chapter 4, section 4. It extends the 26-line version in the chapter with FP16 ridge points, four model sizes, the ratios between consecutive parts of one line and power per GPU by boundary. Inputs are vendor peak specifications (E3), per GPU, dense, as of 2026-12-04; every output is derived arithmetic (E5). The Rubin FP16 row is not stated as dense on the vendor page and the Rubin FP8 row is the page's training row for FP8 and FP6. Run with `python3 -I appendix_ch04.py`.
+The long version of the artefact of Chapter 4, section 4. It extends the 26-line version in the chapter with FP16 ridge points, four model sizes, the ratios between consecutive parts of one line and power per GPU by boundary. Inputs are vendor peak specifications (E3), per GPU, dense, as of 2026-12-04; every output is derived arithmetic (E5). The Rubin FP16 and FP8 rows are footnoted dense on the vendor page and the Rubin FP8 row is the page's training row for FP8 and FP6. Run with `python3 -I appendix_ch04.py`.
 
 ```python
 """Appendix A, Chapter 4: ridge points, decode bounds and the memory-led/precision-led split.
@@ -24,14 +24,15 @@ GPUS = [
     Gpu("A100 40GB", 2020, 312.0, None, 1.555, 40, "402"),
     Gpu("H100 SXM", 2022, 989.5, 1979.0, 3.35, 80, "407", "dense = sparse / 2 (page lists sparse)"),
     Gpu("H200 SXM", 2024, 989.5, 1979.0, 4.8, 141, "409"),
-    Gpu("B200 HGX/top", 2025, 2250.0, 5000.0, 8.0, 192, "411,415", "FP16 = HGX board / 8; FP8 and HBM from blog"),
+    Gpu("B200 HGX/top", 2025, 2250.0, 5000.0, 8.0, 192, "411,415", "FP16 = HGX board / 8 (a different SKU from the blog: not comparable with the FP8 column)"),
     Gpu("B300 top", 2025, 2250.0, 5000.0, 8.0, 288, "411,415", "FP8 unchanged from B200"),
-    Gpu("Rubin page", 2026, 4000.0, 17500.0, 19.2, 288, "419", "FP16 row not stated as dense; FP8 = training row"),
+    Gpu("Rubin page", 2026, 4000.0, 17500.0, 19.2, 288, "419", "FP16 and FP8 rows footnoted dense on the page; HBM 19.2 TB/s"),
+    Gpu("Rubin blog", 2026, 4000.0, 17500.0, 22.0, 288, "420", "as above with the 22 TB/s of the markdown copy and blog"),
     Gpu("MI250X", 2021, 383.0, None, 3.2, 128, "430"),
     Gpu("MI300X", 2023, 1307.4, 2614.9, 5.3, 192, "427"),
     Gpu("MI325X", 2024, 1307.4, 2614.9, 6.0, 256, "429"),
     Gpu("MI355X", 2025, 2520.0, 5030.0, 8.0, 288, "425"),
-    Gpu("MI455X", 2026, 5000.0, 20100.0, 23.3, 432, "433"),
+    # MI455X omitted from the long version: FP8 20.1 and FP16 5 PFLOPS and their dense basis could not be re-read from AMD's page (503), 2026-12-04.
 ]
 
 def table_ridge():
@@ -54,7 +55,7 @@ def decode_bound(weights_gb, bytes_per_weight=1.0):
 def generation_steps():
     print("\nWhat changed between consecutive parts of one line (ratios, new / old)")
     pairs = [("H100 SXM", "H200 SXM"), ("MI300X", "MI325X"), ("B200 HGX/top", "B300 top"),
-             ("B300 top", "Rubin page"), ("MI355X", "MI455X")]
+             ("B300 top", "Rubin page")]
     by = {g.name: g for g in GPUS}
     for a, b in pairs:
         x, y = by[a], by[b]
