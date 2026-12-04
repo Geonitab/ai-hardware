@@ -36,11 +36,11 @@ measure:
     tokens_per_second_per_user: {required: true}
     tokens_per_second_per_accelerator: {required: true}
     euro_per_million_tokens: {source: cost model of Chapter 21, basis: contract_price_over_measured_tokens, boundary: instance_only, same_basis_on_all_platforms: true}
-porting: {budget_engineer_days: 10, record: [lines_changed, kernels_replaced, libraries_without_equivalent, upstream_patches, translation_tools_used], over_budget_outcome: not-portable-at-this-budget}
+porting: {budget_engineer_days: 10, record: [lines_changed, kernels_replaced, libraries_without_equivalent, upstream_patches, translation_tools_used], over_budget_outcome: not-completed-at-this-budget}
 correctness: {evaluation_set: held-out, checked_before_speed: true}
 thresholds:                          # candidate against incumbent
   quality: {metric: held_out_task_score, direction: higher-is-better, max_relative_drop: 0.01}
-  throughput: {term: tokens_per_second_per_accelerator, direction: higher-is-better, ratio: candidate_over_incumbent, workloads: [W2, W3, W4], at: highest_concurrency_meeting_latency, viable_min: 0.70, equivalent_min: 0.90, equivalent_effect: label_in_report}
+  throughput: {term: tokens_per_second_per_accelerator, direction: higher-is-better, ratio: candidate_over_incumbent, workloads: [W2, W3, W4], at: highest_concurrency_meeting_latency, viable_min: 0.70, comparable_min: 0.90, comparable_effect: label_in_report}
   cost: {term: euro_per_million_tokens, direction: lower-is-better, ratio: candidate_over_incumbent, max: 1.25}
   latency_target_met: required
 exit:

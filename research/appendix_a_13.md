@@ -1,6 +1,6 @@
 ## Chapter 13: Training hardware: longer artefacts
 
-Revised 2026-12-04 (round 1). Five scripts and one record back the worked numbers of Chapter 13. Each prints its results, which are reproduced below it, and each states the grade of its inputs. All results are E5 (estimates or the book's own arithmetic) unless a line says otherwise. They need only the Python standard library, except `notification_check.py`, which needs PyYAML to read a run record, and `epoch_count.py`, which reads Epoch's CSV files. Keep them under version control next to the run records they check. The integrators copy this section into `docs/28_appendix_a_code_examples.md` as section A.13; the chapter points to sections A.13.1 to A.13.6.
+Revised 2026-12-04 (round 2). Five scripts and one record back the worked numbers of Chapter 13. Each prints its results, which are reproduced below it, and each states the grade of its inputs. All results are E5 (estimates or the book's own arithmetic) unless a line says otherwise. They need only the Python standard library, except `notification_check.py`, which needs PyYAML to read a run record, and `epoch_count.py`, which reads Epoch's CSV files. Keep them under version control next to the run records they check. The integrators copy this section into `docs/28_appendix_a_code_examples.md` as section A.13; the chapter points to sections A.13.1 to A.13.6.
 
 ### A.13.1 Sizing of a dense run (`training_sizing.py`)
 
@@ -61,7 +61,7 @@ pipeline p=16, m=256: bubble 5.9% of ideal time; idle share of step 5.5%
 
 ### A.13.2 Checkpoint size and overhead (`checkpoint_model.py`)
 
-Checkpoint size for 12, 14 and 16 bytes per parameter, write time at three bandwidths, the Llama 3 interruption rate, the Meta cluster failure rate, and the first-order and exact interval models with a 5-minute restart (assumption). Sources: 1303, 1312, 1322.
+Checkpoint size for 12, 14 and 16 bytes per parameter, write time at three bandwidths, the Llama 3 interruption rate, the Meta cluster failure rate, and the first-order and exact interval models with a 5-minute restart (assumption), and the longest blocking write that keeps effective time at 0.90 at restart times of 0 to 15 minutes (about 33 s at 5 minutes, 14.5 s at 10). Sources: 1303, 1312, 1322.
 
 ```python
 """Checkpoint size and checkpoint overhead for a large dense run.
@@ -97,6 +97,10 @@ if __name__ == "__main__":
     print(f"RSC-1 rate at {GPUS} GPUs: {node_rate:.1f} per day, MTTF {24 / node_rate:.1f} h")
     print(f"writing 4.86 TB in 30 s needs {4.86e12 / 30 / 1e9:.0f} GB/s, "
           f"{4.86e12 / 30 / 2e12:.0%} of 2 TB/s")
+    for r_min in (0, 2, 5, 10, 15):                     # longest write keeping effective time >= 0.90 (Llama 3 rate)
+        ok = [d / 10 for d in range(1, 1200)
+              if max(exact(t, d / 10, m_llama, r_min * 60) for t in range(10, 20000, 5)) >= 0.90]
+        print(f"restart {r_min:2d} min: longest write keeping effective time at 0.90: {max(ok, default=0):.1f} s")
     cases = [("M=1.8 h, write 300 s", 300, 1.8 * 3600), ("M=2.5 h, write 10 s", 10, 2.5 * 3600),
              ("M=3.1 h, write 300 s", 300, m_llama), ("M=3.1 h, write 60 s", 60, m_llama),
              ("M=3.1 h, write 30 s", 30, m_llama), ("M=3.1 h, write 10 s", 10, m_llama)]
@@ -119,6 +123,11 @@ write at 10 GB/s: 486.0 s (12 B/param)
 Llama 3 window: 7.8 per day, one per 3.1 h, one per 50,677 GPU-hours
 RSC-1 rate at 16384 GPUs: 13.3 per day, MTTF 1.8 h
 writing 4.86 TB in 30 s needs 162 GB/s, 8% of 2 TB/s
+restart  0 min: longest write keeping effective time at 0.90: 59.6 s
+restart  2 min: longest write keeping effective time at 0.90: 48.2 s
+restart  5 min: longest write keeping effective time at 0.90: 33.3 s
+restart 10 min: longest write keeping effective time at 0.90: 14.5 s
+restart 15 min: longest write keeping effective time at 0.90: 3.3 s
 M=1.8 h, write 300 s: first order 33 min, 0.65; exact best 30 min, 0.69
 M=2.5 h, write 10 s: first order 7 min, 0.92; exact best 7 min, 0.92
 M=3.1 h, write 300 s: first order 43 min, 0.74; exact best 40 min, 0.76
@@ -228,7 +237,7 @@ full Llama 3.1 405B run, before facility overhead; boundary beside each figure
 
 ### A.13.4 Compute plan and notification check (`notification_check.py`)
 
-Recomputes the architecture-based and hardware-based estimates of a run record, applies the thresholds of Article 51(2) and the Commission's guidelines (indicative criterion, 30% margin, modification fraction) and names the allocation mode. The guidelines state 6PD for dense models with P the total number of parameters (paragraph 129) and contain no treatment of a mixture of experts, so a sparse model is computed on both readings (activated and total parameters). A planning aid, not legal advice; the role question (provider of a general-purpose AI model) stays with the compliance lead. Sources: 1367, 1368, 1380 to 1382, 1387, 1389. Run it as `python3 -I notification_check.py HWD-NR-1301.yaml`.
+Recomputes the architecture-based and hardware-based estimates of a run record, applies the thresholds of Article 51(2) and the Commission's guidelines (indicative criterion, 30% margin, modification fraction) and names the allocation mode. The guidelines state 6PD for dense models with P the total number of parameters (paragraph 129) and contain no treatment of a mixture of experts, so a sparse model is computed on both readings (activated and total parameters). A planning aid, not legal advice; the role question (provider of a general-purpose AI model) stays with the compliance lead. Sources: 1367, 1368, 1380 to 1382, 1387, 1389. Both modification fallbacks are applied when the original's compute is unknown: one third of 10^23 and, if the base model has systemic risk, one third of 10^25. The script also checks that the record carries the role decision, site and energy fields. Run it as `python3 -I notification_check.py HWD-NR-1301.yaml`.
 
 ```python
 """Check a planned run against the AI Act compute thresholds and size the allocation.
@@ -251,10 +260,11 @@ def architecture_based(params, tokens, active_params=None):
 def hardware_based(gpu_hours, chip, mfu):
     return gpu_hours * 3600 * PEAK[chip] * mfu
 
-def classify(flop, modification_of=None):
-    """modification_of: None, or the original model's compute (0 if unknown)."""
+def classify(flop, modification_of=None, original_systemic=False):
+    """modification_of: None, or the original model's compute (0 if unknown). If unknown, the
+    fallback is one third of 1e25 for a base model with systemic risk, else one third of 1e23."""
     if modification_of is not None:
-        limit = (modification_of or INDICATIVE) / 3          # unknown original: one third of 1e23
+        limit = (modification_of or (PRESUMPTION if original_systemic else INDICATIVE)) / 3
         return ("modification above one third of original" if flop > limit
                 else "modification below one third of original", limit)
     if flop > PRESUMPTION:
@@ -270,21 +280,28 @@ def allocation(gpu_hours):
         return "Large Scale (more than 50,000 GPU hours; 3, 6 or 12 months; peer reviewed)"
     return "Fast Lane (up to 50,000 GPU hours, up to 3 months) or local capacity"
 
-def evaluate(name, params, tokens, chip, gpu_hours, mfu, modification_of=None, active=None):
+def evaluate(name, params, tokens, chip, gpu_hours, mfu, modification_of=None, active=None,
+             original_systemic=False):
     a = architecture_based(params, tokens, active)
     h = hardware_based(gpu_hours, chip, mfu)
     readings = a if isinstance(a, tuple) else (a,)
     base = readings[0]
     agree = abs(h - base) / base <= MARGIN                   # divided by the architecture value
-    verdict, limit = classify(max(max(readings), h), modification_of)
+    verdict, limit = classify(max(max(readings), h), modification_of, original_systemic)
     print(f"{name}: arch {' / '.join(f'{x:.2e}' for x in readings)}, hardware {h:.2e}, "
           f"methods agree within 30%: {agree} ({abs(h - base) / base:.3f})")
     print(f"  {verdict} (limit {limit:.2e}); allocation: {allocation(gpu_hours)}")
 
 if __name__ == "__main__":
     if len(sys.argv) > 1:
-        r = yaml.safe_load(open(sys.argv[1]))["run"]
-        evaluate(r["purpose"], r["parameters"], r["tokens"], "H100", r["gpu_hours_planned"], r["mfu_planned"], 0)
+        rec = yaml.safe_load(open(sys.argv[1]))
+        r = rec["run"]
+        for systemic in (False, True):                       # both fallbacks for an unknown original
+            evaluate(r["purpose"] + (" [base model with systemic risk]" if systemic else ""),
+                     r["parameters"], r["tokens"], "H100", r["gpu_hours_planned"], r["mfu_planned"], 0,
+                     original_systemic=systemic)
+        missing = [k for k in ("role", "site", "energy") if k not in rec]
+        print("role decision, site and energy fields present:", not missing, missing)
     evaluate("fine-tune 7B on 2B tokens", 7e9, 2e9, "H100", 64, 0.4, modification_of=0)
     evaluate("Chinchilla-shaped 70B on 1.4T", 70e9, 1.4e12, "H100", 4.2e5, 0.4)
     evaluate("Llama 3 405B shaped", 405e9, 15.6e12, "H100", 30.84e6, 0.35)
@@ -297,6 +314,9 @@ Output with the record `HWD-NR-1301` of Chapter 13 as the argument:
 ```text
 fine-tune an existing small dense language model (W1 Train, small): arch 8.40e+19, hardware 9.11e+19, methods agree within 30%: True (0.085)
   modification below one third of original (limit 3.33e+22); allocation: Fast Lane (up to 50,000 GPU hours, up to 3 months) or local capacity
+fine-tune an existing small dense language model (W1 Train, small) [base model with systemic risk]: arch 8.40e+19, hardware 9.11e+19, methods agree within 30%: True (0.085)
+  modification below one third of original (limit 3.33e+24); allocation: Fast Lane (up to 50,000 GPU hours, up to 3 months) or local capacity
+role decision, site and energy fields present: True []
 fine-tune 7B on 2B tokens: arch 8.40e+19, hardware 9.11e+19, methods agree within 30%: True (0.085)
   modification below one third of original (limit 3.33e+22); allocation: Fast Lane (up to 50,000 GPU hours, up to 3 months) or local capacity
 Chinchilla-shaped 70B on 1.4T: arch 5.88e+23, hardware 5.98e+23, methods agree within 30%: True (0.017)
@@ -329,7 +349,7 @@ estimates:                   # FLOP, cumulative training compute
   architecture_based: 8.4e+19   # 6 x parameters x tokens (1368, paragraphs 127 to 129)
   hardware_based: 9.1e+19       # GPU hours x 3600 x 9.89e14 x 0.40 (1368, paragraphs 123 to 126)
   margin_accepted: 0.30        # guidelines: overall error margin of 30% (1368)
-  methods_agree: true          # |9.1e+19 - 8.4e+19| / 8.4e+19 = 0.08, divided by the architecture value
+  methods_agree: true          # 0.083 on the rounded figures (the script prints 0.085), divided by the architecture value
   excluded: [evaluation, red-teaming, reward models, activation recomputation]
 thresholds:                    # FLOP
   indicative_general_purpose_model: 1.0e+23    # guidelines (1368); indicative, not a duty threshold
@@ -337,11 +357,19 @@ thresholds:                    # FLOP
   action_band_lower: 7.7e+24                   # book default: 1e25 / 1.3
   modification_fraction_of_original: 0.3333   # guidelines (1368)
   modification_fallback_if_original_unknown: 3.3e+22
+  modification_fallback_if_original_systemic_risk: 3.3e+24
 result:
   ratio_to_indicative_criterion: 0.0008       # 8.4e+19 / 1e23
   ratio_to_modification_fallback: 0.0025      # 8.4e+19 / 3.3e+22
   notification_needed: false
   basis: compute far below every threshold; roles and duties go to Chapter 22
+role:
+  provider_role_decision: not_a_provider   # signed by the AI Act compliance lead (step 1); assumption
+site:
+  where_run_executes: rented GPUs in a Union data centre   # assumption
+  in_union: true
+energy:
+  estimate_mwh: 0.045          # 64 GPU-hours x 0.70 kW board rating; GPU only, no PUE (E5)
 allocation:
   mode: local_or_fast_lane      # 64 GPU hours is far below the Fast Lane limit of 50,000
   note: local or rented GPUs; no Large Scale allocation needed
