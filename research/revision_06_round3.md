@@ -1,0 +1,33 @@
+# Revision log, Chapter 6, round 3 (2026-12-04)
+
+Chapter: `docs/06_dataflow_wafer_scale_and_fpgas.md`. Prose 6,290 words by the counting script used in round 2 (tables, code, citations, Sources excluded; that script read 6,330 on the round 2 text where the critic's count was 6,440, so the critic's method would read about 6,400 now; the limit of 6,300 is met by the round 2 method). Checks ran in a throwaway copy (`scratchpad/r3copy`) with `integrate_refs.py` applied there only; `docs/29_references.md` in the real tree is unchanged. Results in the copy: `integrate_refs --check` 0 problems; `format_citations --check` 0 problems; `audit_references` 0 malformed citations, 0 missing anchors; `check_doc_numbering` passed; `bookengine test -q`: 262 passed, 3 failed (the same three as rounds 1 and 2: `test_latex_has_captions_lists_and_index`, two stub-chapter clarity tests; none concerns Chapter 6). The chapter YAML parses; the diagram and Appendix A are unchanged. Sources list: 74 entries, all cited, all cited sources listed.
+
+## Fact-check (5 MISMATCH, 4 UNVERIFIABLE, 1 NO LEDGER ROW)
+
+- B13 Gemma 4 31B: stated as a dense model (625); precision still assumed (8 bits, 31 GB); Table 6.1 row relabelled; bound called an upper bound (6Z-03).
+- B01 headline speed: the text now says the methodology page (681) defines it as the equal-weight average of the workloads over 5 days and that the embedded value is not the plain mean of the four workload values (SambaNova 374 against 418); ledger 6Y-01 corrected, 6Z-01. Time per task: speed x time per task is 73,460 tokens for all 14 (6Z-02), stated once as one finding; "time per task is shorter by the same ratios" is presented as the same measurement, and the Answer in brief, Summary and counter-position no longer quote "3.7 to 38 times faster" for the task as extra evidence.
+- B06 "GPU-based": removed everywhere. Groq is compared with "11 providers whose hardware the page does not state" (1.3 to 10 times, 6Z-04).
+- B19 27 months (6Z-07). B24 Chapter 7 sentence aligned ("memory fit decides what runs on a device and energy is reported at a stated boundary").
+- B11, B12 "2025-generation" and "2022 design" deleted (no dated source); availability of H200 and MI355X stated as not established.
+- B21 "no primary NVIDIA statement was found" now "was opened". B16 NVIDIA quotation now attributed, cited and quoted without a closing full stop. B25 (Chapter 2 stub) and B30 (622 and 623 abstract only) stay open: Table 6.4 now says "read at abstract level only"; open issues 40 and 42. A10 and A13 wording notes: "installed power" kept as the chapter's gloss; EPCC "in service from 8 April 2025" kept as stated. B27: Sources item 74 titled to agree with the H200 page; integrators must keep one entry 716.
+
+## Critic objections (12 substantive, 11 cosmetic)
+
+1 resolved ("GPU-based" removed; range against all 11 given). 2 resolved (tiered attribution limited to the 405B on 16 SN40L; hardware serving gpt-oss-120b stated as not documented; "one or no SRAM-resident comparator"). 3 resolved (definition, 73,460-token finding, E1 for the speed only, one ratio). 4 resolved (ratio of 450 to a ceiling is a lower bound on the advantage: at least 1.6 times against eight H200, none that can be shown against eight MI355X; no measured GPU speed read; Summary and Answer in brief agree, 6Z-06). 5 resolved (dates deleted). 6 resolved (Answer in brief answers the end-state clause: not SRAM-only; hierarchy *expected*; FPGA clause agrees with the Summary). 7 resolved in part: new subsection "Batch, cost per token and ecosystem" makes the roofline argument with figures (6Z-11) and says no source gave throughput per accelerator or cost per token at high batch; ecosystem and RISC-V many-core and in-package memory designs are in the scope sentence; the T1 verdict stays "by argument". 8 resolved (KV cache sized from the Llama 3 paper, source 606, and the gpt-oss model card: 0.33 MB per token, 33 GB per user at 100,000 tokens, three-quarters of a wafer or 66 LP30 chips; gpt-oss-120b about 3.7 GB; 6Z-09, 6Z-10; reason 1 rests on it). 9 resolved (the *expected* hierarchy rests on the LPX and SN40L only; Blackhole and Corsair stated as not shown to have an SRAM tier and removed from Proposition 4's list; 6Z-14). 10 resolved (Norway in the EEA, not the Union; EPCC in the United Kingdom; Hansa's service tier conditional on an in-Union service not found). 11 resolved (54 to 108 kW, 6Z-08). 12 resolved (d-Matrix role removed; "does not state its authors' affiliations"; E4 as cited by the vendor; the d-Matrix home page was read and does not name the author; 6Z-12).
+13 resolved. 14 resolved ("service capacity", "hosting", "memory capacity", "installed power"). 15 met (6,290 by the round 2 method; see above). 16 recorded (item 74, open issue 24). 17 resolved in part ("abstract only" added; PDFs still to be read). 18 resolved. 19 resolved (30 October 2026 stated as past; only 2 April 2027 *expected*). 20 resolved (T2 and T5 listed as touched). 21 resolved (Vertex 78.2 and Together 81.1 named). 22 resolved in part (Table 6.1 caption no longer repeats the reported speeds; Groq licence, 114 and 132, contracted-not-delivered and the SemiAnalysis sharding each cut back). 23 resolved (open issue 1 and 25 updated).
+
+## Cuts made to reach the length limit
+
+Source 693 (Axelera Titania, Q3 2027) and its *expected* items removed from Proposition 6 and the Summary; the B200 sentence, the V70 discontinuation clause, the Brainwave GRU figure, the AMD and Intel remark on MLPerf and several repeated passages deleted or shortened.
+
+## New or changed sources
+
+606 (Llama 3 paper, arXiv:2407.21783, Table 3 read from the PDF) added to `bibliography_06.md`; 693 removed; 603 note updated. Source 606 was free in the range (an earlier use in round 1 had been pruned).
+
+## Items left open
+
+Groq 2020 and 2022 papers read at abstract level only; Chapter 2 definitions to be re-checked when written; no measured GPU speed, no dated availability for H200 and MI355X, no NVIDIA B200 or B300 datasheet; no throughput or cost per token at high batch; no in-Union operating service verified; d-Matrix author affiliation not on a primary page; decode-isolating metric not on the Artificial Analysis page; KV precision and the 18:18 layer split are assumptions.
+
+## Files changed
+
+`docs/06_dataflow_wafer_scale_and_fpgas.md`; `research/claims_06.md` (6Y-01 corrected, 6Z-01 to 6Z-14 added), `research/bibliography_06.md`, `research/open_issues_06.md` (items 1, 21, 24, 25, 27, 28 updated; 36 to 43 added), `research/appendix_a_06.md` and `research/tools_06.md` (round 3 notes), `research/glossary_06.md` (time per task), `research/revision_06_round3.md`.

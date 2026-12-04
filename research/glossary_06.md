@@ -11,3 +11,5 @@
 **Weight streaming** — Cerebras's training mode in which weights live in an external memory appliance and are streamed to the wafer layer by layer, so that the wafer does not hold the model (Chapter 6).
 
 **Memory capacity** — the bytes of memory needed to hold a model's weights (and, in practice, its KV cache); with memory bandwidth it makes up L2 Memory, and it limits the size of model a system can hold and so its cost (Chapter 6).
+
+**Time per task (Artificial Analysis)** — in the snapshot of Table 6.3, a fixed token count (73,460 for every provider listed) divided by the provider's headline output speed; the same measurement as speed, not a second one (Chapter 6).
