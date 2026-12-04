@@ -28,6 +28,11 @@ def breakeven_capex(acc, country):
     return power_eur_per_hour(acc, country) * life * HOURS_PER_YEAR
 
 
+def energy_eur_per_mtok(j_per_token, country):
+    """Electricity only, at the audited load: J per token at the wall x PUE x price."""
+    return j_per_token * 1e6 / 3.6e6 * pue * a["electricity_eur_per_kwh"][country]
+
+
 def owned_eur_per_mtok(acc, country, u):
     """Straight-line capex plus electricity; needs a quote in capex_eur_per_accelerator."""
     capex_h = a["capex_eur_per_accelerator"] / (life * HOURS_PER_YEAR)
@@ -45,6 +50,7 @@ if __name__ == "__main__":
         print(f"{hb:28s}", *[f"{bb}: {rented_eur_per_mtok(B200, bb, u0) / rented_eur_per_mtok(H100, hb, u0):.2f}" for bb in B200["price_usd_per_hour"]])
     for c in a["electricity_eur_per_kwh"]:
         print(f"{c}: electricity per accelerator-hour {power_eur_per_hour(B200, c):.4f} EUR; at PUE 1.0 and 1.6: "
-              f"{power_eur_per_hour(B200, c, 1.0):.4f}, {power_eur_per_hour(B200, c, 1.6):.4f}; break-even capex {breakeven_capex(B200, c):,.0f} EUR")
+              f"{power_eur_per_hour(B200, c, 1.0):.4f}, {power_eur_per_hour(B200, c, 1.6):.4f}; break-even capex {breakeven_capex(B200, c):,.0f} EUR; "
+              f"electricity at 0.1052 J per token {energy_eur_per_mtok(0.1052, c):.5f} EUR per Mtok")
     if a["capex_eur_per_accelerator"]:
         print("owned B200 SE:", round(owned_eur_per_mtok(B200, "SE", u0), 4))

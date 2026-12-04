@@ -128,3 +128,19 @@ No item is counted twice. In the rented model price/hour is divided by tokens/ho
 7. Confirm the ECB rate (open item 1) and remove the unconfirmed note from the printed YAML.
 8. Mention the 7 % gap between the raw power log and the published Power_Result, and state the host-power versus accelerator-capex mismatch in the owner's model.
 9. L297: two unlabelled points (Sonnet and Haiku) at the Claude 3 date in the CSV.
+
+## Round 1 resolution (2026-12-04, writer)
+
+| Item | Resolution |
+|---|---|
+| L283 "about three" | Replaced: the H100 price channels span 2.31 (7.36 / 3.18); the chapter gives the channel list and a channel-pair matrix (Table 15.8) instead of a single spread. |
+| ML.ENERGY 0.209 J x 627 = 131 J | The per-response figures (95 and 2,192 J, 23 times) are dropped from the chapter; only the per-token figures at batch 128 are kept, with the inconsistency stated (ledger W12). |
+| 1.9 per year with v6.1 | Computed on the compatible range: v4.0 to v6.0, 4.8 times in 2.01 years, 2.18 a year ("about 2.2"); the v6.1 endpoint (1.9) is given and marked outside the compatibility table; the figure is called an upper bound and sits in Table 15.10 as "not a price". |
+| Interactive range 0.57 to 0.70 | Now 0.45 (H100 SXM) to 0.70, stated for four products only (text, Tables 15.12 and 15.13). |
+| "Below two per cent" | Now 0.9 to 2.7 per cent, with the German-price shares (1.3 and 2.7) and the statement that these are shares of a renter's price. |
+| Capex and power boundary | The EUR 10,000 capex step is removed; the model's power boundary (whole 8-GPU system at the wall) is stated and the break-even system capex per accelerator is given (EUR 7,851 Sweden, 11,292 Germany); the YAML holds `capex_eur_per_accelerator: null`. |
+| Cross-round 3.19 and non-best B200 row | Stated in the worked example (cross-round; Lenovo run is not the best v5.1 result; same-round 3.16). |
+| ECB rate | Confirmed on the ECB Data Portal (1.0801 on 2026-12-04); unconfirmed notes removed; every euro figure unchanged and consistent. |
+| 7 per cent power-log gap and host power | Stated in the joules section. |
+| Unlabelled Claude 3 points | Sonnet and Haiku (and GPT-5.5 Pro, GPT-5 mini) are dropped from Figure 15.4; every plotted point is labelled. |
+| Identity checks after the changes | The chapter's YAML and Python blocks are byte-identical to `charts/cost_model_15.yaml` and `charts/cost_model_15.py` and to the Appendix A copies; `build_chart_data.py` regenerated the four derived datasets; the chapter's euro tables are unchanged (Table 15.7 values are those of the script). |
