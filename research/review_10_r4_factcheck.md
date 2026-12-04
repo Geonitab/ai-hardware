@@ -1,0 +1,24 @@
+# Fact-check, Chapter 10, round 4 (2026-12-04)
+
+Method: every sentence changed in round 3 (`git diff HEAD~2`, text and ledger) re-opened against the live source: Wanda (PDF, Tables 4 and 5, text), Qin (PDF abstract, Tables 2, 5, 11, conclusion), Liu Table 1 (PDF, all four sizes), Sze (18.5x), Horowitz (Figure 1.1.9, 45 nm), AWS 1029, 1030, 1053 (live pages), NVIDIA NVFP4 blog (1014), MLCommons chairs' post (1058), Kurtic abstract and tables. Fifteen further conclusion-bearing citations not re-opened in round 3: Llama 3 (MFU 38 to 43 per cent with 43 and 41 in Table 4, FP8 prefill up to 50 per cent vs two-machine BF16, corrupted-responses quote, 15.6T tokens, 70B shape), Dutta (flips up to 13.6, accuracy 0 to 2, MT-Bench 5 per cent Llama-2-70b), Marchisio (1.7 vs 16.0), Mekala (up to 23 per cent at 128K), Kumar (1.7B, 26B tokens, "suggestive"), SparseGPT (8.74 less 8.35 = 0.39), Mishra ("nearly 2x" larger GEMMs), Dally (77 and 87 per cent), Pope (2048+ tokens, batch 512+), Hong (trustworthiness scope), GPTQ (8.37 vs 8.34), SmoothQuant (66.8 vs 66.9, 1.56x), AWQ (5.60 vs 5.47), LLM.int8() (no degradation to 175B, 6.7B threshold), Kurtic (INT8 1 to 3 per cent; 96.1, 97.3, 97.4, 97.2 cells). All agree.
+
+Structure: Sources list (62 entries) equals the cited set (62 IDs, 1001 to 1099 and 2); every label [ID, Author, Year] matches the bibliography entry for that ID; no cited ledger row is marked SUPERSEDED (C10-F02 and C10-B36 now say "live row"; the only SUPERSEDED rows, C10-B06 and C10-D41, are not cited). Recomputed and reproduced: 62.5 to 112.5 / 0.32 = 195.3 to 351.6 (352 now in text and map); 0.210/0.070 = 3.0; z = 2.326 (five slices), 2.394 (six); SE sqrt(0.05/200) = 1.58 (1.6), 2.33 x 1.58 = 3.68 (3.7); 407.2 and 814.3; 3.35e12 / (8.5 x 2^30) = 367 tok/s, 198/367 = 54 per cent; 1.46/1.76 = 0.83; 8,556/198 = 43; Qin 6.1/8.5 = 0.72 (28 per cent fewer bytes), 74.6/58.9 = 1.27, 234/198 = 1.18, 9,914/8,556 = 1.16; Trainium3 79 x 8 = 632, 2,517/3.75 = 671; Liu FlatQuant losses 10.9 (1.5B), 11.8 (7B), 3.0 (14B), 2.9 (32B), 71.9 vs 74.8.
+
+Round-3 mismatches confirmed corrected in text and ledger: A1 (energy-efficiency gain per token), A2 (45 nm to Horowitz), A3 (Trainium3 inference labelled, 1029 wording noted), A4 (headline 12B), A-unv (TF32 cites 1012), B1 (two of four sizes; C10-C28 states four), B2 (195 to 352), B3 (F02, B36 live), B4 (B37 E4), I1 (11.8 and 2.9 points, 71.9 vs 74.8, H01 added).
+
+## Mismatches
+
+1. **Overstatement, P5, Answer in brief, proposition 5, Summary: "kernel gains of 1.3 to 1.7 times ... sit below two" (1090).** The 1.3 to 1.7 is the abstract's figure for 2:4 stacked on the FP8 and NVFP4 floors. Qin's own Table 11 (appendix E) has 2:4 INT8 against dense INT8 at 2.39 [2.16, 2.62] (weights, kernel) and 2.03 [1.84, 2.30] (activations, with preprocessing) on the H100, and 1.98 as the upper end of the L40S BF16 range. So not every kernel measurement the chapter cites is below two. Either say "at the FP8 and NVFP4 floors" or note the INT8 H100 cell as the exception. Ledger C10-D23 carries only the abstract's range; add the Table 11 cells.
+2. **Ledger C10-H01 is wrong on 62.9.** It says 62.9 is the 8B R1-Distill BF16 average (C10-C23) and "not used for the 32B model", and asks that the plain MXFP4 32B cell be verified. Table 1 shows the 32B plain MXFP4 average as 62.9 +/- 0.7 (BF16 74.8, loss 11.8; the 14B MXFP4 row is 56.5, loss 15.0). The round-2 parenthesis "(74.8 for BF16 against 62.9)" was therefore correct; the text's removal is harmless, but the ledger's stated reason is false. Correct H01 and drop its "verify" request. Also, H01 is preceded by a blank line, which breaks the ledger table in Markdown renderers.
+3. **Antecedent, P5 line "Wanda's 1.24 times end-to-end latency gain for LLaMA-7B on that GPU is not a test of the factor".** "That GPU" now follows the Qin sentence ("depending on GPU"), so it reads as the Qin GPUs. Wanda's 1.24 is on the A6000 (251 ms against 312 ms). Write "on the A6000".
+4. **Ledger gap, derived 632.** The chapter's "per-NeuronCore rates of 79 and 315 ... give eight cores 632 for BF16, not 671" has inputs in C10-A46 and C10-B31 but no row records the derivation (79 x 8 = 632; 315 x 8 = 2,520 against the page's 2,517). Add a derived row or cite A46 and B31 in the proposition map. Note 1029 gives 79 as one figure for BF16/FP16/TF32, as 1053 does for 671.
+
+## Unverified
+
+- 1046 (MI355X datasheet): HTTP 503 again; MXFP rates and the 2.0 ratios not re-opened.
+- 1051 Ironwood "emulated for v4 and v5p, native on Ironwood": caption is an image; not confirmed in text.
+- 1014 Figure 6 and 7 chart values (images); only the sentences ("energy efficiency gains per token", "1% or less") confirmed.
+- 1081 venue (Pope et al., MLSys 2023): arXiv shows none; the Sources entry says so.
+- 1073 Hong page numbers and 1049, 1052, 1054, 1055, 1095, 1097 table values not re-opened this round.
+
+MISMATCHES: 4; UNVERIFIED: 5
