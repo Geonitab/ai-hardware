@@ -13,22 +13,49 @@ There is no purchase price per accelerator from a primary source in any ledger (
 - facility per hour = provisioned kW x [(facility capex x CRF(14, WACC) + non-energy opex) / FX] / 8,760
 - energy per hour = kW at load x PUE x price per kWh (load power in every hour, conservative: idle draw is lower)
 - own cost per hour F = (capital + facility + energy) x (1 + ops uplift), paid whether or not the system is used
-- tokens per hour at anchor = Server tokens/s x 3,600
-- **u** = billable output tokens / (anchor tokens per second x paid seconds). It folds idle hours, partial load, latency headroom and workload mismatch into one measured ratio. It is not MFU (a training measure of FLOP/s against peak, 21H-01, 21H-03) and not driver-level "GPU utilisation" (21H-07).
-- own cost per million tokens = F / (u x M tokens per hour)
-- committed rent per million tokens = (GPUs x rent per GPU-hour / FX) / (u x M tokens per hour); the customer pays for all hours
-- on-demand rent per million tokens = (GPUs x rent per GPU-hour / FX) / (M tokens per hour); the customer pays only for hours with load, an upper bound of flexibility that assumes instances can be released at no cost and are available when needed
-- break-even utilisation u* = F / (GPUs x on-demand rent per hour): own is cheaper per token above u*. Against committed rent no u* exists, because both sides scale with 1/u; the comparison is the ratio of own to rent per GPU-hour.
+- tokens per hour at the anchor, M = Server tokens/s x 3,600
+- **u** = billable output tokens / (anchor tokens per second x paid seconds). It is one measured ratio, on paid hours, and it is the same quantity for the owner and for a renter who pays for every hour. It folds together idle hours, partial load, latency headroom and workload mismatch. It is not MFU (a training measure of FLOP/s against peak, 21H-01, 21H-03) and not driver-level "GPU utilisation" (21H-07). The anchor is the saturation throughput at the benchmark's latency limits (21K-11, 21K-12); a service that keeps headroom runs below it even in busy hours.
+- decomposition (for the break-even only): u = a x b, where a is occupancy (share of paid hours with load) and b is headroom (load in those hours as a share of the anchor, A: 0.7 to 0.8).
+- own cost per million tokens = F / (u x M / 10^6)
+- committed rent per million tokens = (GPUs x rent per GPU-hour / FX) / (u x M / 10^6): the customer pays for every hour, used or not, and divides by the same u as the owner. The ratio committed rent / own cost is therefore the ratio of two hourly prices and does not depend on u or on the anchor.
+- pay-per-use rent per million tokens = (GPUs x rent per GPU-hour / FX) / (b x M / 10^6): the customer pays only for hours with load and releases the instance otherwise (an upper bound of flexibility: instances must be released at no cost and found again when needed). Owning is cheaper when occupancy a > a* = F / (GPUs x rent per hour). The break-even occupancy a* does not depend on b. In saturation terms u* = b x a*, so a* (equal to u* only at b = 1) is the upper bound of u*, and u* at b = 0.7 to 0.8 is 17% to 20% for the H200 and B200 against the Nebius list.
+- u* and a* are ratios of a modelled hourly cost to a list price per hour. They do not depend on the throughput anchor, the model served or the precision, which is why they are the same for all anchors of one hardware class.
 
+## Changes since round 1
+
+Response to `research/critic_21_round1.md` (objections 1 to 9, 13, 14, 22 and the arithmetic notes) and `research/factcheck_21_R1_G.md`. Only the model files changed. The model arithmetic of round 1 is unchanged: no base value changed, so every cost per token of round 1 stands. What changed is the definition of the comparison, the ranges, and the added variants. The chapter must update the items in the right-hand column.
+
+| Item | Round 1 | Round 2 | Chapter must |
+|---|---|---|---|
+| Break-even "25%" | "u* about 25% (24.9% H200, 24.8% B200)", presented as one figure for four anchors | 25% is the break-even occupancy a* = F / R (share of hours with load) and equals the saturation-basis u* only at headroom b = 1. u* = b x a*: 19.9% at b = 0.8, 17.4% at b = 0.7 (H200 and B200). Over the lists of table 4 the range of a* is 10% to 30%. Against committed or market rent there is no break-even: the ratio is 0.28 (B200) and 0.36 (H200) at every u | State what a* and u* are; give 25% as the upper bound in u-terms, 17% to 20% with headroom, and the 10% to 30% range |
+| Direction of the bound | Not stated | On the basis the chapter uses (renter pays only for hours with load, at saturation; owner divided by u) the round 1 comparison is the most favourable to rent; with headroom on both sides u* falls, so 25% is an upper bound of the u-form. The critic's 41% (u_active 60%) and 31% (80%) divide 25% by u_active; the model gives the opposite direction: a renter who holds instances at active occupancy a_r pays R / (a_r b M), so own wins from a_r x a* (14.9% at a_r = 0.6, 19.9% at 0.8). Reported in table 12 | Use table 12; do not use 41% or 31% unless the chapter's own derivation says otherwise |
+| Rent per token, on-demand | R / M (pay only used hours, no headroom) | stated explicitly in two forms: committed rent R / (u M), same u as own (price paid for every hour); pay-per-use rent R / (b M) for hours with load only | Say that the rent per token is price / (u x tokens per hour) with the same u for a customer who holds and pays for the hours, and that the "on-demand" column assumes release of idle instances |
+| u* independent of anchor | implicit | stated (table 12 note); u* depends only on the hourly cost and the list price | Say u* is a ratio of hourly figures; drop the "four anchors, 25% each" reading |
+| H200 and B200 agreement | 24.9% and 24.8% | partly an artefact: B200 capex 1.3x / 1.6x / 2.0x of the H100 server gives u* 21.3% / 24.8% / 29.4%; H200 at 1.0x / 1.2x / 1.4x gives 24.9% / 28.5% / 32.1% (table 13) | Say the match follows from the assumed capex ratio (1.6) being near the rent ratio (1.57) |
+| Cost of capital | 8%, range 4% to 12% | 8% base; 12% variant: u* 27.7% to 27.8%, committed / own 3.24 (B200), 2.51 (H200); 15% variant: u* 30.0%, committed / own 3.00 (B200), 2.32 (H200); own cost per GPU-hour EUR 2.05 / 2.21 (B200), 1.30 / 1.41 (H200); tornado range 4% to 15% (table 14) | Quote 8% as a hyperscaler-type rate and 12% to 15% as the ledger's observed borrowing (21I-02, 9% to 15%); widen the range to 15% |
+| Committed rent / own cost | "3.6 times" (paired with both) | exact: 3.62 (B200), 2.80 (H200) at 8%; cumulative stress (15%, 3 years, capex x1.5, ops 30%, German price, colocation) brings the B200 ratio to 1.28 (table 14) | Attach 3.6 to B200 and 2.8 to H200; add what would have to be true |
+| Capex multiple at which own = committed | "3.5 to 4.5 times" | 3.46 (H200) and 4.52 (B200); at u = 60% against pay-per-use 2.93 and 2.90 | Use the exact values |
+| Azure Sweden Central over Nebius | "3.5 times" | 3.55 (15.977 / 4.50) | Write 3.55 (fact-check G) |
+| SemiAnalysis USD 1.42 per GPU-hour (21H-19) | in RESULTS only | explicit table 18: model USD 1.34 (H200), 2.11 (B200) at the base; 1.50 / 2.35 at 12%; 1.21 / 1.89 at 6 years | Carry as a cross-check of order of magnitude (GPU, life and inputs unstated) |
+| InferenceX USD 0.56 (21K-22) | factor 6.7, in RESULTS only | explicit table 18: model USD 0.0835 at u = 100%; ratio 6.7; a throughput factor of 0.15 on the anchor reproduces it (12.5 against 50 tokens/s per user) | Carry the 6.7; widen the throughput range to 0.15 to 1.0 |
+| Electricity share of own cost | "6 to 8%" | Sweden excl. taxes EUR 0.0728: 6.0% to 9.4% (PUE 1.14 to 1.54, H200, B200, NVL72), 6.7% (B200) and 7.1% (H200) at PUE 1.3. Germany incl. taxes EUR 0.1869: 13.9% to 20.7% over the same range, 15.5% (B200) and 16.2% (H200) at PUE 1.3, 17.8% and 18.6% at PUE 1.54 (table 15) | Give both: 6 to 8% at the Swedish price excl. taxes, about 15% to 17% at the German price incl. taxes (PUE 1.3) |
+| Tornado, B200 Llama 2 70B, u = 60% | u 30% to 90%: 133%; life 3 to 6: 51%; tokens/s +/-20%: 42%; capex +/-25%: 37%; WACC 4% to 12%: 23%; ops 18%; FX 16%; facility 12%; electricity 12%; PUE 2% | u 1% to 90% (observed span): 5,933%; tokens/s 0.15x to 1.0x: 567%; life 51%; capex 37%; WACC 4% to 15%: 32%; ops 18%; FX 16%; facility 12%; electricity 12%; PUE 2%. Without the two proportional-to-1/u rows the order is life, capex, WACC, ops, FX, facility, electricity, PUE. Elasticities unchanged (u and tokens/s -1.00; capex +0.75; life -0.61; WACC +0.23) | Restate "utilisation leads" as an identity (cost is proportional to 1/u); rank by elasticity; the real question is the distribution of u |
+| Hansa (German power), 2 x B200, DeepSeek-R1 anchor, u = 22.6% | Swedish price: EUR 257,081 a year, EUR 0.0643 per claim, gap vs pay-per-use rent EUR 22,943 | German excl. taxes 0.1283: EUR 271,593, 0.0679 per claim, gap EUR 37,455, a* 26.2%; German incl. taxes 0.1869: EUR 286,916, 0.0717, gap EUR 52,778, a* 27.7%; with colocation EUR 145 per kW-month (A): EUR 279,942 / 295,265, gap EUR 45,805 / 61,128 (table 16) | Use the German figures; rename the difference "the modelled cost gap against pay-per-use rent"; say on-demand rent does not buy residency or exit control |
+| Nordvik | own EUR 10,709 a month (14.67 x 730) | EUR 10,712 (14.6735 x 730) = EUR 5.36 per million tokens; u = 0.84%; hosted break-even u = 8.7% (unchanged) | Replace 10,709 by 10,712 or round to EUR 10,700 |
+| Small buyer, colocation (EUR 145 per kW-month, A) and German price incl. taxes, PUE 1.54 | not computed | a* 29.7% (H200), 29.4% (B200); 25.7% and 25.6% with colocation at the Swedish price; no scale threshold appears (table 17) | Delete the "scale most buyers lack" clause or state that the lack is of u and of the server price, not of u* |
+| Anchor table | no submitter, no tokens per user | submitter and minimum tokens per user at the TPOT limit beside each anchor (5.0, 5.7, 12.5 tokens/s per user); B200 Llama 2 70B mixes NVIDIA throughput and a Lenovo power run (labelled); v5.1 and v6.1 DeepSeek-R1 are different submitters (NVIDIA, CoreWeave) | Say "same hardware class, different submitter, cause not isolated" for the 3.02x |
+| Short artefact | 4 anchors, u*, 3 values of u | adds a* and u* at headroom 0.75, the committed / own ratio, and labels submitters; 34 lines | Reprint the short artefact |
+
+Rental price trends (only noted here, the model uses prices as of 2026-12-04 and no trend): the SemiAnalysis composite (21G-28) is flat after mid-2025 (USD 2.79 in July 2025, 2.80 in March 2026) and is weighted towards hyperscale lists; Azure's H100 list is unchanged since 2023-12-01 (21G-11); only the neocloud and contract indexes fell to late 2025 and rose after it (21G-26, 21G-27). CoreWeave's per-GPU figures of 21G-18 are the inference-platform column (per-GPU = instance price / 8: 64.56, 65.12, 115.04 for the 8-GPU instances); the model uses 14.38 (B200) for no calculation except table 4.
 
 ## Inputs (with ledger IDs; A = assumption)
 
 | Input | Value in the base case | Ledger ID or label | Note |
 |---|---|---|---|
-| MLPerf Server tokens/s, Llama 2 70B, 8x H200 fp8 (v5.1) | 34,029.4 | 21K-03 (src 2181) | E1, per system, TTFT/TPOT 2000/200 ms (21K-12) |
-| same, 8x B200 fp4 (v5.1) | 99,123.0 | 21K-04 | E1; v6.1 CoreWeave 102,398 (21K-05) |
+| MLPerf Server tokens/s, Llama 2 70B, 8x H200 fp8 (v5.1, Nebius) | 34,029.4 | 21K-03 (src 2181) | E1, per system, TTFT/TPOT 2000/200 ms (21K-12) = at most 5 tokens/s per user |
+| same, 8x B200 fp4 (v5.1, NVIDIA row) | 99,123.0 | 21K-04 | E1; MIXED SUBMITTERS: throughput is NVIDIA's row, power is a Lenovo run at 99,203.9 tokens/s (21K-14); v6.1 CoreWeave 102,398 (21K-05) |
 | Llama 3.1 405B Server, 8x H200 fp8 / 8x B200 fp4 | 295.36 / 1,240.42 | 21K-08 | 6000/175 ms; B200 is fp4, H200 fp8 |
-| DeepSeek-R1 Server, 8x B200 fp4, v5.1 / v6.1 | 18,592.2 / 56,121.3 | 21K-09 | 2000/80 ms; counts reasoning tokens as output |
+| DeepSeek-R1 Server, 8x B200 fp4, v5.1 (NVIDIA) / v6.1 (CoreWeave) | 18,592.2 / 56,121.3 | 21K-09 | 2000/80 ms = 12.5 tokens/s per user; counts reasoning tokens as output; same hardware class, different submitters and stacks, so the 3.02x is not isolated to software |
 | gpt-oss-120b Server, 8x B200 fp4 (v6.1) | 90,204.7 | 21K-10 | MoE; 3000/80 ms |
 | DeepSeek-R1 Server, GB200 NVL72 (72 GPUs, v6.1) | 395,940 | 21K-09 | rack-scale anchor |
 | Server power at load, 8x B200 | 10.437 kW (wall) | 21K-14 | derived mean of the Lenovo PTD log (E1 derived); 21K-15 gives 9.56 kW on the 405B run |
@@ -43,10 +70,11 @@ There is no purchase price per accelerator from a primary source in any ledger (
 | Facility life | 14 years | 21H-12 | |
 | Colocation alternative | EUR 145 per kW per month | 21H-29 (E5), ASSUMPTION that it is monthly | CBRE does not state the period; ceiling for new 20 MW+ capacity; may exclude power |
 | Server life | 5 years base; 3, 4, 6 in the sensitivity | ASSUMPTION; accounting lives 5 to 6 years (21F-01, 21F-11, 21F-17, 21F-25, 21F-45), Nebius 4 then 5 (21F-35, 21F-36); frontier-use median 2.7 to 3.9 years (21F-44) | accounting life is a policy, not an economic life (21F Notes) |
-| Cost of capital | 8% (4% and 12% in the sensitivity) | ASSUMPTION | Epoch's CRFs imply 6.4% (5 y) and 9.2% (14 y), see Ledger issues |
+| Cost of capital | 8% base; 12% and 15% variants (4% to 15% in the tornado) | ASSUMPTION; ledger borrowing: CoreWeave recourse DDTL effective rates 9% to 15%, non-recourse 7% (21I-02) | Epoch's CRFs imply 6.4% (5 y) and 9.2% (14 y), see Ledger issues; 8% is a hyperscaler-type rate, a leveraged neocloud pays more |
 | PUE | 1.3 (1.14 and 1.54 in the sensitivity) | ASSUMPTION within 21H-13 (1.14) and 21H-24 (1.54; 1.44 at 20 MW+; 1.3 or better for 15%) | |
 | Electricity, Sweden, band IF, 2025-S2 | EUR 0.0728 excl. taxes; 0.0917 incl. | 21H-26 (E2) | band IF is 70 to 150 GWh a year, 8 to 17 MW continuous (21H-26) |
 | Electricity, Germany, band IF, 2025-S2 | EUR 0.1283 excl.; 0.1869 incl. | 21H-26 (E2) | |
+| Headroom b (break-even only) | 0.75 in the short model; 1.0, 0.8, 0.7 in table 12 | ASSUMPTION | serving at 70% to 80% of benchmark saturation to meet latency in busy hours |
 | Operations uplift | 10% of capital + facility + energy | ASSUMPTION | staff, support, software; Epoch labour is only about USD 40 per kW-year (21H-11) |
 | FX | 1.15 USD per EUR | ILLUSTRATIVE, not an ECB reference rate | the ledgers hold no ECB rate; EUR rows (OVHcloud, Scaleway, Eurostat) are not converted |
 | Rent, H200, on-demand / market | USD 5.40 / 3.76 per GPU-hour | 21G-22 (Nebius list, E3) / 21G-25 (Silicon Data index, E5) | other offers in table 4 |
@@ -55,28 +83,31 @@ There is no purchase price per accelerator from a primary source in any ledger (
 | Hosted gpt-oss-120b output price | USD 0.60 (Together, Fireworks), 0.17 (DeepInfra) per million | 21K-25 (E3) | price, not cost |
 
 
-## Output of the short artefact (`python3 -I research/model_21/cost_per_token.py`, 30 lines)
+## Output of the short artefact (`python3 -I research/model_21/cost_per_token.py`, 34 lines)
 
 ```
-EUR per million output tokens; u = billable tokens / (anchor tokens/s x paid seconds)
-anchor                   own/h   u* | own u=30/60/90 | committed-rent | on-demand rent
-Llama2-70B  H200 fp8      9.34  25% | 0.254/0.127/0.0847 | 0.712/0.356/0.237 | 0.307
-Llama2-70B  B200 fp4     14.67  25% | 0.137/0.0685/0.0457 | 0.496/0.248/0.165 | 0.166
-Llama3.1-405B B200 fp4   14.67  25% | 11/5.48/3.65 | 39.7/19.8/13.2 | 13.2
-gpt-oss-120b B200 fp4    14.67  25% | 0.151/0.0753/0.0502 | 0.546/0.273/0.182 | 0.182
+EUR per million output tokens. u = billable tokens / (anchor tokens/s x paid seconds), same basis for own and rent.
+a* = own/h over on-demand rent/h (share of hours with load); u* = B x a* in saturation terms (B = headroom, A)
+anchor                       own/h   a*   u* | own u=30/60/90 | committed rent | pay-per-use rent
+Llama2-70B  H200 fp8 Nebius   9.34  25%  19% | 0.254/0.127/0.0847 | 0.712/0.356/0.237 | 0.307
+Llama2-70B  B200 fp4 NVIDIA  14.67  25%  19% | 0.137/0.0685/0.0457 | 0.496/0.248/0.165 | 0.166
+Llama3.1-405B B200 NVIDIA    14.67  25%  19% | 11/5.48/3.65 | 39.7/19.8/13.2 | 13.2
+gpt-oss-120b B200 CoreWeave  14.67  25%  19% | 0.151/0.0753/0.0502 | 0.546/0.273/0.182 | 0.182
+Committed rent / own cost = 3.6 (B200), 2.8 (H200) at any u; a* does not depend on the anchor.
 ```
 
-Columns: `own/h` is EUR per system-hour; `u*` is the break-even utilisation against on-demand rent; the three values after `own` are EUR per million output tokens at u = 30, 60 and 90%; the last column is the pay-per-use rent (independent of u).
+Columns: `own/h` is EUR per system-hour; `a*` is own cost per hour over the on-demand list price per hour (break-even occupancy); `u*` is `a*` times the headroom B = 0.75 (A); the three values after `own` are EUR per million output tokens at u = 30, 60 and 90%; "committed rent" is paid for every hour at the same u; "pay-per-use rent" is paid only for hours with load and does not depend on u.
 
 ## Key numbers for the chapter (base case, EUR, illustrative; FX 1.15 USD per EUR is not an ECB rate)
 
 - **Own cost per GPU-hour at 100% of paid hours:** 8x H200 EUR 1.17 (USD 1.34); 8x B200 EUR 1.83 (USD 2.11); GB200 NVL72 EUR 1.96 (USD 2.25). Composition for B200: capital 68%, facility 16%, energy 6.7%, plus a 10% operations uplift (table 1).
-- **Break-even utilisation u* (own equals pay-per-use rent):** 24.9% (H200 against Nebius on-demand), 24.8% (B200), 16.4% (NVL72 against CoreWeave); 10 to 17% against hyperscaler on-demand lists; 22% against OVHcloud h200-1920 (EUR 5.25) (tables 3 and 4). Against committed or market rent the own cost is 0.28 to 0.36 of rent per GPU-hour at any u.
-- **How wrong the capital estimate may be before the result flips:** own capex must be about 2.9 times the base (H200 and B200 at u = 60%) to equal on-demand rent, 3.5 times (H200) and 4.5 times (B200) to equal committed rent (capex multiple table under section 3). At u = 30% the flip is at 1.28 times.
+- **Break-even occupancy a* and utilisation u* (own equals pay-per-use rent):** a* = 24.9% (H200 against Nebius on-demand), 24.8% (B200), 16.4% (NVL72 against CoreWeave); 10 to 17% against hyperscaler on-demand lists; 22% against OVHcloud h200-1920 (EUR 5.25) (tables 3, 4 and 12). In saturation terms u* = b x a*: 25% at b = 1 (upper bound), 19.9% at b = 0.8, 17.4% at b = 0.7. a* and u* are ratios of hourly figures and do not depend on the anchor. With B200 capex at 1.3x / 2.0x of the H100 server u* is 21.3% / 29.4%; at a 12% / 15% cost of capital 27.7% / 30.0% (tables 13 and 14). Against committed or market rent the own cost is 0.28 (B200) and 0.36 (H200) of rent per GPU-hour at any u; committed rent is 3.62 (B200) and 2.80 (H200) times the own cost, 3.00 and 2.32 at a 15% cost of capital.
+- **How wrong the capital estimate may be before the result flips:** own capex must be about 2.9 times the base (2.93 H200, 2.90 B200 at u = 60%) to equal pay-per-use rent, 3.46 times (H200) and 4.52 times (B200) to equal committed rent (capex multiple table under section 3). At u = 30% the flip is at 1.28 times.
 - **EUR per million output tokens, own, u = 30 / 60 / 90%:** Llama 2 70B H200 fp8 0.254 / 0.127 / 0.0847; Llama 2 70B B200 fp4 0.137 / 0.0685 / 0.0457; Llama 3.1 405B B200 fp4 11.0 / 5.48 / 3.65 (H200: 29.3 / 14.6 / 9.76); gpt-oss-120b B200 fp4 0.151 / 0.0753 / 0.0502; DeepSeek-R1 B200 v6.1 0.242 / 0.121 / 0.0807 (v5.1: 0.731 / 0.365 / 0.244).
 - **Committed rent, same anchors and u:** Llama 2 70B B200 0.496 / 0.248 / 0.165; on-demand rent (any u) 0.166. A committed renter at u = 30% pays 3.6 times the owner's cost per token (0.496 / 0.137).
-- **Sensitivity ranking** (B200, Llama 2 70B, u = 60% base; the ranges are stated in table 9 and are partly assumed): utilisation 30 to 90% swings the cost by 133% of base; life 3 to 6 years 51%; realised tokens/s -20% to +20% 42%; capex +/-25% 37%; cost of capital 4 to 12% 23%; operations uplift 0 to 20% 18%; FX 1.05 to 1.25 16%; facility cost 12%; electricity Sweden excl. to Germany incl. taxes 12%; PUE 1.14 to 1.54 2%. Range-free ranking by elasticity: u and tokens/s -1.00, FX -0.93, capex +0.75, life -0.61, cost of capital +0.23, facility +0.18, operations +0.09, electricity +0.07, PUE +0.07.
+- **Sensitivity ranking** (B200, Llama 2 70B, u = 60% base; the ranges are stated in table 9 and are partly assumed): utilisation 1% to 90% (observed span) and realised tokens/s 0.15x to 1.0x are proportional to 1/u by construction (swings 5,933% and 567% of base); then life 3 to 6 years 51%; capex +/-25% 37%; cost of capital 4 to 15% 32%; operations uplift 0 to 20% 18%; FX 1.05 to 1.25 16%; facility cost 12%; electricity Sweden excl. to Germany incl. taxes 12%; PUE 1.14 to 1.54 2%. Range-free ranking by elasticity: u and tokens/s -1.00, FX -0.93, capex +0.75, life -0.61, cost of capital +0.23, facility +0.18, operations +0.09, electricity +0.07, PUE +0.07.
 - **Life against utilisation:** moving u from 60% to 30% doubles the cost per token (x2.00 by construction); moving life from 5 to 3 years raises it x1.41 (0.0685 to 0.0966). Capital is 64 to 75% of own cost across lives of 3 to 6 years (table 6). Counter-evidence to "utilisation dominates" (21H Notes) holds in relative terms only over a narrow u range: between u = 60% and 90% the swing is 33%, smaller than the life swing of 51%.
+- **Electricity share of own cost:** Sweden excl. taxes (EUR 0.0728): 6.7% (B200) and 7.1% (H200) at PUE 1.3, 6.0% to 9.4% over PUE 1.14 to 1.54; Germany incl. taxes (EUR 0.1869): 15.5% (B200) and 16.2% (H200) at PUE 1.3, 13.9% to 20.7% over PUE 1.14 to 1.54 (table 15).
 - **Sweden against Germany:** energy per hour for B200 is EUR 0.99 (SE excl. taxes, PUE 1.3) against EUR 1.74 (DE excl.) and EUR 2.54 (DE incl.); the cost per token rises by 5.7% and 11.7% (0.0685 to 0.0724 and 0.0765). The price ratio is 1.76 excl. taxes (0.1283 / 0.0728) but the cost-per-token ratio is 1.06.
 - **Software, not silicon:** the same 8x B200 on DeepSeek-R1 runs 3.02 times the tokens/s in v6.1 than in v5.1, so cost per token x0.33 (21K-09); on Llama 2 70B the change is 3% (21K-05).
 - **Price is not cost:** gpt-oss-120b on B200 owned costs USD 0.173 / 0.087 / 0.058 per million output tokens at u = 30 / 60 / 90%; the hosted list output price is USD 0.60 (Together, Fireworks) and USD 0.17 (DeepInfra, 21K-25). Own cost equals the USD 0.60 price at u = 8.7% and the DeepInfra price at u = 30.6%. Committed rent of the same system costs USD 0.627 / 0.314 / 0.209 per million tokens, above DeepInfra's price at every u up to 90%.
@@ -105,17 +136,17 @@ Check of the capital recovery factors against Epoch (21H-12):
 
 ### 2. Own and rent per anchor at u = 30, 60, 90% (EUR per million output tokens)
 
-| Anchor | Prec. | TTFT/TPOT | Ledger | Tokens/s | M tok/h | Own 30% | Own 60% | Own 90% | Committed 30% | Committed 60% | Committed 90% | On-demand (any u) |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Llama 2 70B  H200 (v5.1) | fp8 | 2000/200 ms | 21K-03 | 34,029.4 | 122.5 | 0.254 | 0.127 | 0.0847 | 0.712 | 0.356 | 0.237 | 0.307 |
-| Llama 2 70B  B200 (v5.1) | fp4 | 2000/200 ms | 21K-04 | 99,123.0 | 356.8 | 0.137 | 0.0685 | 0.0457 | 0.496 | 0.248 | 0.165 | 0.166 |
-| Llama 2 70B  B200 (v6.1) | fp4 | 2000/200 ms | 21K-05 | 102,398.0 | 368.6 | 0.133 | 0.0663 | 0.0442 | 0.481 | 0.24 | 0.16 | 0.16 |
-| Llama 3.1 405B H200 (v5.1) | fp8 | 6000/175 ms | 21K-08 | 295.4 | 1.06 | 29.3 | 14.6 | 9.76 | 82.0 | 41.0 | 27.3 | 35.3 |
-| Llama 3.1 405B B200 (v5.1) | fp4 | 6000/175 ms | 21K-08 | 1,240.4 | 4.47 | 11.0 | 5.48 | 3.65 | 39.7 | 19.8 | 13.2 | 13.2 |
-| DeepSeek-R1  B200 (v5.1) | fp4 | 2000/80 ms | 21K-09 | 18,592.2 | 66.9 | 0.731 | 0.365 | 0.244 | 2.65 | 1.32 | 0.882 | 0.883 |
-| DeepSeek-R1  B200 (v6.1) | fp4 | 2000/80 ms | 21K-09 | 56,121.3 | 202.0 | 0.242 | 0.121 | 0.0807 | 0.877 | 0.438 | 0.292 | 0.293 |
-| gpt-oss-120b B200 (v6.1) | fp4 | 3000/80 ms | 21K-10 | 90,204.7 | 324.7 | 0.151 | 0.0753 | 0.0502 | 0.546 | 0.273 | 0.182 | 0.182 |
-| DeepSeek-R1  GB200 NVL72 (v6.1) | fp4 | 2000/80 ms | 21K-09 | 395,940.0 | 1,425 | 0.331 | 0.165 | 0.11 | 1.74 | 0.871 | 0.581 | 0.605 |
+| Anchor | Prec. | TTFT/TPOT | Min tokens/s per user at the limit | Submitter | Ledger | Tokens/s | M tok/h | Own 30% | Own 60% | Own 90% | Committed 30% | Committed 60% | Committed 90% | On-demand (any u) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Llama 2 70B  H200 (v5.1) | fp8 | 2000/200 ms | 5.0 | Nebius | 21K-03 | 34,029.4 | 122.5 | 0.254 | 0.127 | 0.0847 | 0.712 | 0.356 | 0.237 | 0.307 |
+| Llama 2 70B  B200 (v5.1) | fp4 | 2000/200 ms | 5.0 | NVIDIA (power: Lenovo run, 21K-14) | 21K-04 | 99,123.0 | 356.8 | 0.137 | 0.0685 | 0.0457 | 0.496 | 0.248 | 0.165 | 0.166 |
+| Llama 2 70B  B200 (v6.1) | fp4 | 2000/200 ms | 5.0 | CoreWeave | 21K-05 | 102,398.0 | 368.6 | 0.133 | 0.0663 | 0.0442 | 0.481 | 0.24 | 0.16 | 0.16 |
+| Llama 3.1 405B H200 (v5.1) | fp8 | 6000/175 ms | 5.7 | Nebius | 21K-08 | 295.4 | 1.06 | 29.3 | 14.6 | 9.76 | 82.0 | 41.0 | 27.3 | 35.3 |
+| Llama 3.1 405B B200 (v5.1) | fp4 | 6000/175 ms | 5.7 | NVIDIA | 21K-08 | 1,240.4 | 4.47 | 11.0 | 5.48 | 3.65 | 39.7 | 19.8 | 13.2 | 13.2 |
+| DeepSeek-R1  B200 (v5.1) | fp4 | 2000/80 ms | 12.5 | NVIDIA | 21K-09 | 18,592.2 | 66.9 | 0.731 | 0.365 | 0.244 | 2.65 | 1.32 | 0.882 | 0.883 |
+| DeepSeek-R1  B200 (v6.1) | fp4 | 2000/80 ms | 12.5 | CoreWeave (different submitter from v5.1) | 21K-09 | 56,121.3 | 202.0 | 0.242 | 0.121 | 0.0807 | 0.877 | 0.438 | 0.292 | 0.293 |
+| gpt-oss-120b B200 (v6.1) | fp4 | 3000/80 ms | 12.5 | CoreWeave | 21K-10 | 90,204.7 | 324.7 | 0.151 | 0.0753 | 0.0502 | 0.546 | 0.273 | 0.182 | 0.182 |
+| DeepSeek-R1  GB200 NVL72 (v6.1) | fp4 | 2000/80 ms | 12.5 | NVIDIA | 21K-09 | 395,940.0 | 1,425 | 0.331 | 0.165 | 0.11 | 1.74 | 0.871 | 0.581 | 0.605 |
 
 ### 3. Break-even utilisation u* (own equals pay-per-use rent; own is cheaper above u*)
 
@@ -247,31 +278,35 @@ Llama 2 70B  B200 (v5.1), base 0.0685 EUR per million tokens (u = 60%)
 
 | Rank | Input | Low case | High case | Swing EUR/Mtok | Swing / base |
 |---|---|---|---|---|---|
-| 1 | Utilisation u (30% / 90%) | 90%: 0.0457 | 30%: 0.137 | 0.0914 | 133% |
-| 2 | Life (years) | 6: 0.0616 | 3: 0.0966 | 0.035 | 51% |
-| 3 | Tokens/s realised vs anchor (A: +20% / -20%) | +20%: 0.0571 | -20%: 0.0857 | 0.0286 | 42% |
+| 1 | Utilisation u (1% / 90%, observed span) | 90%: 0.0457 | 1%: 4.11 | 4.07 | 5933% |
+| 2 | Tokens/s realised vs anchor (A: 1.0x / 0.15x, 0.15 reproduces 21K-22) | 1.0x: 0.0685 | 0.15x: 0.457 | 0.388 | 567% |
+| 3 | Life (years) | 6: 0.0616 | 3: 0.0966 | 0.035 | 51% |
 | 4 | Server capex (A: -25% / +25%) | -25%: 0.0558 | +25%: 0.0813 | 0.0255 | 37% |
-| 5 | Cost of capital | 4%: 0.061 | 12%: 0.0765 | 0.0155 | 23% |
+| 5 | Cost of capital (4% / 15%, ledger borrowing 9 to 15%, 21I-02) | 4%: 0.061 | 15%: 0.0827 | 0.0217 | 32% |
 | 6 | Ops uplift (0% / 20%) | 0%: 0.0623 | 20%: 0.0748 | 0.0125 | 18% |
 | 7 | FX USD per EUR (1.05 / 1.25) | 1.25: 0.0635 | 1.05: 0.0746 | 0.0111 | 16% |
 | 8 | Facility cost (x0.5 / colocation CBRE A) | x0.5: 0.0624 | colo: 0.0708 | 0.00841 | 12% |
 | 9 | Electricity price (SE excl. / DE incl.) | SE excl.: 0.0685 | DE incl.: 0.0765 | 0.00795 | 12% |
 | 10 | PUE (1.14 / 1.54) | 1.14: 0.0679 | 1.54: 0.0695 | 0.00156 | 2% |
 
+Without the two ranges that are proportional to 1/u by construction, the order is: Life (years), Server capex (A: -25% / +25%), Cost of capital (4% / 15%, ledger borrowing 9 to 15%, 21I-02), Ops uplift (0% / 20%), FX USD per EUR (1.05 / 1.25), Facility cost (x0.5 / colocation CBRE A), Electricity price (SE excl. / DE incl.), PUE (1.14 / 1.54).
+
 Llama 2 70B  H200 (v5.1), base 0.127 EUR per million tokens (u = 60%)
 
 | Rank | Input | Low case | High case | Swing EUR/Mtok | Swing / base |
 |---|---|---|---|---|---|
-| 1 | Utilisation u (30% / 90%) | 90%: 0.0847 | 30%: 0.254 | 0.169 | 133% |
-| 2 | Life (years) | 6: 0.114 | 3: 0.178 | 0.0638 | 50% |
-| 3 | Tokens/s realised vs anchor (A: +20% / -20%) | +20%: 0.106 | -20%: 0.159 | 0.053 | 42% |
+| 1 | Utilisation u (1% / 90%, observed span) | 90%: 0.0847 | 1%: 7.63 | 7.54 | 5933% |
+| 2 | Tokens/s realised vs anchor (A: 1.0x / 0.15x, 0.15 reproduces 21K-22) | 1.0x: 0.127 | 0.15x: 0.847 | 0.72 | 567% |
+| 3 | Life (years) | 6: 0.114 | 3: 0.178 | 0.0638 | 50% |
 | 4 | Server capex (A: -25% / +25%) | -25%: 0.104 | +25%: 0.15 | 0.0465 | 37% |
-| 5 | Cost of capital | 4%: 0.113 | 12%: 0.142 | 0.0288 | 23% |
+| 5 | Cost of capital (4% / 15%, ledger borrowing 9 to 15%, 21I-02) | 4%: 0.113 | 15%: 0.154 | 0.0404 | 32% |
 | 6 | Ops uplift (0% / 20%) | 0%: 0.116 | 20%: 0.139 | 0.0231 | 18% |
 | 7 | FX USD per EUR (1.05 / 1.25) | 1.25: 0.118 | 1.05: 0.138 | 0.0205 | 16% |
 | 8 | Facility cost (x0.5 / colocation CBRE A) | x0.5: 0.115 | colo: 0.131 | 0.0164 | 13% |
 | 9 | Electricity price (SE excl. / DE incl.) | SE excl.: 0.127 | DE incl.: 0.143 | 0.0155 | 12% |
 | 10 | PUE (1.14 / 1.54) | 1.14: 0.126 | 1.54: 0.129 | 0.00305 | 2% |
+
+Without the two ranges that are proportional to 1/u by construction, the order is: Life (years), Server capex (A: -25% / +25%), Cost of capital (4% / 15%, ledger borrowing 9 to 15%, 21I-02), Ops uplift (0% / 20%), FX USD per EUR (1.05 / 1.25), Facility cost (x0.5 / colocation CBRE A), Electricity price (SE excl. / DE incl.), PUE (1.14 / 1.54).
 
 Elasticity of own cost per token with respect to each input (percentage change of cost for +1% of the input, central difference), Llama 2 70B B200, u = 60%:
 
@@ -335,6 +370,129 @@ Cross-check against an external modelled point (not an input): InferenceX v2 giv
 
 Cross-check of own cost per GPU-hour against SemiAnalysis USD 1.42 per GPU-hour excluding rental margin (21H-19; GPU, life and inputs not stated, so not an input): model B200 EUR 1.83 = USD 2.11, H200 EUR 1.17 = USD 1.34 per GPU-hour.
 
+### 12. Break-even with and without a headroom factor b
+
+Definitions. Occupancy a = share of paid hours in which the system serves load. Headroom b = load level in those hours as a share of the benchmark saturation throughput (b below 1 keeps latency within the TTFT/TPOT limits). u = a x b for the owner, who pays for every hour. A pay-per-use renter pays R per hour for the hours with load only, and needs the same headroom b. Own cost per token F / (a b M); rent per token R / (b M). Own is cheaper when a > F / R: the break-even OCCUPANCY a* = F / R does not depend on b. In saturation terms u* = b F / R, which falls as b falls. The 25% of round 1 is a*, and it equals u* only at b = 1 (the upper bound of u*). If the renter instead holds instances in hours it does not use (occupancy a_r), rent per token is R / (a_r b M) and the owner's break-even occupancy falls to a_r F / R. With a_r = 1 (instances held and always used) the comparison is own per hour against rent per hour, no break-even exists, and the ratio F / R applies at every u.
+
+| System (vs on-demand list, table 3) | a* = F/R (any common b) | u* at b = 1.0 | u* at b = 0.8 | u* at b = 0.7 | a* if renter holds at a_r = 0.8 | a* if renter holds at a_r = 0.6 |
+|---|---|---|---|---|---|---|
+| H200 | 24.9% | 24.9% | 19.9% | 17.4% | 19.9% | 14.9% |
+| B200 | 24.8% | 24.8% | 19.9% | 17.4% | 19.9% | 14.9% |
+| GB200 | 16.4% | 16.4% | 13.1% | 11.5% | 13.1% | 9.8% |
+
+u* is a ratio of a modelled hourly cost to a list price per hour. It does not depend on the throughput anchor, the model served, the precision or the token, which is why it is the same for all anchors of one hardware class. The anchor enters only the cost per token.
+
+### 13. Is the H200 and B200 agreement an artefact of the 1.6x B200 capex assumption?
+
+Nebius on-demand B200 / H200 = 1.574; assumed B200 / H200 capex = 1.6. Variants of B200 capex (multiple of the USD 250,000 H100 server, A):
+
+| B200 server capex | Own EUR per GPU-h | u* vs Nebius on-demand 8.50 | Own / committed (Silicon 7.64) | Committed / own | Llama 2 70B own u=60% | own u=30% |
+|---|---|---|---|---|---|---|
+| 1.3x = USD 325,000 | 1.58 | 21.3% | 0.24 | 4.21 | 0.059 | 0.118 |
+| 1.6x = USD 400,000 | 1.83 | 24.8% | 0.28 | 3.62 | 0.0685 | 0.137 |
+| 2.0x = USD 500,000 | 2.18 | 29.4% | 0.33 | 3.05 | 0.0813 | 0.163 |
+
+H200 capex variants (multiple of the H100 server, A; the H200 may cost more than the H100):
+
+| H200 server capex | Own EUR per GPU-h | u* vs Nebius on-demand 5.40 | Committed (3.76) / own | Llama 2 70B own u=60% |
+|---|---|---|---|---|
+| 1.0x = USD 250,000 | 1.17 | 24.9% | 2.80 | 0.127 |
+| 1.2x = USD 300,000 | 1.34 | 28.5% | 2.44 | 0.146 |
+| 1.4x = USD 350,000 | 1.51 | 32.1% | 2.17 | 0.164 |
+
+The u* values 24.9% (H200) and 24.8% (B200) agree because the assumed capex ratio (1.6 x) is close to the rent ratio 8.50 / 5.40 = 1.57 and the H200 price is assumed equal to the H100 price; they are not two confirmations. The spread of u* over the lists of table 4 (10% to 30%) is the honest range.
+
+### 14. Cost of capital and the committed-rent to own-cost ratio
+
+Ledger: CoreWeave's recourse DDTL facilities carry effective rates of 9% to 15%, the non-recourse DDTL 4.0 about 7% (21I-02). A hyperscaler borrows for less; a leveraged neocloud for more.
+
+| WACC | H200 own EUR/GPU-h | B200 own EUR/GPU-h | H200 u* | B200 u* | H200 committed / own | B200 committed / own | Llama 2 70B B200 own u=60% | H200 own u=60% |
+|---|---|---|---|---|---|---|---|---|
+| 8% | 1.17 | 1.83 | 24.9% | 24.8% | 2.80 | 3.62 | 0.0685 | 0.127 |
+| 12% | 1.3 | 2.05 | 27.8% | 27.7% | 2.51 | 3.24 | 0.0765 | 0.142 |
+| 15% | 1.41 | 2.21 | 30.0% | 30.0% | 2.32 | 3.00 | 0.0827 | 0.154 |
+
+Committed rent is 2.8 (H200) to 3.6 (B200) times the modelled own cost. What would have to be true: the model omits or understates lead time, software licences, staff beyond a 10% uplift, network and storage beyond the server price, failures and spares, and financing at observed rates; or the rent contains a scarcity premium in 2026 (21F-30, 21G-27); or the owner's server price is above the estimate (single-factor reading below). A cumulative stress of the B200 own cost:
+
+| Step (cumulative) | B200 own EUR per GPU-h | Committed (7.64) / own | u* vs Nebius on-demand |
+|---|---|---|---|
+| Base | 1.83 | 3.62 | 24.8% |
+| + cost of capital 15% | 2.21 | 3.00 | 30.0% |
+| + life 3 years | 2.98 | 2.23 | 40.3% |
+| + capex x1.5 | 4.17 | 1.59 | 56.5% |
+| + operations uplift 30% | 4.93 | 1.35 | 66.7% |
+| + German price incl. taxes and PUE 1.54 | 5.26 | 1.26 | 71.2% |
+| + colocation facility (CBRE as monthly, A) | 5.19 | 1.28 | 70.2% |
+
+Single-factor reading: own capex would have to be 4.52 times the base (B200) or 3.46 times (H200) for own to equal committed rent.
+
+### 15. Electricity share of own cost: Sweden excl. taxes against Germany incl. taxes
+
+| Price | PUE | H200 energy share | B200 energy share | GB200 NVL72 energy share |
+|---|---|---|---|---|
+| Sweden band IF excl. taxes, EUR 0.0728 | 1.14 | 6.3% | 6.0% | 7.1% |
+| Sweden band IF excl. taxes, EUR 0.0728 | 1.3 | 7.1% | 6.7% | 8.0% |
+| Sweden band IF excl. taxes, EUR 0.0728 | 1.54 | 8.3% | 7.9% | 9.4% |
+| Germany band IF incl. taxes, EUR 0.1869 | 1.14 | 14.5% | 13.9% | 16.3% |
+| Germany band IF incl. taxes, EUR 0.1869 | 1.3 | 16.2% | 15.5% | 18.1% |
+| Germany band IF incl. taxes, EUR 0.1869 | 1.54 | 18.6% | 17.8% | 20.7% |
+
+### 16. Worked organisations, German power price for Hansa (illustrative, A)
+
+Hansa: 2 x 8x B200, DeepSeek-R1 anchor 56,121.3 tokens/s (CoreWeave (different submitter from v5.1)), 202.0 M tokens per hour per server; capacity 3,539.7 bn tokens a year; demand 800 bn; u = 22.6%. On-demand rent (Nebius 8.50 USD per GPU-hour): EUR 0.293 per M tokens, EUR 0.0585 per claim; committed rent at the same u: EUR 1.164 per M tokens.
+
+| Case | Own cost EUR per year | EUR per M tokens | EUR per claim | On-demand rent EUR per claim | Modelled gap vs pay-per-use rent EUR per year | u* vs Nebius on-demand |
+|---|---|---|---|---|---|---|
+| Sweden, excl. taxes 0.0728, Epoch-derived facility (round 1) | 257,081 | 0.321 | 0.0643 | 0.0585 | 22,943 | 24.8% |
+| Germany, excl. taxes 0.1283, Epoch-derived facility | 271,593 | 0.339 | 0.0679 | 0.0585 | 37,455 | 26.2% |
+| Germany, incl. taxes 0.1869, Epoch-derived facility | 286,916 | 0.359 | 0.0717 | 0.0585 | 52,778 | 27.7% |
+| Germany, excl. taxes 0.1283, colocation EUR 145 per kW-month (A) | 279,942 | 0.350 | 0.0700 | 0.0585 | 45,805 | 27.0% |
+| Germany, incl. taxes 0.1869, colocation EUR 145 per kW-month (A) | 295,265 | 0.369 | 0.0738 | 0.0585 | 61,128 | 28.5% |
+
+The gap is a modelled cost difference against pay-per-use rent. On-demand rent does not buy residency, exit control or committed capacity, so the gap is not a price of control. A two-server estate would not buy power at the band IF price (8 to 17 MW); the German price is the closest published indication, not a tariff for this estate.
+
+Nordvik: one 8x B200 at the gpt-oss-120b anchor (90,204.7 tokens/s, CoreWeave): 324.7 M tokens per hour, 237.1 bn a month; demand 2 bn a month gives u = 0.84%; own cost EUR 10,712 a month = EUR 5.36 per M tokens; hosted list USD 0.60 = EUR 0.522 per M, about EUR 1,043 a month before input tokens; own = hosted at u = 8.7%.
+
+### 17. Small buyer (a few servers in a colocation hall): break-even with colocation rent and German power incl. taxes
+
+| Case | System | Own EUR per GPU-h | u* vs Nebius on-demand | Committed / own |
+|---|---|---|---|---|
+| Base (Epoch-derived, SE excl.) | H200 | 1.17 | 24.9% | 2.80 |
+| Base (Epoch-derived, SE excl.) | B200 | 1.83 | 24.8% | 3.62 |
+| Colocation, SE excl. | H200 | 1.21 | 25.7% | 2.71 |
+| Colocation, SE excl. | B200 | 1.89 | 25.6% | 3.51 |
+| Colocation, DE incl., PUE 1.54 | H200 | 1.39 | 29.7% | 2.35 |
+| Colocation, DE incl., PUE 1.54 | B200 | 2.17 | 29.4% | 3.06 |
+
+The break-even is a per-server ratio: the facility basis moves it by a few points and no scale threshold appears in the model. What a small buyer lacks (volume prices on the server, load to reach u, lead time) enters through the capex multiple and u, not through u*.
+
+### 18. Explicit external cross-checks
+
+| Case | H200 own USD per GPU-h | B200 own USD per GPU-h |
+|---|---|---|
+| Base (8%, 5 y) | 1.34 | 2.11 |
+| 12%, 5 y | 1.50 | 2.35 |
+| 8%, 6 y | 1.21 | 1.89 |
+| 12%, 3 y | 2.04 | 3.23 |
+
+SemiAnalysis: USD 1.42 per GPU-hour excluding any rental margin (21H-19); the GPU, life, cost of capital and power price are not stated, so it is a cross-check of the order of magnitude, not an input. The model's own cost brackets it (H200 USD 1.34, B200 USD 2.11 at the base), but market committed rent (USD 3.76 and 7.64) is 2.6 to 5.4 times that figure.
+
+InferenceX v2 (21K-22): about USD 0.56 per million output tokens for DeepSeek R1 FP4 on B200 at 50 tokens/s per user, modelled by SemiAnalysis on an owned-hyperscaler basis. Model at u = 100% on the MLPerf Server anchor (12.5 tokens/s per user at the 80 ms limit): USD 0.0835. Ratio 6.7. A realised-throughput factor of 0.15 on the anchor reproduces the InferenceX point: interactive products at 50 tokens/s per user run far below the MLPerf Server figure, so the anchor is a floor on cost, and the throughput sensitivity should span 0.15 to 1.0.
+
+### 19. Exact ratios quoted in the chapter
+
+| Ratio | Value |
+|---|---|
+| Committed rent / own cost per GPU-hour, B200 (Silicon 7.64) | 3.622 |
+| Committed rent / own cost per GPU-hour, H200 (Silicon 3.76) | 2.800 |
+| Own / committed, B200 | 0.276 |
+| Own / committed, H200 | 0.357 |
+| Committed renter / owner cost per token, Llama 2 70B B200 (any u) | 3.622 |
+| Committed renter / owner cost per token, Llama 2 70B H200 (any u) | 2.800 |
+| Azure ND H100 v5 Sweden Central 15.977 / Nebius H100 4.50 (21G-11, 21G-22) | 3.550 |
+| Azure list 15.977 / Silicon Data index 3.19 | 5.008 |
+| Nebius B200 / H200 on-demand | 1.574 |
+| Capex multiple for own = committed rent, H200 / B200 | 3.46 / 4.52 |
 
 
 ## Independent hand calculation of cells
@@ -367,6 +525,11 @@ All three cells were recomputed by hand from the inputs, without calling the mod
 
 **Energy per token (ledger arithmetic, checked).** Llama 2 70B: 10,437 W / 99,203.9 tokens/s = 0.1052 J per token; x 10^6 tokens = 105,200 J = 105,200 / 3,600 = 29.2 Wh = 0.0292 kWh per million tokens. Llama 3.1 405B: 9,560 W / 1,249.04 = 7.654 J per token; x 10^6 = 7.654 x 10^6 J / 3.6 x 10^6 J per kWh = 2.126 kWh per million tokens.
 
+**Round 2 cells (recomputed by hand, then confirmed in a throw-away `python3 -I` line that does not import the model).**
+
+- **Cell 5, 8x B200 at 2.0x the H100 server price (USD 500,000), u* against Nebius on-demand, table 13: 29.4%.** Capital: 500,000 / 1.15 = EUR 434,783; x 0.250456 = EUR 108,893 per year; / 8,760 = EUR 12.431 per hour. Facility EUR 2.407 and energy EUR 0.988 as in cell 1. Sum 15.826; x 1.10 = EUR 17.409 per hour. Rent 8 x USD 8.50 = USD 68.00; / 1.15 = EUR 59.130 per hour. u* = 17.409 / 59.130 = 29.4%.
+- **Cell 6, 8x B200 at a 15% cost of capital, committed / own, table 14: 3.00 (B200 own EUR 2.21 per GPU-hour).** CRF(5 y, 15%) = 0.15 / (1 - 1.15^-5) = 0.15 / (1 - 0.497177) = 0.298316. Capital: 347,826 x 0.298316 = EUR 103,762 per year; / 8,760 = EUR 11.846 per hour. CRF(14 y, 15%) = 0.15 / (1 - 0.141331) = 0.174690; (11,433 x 0.174690 + 309) = USD 2,306.3 per kW-year; / 1.15 = EUR 2,005.5; x 14.3 kW / 8,760 = EUR 3.274 per hour. Energy EUR 0.988. Sum 16.108; x 1.10 = EUR 17.719 per hour = EUR 2.215 per GPU-hour. Committed rent: 8 x 7.64 / 1.15 = EUR 53.148 per hour; 53.148 / 17.719 = 3.00.
+- **Cell 7, Hansa at the German price including taxes, Epoch-derived facility, table 16: modelled gap EUR 52,778 a year.** Energy 10.437 kW x 1.3 x EUR 0.1869 = EUR 2.536 per hour; sum 9.945 + 2.407 + 2.536 = 14.888; x 1.10 = EUR 16.377 per hour. Two servers over a year: 2 x 16.377 x 8,760 = EUR 286,916; per claim (4,000,000 claims) EUR 0.07173. On-demand rent: 8 x 8.50 / 1.15 = EUR 59.130 per hour; DeepSeek-R1 tokens per hour 56,121.3 x 3,600 = 202.04 million; 59.130 / 202.04 = EUR 0.29268 per million tokens; 200,000 tokens a claim = 0.2 million: EUR 0.05853 per claim. Gap (0.07173 - 0.05853) x 4,000,000 = EUR 52,778. u = 800 bn / (2 x 202.04 x 8,760 million) = 800,000 / 3,539,700 = 22.6%.
 
 ## What the model leaves out
 
@@ -400,3 +563,8 @@ All three cells were recomputed by hand from the inputs, without calling the mod
 11. **Per-system against per-GPU.** MLPerf values are per system (8 GPUs, or 72 for the NVL72 submission); rental prices are quoted per GPU-hour at Nebius, Lambda, Silicon Data and OVHcloud (single-GPU size) but per 8-GPU instance at AWS, Azure, CoreWeave and Google (divided by 8), per 4-GPU VM at Azure GB200 (divided by 4, 21G-14) and CoreWeave GB200 (4 GPUs per instance, 21G-18). The model uses per-GPU rent x GPUs per system; the divisors in the ledger rows were rechecked (for example 113.9328 / 8 = 14.2416, 108.16 / 4 = 27.04, 42.00 / 8 = 5.25) and are correct. Per hour against per month: CBRE's EUR 145 per kW has no period (21H-29); treated as monthly in the colocation case only, as a labelled assumption.
 12. **Arithmetic re-checked in the ledgers, no error found** in: 21G-02 to 21G-06, 21G-08, 21G-11 to 21G-16, 21G-24, 21H-10, 21H-11 (energy), 21H-18 (per-GPU values), 21H-25, 21H-26 (ratios 1.90 and 2.20), 21K Notes per-GPU table (all 15 divisions), 21K-14 (0.105 J) and 21K-15 (7.65 J).
 
+13. **21K-09 says "same hardware" but the rows are different submitters.** The v5.1 DeepSeek-R1 row is NVIDIA's, the v6.1 row is CoreWeave's. The 3.02x is therefore the change between two submissions of the same hardware class, and the ledger's attribution to software is a plausible reading, not a measurement.
+14. **21G-17 note "+10% in these rows"** contradicts the v5e europe-west4 row it lists (USD 1.56 against 1.20 in us-central1, +30%; fact-check G). The model does not use TPU prices.
+15. **21G-18 CoreWeave per-GPU figures** are the "Inference Single GPU" column (applicable to inference-platform customers); the 8-GPU instance prices are USD 64.56, 65.12 and 115.04 per hour. The values used per GPU are equal to the instance price divided by 8.
+16. **Ledger 21G-25 states the H100 index change "7.4% above seven days earlier"**; the page's 7.4% matches 5 November to 4 December (fact-check G). Not used in the model.
+17. **Critic objection 1 versus the model (direction).** The critic gives 41% (u_active 60%) and 31% (80%) as the corrected break-even, which are 25% divided by u_active. The model's derivation gives the opposite direction (section 12 and "Changes since round 1"). If the critic's intended comparison differs, it should be restated with its own definitions before the chapter uses the figures.
