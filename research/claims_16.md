@@ -1693,3 +1693,39 @@ Duplicate source numbers were merged: 1682 into 1601, 1637 into 1602, 1665 into 
 - C16-A-26: [1614] says "Full-scale production of 800 VDC data centers will coincide with NVIDIA Kyber rack-scale systems in 2027"; [1612] gives no date.
 - Authors of [1618]: Madhusudan Iyengar and Amber Huffman.
 - JUPITER (C16-D-11): the slide's "~24000 NVIDIA H100 GPUs" and heise's "around 24,000 Nvidia GH200 Grace Hopper superchips" agree, since a GH200 superchip carries one H100-class GPU.
+
+### C16-E-04
+- **Claim:** NERC's Large Loads Task Force white paper (July 2025) records that in 2023 a large data centre in the Midwest produced forced oscillations unexpectedly: a 1 Hz forced oscillation, with each perturbation at one-second intervals resulting in a well-damped 11 Hz ringdown, caused by active power electronics at the data centre. The paper presents it as an unintended control issue, separate from the training load profile it shows (Figure 3.8), which is a measured load profile and not a grid incident.
+- **Source:** [1621] NERC Large Loads Task Force (2025), Characteristics and Risks of Emerging Large Loads
+- **URL:** https://www.nerc.com/globalassets/who-we-are/standing-committees/rstc/whitepaper-characteristics-and-risks-of-emerging-large-loads.pdf
+- **Retrieved:** 2026-12-04 (PDF opened with pdftotext)
+- **Quote:** "In 2023, a large data center in the Midwest produced forced oscillations unexpectedly. A 1 Hz forced oscillation occurred when a natural frequency was stimulated by periodic forcing of a slower frequency"; "The system was inadvertently perturbed at one-second intervals by active power electronics at a data center."
+- **Grade:** E5 (committee white paper; a report of one event, no operator or site named)
+- **Limitation:** The data centre is not identified as AI training; the cause is a control interaction. The paper says forced oscillations "can also arise from unintended control issues involving large load equipment" and that AI data centres "can have load profiles that are periodic, repetitive, and sustained in nature", which is a risk statement, not an incident.
+- **Status:** observable
+
+### C16-E-05
+- **Claim:** PNNL-39191 (April 2026, NASPI) reports that in October 2024 ERCOT observed real-power oscillations associated with ramping behaviour from a large cryptocurrency-mining data-centre load: a phasor measurement unit reporting at 30 frames per second showed about 7.5 Hz and 25 MW peak-to-peak, while a digital fault recorder at the same point showed the actual oscillation at about 23 Hz and 50 MW peak-to-peak; the low reporting rate caused aliasing and attenuation.
+- **Source:** [1629] Chatterjee et al. (2026), PNNL-39191, Measurement Adequacy for Monitoring Data Center Oscillations
+- **URL:** https://www.naspi.org/documents/measurement-adequacy-monitoring-data-center-oscillations (linked from https://www.energy.gov/oe/articles/monitoring-oscillations-large-data-centers); the PDF text was read from the copy fetched by the fact-checker (the NASPI page returned "Request Rejected" to curl in this round)
+- **Retrieved:** 2026-12-04
+- **Quote:** "In October 2024, the Electric Reliability Council of Texas (ERCOT) observed real power oscillations associated with ramping behavior from a large crypto-mining data center load"; "the actual oscillation had a frequency of approximately 23 Hz and a peak-to-peak magnitude of 50 MW"
+- **Grade:** E5 (national-laboratory technical report, not peer reviewed; the ERCOT event is cited from another source)
+- **Limitation:** Cryptocurrency mining, not AI training. The report treats training-driven forced oscillation as a mechanism that "can produce coherent, periodic fluctuations" and shows no training event.
+- **Status:** observable
+
+### C16-E-06
+- **Claim:** NERC's Level 3 Alert (initial distribution 4 May 2026) names "artificial intelligence training, cryptocurrency mining, and traditional data center uses" as examples of computational load, records that from the responses to its earlier Level 2 alert entities "generally did not have sufficient processes, procedures, or methods to address risks associated with computational loads", and sets Essential Actions: transmission and planning entities develop a list of modelling data (size and power factor, dynamic characteristics including UPS settings, composition, expected ramp rate, protective devices, on-site generation, facility use) and use the PERC1 model or better. Acknowledgement was required by 11 May 2026 and reporting by 3 August 2026. The alert states it "is not the same as a Reliability Standard, and it does not create a mandatory obligation to take the Essential Actions".
+- **Source:** [1646] NERC (2026), Level 3 Alert, Essential Action to Industry: Computational Load Modeling, Studies, Instrumentation, Commissioning, Operations, Protection, and Control
+- **URL:** https://www.nerc.com/globalassets/programs/bpsa/alerts/level-3-computational-load-alert.pdf
+- **Retrieved:** 2026-12-04 (PDF opened with pdftotext, read in full)
+- **Quote:** "Examples of this load include artificial intelligence training, cryptocurrency mining, and traditional data center uses."; "NERC found that entities generally did not have sufficient processes, procedures, or methods to address risks associated with computational loads."
+- **Grade:** E4 (reliability organisation's own directive to registered entities; not law and not a standard)
+- **Limitation:** North American; records no incident attributed to training swings; the footnote mentioning oscillation only asks that computational load be represented "during power oscillations". Secondary pieces that say the alert singles out AI training as a likely source of forced oscillations are not borne out by the alert text opened.
+- **Status:** observable
+
+### Corrections and notes (round 2)
+- C16-E-01: the two waves (2,970 + 1,099) sum to 4,069 MW; PJM gives approximately 3,800 MW as the total and observed a fall in load from 99,984 MW to 96,205 MW (3,779 MW); the difference is not explained. "Mechanical failure" is Dominion's preliminary investigation as reported by PJM.
+- Uptime 2024 DLC barriers (n=86, up to three answers): cost 41, reliability 38, limited choice of equipment or vendors 30, maintenance 29, coolant leaks 27, supply chain 23 per cent.
+- A Dominion Energy and RPI preprint (Mishra et al.) reports 14.7 to 14.8 Hz oscillations emerging from a data centre in Dominion's grid, attributed to an unplanned exogenous excitation and a controller interaction. It was read (fact-check round 2) but no verified URL is held, so it is not cited.
+- Source numbers 1621, 1629 and 1646 were free after the round 1 mergers and are reused for the three rows above; earlier ledger text that mentions "1621 into 1619" and "1629 and 1650 into 1618" refers to the old merged numbers.

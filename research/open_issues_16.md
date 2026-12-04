@@ -1,4 +1,4 @@
-# Open issues for Chapter 16 (2026-12-04, after round 1 revision)
+# Open issues for Chapter 16 (2026-12-04, after round 2 revision)
 
 ## Resolved in round 1 (kept for the audit trail)
 - Regulation (EU) 2024/573 Annex IV point 7(d): the Official Journal text reads "with a GWP of 750" (verified in Cellar by the fact-checker); the chapter says so and reads 750 as the threshold.
@@ -28,6 +28,16 @@
 17. Grades: under Chapter 2's definition E2 is kept for law and peer-reviewed or standard texts. Uptime, EUDCA, ASHRAE TC 9.9 white paper, JRC, LBNL and Texas RE are graded E5, OCP and Mt. Diablo specifications E3, the Choukse preprint and PJM note E4. If Chapter 2's owner widens E2, these grades change.
 
 ## For the integrators and shared files
-18. Artefact type CALC-16-01 is not a record type in `docs/EXAMPLE_ORGANISATIONS.md` ("Programmes and identifiers"); register it there or rename. SRD-NR-1601 uses `record:` and `status: illustrative`; Chapter 17's SRD-NR-1701 uses `id:` and `status: draft`; align across chapters.
-19. Sources the chapter no longer cites (1634, 1672, 1675, 1686 and most of 1601 to 1699 that were never cited) are removed by `renumber_sources --apply`. The fact-checker's optional N2 (author of source 1692 as Elmeleegy) was not applied.
-20. Prose is about 6,950 words (headings, captions, tables, code and citations excluded; the ceiling is 7,000). If the editor must cut, the candidates are the Proposition 7 case paragraph and the Proposition 5 legal paragraph (Chapter 22 owns the reporting duties).
+18. The worked-example block no longer carries a `record: CALC-16-01` key (renamed `worked_example:`, since CALC is not a record type in `docs/EXAMPLE_ORGANISATIONS.md`); register a calculation record type there if later chapters need one. SRD-NR-1601 uses `record:` and `status: illustrative`; Chapter 17's SRD-NR-1701 uses `id:` and `status: draft`; align across chapters.
+19. The 14 uncited entries (1634, 1636, 1648, 1651, 1652, 1656, 1663, 1672, 1673, 1675, 1678, 1684, 1685, 1686) and six entries cut in round 2 (1627, 1628, 1633, 1657, 1664, 1680) were removed from `bibliography_16.md`; their ledger rows remain. New entries 1621, 1629 and 1646 reuse numbers freed by the round 1 mergers. The fact-checker's optional N2 (author of source 1692 as Elmeleegy) was not applied.
+20. Prose is about 6,860 words (headings, captions, tables, code, citations and Sources excluded; the ceiling is 7,000). If the editor must cut, the candidates are the Proposition 8 limits paragraph and the Proposition 5 legal paragraph (Chapter 22 owns the reporting duties).
+
+## Round 2 additions
+21. Chapter 2 is a stub. How to read the figures extends the book's E1 to E5 (WRITING_PLAN 0.1) to source types the definitions do not name: consortium specifications E3; event and practice reports by operators, grid operators and reliability bodies (PJM, NERC incident review and Level 3 alert) E4; surveys, committee white papers (ASHRAE, NERC), laboratory technical reports (PNNL) and modelled estimates (LBNL) E5; NIST reference data E2; manufacturer data sheet (Dow) E3; the book's own counts (SMHI) E5. Chapter 2's owner is to confirm or replace this mapping.
+22. T3 needs two quantities that no source opened gives: the service life or replacement interval of installed chips, and the delivery time of a complete hall. The chapter does not run the test and hands delivery time to Chapter 17.
+23. T4 is open in this chapter: rack outlet temperatures are given (40 to 44 degC at LUMI and JUPITER, E4; 55 degC NVIDIA blog, E4; 65 degC QCT maximum, E3), the falsifiers (reuse at scale outside heat networks; reuse changing the hall's own electricity demand) are not tested, and heat-pump and heat-network detail was cut to a pointer. Chapter 19 owns the test.
+24. A Dominion Energy and RPI preprint on 14.7 Hz oscillations from a data centre was read in fact-check round 2 but no verified URL is held; it is not cited. PNNL-39191 is cited through the NASPI documents page linked from the US Department of Energy article; the NASPI page rejected an automated request in round 3, so the PDF text was read from the fact-checker's copy. Re-verify the address before print.
+25. LBNL (source 1635) was read only from a copy marked "EMBARGOED REPORT: DO NOT DISTRIBUTE"; confirm 0.36 and 0.45 to 0.48 L/kWh and 4.52 L/kWh against the final published report before print.
+26. Citation labels for sources 1664 (removed), 1669, 1670 ("European Union") and 1643 ("NIST") pass `format_citations --check`; the bibliography names the authors in full.
+27. Cost of the class D reservation per kW and any stranded-capital figure remain not found; the practical guide (step 2) makes pricing a condition of approving class D.
+28. No grid disturbance attributed to synchronous AI-training swings was found in NERC (white paper, incident review, Level 3 alert), PNNL, WECC, PJM, Texas RE or Dominion/RPI material opened; the NERC Q2 2026 Large Loads Action Plan update, ERCOT's own presentation of its October 2024 event and NERC's 2026 State of Reliability were not opened.
