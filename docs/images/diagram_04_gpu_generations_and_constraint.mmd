@@ -1,19 +1,23 @@
 flowchart TB
-    subgraph AM["AMD generations"]
-        direction TB
-        E["MI300X<br/>L2 Memory: capacity"]:::geon-accent
-        F["MI355X<br/>Eight-GPU scale-up domain"]:::geon-outline
-        G["MI455X<br/>L3: 72-GPU Helios rack"]:::geon-highlight
-        E --> F
-        F --> G
-    end
     subgraph NV["NVIDIA generations"]
         direction TB
         A["V100 and A100<br/>L1 Silicon: tensor cores"]:::geon-primary
-        B["H100 and H200<br/>L2 Memory: bandwidth rises"]:::geon-accent
-        C["B200 and B300<br/>L2 capacity, L3 72-GPU rack"]:::geon-highlight
-        D["Rubin (preview)<br/>L4 Facility: expected"]:::geon-pattern
+        B["H100<br/>L1 Silicon: FP8, Transformer Engine"]:::geon-primary
+        C["H200<br/>L2 Memory: bandwidth"]:::geon-accent
+        D["B200<br/>L1 FP8 compute, L2 bandwidth, L3 NVL72 rack"]:::geon-highlight
+        E["B300<br/>L2 Memory: capacity"]:::geon-accent
+        F["Rubin (vendor statement)<br/>L1 FP8, L2 bandwidth"]:::geon-pattern
         A --> B
         B --> C
         C --> D
+        D --> E
+        E --> F
+    end
+    subgraph AM["AMD generations"]
+        direction TB
+        G["MI300X<br/>L1 FP8, L2 capacity"]:::geon-primary
+        H["MI355X<br/>L1 FP8 and FP4, L2 bandwidth"]:::geon-accent
+        I["MI455X (vendor statement)<br/>L2 bandwidth, L3 72-GPU rack"]:::geon-pattern
+        G --> H
+        H --> I
     end
