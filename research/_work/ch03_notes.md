@@ -84,3 +84,18 @@ Prose now about 6,720 words by the same count (box, propositions, Summary includ
 - 'Focuses on ASICs' (ECA) is quoted from the Part D bullet list (C3-D32 context), not from an exact-quote cell; fact-check should confirm the sentence and paragraph.
 - AI Act: 'high impact capabilities pursuant to Article 51(1), point (a)' is in the ledger quote; the link to 'systemic risk' is stated from the instrument's structure and should be confirmed with fetch_eu_law.
 - Register: TPU v2/v3 general availability dates (27 June 2018, 31 January 2019 per the fact-check's reading of Cloud TPU release notes) were not added because that page is source 379 only for later entries; add if the integrators extend the ledger.
+
+# Revision round 2 (2026-12-04)
+
+Prose about 6,800 words (same count). Sources cited: 85. New: 316 to 319, 231 (Mattson et al., MLPerf Training, for the E1 note). Dropped from the chapter: 348 (Intel), 377, 378, 384 (register rows without argument), 335 (bfloat16), 296/310 text sentence (Thompson and Spanuth kept in the Dennard table only), 396 to 398 and 397 (Meta and Microsoft capex), 324 and 322 retained for the CUDA date.
+
+Resolved: S1 (question cut to two clauses, apportioning stated once in Scope and in "What this means"), S2 (pointers removed; says which parts the evidence answers), S3 (44 against 11), S4 (Summary rewritten: Chips Act has no 20 percent figure, Decision Article 4(1) point (2)(b), absence qualifier, T5 sentence, AlexNet sentence), S5 (ECA ASICs sentence with paragraphs 06 and 03, search stated, three AI Factory systems with HammerHAI, IT4LIA, MeluXina-AI facts, Axelera reported, Regulation 2026/150 per fact-check with Articles 3(1), 3(3), 12b(3), 12b(21), Decision review and Commission 2027 review, symmetric control test in the verdicts, Intel removed), S6 (Proposition 5 and capex limited to Alphabet and Amazon, 2024 onward), S7 (fiscal keys, ordering convention, TPU rows from release notes, one grade rule, derived Blackwell Ultra date, Vera Rubin vendor-reported in the production-steps sentence, Ironwood keyed 2026), S8 (139, 201, 295 then 247 to 315, 47 percent, Chapter 2 within-vendor statement), S9 (E1 note with MLPerf source 231), S10 (lanes with dashed edges and three styles), preprints marked "not graded E2", Ho 8 versus 8.4 months, YAML fields, C1, C3, C5 (partly), C6, C7, C8, C9, C10.
+
+Not resolved or only partly:
+- The Digital Decade Board opinion of 29 June 2026 is stated in the text without a bibliography entry (it is in the evidence file only as a limitation note on C3-D48); needs a source number or removal.
+- The 2027 review and the 9 percent figure are cited to source 319 only; the "no Article 4(2) report found" statement rests on the fact-checker's search, not a bibliography source.
+- Regulation 2026/150 Article 12b(3), 12b(21) and 3(1) wording rests on rows C3-D41 to D43 (source 362).
+- 16 of 19 AI Factory sites not looked up; no volumes of Axelera or SiPearl parts.
+- Critic 5 (CPU test of the AlexNet falsifier) and the proposition 3, 4 falsifiers are reported as untested, not tested.
+- C5 self-reference ("the book accepts") kept in "What this means".
+- Mattson et al. (231) is cited only for the existence and date of the audited benchmark; the claim that E1 results for later generations are 'for Chapters 4, 14 and 15' follows the WRITING_PLAN, not a ledger row.
