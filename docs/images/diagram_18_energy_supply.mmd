@@ -1,0 +1,21 @@
+flowchart LR
+    G[Generation: existing or new]:::geon-accent
+    C[Contract and guarantees of origin]:::geon-pattern
+    T[Transmission grid: queue and allocation]:::geon-primary
+    R[Regional grid and substation]:::geon-primary
+    X[Transformers: up to 4 years, US]:::geon-highlight
+    M[Meter: token ledger boundary]:::geon-highlight
+    L[Facility: cooling and IT load]:::geon-muted
+    B[On-site gas: turbines about 3 years]:::geon-accent
+    F[Ride-through and ramp terms]:::geon-pattern
+    A[Accounting claim: annual or hourly]:::geon-outline
+
+    G --> T
+    T --> R
+    R --> X
+    X --> M
+    M --> L
+    G -.-> C
+    C -.-> A
+    B --> M
+    F -.-> T

@@ -1,0 +1,90 @@
+# Open issues, Chapter 19 (heat reuse and efficiency)
+
+As of 2026-12-04. Written with the chapter draft `docs/19_heat_reuse_and_efficiency.md`. Prose count 6,860 words by the counting rule below (about 6,900 including headings; tables, code, figure caption, citations and Sources excluded).
+
+## 1. Unresolved status (stated as such in the chapter)
+
+1. **Rating-scheme delegated act, C(2026) 3472 final.** The Commission's page and one law-firm note call it proposed and in scrutiny; another note says adopted. No Official Journal publication, objection or entry into force found. The chapter says "adopted by the Commission, transmitted, not yet law" and labels the 15 August 2027 label date *expected*.
+2. **Prop. 2026/27:20** (Sweden, 2026-11-19, proposed in force 2027-04-01): Riksdag decision not found; the chapter says "proposal, not adopted". The Riksdag database also lags SFS (Fjärrvärmelag header "t.o.m. SFS 2022:334"); SFS 2023 to 2026 amendments were not searched. A Regelrådet snippet (bemyndigande in 18 §, parts in force 2026-07-01 and 2027-01-01) was not opened.
+3. **German bill Drucksache 21/8027**: submitted 2026-09-16; first reading and hearing on 2026-10-05 only from a search summary; not enacted as far as shown. Cabinet date 2026-06-24 (CMS) against 2026-07-10 (other source); the chapter does not state a cabinet date.
+4. **Finnish act** (data-centre electricity tax class, 1 July 2026): Statute Book number not obtained; the Tax Administration page says the move was made.
+5. **Commission proposal on minimum performance standards**: consultation until 2026-12-14, proposal planned Q2 2027; content undecided.
+
+## 2. Conflicts between ledger rows (how the chapter handles them)
+
+| Item | Values | Chapter treatment |
+|---|---|---|
+| Odense homes and energy | Meta 2018: 100,000 MWh, about 6,900 homes (C19-B17); Ramboll: 215,000 MWh, 12,000+ homes (B16, C27); Alfa Laval 2026: 100,000 MWh, 7,000 homes (B30); press: 11,000 households per Fjernvarme Fyn 2025 (B18); Meta opening year 2019 (Ramboll) against 2020 scheduled (Meta) | All four quoted with sources; no delivered figure claimed; opening year not stated |
+| Telia, Helsinki | 7,000 homes or offices (B08) against 14,000 apartments, rising to 28,000 (B10) | Telia's count as delivered per operator; Helen's as potential |
+| Stockholm apartments | 11,000 (Exergi page, B02) against 30,000 and over 100 GWh for 2022 (B03) | Both in the table limitation; GWh and 1.5 % used |
+| Mäntsälä data-centre size | 15 MW (Sitra, B19) against 75 MW (search result only) | 15 MW with the caveat |
+| EU reuse share | about 1.8 % (COM(2026) 500, A20) against about 1.9 % and ERF 0.019 (first technical report, C29); eu-LISA "EU average" ERF 0.02 (B34, E5) | Both Commission figures given with sources; eu-LISA figure not used |
+| Average PUE | 1.3625 (EU, energy-weighted, 2024), 1.54 (Uptime 2025), 1.52 (Uptime 2026); 1.36 capacity-weighted Uptime figure (Update 518) not read | First three used, with the warning not to subtract them; 1.36 Uptime figure not used |
+| Reuse-benefit figure in the rating memorandum | 20 % (March 2026 draft) against 50 % (transmitted) | Both given; the 4 million households figure labelled *speculation* (basis untraced) |
+| Review date of the rating regulation | 31 March 2029 (draft) against 31 December 2028 (transmitted) | Both given |
+| ERF scope sentence in EN 50600-4-6 | iteh: ERF reflects the efficiency of the reuse process outside the data centre; BSI summary: the opposite | Conflict stated, not resolved |
+| Bahnhof Thule | 1.6 MW heat from 1.2 MW cooling with COP 3.0 (B06): the figures do not close (1.6 / 3.0 = 0.53 MW electricity, so 1.07 MW source heat, not 1.2) | Design values quoted as stated; the table notes the COP is stated, not measured; no arithmetic made on it except "a third of the heat as electricity" at COP 3.0 |
+| Hamina heat pump | 5 MW against 7.5 MW in press; Google page gives none | No MW stated |
+| BET study percentages | Row C19-C33 says 11.4 % and 14.1 % "of the data-centre heat"; its limitation says the percentages are of the region's heat (14,800 GWh) | Percentages dropped; 4.3 TWh and the qualitative finding used |
+| EnEfG new-data-centre threshold | Commission report (C19-C32): over 300 kW; statute row (C19-D33) states no threshold | Threshold not stated in the chapter |
+| Swedish energy tax rate | 36.0 öre per kWh for 2022 (memo) and in the statute as amended by Lag 2025:1357; equal figures of different years | Both given as dated; not linked; "year of the rate not checked" flagged in the table |
+| 4.5 TWh third-party waste heat (Ei, 2023) against 4,748 GWh recovered industrial waste heat (Energiföretagen, 2024) | Different year and boundary | Both given, not as a series |
+
+## 3. Bibliography duplicates and collisions for the integrators
+
+- Same address, different numbers inside Chapter 19: 1920 and 1951 (Exergi page); 1921 and 1950 (Stockholm case study); 1928 and 1958 (Ramboll Odense, two URL forms); 1933 and 1959 (Google Hamina); 1955 and 1971 (Energiföretagen deck); 1914 and 1963 (EED); 1979 and 1986 (Commission news of 2026-09-21). The chapter cites 1920, 1921, 1928, 1933, 1955 and 1971, 1914, 1979. `renumber_sources` should merge the pairs and the writer of Chapter 19 should not be asked to renumber.
+- Same address as Chapter 18 sources (from `integrate_refs.py` in the throwaway copy): 1915 = 1831, 1916 = 1801, 1918 = 1803, 1976 = 1880. Merge on integration.
+- Labels the tool derives are poor for undated entries and one multi-author entry: 1920 "Stockholm Exergi (n.d.), n.d.", 1925, 1928, 1931, 1932, 1935, 1938, 1941 (author field carries "(n.d.)" or a note), 1985 "Bang & U. and Bjerre", 1922 "European Commission, n.d." (Smart Cities Marketplace). The fragments should be tidied by the integrators (author field without "(n.d.)"). The chapter uses the tool's labels as derived.
+- Sources 1956, 1957, 1970, 1986, 1987, 1989 to 1999 are not cited by this chapter. No new source was numbered in the 1989 to 1999 range.
+
+## 4. Ledger rows not used
+
+- **A:** C19-A30 (recitals 85, 87, 101, 105); the PUE 1.6 to 1.2 sentence of C19-A38.
+- **B:** C19-B34 (eu-LISA 0.02, no sample); C19-B32 (duplicate of B12); B09's tax claim is used only as "Telia reports".
+- **C:** C19-C02 (vendor definition of W-number), C19-C11 (Hyvönen 35 °C outlet air, 67 % of electricity as heat; the 67 % appears only through the derivation in the heat-pump section), C19-C14 (45 °C in radiator buildings), C19-C22 (revenue highest in winter), C19-C32 (Commission description of EnEfG), C19-C38 (Ei PM 2024 background), C19-C24 to C28 (duplicates of B01, B04, B03, B16, B20 in other numbers), **C19-C39 (placeholder, not used)**.
+- **D:** C19-D07 (90 to 140 TWh potential, dropped for length), D09 (price publication, 5 §), D10 and D11 (Prisdialogen, transparency platform), D17 (plan for non-efficient systems; summarised in one line), D21 (recital on KPIs), D30 (Danish Act 2606, title only), D37 (Ei link to the cost-benefit act).
+
+## 5. Rows used with care (the quote came through a summariser or an extract: re-check before print)
+
+C19-A03 and A04 (ISO 30134-2 edition and scope), A07 (ISO 30134-5 scope: accelerator servers excluded; the strongest verified point on IT-side metrics), A08, A09, A11, A15, A39; C19-C01 to C08 (ASHRAE via Upsite, Lenovo, NVIDIA, Facilities Dive, Compass); C19-C21 to C23 (Hyvönen, Wahlroos abstract); C19-D20 (Energimyndigheten page), D24 (Skatteverket item), D35 and D36 (Bundestag and Commission pages). The chapter marks the ISO entries as "read on the ISO committee pages, not in the standards" and the ASHRAE classes as "reported by a trade source".
+
+## 6. Not verified or dropped
+
+1. ISO/IEC 30134-2:2026 equations and the rule for reused energy; ISO/IEC 30134-1, -3, -6, -7 titles; EN 50600-4-2, 4-3, 4-9 titles. The ERF-excludes-heat-pump-electricity claim (C19-C39) is not made: the chapter says no primary document opened settles whether pump electricity outside the handover point counts anywhere.
+2. Green Grid WP#29 (ERE), WP#32 (CUE), WP#49 (PUE): ERE formula from a secondary review (source 1909); CUE equation not verified beyond ISO's "ratio" wording.
+3. ASHRAE TC 9.9 and OCP documents; NVIDIA GB200 coolant specification; **return temperatures of direct-to-chip systems** (the worked example treats 40 °C as an assumption).
+4. Swedish district heating supply and return temperatures; monthly absorption profile of any network (the example's seasonal shares are assumptions); share of the year a network can absorb heat; the Hamina CEO remark; Fortum's 75 % annual use figure.
+5. Kajaani delivered output after May 2026; Microsoft's own 2026 schedule; Odense metered delivery; Hamina operation in 2025; Hattersheim delivery; Westville delivery; Tallaght MW.
+6. Danish ministerial answer (2022) and the Energistyrelsen tally (year unconfirmed, paywalled); Danish Act 2606 tax text; Apple Viborg, Google Fredericia; the Uptime count of about 60 European projects; Stockholm Exergi 2025 annual report figures (about 2 % recovered heat from snippets); GlobalConnect, atNorth, Bahnhof Pionen.
+7. Whether data-centre heat is "waste heat" in the sense of the Renewable Energy Directive (EED Article 26(1) criteria): not checked; the chapter says the Article 26(1) criteria do not oblige a network to take data-centre heat.
+8. "Total rated energy input" (EED 26(6), 26(7)(d)) is undefined in the Directive; the Swedish bill uses "installed power" and the Commission's recommendation on Article 26 (Recommendation (EU) 2024/2395, seen only in a search) was not opened.
+9. Whether any Member State has published the Article 26(12) data (not searched). EnEfG § 16 (undertakings above 2.5 GWh) not read.
+10. The Swedish consultant estimate of data-centre electricity (2.8 to 3.2 TWh in 2022; 4.0 to 4.4 TWh by 2025) mixes years with the 2024 district heating deliveries in the chapter's scale check (5.6 to 6.4 %); flagged in the text as the book's arithmetic with different years. Chapter 18 owns the data-centre share of electricity.
+11. The Stockholm "removal of the rebate reduced the incentive" statement (C19-B05) is a case-study statement, not checked against a statute or a study; the chapter says so.
+12. No peer-reviewed author arguing the "marketing device" position was found; the chapter says the counter-position is built from scale figures.
+
+## 7. Judgement calls for the editor
+
+- The chapter states 22 to 27 % as the supported range of heat-pump electricity share. The 22 to 25 % comes from the catalogue values (COP 4.52 and 3.95) and 27 % from the Finnish model's implied annual COP (3.7, derived); a third at COP 3.0 is a design value of one Stockholm case.
+- The worked example's assumptions (20 MW load, PUE 1.2, 80 % capture, 40 °C return, three seasons with 60/28/12 % shares, a 50 % acceptance cap, EUR 24 per MWh) are marked as assumptions. The 24 EUR/MWh is derived from the Stockholm EUR 190,000 per MW with an assumed 8,000 hours (the ledger's own derivation, C19-C25). Heat-pump capital cost is catalogue planning value for industrial heat and excludes connection.
+- ERE equal under both pump boundaries is the book's algebra from the forms in sources 1907, 1909 and 1915; the ERE form comes from a secondary review. The example's PUE and ERF under the two placements are derived values, not reported ones.
+- Inference flagged as the book's: a seller of heat is not a "fjärrvärmeföretag"; liquid-cooling heat that needs a pump is not "prima värme"; "the statute is not the binding constraint" (a reading of Ei's finding).
+- "Speculation" label on the Commission's four-million-households figure is for untraced basis, not a challenge to the Commission.
+- Section "What the evidence supports for T4" is the chapter's conclusions section for rubric item 17; the seven numbered propositions precede it and each carries an invisible HTML comment with ledger IDs.
+- No Level 0 to 4 delegation language is used; "decides" does not occur for a system.
+
+## 8. Proposition to ledger trace
+
+| Proposition | Ledger IDs |
+|---|---|
+| 1 No metric reports joules per token | C19-A01, A04, A07, A08, A12, A13, A14, A15 |
+| 2 Reuse outside the boundary leaves PUE unchanged and lowers ERE | C19-A02, A09, A10, A11, A33, A34, C30 |
+| 3 Heat pump needed, adds 22 to 27 % electricity | C19-C03, C04, C05, C09, C10, C12, C13, C15, C16, C17, C18, C19, C20 |
+| 4 Few delivered, many planned figures | C19-B01 to B35 (table), C19-C27, C28 |
+| 5 Economics turn on heat to electricity price ratio | C19-B01, B04, B07, B20, B25, C18, C21, C23, C25, D28 |
+| 6 Seasonality and distance limit uptake | C19-A20, B27, B28, B29, C29, C31, C33, C34 |
+| 7 Law makes reuse conditional on feasibility and a sink | C19-A21 to A29, A32 to A39, D01 to D06, D08, D12 to D16, D18 to D20, D22 to D29, D31 to D36 |
+
+## 9. Counting rule
+
+Prose words are counted after removing fenced code, table lines, the figure line, inline citations, HTML comments and the Sources section; headings, list items, the research-question box and bold labels are counted.
