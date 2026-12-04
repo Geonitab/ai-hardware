@@ -36,3 +36,26 @@ Citations were written as placeholders and expanded from bibliography_02.md and 
 - Anthropic price list (C2-C35): product names and prices as in ledger, as of 2026-12-04; the 9.7x thinking ratio assumes the other 36 output tokens are visible answer (my assumption, flagged in text).
 - "2.2 J per output token" (Epoch) and "151 J per inference" (Luccioni) are the book's divisions; Luccioni conversion appears only in the table.
 - Hansa TKL: "wall x PUE" for the meter boundary is an assumption.
+
+# Revision round 1 (2026-12-04)
+
+Rewrote the chapter against critic_02_r1, factcheck_02_r1, itarch_02_r1 and the coordinator's decisions. Prose about 7,000 words (strict count), about 8,200 including lists and headings. Diagram redrawn (flowchart TD, 11 boxes); PNG not rendered. Source 215 (Horowitz) is no longer cited; the Sources list is regenerated from the bibliography.
+
+## Remaining ledger and evidence gaps
+- C2-B34 (InferenceMAX limits) over-reads multi-node and disaggregated coverage; the chapter uses the fact-check wording ("wide expert parallelism with disaggregated prefill covered only for NVIDIA's rack-scale DeepSeek-R1 runs, not yet on multi-node 8-way systems"). Ledger row still to be corrected by its owner.
+- C2-C23 (Patterson) boundary wording says "measured"; the chapter says "the authors' estimate from reported processor power and PUE and an assumed system size" (numbers from the fact-check not printed). Ledger row to be corrected.
+- C2-C38 (AIPerf): numbers dropped; qualitative only (fact-check re-read shows the figures cannot be reconciled with per-GPU arithmetic).
+- AMD MI300X and MI355X figures (sources 266, 267): fact-check could not re-open the datasheets; the text says "as recorded in the ledger from the AMD datasheets".
+- No H200 specification in the ledger: the proxy example pairs H100 and MI300X and says so; a same-generation pairing is left to Chapter 4.
+- No measured H100 against MI300X (or B200) decode comparison in the ledger (InferenceMAX/X data not read); T2 is stated as mechanism supported, ranking open, with the falsifier.
+- No AMD-originated vendor claim in the ledger and AMD's reply to NVIDIA's 2023 post could not be opened; the dispute example is stated as one-sided.
+- MLPerf compliance tests and the composition of the review committee are not in the ledger; the text says confidential review among submitters exists and was not verified in composition. The "numerics column" question (critic 10) is not asserted either way.
+- Latent attention, sliding window, KV quantisation, prefix caching, offload, speculative decoding: not quantified by any ledger row; the text states the arithmetic covers multi-head and grouped-query attention only.
+- W4 and W5 limits and units: the book's classification, no ledger evidence. W1 fabric limit: not evidenced here.
+- Fleet (production) utilisation: not in the ledger; stated as outside the evidence.
+- Petrov Swedish cells (1.58 for cl100k_base, 1.95 for GPT-2/RoBERTa) used on the strength of the fact-check; C2-C30 itself still says "confirm".
+
+## Items for the integrator
+- Grading rule for MLPerf (audited E1, unaudited vendor submission E4, rules E2) must be shared by Chapters 4, 14 and 15.
+- Citation labels in table cells are not wrapped in parentheses; run format_citations --fix and correct the author fields of sources 247, 248, 261 to 265 and 277.
+- Sources 201 to 280 must be merged into docs/29_references.md (research/integrate_refs.py) before links resolve.

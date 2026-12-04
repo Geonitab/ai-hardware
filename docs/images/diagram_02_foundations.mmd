@@ -1,12 +1,12 @@
 flowchart TD
-    W[Workload class W1 to W5]:::geon-primary --> I[Arithmetic intensity at batch]:::geon-accent
-    I --> R[Compare with ridge point]:::geon-accent
-    R -->|Above| L1[Compute-bound: L1 Silicon]:::geon-pattern
-    R -->|Below| L2[Memory-bound: L2 Memory]:::geon-pattern
-    L1 --> N[More than one chip?]:::geon-accent
-    L2 --> N
-    N --> L3[Fabric limits: L3 Interconnect]:::geon-pattern
-    N --> F[Site limits: L4 and L5]:::geon-pattern
-    L3 --> T[Token ledger line]:::geon-highlight
-    F --> T
-    T --> G[Evidence grade E1 to E5]:::geon-primary
+    W[Workload and operating point]:::geon-primary --> F[Fit test: weights and KV]:::geon-accent
+    F -->|No| C[Capacity: L2 Memory]:::geon-pattern
+    F -->|Yes| R[Roofline test]:::geon-accent
+    C --> X[Fabric test: L3 Interconnect]:::geon-accent
+    R -->|Above| A[Compute: L1 Silicon]:::geon-pattern
+    R -->|Below| B[Bandwidth: L2 Memory]:::geon-pattern
+    A --> X
+    B --> X
+    X --> S[Site test: L4 and L5]:::geon-accent
+    S --> N[Binding layer: lowest rate]:::geon-highlight
+    N --> T[Ledger line and grade]:::geon-primary
