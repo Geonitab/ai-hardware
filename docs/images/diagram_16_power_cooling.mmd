@@ -1,0 +1,8 @@
+flowchart TB
+    A[Chip case limit<br/>70s to 90 °C]:::geon-primary --> B[Coolant leaves rack<br/>55 to 65 °C]:::geon-accent
+    B --> C[CDU with 3 K approach]:::geon-accent
+    C --> D[Facility water<br/>32 to 45 °C supply]:::geon-accent
+    D --> E[Dry cooler or chiller]:::geon-pattern
+    E --> F[Hottest hour, Stockholm<br/>34.0 °C]:::geon-highlight
+    B --> G[Heat pump lifts heat<br/>to 80 °C]:::geon-pattern
+    G --> H[District heating network]:::geon-muted

@@ -1,13 +1,420 @@
 # Establishing a data centre: site, grid, permits and time {#establishing-a-data-centre}
 
-> **Chapter status: outline.** Replace this note with prose following `docs/CHAPTER_AUTHORING_GUIDE.md` and `research/WRITING_PLAN.md` when the chapter is written.
+A data centre produces its first token when a building, a power connection, cooling plant, network and chips exist at the same time, and the slowest of them sets the date. This chapter works at the boundary of **L4 Facility** and **L5 Energy**, where the thesis of this book places the **binding constraint** (Chapter 2) at present. It asks which step is slowest in Sweden and in six comparison countries (Norway, Finland, Denmark, Ireland, the Netherlands and Germany), and what a buyer should decide first when new chip generations arrive faster than a grid connection can be obtained. It tests **T3**, buildings are slower than chips, and bears on **T0**. The **token ledger** (Chapter 2) holds no term for time to first token; the chapter treats it as the delay before any token can be counted. Grades are those of the claims ledger: **E2** for statutes and regulators' texts, **E3** for vendor roadmap statements, **E4** for operator-stated or operator-reported times, **E5** for broker, press and third-party estimates. Status words are *shipped*, *announced* and *expected*; statements about the future carry *observable*, *expected* or *speculation*, as in *AI Governance*, Chapter 22 ([2, Nordqvist, 2026](29_references.md#source-2)). Law is stated as of 2026-12-04 and, where it matters, 2027-01-01, as organisational and architectural implications and not as legal advice.
 
-TODO: opening paragraph.
+*Research question: How long does it take from the decision to the first token, which step sets that time in Sweden and in the comparison countries, and how should a buyer order site, power and chip decisions when chips turn over faster than the grid connection can be obtained?*
+
+*Answer in brief: Where a connection needs a new station on the Swedish transmission grid, the connection sets the time: the operator-stated phases sum to about 4.5 to 7.5 years, against a building that the sources put at 16 months to three years and a vendor cadence of one generation a year. For a regional-grid connection the ranges overlap, and either can set the time. In six of seven countries the queue rule is moving from arrival order toward readiness, conditional connection or requirements on the load, with instruments at different legal stages. Permits are gates with shorter published durations than the connection, cannot be skipped, and now serve as evidence in the queue. A buyer should secure site and power first, bind the chip last and design the facility for steps in rack power. T3 is supported for the connection and only weakly for the building.*
+
+![Time from the decision to build to first token, with the operator-stated Swedish transmission path and the number of chip generations that pass on it](images/diagram_17_site_to_first_token.png)
+
+*Figure 17.1: From decision to first token. The right-hand path is the Swedish transmission path as Svenska kraftnät states its phases; the sums and the count of generations are this book's arithmetic (worked example below). The shell range is a broker and press estimate (E5).*
+
+## The sequence and its record
+
+The sequence has seven stages: site and plan, connection request and queue, permits, grid construction, shell and plant, fit-out and commissioning, and first token. Most run in parallel; the gates are that nothing is energised before the grid works finish and nothing is built before its permit. Table 17.1 gives the duration each source states. A blank is a finding: no national figure for a Swedish *detaljplan* (detailed development plan) was found in a primary source, and the chapter supplies none.
+
+*Table 17.1: Time per stage, as stated by the sources (as of 2026-12-04).*
+
+| Stage | Duration stated | Source and date | Grade | Limitation |
+|---|---|---|---|---|
+| Detaljplan | No national figure found | PBL 4 kap. 2 § ([1721, Sveriges riksdag, 2026](29_references.md#source-1721)) | E2 | The statute sets no time; whether a site needs a new plan is for the municipality |
+| Bygglov (building permit) | Ten weeks from a complete application, extendable once by at most ten weeks | PBL 9 kap. 99 § ([1721, Sveriges riksdag, 2026](29_references.md#source-1721)) | E2 | The clock starts at a complete application; the plan and pre-application work come first |
+| Environmental notification | Start no earlier than six weeks after notification | Miljöbalken 9 kap. 6 c § ([1722, Sveriges riksdag, 2026](29_references.md#source-1722)) | E2 | A minimum wait, not a decision time |
+| Concession for a new line (Ei) | 9 to 20 months on average (2024); average handling cut from 17 to 10 months over 2020 to 2025 | Ei ([1725, Energimarknadsinspektionen, 2026](29_references.md#source-1725)) ([1726, Energimarknadsinspektionen, 2026](29_references.md#source-1726)) | E2, E4 | All concession cases; the two figures cover different cases and years |
+| Svk preliminary notice | Typically within 12 months of the start of the investigation; mean 23 months from an approved application in 2025 (median 20; quartiles 11 and 38) | Svk ([1709, Svenska kraftnät, 2025](29_references.md#source-1709)) ([1727, Affärsverket svenska kraftnät, 2026](29_references.md#source-1727)) | E4 | Different starting points; all customer types; queue wait before the investigation excluded |
+| Regional grid (Ellevio, above 5 MW) | Indication 3 to 6 months; investigation starts 3 to 6 months later; notice 3 to 12 months after that; construction 1.5 to 4 years | Ellevio ([1717, Ellevio, 2026](29_references.md#source-1717)) | E4 | All connections above 5 MW, not data centres; page undated |
+| Svk station | Project and procurement 1.5 to 2.5 years (4 to 5 with new lines); construction 2 to 4 years | Svk ([1709, Svenska kraftnät, 2025](29_references.md#source-1709)) | E4 | A typical example for a medium-sized connection; no queue wait, no concession time |
+| Svk line project | About 8.5 years in 2025 (14.5 in 2021), of which about 2.5 external | Svk annual report ([1727, Affärsverket svenska kraftnät, 2026](29_references.md#source-1727)) | E4 | A template indicator for line projects, not for customer connections |
+| Constrained European regions | A few years to more than a decade | ENTSO-E ([1770, ENTSO-E, 2026](29_references.md#source-1770)) | E4 | A range from third-party estimates, not a measured mean |
+| Shell and plant | 2 to 3 years to come online; first Abilene building about 16 months from land clearing; xAI claim of 122 days without a start point | JLL, Epoch, Fortune ([1790, JLL, 2024](29_references.md#source-1790)) ([1777, Epoch AI, 2026](29_references.md#source-1777)) ([1779, Fortune, 2024](29_references.md#source-1779)) | E5, E5, E4 | Interview, satellite inference and an operator claim; none includes a grid step |
+
+The chip side is a cadence, not a duration.
+
+*Table 17.2: Chip generations in the record (vendor statements, E3, as of 2026-12-04; trade press E5 where marked).*
+
+| Item | Date and status | Source | Limitation |
+|---|---|---|---|
+| NVIDIA annual rhythm | Stated at GTC, March 2025; *announced* | ([1784, NVIDIA, 2025](29_references.md#source-1784)) | A statement of intent, not a delivery record |
+| GB200 NVL72, GB300 NVL72 | First shipped 2024 and 2025; *shipped* | ([1782, Bhargava et al., 2026](29_references.md#source-1782)) | Vendor statement |
+| Vera Rubin NVL72 | "In full production, on track to ship in the second half of 2026" (16 March 2026); production shipments "starting this fall" (31 May 2026); *announced* | ([1782, Bhargava et al., 2026](29_references.md#source-1782)) ([1783, NVIDIA, 2026](29_references.md#source-1783)) | Shipping by December 2026 not independently confirmed |
+| Rubin Ultra, Kyber NVL144 | Second half of 2027 in the 2025 announcement; *announced* | ([1784, NVIDIA, 2025](29_references.md#source-1784)) ([1782, Bhargava et al., 2026](29_references.md#source-1782)) | The 2025 live-update text is garbled; the 2026 pages give no year |
+| Rosa-Feynman systems | 2028 as reported; *announced* (E5) | ([1785, The Next Platform, 2026](29_references.md#source-1785)) | Secondary; no NVIDIA page with a year was found |
+| AMD Instinct | Annual cadence extended through 2030; MI500 in 2027, MI600 in 2028; MI400 and Helios launched per AMD (23 July 2026) | ([1786, AMD, 2025](29_references.md#source-1786)) ([1787, AMD, 2026](29_references.md#source-1787)) | Roadmap; shipping volumes not verified |
+| Google Ironwood (TPU) | General availability announced 6 November 2025; *shipped* | ([1788, Vahdat & A. and Lohmeyer, 2025](29_references.md#source-1788)) | Two reference generations only; no full TPU timeline |
+
+Site selection runs ahead of both tables, and the sources show where it is pushed. In the FLAP-D markets (Frankfurt, London, Amsterdam, Paris, Dublin), greenfield rose from 8 to 39 per cent of the 2026 to 2028 pipeline, hyperscale sites in it lie on average 175 km from a hub city (46 km before), and prime powered land cost EUR 2.26 million per MW against EUR 1.24 million in 2021 ([1776, JLL, 2026](29_references.md#source-1776)). These are broker figures (E5) for a pipeline. The grid operators advise the same: Svenska kraftnät (Svk) states that locating where capacity exists is the faster route and publishes an indicative capacity map by county ([1710, Svenska kraftnät, 2026](29_references.md#source-1710)) ([1711, Svenska kraftnät, 2026](29_references.md#source-1711)), and Fingrid's study suggests siting near generation could add up to 20 GW of connectable capacity (E4, scenario) ([1738, Fingrid Oyj, 2026](29_references.md#source-1738)). Two Swedish costs are statutory. The tax reduction on electricity used in a data centre (*datorhall*) ended on 1 July 2023, and the energy tax statute has no data-centre provision (general rate 36.0 öre per kWh, indexed from 2027) ([1719, Skatteverket, 2026](29_references.md#source-1719)) ([1703, Sveriges riksdag / Regeringskansliet, 2026](29_references.md#source-1703)). Directive (EU) 2023/1791, Article 26(6), requires Member States to ensure that data centres above 1 MW rated energy input use waste heat unless that is shown not to be feasible ([1792, European Union, 2023](29_references.md#source-1792)); the Swedish proposal was under consultation until 4 November 2025, and its adoption is not established here ([1793, Swedish Energy Agency (Energimyndigheten), 2026](29_references.md#source-1793)). Climate and cooling are Chapter 16's subject, heat reuse Chapter 19's.
+
+## 1. The connection, not the building, sets the time to first token
+
+**Sweden has three grid tiers.** Svk is the system-responsible authority for the 400 kV and 220 kV transmission grid. Most connections go to regional and local grids; a new transmission station is considered only for a combined need of at least 100 MW (220 kV) or 300 MW (400 kV), and connection is first to be sought through an existing connection point ([1709, Svenska kraftnät, 2025](29_references.md#source-1709)). The concession holder must connect on objective, non-discriminatory and reasonable terms, may depart from the duty where free capacity is lacking, and must connect within reasonable time, over two years only if necessary (Ellagen 4 kap. 1, 2 and 5 §§) ([1701, Sveriges riksdag / Regeringskansliet, 2026](29_references.md#source-1701)). Energimarknadsinspektionen (Ei), the regulator, reads two years as the main rule and a longer time as a departure unless the company has evaluated all measures within its control, flexible resources included ([1712, Energimarknadsinspektionen, 2025](29_references.md#source-1712)). The expectation and the operators' statements do not agree: Ellevio states 1.5 to 4 years for grid construction alone, Svk 2 to 4 years for a station ([1717, Ellevio, 2026](29_references.md#source-1717)) ([1709, Svenska kraftnät, 2025](29_references.md#source-1709)).
+
+**The queue is large against the system it joins.** On 2026-11-01 the Svk queue for electricity use held 26,700 MW, of which data centres were 8,200 MW (31 per cent, this book's arithmetic), industry 14,200 MW, storage 2,500 MW and other use 1,800 MW ([1705, Svenska kraftnät, 2026](29_references.md#source-1705)). About three quarters of the data-centre queue lay in price area SE3 (6,000 of 8,150 MW; the gap to 8,200 is rounding) ([1706, Svenska kraftnät, 2026](29_references.md#source-1706)). Svk has allocated 7,150 MW to use planned before 2035, close to 30 per cent of the national peak of about 25,000 MW, and the queue behind it exceeds that peak ([1704, Svenska kraftnät, 2026](29_references.md#source-1704)) ([1707, Svenska kraftnät, 2026](29_references.md#source-1707)). These are applied-for peaks, and Svk cautions that applications are not forecasts ([1704, Svenska kraftnät, 2026](29_references.md#source-1704)). Preliminary notices reserved 3,700 MW in 2025 (22 positive notices) and 350 MW in 2026 to October ([1707, Svenska kraftnät, 2026](29_references.md#source-1707)) ([1708, Svenska kraftnät, 2026](29_references.md#source-1708)).
+
+**On 2026-12-03 Svk decided to stop giving notices for large loads.** Until 2027-06-30 it gives no new preliminary notices, notices of connection or material changes to offered agreements for withdrawals of 50 MW or more. Signed agreements, reserved capacity and queue positions are unaffected. About 2,750 MW is directly affected and a further 6,900 MW may be. Svk gives data-centre demand as the reason, since such sites are often established quickly while needing very large power; the load decides, not the sector, and large users who create matching new generation in the same geography are excepted ([1704, Svenska kraftnät, 2026](29_references.md#source-1704)). The notice was one day old at the date of this chapter; its legal form, its relation to the duty to connect and any extension are open (*observable*: the date; the outcome is unknown).
+
+**The phases, summed.** For a medium-sized connection to a new station along an existing corridor, Svk states a preliminary notice normally within twelve months of the start of the investigation, 1.5 to 2.5 years of project planning and procurement, and 2 to 4 years of construction ([1709, Svenska kraftnät, 2025](29_references.md#source-1709)). That is 4.5 to 7.5 years, excluding the wait before the investigation and any concession time. Svk's measured mean from approved application to notice was 23 months in 2025, against 32 in 2023 ([1727, Affärsverket svenska kraftnät, 2026](29_references.md#source-1727)); the two figures start from different points. If lines must also be built, planning alone is stated at four to five years. In Svk's words, translated, lead times "in many cases remain significant" ([1710, Svenska kraftnät, 2026](29_references.md#source-1710)). ENTSO-E gives a few years to more than a decade in constrained European regions ([1770, ENTSO-E, 2026](29_references.md#source-1770)); JLL writes that lead times of 24 months or more pace delivery in Frankfurt, without saying which (E5) ([1776, JLL, 2026](29_references.md#source-1776)); Energinet says large connections may take five to ten years to realise (E4) ([1741, Energinet, 2026](29_references.md#source-1741)). Against this stands one new generation a year: NVIDIA states an annual rhythm and AMD extends one through 2030 (Table 17.2). At that cadence 4.5 to 7.5 years is four to seven generations (*expected*, on the vendors' statements; GB200 NVL72 in 2024 and GB300 NVL72 in 2025 are *observable*).
+
+**Where the building is reported as the long pole, no grid step is in the interval.** The fastest reported shells are short: about 16 months from land clearing to the first operational building at Stargate Abilene (E5), and a claimed 122 days at xAI's Colossus. Neither contains a grid step. The Abilene interval starts after site selection, power studies and permits ([1777, Epoch AI, 2026](29_references.md#source-1777)); the xAI claim has no defined start and covers a repurposed building with temporary power ([1779, Fortune, 2024](29_references.md#source-1779)) ([1780, Data Center Frontier, 2026](29_references.md#source-1780)). Meta's Prometheus campus, by Epoch's account (E5), uses tents, colocation halls and on-site gas turbines ([1778, Epoch AI, 2026](29_references.md#source-1778)).
+
+**The counter-position, at its best.** The building is the long pole, because operators build in a year or less (Abilene, xAI) and grids are being reinforced fast. Svk reports that notice processing time fell by about a third (no baseline stated) and its line lead time by about 40 per cent from 2021 to 2025, and Ei cut concession handling from 17 to 10 months ([1708, Svenska kraftnät, 2026](29_references.md#source-1708)) ([1727, Affärsverket svenska kraftnät, 2026](29_references.md#source-1727)) ([1726, Energimarknadsinspektionen, 2026](29_references.md#source-1726)). Most connections are regional. *The answer* is in the ranges. For the transmission-station path the connection's low bound, 4.5 years, exceeds the shell's high bound, three years, so the connection sets the time on every stated value. For the regional path (2.25 to 6 years in total) the ranges overlap with the shell's 1.3 to 3 years, and at the low end the building can set the time. The chapter therefore claims the connection as pace-setter where a new station is needed and a probable one elsewhere. The improvement is conceded; the pause shows that demand has outrun it.
+
+**Limits.** The phases are operator-stated typical values (E4), summed by this book, and may overlap. Svk's figures apply to transmission-level connections, which most data centres below 100 MW do not use. No operator in the ledger publishes a queue time in years for data centres. A buyer's own replacement is slower than the cadence: CoreWeave depreciates data-centre equipment over six years and its equipment leases run two years initially ([1771, CoreWeave & Inc, 2026](29_references.md#source-1771)).
+
+## 2. A queue is a rationing mechanism, and the rules are changing in one direction
+
+A connection queue allocates a scarce good, and its rule decides who gets it: arrival order, pro rata, readiness, purpose or the shape of the load. In six of the seven countries examined, a decided, proposed or announced instrument moves the rule from arrival order toward readiness, conditional connection or a requirement on the load. The Netherlands is the exception: its instrument is the exclusion of data centres from priority. Table 17.3 gives each instrument with its legal status, because they are not alike.
+
+*Table 17.3: Connection rules for data centres in the comparison countries (as of 2026-12-04; status as stated).*
+
+| Country | Instrument | Status and date | Source (grade) |
+|---|---|---|---|
+| Sweden | Maturity requirements on the queue (2024); pause of notices for loads of 50 MW or more to 2027-06-30; conditional agreements under review; allocation system (*anvisningssystem*) proposed | Pause *decided* by Svk 2026-12-03; framework for permanent conditional agreements in consultation (input due 2026-12-04); allocation system *proposed* | ([1704, Svenska kraftnät, 2026](29_references.md#source-1704)) ([1708, Svenska kraftnät, 2026](29_references.md#source-1708)) ([1714, Energimarknadsinspektionen, 2026](29_references.md#source-1714)) ([1730, Svenska kraftnät, 2026](29_references.md#source-1730)) (E2, E4) |
+| Norway | Statnett halts further reservation for data centres; maturity requirements for consumption of 100 MW or more; functional requirements for data centres; licensing scheme | Halt *decided* 2026-11-09, *expected* lifted by 2027-08-01 at the latest; maturity document dated for 2026-07-01 (in-force date to be confirmed); functional requirements *proposed*; licensing *announced* by the government (law-firm report) | ([1731, Statnett, 2026](29_references.md#source-1731)) ([1732, Statnett, 2026](29_references.md#source-1732)) ([1736, CMS Kluge, 2026](29_references.md#source-1736)) (E2, E4, E5) |
+| Finland | Equal sharing of free capacity among applicants meeting maturity criteria who arrive within two months of the first; offers valid two months | *Proposed* by Fingrid; Energy Authority to confirm; introduction planned for Q1 2027 | ([1739, Fingrid Oyj, 2026](29_references.md#source-1739)) (E4) |
+| Denmark | Pause on new agreements 2026-03-02 to 2026-06-03; batches by maturity, progress and grid-friendliness; four priority categories with data centres as a starting point in category 4 | Model *decided* (approved in the Folketing, October 2026); allocation resumed 2026-11-13 | ([1741, Energinet, 2026](29_references.md#source-1741)) ([1742, Energinet, 2026](29_references.md#source-1742)) ([1743, Klima- & Energi- og Forsyningsministeriet, 2026](29_references.md#source-1743)) (E2, E4) |
+| Ireland | For 10 MVA or more of import capacity, dispatchable on-site or proximate generation or storage matching the capacity; 80 per cent additional Irish renewable electricity; no moratorium | *Decided*, CRU/2025236 of 2025-12-12 | ([1746, Commission for Regulation of Utilities, 2025](29_references.md#source-1746)) (E2) |
+| Netherlands | Data centres excluded from the priority framework; first come, first served within a congestion area | *Decided*, ACM decision of 2025-12-02, in force 2026-01-01 | ([1748, Autoriteit Consument en Markt, 2025](29_references.md#source-1748)) ([1749, Netbeheer Nederland, 2026](29_references.md#source-1749)) (E2, E4) |
+| Germany | Transmission operators' maturity procedure from 2026-04-01; pro rata allocation by the Frankfurt network operator since 2021 | First cycle results reported 2026-12-01 (trade press); operator practice (slides) | ([1759, Enkhardt, 2026](29_references.md#source-1759)) ([1758, ingenieur.de, 2026](29_references.md#source-1758)) ([1756, Katzenmeyer & Mainova AG / NRM Netzdienste Rhein-Main GmbH, 2025](29_references.md#source-1756)) (E5, E4) |
+
+**Sweden.** Svk reports that the queue fell mainly through maturity requirements introduced in 2024, with 14,300 MW leaving it, and proposes an allocation system alongside the present process ("further work is required") ([1708, Svenska kraftnät, 2026](29_references.md#source-1708)) ([1730, Svenska kraftnät, 2026](29_references.md#source-1730)). Vattenfall Eldistribution runs a waiting list for applicants with sufficient maturity and a connection list for those with a preliminary allocation, requires a request that cannot be used within 12 to 18 months to be staged, and gives a time and price indication only after Svk's notice where Svk's grid must be extended ([1716, Vattenfall Eldistribution, 2025](29_references.md#source-1716)). The regional queue can therefore inherit the transmission queue. Ei says conditional agreements are not a market-based method but can serve efficient grid use, and is adding a framework for permanent ones on the basis of Article 6a of Directive 2019/944, inserted by Directive (EU) 2024/1711, Article 2(3) ([1713, Energimarknadsinspektionen, 2026](29_references.md#source-1713)) ([1714, Energimarknadsinspektionen, 2026](29_references.md#source-1714)) ([1715, European Union, 2024](29_references.md#source-1715)). ENTSO-E describes the shape: a reduced firm allocation plus conditional capacity curtailable under stress, in the cited study for 40 to 70 hours a year ([1770, ENTSO-E, 2026](29_references.md#source-1770)).
+
+The statute changes number on 2027-01-01. Ellagen (1997:857) is repealed by Lag (2026:1282) and Elmarknadslagen (2026:1281) takes over, except 11 kap. 26 to 33 §§ and 12 kap. 4 to 6 §§ from 2027-07-01; the concession rules move to Lag (2026:1283) om elektriska ledningar ([1701, Sveriges riksdag / Regeringskansliet, 2026](29_references.md#source-1701)) ([1702, Sveriges riksdag / Regeringskansliet, 2026](29_references.md#source-1702)) ([1796, Sveriges riksdag / Regeringskansliet, 2026](29_references.md#source-1796)). Table 17.4 sets the sections side by side. The wording of the compared sections was read in both texts; whether the new chapter changes anything else was not checked against the government bill.
+
+*Table 17.4: Swedish connection law in the two texts (as of 2026-12-04 and as of 2027-01-01).*
+
+| Subject | Until 2026-12-31: Ellagen (1997:857) | From 2027-01-01: Elmarknadslagen (2026:1281) |
+|---|---|---|
+| Duty to connect on objective, non-discriminatory, reasonable terms | 4 kap. 1 § | 6 kap. 1 § |
+| Departure where free capacity is lacking | 4 kap. 2 § | 6 kap. 3 § |
+| Reasonable time; over two years only if necessary | 4 kap. 5 § (grid company) | 6 kap. 8 § (system operator) |
+| Rules on power-control systems for conditional agreements (enabling) | 4 kap. 4 a § | 6 kap. 6 § |
+| Time plan for handling and connection | 4 kap. 8 § | 6 kap. 12 § |
+| Information within three months, then quarterly (distribution) | 4 kap. 8 a § | 6 kap. 13 § |
+| Rules on publishing available capacity (enabling) | 4 kap. 12 a § | 6 kap. 16 § |
+| Disputes to Ei, decided within two months, extendable by two | 4 kap. 13 and 14 §§ | 6 kap. 17 and 18 §§ |
+| Concession for a power line | Ellagen 2 kap. 1 § | Lag (2026:1283) 2 kap. 1 § |
+
+The enabling provisions are powers to make rules; whether rules exist under them was not established. The connection charge must cover the holder's reasonable costs (Ellagen 4 kap. 10 §) ([1701, Sveriges riksdag / Regeringskansliet, 2026](29_references.md#source-1701)). No national data-centre strategy had been adopted by 2026-12-04 in any primary source found; the energy minister answered an interpellation on 2026-04-13 by pointing to the AI strategy, Svk's government mission and planned requirements on cost-benefit analysis and waste-heat reuse (*announced*) ([1720, Sveriges riksdag, 2026](29_references.md#source-1720)).
+
+**The comparison countries.** *Norway:* Statnett cites 800 MW of data centres connected, 4,200 MW with reserved capacity, 9,100 MW queued and 18,000 MW further requested, against a maximum consumption just over 25,000 MW; its planned functional requirements cover disconnection in faults, rate of change of consumption and oscillation, subject to consultation and approval by the regulator RME ([1731, Statnett, 2026](29_references.md#source-1731)). Its maturity document requires land zoned for the purpose (zoning to business use is not enough, nor is a statement that rezoning has begun), land rights, municipal permission and documented dialogue on permit times ([1732, Statnett, 2026](29_references.md#source-1732)). A Storting committee proposed investigating national licensing, and the government has announced a scheme, known here only through a law firm ([1733, Stortinget, 2026](29_references.md#source-1733)) ([1736, CMS Kluge, 2026](29_references.md#source-1736)). *Finland:* Fingrid logged enquiries of about 68 GW for consumption in the year to June 2026, and over 3 GW of data-centre projects hold signed agreements; if all signed projects were built, consumption would rise nearly 40 per cent against 2025 ([1737, Fingrid Oyj, 2026](29_references.md#source-1737)) ([1738, Fingrid Oyj, 2026](29_references.md#source-1738)). On Fingrid's page the agreement follows legally valid planning and permits and the customer's line must be finished within 36 months of signing, whereas Statnett requires zoning before it reserves capacity; the ledger does not resolve the difference ([1740, Fingrid Oyj, 2026](29_references.md#source-1740)).
+
+*Denmark:* the value of requests was nearly DKK 100 billion, a potential eightfold increase of maximum consumption (Energinet's characterisation of requests, not of capacity); from 2026-11-13 it allocates again and reports room for about 17 GW against a current 12 GW, but "very difficult" prospects for batteries and data centres ([1741, Energinet, 2026](29_references.md#source-1741)) ([1742, Energinet, 2026](29_references.md#source-1742)). The ministry places data centres in category 4 as a starting point because they are typically not geographically bound and can have a consumption pattern that affects the grid negatively; those tied to critical functions can rank in category 1 ([1743, Klima- & Energi- og Forsyningsministeriet, 2026](29_references.md#source-1743)). *Ireland:* the regulator requires 10 MVA or more of import capacity to be matched by dispatchable on-site or proximate generation or storage, with no ramp to full capacity before it is delivered, and at least 80 per cent of annual demand from additional Irish renewable generation on a six-year glide path; it rejected a moratorium, so the popular "Dublin moratorium" is not its wording ([1746, Commission for Regulation of Utilities, 2025](29_references.md#source-1746)). EirGrid says headroom is largely exhausted, treats greater Dublin as fully constrained and assumes constrained 220 kV areas can take connections only from the mid-2030s (*expected*, a planning assumption) ([1747, EirGrid, 2026](29_references.md#source-1747)).
+
+*Netherlands:* ACM excluded data centres from the priority framework because a data centre can be located in another European country and alternatives exist ([1748, Autoriteit Consument en Markt, 2025](29_references.md#source-1748)). Requests are served in order within a congestion area; the regional operators held 15,014 offtake requests for 9,305 MW at the end of 2025 ([1749, Netbeheer Nederland, 2026](29_references.md#source-1749)) ([1750, Netbeheer Nederland, 2026](29_references.md#source-1750)). New hyperscale sites (above 10 ha, 70 MW or more) are confined to designated areas ([1752, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties, 2023](29_references.md#source-1752)). *Germany:* the transmission operators' first maturity cycle is reported (E5) to have received 346 requests for 156 GW and awarded 54 projects, 12 of them data centres (5.6 GW) and 35 large batteries (12.4 GW) ([1759, Enkhardt, 2026](29_references.md#source-1759)). The Frankfurt operator has applied pro rata allocation to requests of 10 MW and above since 2021 (3.5 MW from spring 2025) ([1756, Katzenmeyer & Mainova AG / NRM Netzdienste Rhein-Main GmbH, 2025](29_references.md#source-1756)), and press reports of company statements put new large connections there from the mid-2030s (E5) ([1757, cash.ch / AWP, 2026](29_references.md#source-1757)). The Energy Efficiency Act adds facility duties (§§ 11 and 12): PUE (Chapter 19) of 1.5 or lower from 2027-07-01 and 1.3 from 2030-07-01 for data centres started before 2026-07-01, 1.2 within two years for newer ones, minimum heat reuse for new ones, net renewable electricity from 2027-01-01 and a certified management system for 1 MW or more. A bill of 2026-06-25 would relax the PUE values to 1.6 and 1.4 (*proposed*; passage not verified) ([1753, Bundesrepublik Deutschland, 2023](29_references.md#source-1753)) ([1754, Bundesrepublik Deutschland, 2023](29_references.md#source-1754)) ([1755, Bundesregierung, 2026](29_references.md#source-1755)).
+
+**The counter-position, at its best.** Arrival order is predictable and neutral; a readiness test selects for capital and land already held, not for social value. A priority framework that excludes data centres treats them as location-flexible, as the Dutch regulator and the Danish ministry do and as Svk states in an assessment (E5, the authority's judgement) ([1710, Svenska kraftnät, 2026](29_references.md#source-1710)). *The answer* is partial. Readiness does not obviously favour data centres: batteries took 35 of 54 German awards (E5). The location-flexibility assumption costs a buyer whose workload is latency-bound or residency-bound. The Commission's guidance, as Svk reports it, allows frameworks that prioritise data-centre establishment if well motivated and transparent (E4, through Svk) ([1710, Svenska kraftnät, 2026](29_references.md#source-1710)). The direction is shared; the end state is not, and whether data centres will rank above or below other loads is open. Halts (Svk's, Statnett's, the Danish pause) are a different instrument from maturity tests, and their use suggests that maturity tests alone did not ration enough.
+
+## 3. Permits are gates that cannot be skipped, and they now serve as evidence in the queue
+
+Swedish permitting is a chain of separate decisions, none specific to data centres. Municipalities hold the planning monopoly (PBL 1 kap. 2 §) and assess land with a *detaljplan* where new coherent development needs it (4 kap. 2 §); new construction and extension need a *bygglov* (9 kap. 3 and 9 §§), decided within ten weeks of a complete application, extendable once by up to ten weeks (9 kap. 99 §) ([1721, Sveriges riksdag, 2026](29_references.md#source-1721)). Miljöbalken covers use of buildings that may cause nuisance through noise, vibration or light (9 kap. 1 §); a notifiable activity may start six weeks after notification at the earliest (9 kap. 6 c §); from 2027-07-01 permit applications go to the Land and Environment Court unless the government prescribes another body (*decided*) ([1722, Sveriges riksdag, 2026](29_references.md#source-1722)). The Miljöprövningsförordning names no activity code for data centres or server halls (an absence found by text search), but covers what they add: combustion plants (permit class B above 20 MW, A above 300 MW; notification above 500 kW, except engines serving only as outage reserve) and heat pumps or cooling plant using ground, water or sewage above 10 MW ([1723, Sveriges riksdag, 2026](29_references.md#source-1723)). A power line needs a concession, which Ei examines (Ellagen 2 kap. 1 and 4 §§; Lag 2026:1283 2 kap. 1 § from 2027-01-01); Ei reports 9 to 20 months on average, longer where referral is needed ([1701, Sveriges riksdag / Regeringskansliet, 2026](29_references.md#source-1701)) ([1796, Sveriges riksdag / Regeringskansliet, 2026](29_references.md#source-1796)) ([1725, Energimarknadsinspektionen, 2026](29_references.md#source-1725)).
+
+The published durations (ten weeks, six weeks, 9 to 20 months) are shorter than the connection phases. The one step that may be slowest, the detaljplan, has no figure in the sources, and a line concession belongs to the connection path.
+
+What the sources show clearly is that permits have become evidence in the queue. Statnett asks for zoned land, land rights and municipal permission; Fingrid's agreement follows valid permits, per a page extract (E4) ([1732, Statnett, 2026](29_references.md#source-1732)) ([1740, Fingrid Oyj, 2026](29_references.md#source-1740)). The Cloud and AI Development Act proposal would have Member States designate data centre acceleration zones (Article 10), issue an aggregated baseline permit per zone and cap the permit procedure at 12 months from a complete application; grid connection lies outside that period and installation-specific permits outside the baseline permit (*proposed*; the ledger reads the baseline-permit article as Article 13 from the explanatory memorandum) ([1767, European Commission, 2026](29_references.md#source-1767)). A permit can fail on its own account: a Scottish council refused planning permission in principle for an AI data-centre campus in February 2026, citing emissions, backup power and local planning priorities (trade press, E5, United Kingdom) ([1795, The Register, 2026](29_references.md#source-1795)). No Swedish local refusal was found.
+
+**The counter-position, at its best.** Permits can be the longest and least predictable step, because a local authority can say no, and the Swedish step with no figure comes first. The ledger does not exclude this: a site without a detaljplan, in an unwilling municipality, would be set by the plan. The proposition holds for sites already in a plan, and the readiness check below starts with the plan for that reason.
+
+## 4. Build time: a claim needs a start point and an end point
+
+A claim that a facility was built in a stated time has three open terms: where the clock started, what the end meant, and what was included. Epoch's satellite-based timeline for Stargate Abilene gives land clearing on 2024-05-31 and the first building operational around 2025-09-26, about 16 months; on 2026-09-10 Oracle's chief executive said 6 of 8 buildings, 618 MW and 75 per cent of capacity, had been delivered, while Epoch estimates 824 MW of IT power ([1777, Epoch AI, 2026](29_references.md#source-1777)). Epoch cut its operational estimate in April 2026 after an Oracle post implied only about 200 MW was operating ([1797, Epoch AI, 2026](29_references.md#source-1797)), so "operational" is uncertain even for the most observed campus. The 122 days at xAI come from the chief executive's post quoted by Fortune, with no defined start ([1779, Fortune, 2024](29_references.md#source-1779)).
+
+Delay is recorded in filings. CoreWeave lists delays in construction and in equipment (GPUs, memory, switchboards, breakers, cables, cooling) as risks ([1771, CoreWeave & Inc, 2026](29_references.md#source-1771)). Its quarterly report of 2026-11-12 refers to delays announced in November 2025 in data centres from a third-party provider, and a credit facility shifts its amortisation start for sites that missed delivery dates ([1772, CoreWeave & Inc, 2026](29_references.md#source-1772)). Nebius states that its own sites are on time or ahead and third-party delivery has slipped, including in New Jersey, moving some capacity from 2026 to the first half of 2027 (months, for colocation, in the company's reading) ([1773, Nebius Group N.V, 2026](29_references.md#source-1773)). These are self-reported by interested parties with no baseline. Announcements give intended dates, not observed ones: OpenAI announced Stargate Norway on 2025-07-31 with 230 MW planned and a target of 100,000 NVIDIA GPUs by the end of 2026 (*announced*, E4; delivery not verified) ([1775, OpenAI, 2025](29_references.md#source-1775)); Nebius announced a 310 MW site in Lappeenranta on 2026-03-31 with first capacity *expected* in 2027, an operator's estimate of nine to twenty-one months ([1774, Nebius, 2026](29_references.md#source-1774)).
+
+**The counter-position, at its best.** Modular and prefabricated build will remove the time gap. A study by Schneider Electric with Compass Datacenters, reported by Data Center Frontier, compares 15 hours to install a prefabricated white-space pod with 75.5 hours conventionally, about 80 per cent less on-site time. If on-site labour were the scarce resource and factories worked in parallel with the long-lead steps, pods would pull the shell range down ([1789, Chernicoff, 2026](29_references.md#source-1789)). *The answer* is the report's own caveat: the comparison excludes off-site manufacturing and does not measure total construction or commissioning time. It covers one pod (about 1,000 square feet, 42 rack positions, up to 1.2 MW), the conventional case is an estimate, the study is vendor-commissioned (E4) and this account is secondary. Prefabrication moves on-site hours; it does not move the connection, the permit or the plan. It can shorten the shell range where power is in hand, which is the Abilene situation, and that is conceded.
+
+## 5. Contractual forms trade time for control and price, and the lease outlasts several chip generations
+
+A buyer can hold the whole sequence (own build), hold the building but not the grid (a lease, wholesale colocation), rent capacity inside another's building (retail colocation, cloud), or rent from a specialised AI cloud provider (a neocloud). *Powered shell*, in this book, means a leased building with the connection secured and the fit-out left to the tenant; the ledger holds no lead time for it.
+
+*Table 17.5: What the buyer holds, and the time and term evidence (as of 2026-12-04).*
+
+| Form | What the buyer holds | Time and term evidence | Limitation |
+|---|---|---|---|
+| Own build | Site, queue position, permits, shell | The whole sequence of Table 17.1; Nebius says its own sites are on time or ahead ([1773, Nebius Group N.V, 2026](29_references.md#source-1773)) | Self-reported (E4) |
+| Lease, wholesale colocation | The building and an allocation of the provider's capacity | FLAP-D vacancy 6.4 per cent (Frankfurt 3.1 per cent); partial pre-lets the norm ([1776, JLL, 2026](29_references.md#source-1776)); data-centre leases generally five to fifteen years; one 393 MW lease for sixteen years ([1771, CoreWeave & Inc, 2026](29_references.md#source-1771)) | Broker data (E5); one lessee's terms (E2), US-centred; no European wholesale term in the sources |
+| Cloud | Reserved or on-demand capacity | No duration in the ledger (cost in Chapter 21) | Not evidenced here |
+| Neocloud | A contract with a provider that holds the leases | Weighted-average committed contract about five years; 850 MW active against about 3.1 GW contracted at 2025 year-end ([1771, CoreWeave & Inc, 2026](29_references.md#source-1771)) | One provider; contracted is not delivered |
+
+About 27 per cent of contracted power was active at CoreWeave's year-end 2025 (over 850 of about 3,100 MW, so a floor, this book's arithmetic). The form is therefore not time-free: the rest was promised and not delivered, and a provider's delay reaches the customer. A lease of five to fifteen years, or sixteen, spans five to sixteen generations at the cadence of Table 17.2 (*expected*, on vendor statements) and exceeds the six-year accounting life of CoreWeave's equipment. The building is expected to last longer: STACK Infrastructure's 2022 white paper says data centres can last 20 to 30 years while the economically productive life often caps at 10 to 15 (E4, 2022, an argument against retrofitting) ([1791, STACK Infrastructure, 2022](29_references.md#source-1791)). JLL writes that committing well ahead of requirement is now a necessity because speculative development is limited ([1776, JLL, 2026](29_references.md#source-1776)): a tenant pays for the provider's queue position by committing before it can specify a chip.
+
+**The counter-position, at its best.** Renting removes the problem: a provider has queued, bears construction risk, and the buyer owns no building that will age. That is true of construction risk and building life. It is not true of time: provider delay reaches customers, partial pre-lets are the norm and Frankfurt colocation vacancy is 3.1 per cent. Renting changes who holds the queue position and the price (Chapter 21); it hides the 4.5 to 7.5 years in a provider's pipeline and does not remove them.
+
+## 6. Site and power first, the chip late, and a facility designed for steps in rack power
+
+NVIDIA states that the facility interface of its MGX racks is meant to hold across generations: all MGX racks are designed for 45 °C warm-water inlet temperature, so liquid-cooled data centres can take the next rack generation without redesigning cooling; third-generation MGX racks use liquid-cooled busbars of up to 5,000 A; and Vera Rubin Ultra and Kyber racks share key rack components with MGX ETL racks, Kyber doubling the NVLink domain per rack to 144 GPUs (E3, *announced*; the envelope statement covers the MGX family and not Kyber's power, and no kW figure for Kyber was found) ([1782, Bhargava et al., 2026](29_references.md#source-1782)). A Schneider Electric reference design for Vera Rubin-class racks gives a maximum AI rack power of 227 kW, about 10.4 to 11.4 MW of active IT load and about 13.25 MW of peak facility power per deployment unit (a design maximum, E4 through trade press, *announced*) ([1789, Chernicoff, 2026](29_references.md#source-1789)). Rack power and cooling are Chapter 16's subject; the point here is that a vendor-stated envelope exists to design for.
+
+The grid side asks about the load, not the chip. Statnett plans requirements on rate of change, fault ride-through and oscillation ([1731, Statnett, 2026](29_references.md#source-1731)); EirGrid records data centres cutting demand rapidly on voltage fluctuations and says the oscillating demand of AI data centres could pose a risk (a risk statement, not an observed AI event) ([1747, EirGrid, 2026](29_references.md#source-1747)). The EuroHPC tender asks for firm interconnection, system impact studies and 48 to 72 hours of backup (Proposition 7) ([1761, EuroHPC JU, 2026](29_references.md#source-1761)). None of the maturity items the ledger records from Statnett concerns the chip generation: they concern land, zoning and permits ([1732, Statnett, 2026](29_references.md#source-1732)).
+
+**The counter-position, at its best.** Late binding is not free. Reserving power before the chip is known risks stranded capacity, and a vendor reference design can lock a buyer into one rack envelope. Where chips and not sites are scarce, the chip date should drive the schedule (Chapter 20). *The answer*: the proposition does not ask a buyer to ignore the chip. It asks for the power request staged in MW, the load described in terms a grid operator can test, and the generation fixed as late as the schedule allows. A buyer with chips and no power has the harder problem, as Table 17.3 shows.
+
+## 7. EU programmes now write the grid test into the bid
+
+EuroHPC's AI Factories are access services built around supercomputers: 19 AI Factories and 13 antennas, among them LUMI in Kajaani, Finland (with Czechia, Denmark, Estonia, Norway and Poland as partners) and MIMER at Linköping University, Sweden ([1764, EuroHPC JU, 2026](29_references.md#source-1764)) ([1765, EuroHPC JU, 2024](29_references.md#source-1765)) ([1766, EuroHPC JU, 2025](29_references.md#source-1766)). They are far smaller than the gigafactories: the reference AI Factory, JUPITER, has about 24,000 H100-equivalent accelerators (estimate) ([1761, EuroHPC JU, 2026](29_references.md#source-1761)).
+
+The tender for AI Gigafactories (EUROHPC/2026/OP/0008, published 2026-07-30) seeks up to seven: four medium-scale (at least 25,000 H100-equivalents in Phase 1 and 75,000 in Phase 2) and three large-scale (40,000 and 100,000) ([1761, EuroHPC JU, 2026](29_references.md#source-1761)). Phase 2 requires a minimum IT load of 120 MW (Lot 1) and 150 MW (Lot 2), interconnection agreements covering firm capacity and phased expansion (voltage at the point of interconnection, allocated MVA, energisation milestones), system impact studies, 85 to 90 per cent of grid capacity delivered to IT, and fuel and service agreements for around 48 to 72 hours without the grid. "IT load" includes the operational facility infrastructure, so the boundary is looser than IT equipment. The specifications set a set-up period of at most 18 months and estimate EUR 4 to 5 billion per gigafactory, with an EU contribution of up to EUR 5 billion in total ([1761, EuroHPC JU, 2026](29_references.md#source-1761)). No gigafactory had been selected on 2026-12-04; deadlines run to 2027-02-04 and selection is *expected* in early 2027 ([1762, EuroHPC JU, 2026](29_references.md#source-1762)) ([1763, EuroHPC JU, 2026](29_references.md#source-1763)).
+
+The Cloud and AI Development Act proposal (COM(2026) 502, 2026-06-03) is at "awaiting committee decision" in the European Parliament, with no Council position shown; it is a proposal, not law ([1767, European Commission, 2026](29_references.md#source-1767)) ([1768, European Parliament, 2026](29_references.md#source-1768)). Beyond the acceleration zones of Proposition 3, it aims to triple EU data-centre capacity (in five to seven years in the memorandum, by 2030 in the specific objective) and to obtain all permits, including access to land, energy access and connectivity, in under 18 months by 2030, and it points to a readiness-based queue ([1767, European Commission, 2026](29_references.md#source-1767)).
+
+The tender and the proposal agree with Table 17.3: the grid test moves into the application. The tender asks tenderers to show firm interconnection in the bid, and its 18-month set-up period (the ledger reads it as running from contract signature) is shorter than the low bound of any connection path in this chapter (2.25 years for a regional connection). This book reads that as follows: a bidder can meet the period only if the connection is already in hand, or if the phases are compressible by priority. The proposal's 18-month permit objective for 2030 is a target against operator statements of several years (*expected*; no instrument yet binds the operators).
+
+**The counter-position, at its best.** Public programmes will create priority: a gigafactory is a political project, and the Commission's guidance, as Svk reports it, allows priority frameworks ([1710, Svenska kraftnät, 2026](29_references.md#source-1710)). *The answer* is that this is possible and not shown. No source in the ledger says a gigafactory receives priority in any national queue, and Sweden's 50 MW pause excepts loads that create matching generation, not programmes. A reported Swedish commitment to buy capacity from a node linked to a Finnish gigafactory could not be verified and is not used.
+
+## From evidence to practice
+
+### Worked example: lead time against the chip cadence
+
+The example turns the stated phases into years and generations for the two Swedish paths. The 12-month cadence is an assumption from vendor statements; generations are complete years divided by the cadence, rounded down. Transmission path: notice 1.0 year, project and procurement 1.5 to 2.5, construction 2 to 4. Low 1.0 + 1.5 + 2.0 = 4.5 years; high 1.0 + 2.5 + 4.0 = 7.5 years; 4 to 7 generations. Replacing the typical year by Svk's observed mean of 23 months (1.92 years, a different starting point) gives 5.4 to 8.4 years, 5 to 8 generations. Regional path: indication 0.25 to 0.5, investigation start 0.25 to 0.5, notice 0.25 to 1.0, construction 1.5 to 4.0: low 2.25 years, high 6.0 years, 2 to 6 generations. Agreement periods are excluded on both paths. The shell is 1.33 years (16 months) to 3 years.
+
+The scale of the queue gives a ceiling, not a forecast. At full load all year, 8,200 MW is 8.2 GW × 8,760 h = 71.8 TWh. A consultant estimate (E5, made in 2023, before the AI build-out) for Swedish data-centre use is 4.0 to 4.4 TWh for 2025 ([1718, Energimyndigheten and RISE, 2023](29_references.md#source-1718)), so the applied-for capacity is 16 to 18 times that at full load.
+
+```yaml
+# Illustrative lead-time model (Chapter 17). Inputs are cited or marked assumption.
+model_id: LTM-17-01
+as_of: 2026-12-04
+cadence_months: 12            # assumption from vendor statements (E3, expected)
+generations_rule: floor(years / (cadence_months / 12))
+paths:
+  svk_transmission:           # Svk guidance, typical example (E4)
+    stages_years:
+      notice:        {low: 1.0, high: 1.0}
+      project:       {low: 1.5, high: 2.5}
+      construction:  {low: 2.0, high: 4.0}
+    total_years: {low: 4.5, high: 7.5}
+    generations: {low: 4, high: 7}
+  svk_observed_notice:        # mean 23 months in 2025 replaces the typical year
+    total_years: {low: 5.4, high: 8.4}
+    generations: {low: 5, high: 8}
+  regional_grid:              # Ellevio, connections above 5 MW (E4)
+    stages_years:
+      indication:    {low: 0.25, high: 0.5}
+      investigation: {low: 0.25, high: 0.5}
+      notice:        {low: 0.25, high: 1.0}
+      construction:  {low: 1.5, high: 4.0}
+    total_years: {low: 2.25, high: 6.0}
+    generations: {low: 2, high: 6}
+shell_years: {low: 1.33, high: 3.0}   # Epoch (E5) and JLL (E5)
+excluded: [queue wait before investigation, concession time, agreement periods]
+queue_ceiling:
+  data_centre_queue_mw: 8200
+  hours_per_year: 8760
+  twh_at_full_load: 71.8
+  rise_estimate_twh_2025: {low: 4.0, high: 4.4}
+  ratio: {low: 16, high: 18}
+```
+
+### Practical guide: site-readiness check
+
+**Purpose.** To establish, before any commitment to a site, lease or chip, whether a site can deliver power and permits in time for the chip generation it is meant to serve, and to hold the evidence a grid operator, regulator or funder would ask for. The product is a site-readiness record (SRD), the chapter's codified artefact, kept in version control beside the decision records of *Architecture as Code*, Chapter 4 ([1, Nordqvist, 2025](29_references.md#source-1)).
+
+**Roles.** The infrastructure architect owns the record; the facilities lead supplies shell, plant and fibre evidence; the energy lead (or the colocation provider) the connection evidence; legal counsel the zoning and permit status; procurement the contract form; the communications lead the community record.
+
+**Steps.**
+
+1. Set the load envelope in stages: MW per stage, date needed, share that can accept curtailment (batch and training work can, interactive and production work less so), and the rack-power step the facility is designed for (Chapter 16).
+2. Establish connection status with dates: request, indication, investigation, preliminary notice. Ask for the time plan and, for a distribution company, the quarterly information (Ellagen 4 kap. 8 and 8 a §§; Elmarknadslagen 6 kap. 12 and 13 §§) ([1701, Sveriges riksdag / Regeringskansliet, 2026](29_references.md#source-1701)) ([1702, Sveriges riksdag / Regeringskansliet, 2026](29_references.md#source-1702)). At 50 MW or more, record the position under Svk's pause and its exception.
+3. Store the operator's written confirmation of queue position and name the kind of list (waiting list or connection list; pro rata or readiness).
+4. Record land and zoning: the detaljplan and whether it permits the use, land rights, the municipality's written position, and the dialogue on permit times that Statnett asks for.
+5. Keep a permit tracker: authority, date of complete application and stated time for bygglov, environmental notification or permit (combustion or cooling plant over the thresholds), line concession and any Natura 2000 permit. Mark the detaljplan time unknown where no figure exists.
+6. Record fibre and heat: two physically separate fibre routes as a default, adapted to the service; the heat operator's letter on reception capacity; whether Article 26(6) of Directive (EU) 2023/1791 applies (above 1 MW). Distance and temperature are not set here (Chapter 19).
+7. Keep the community record: consultations, objections, answers.
+8. Assemble the maturity pack listed in the SRD, adding what a tender would require (firm interconnection agreement, system impact study, backup duration).
+9. Set the latest date on which the chip generation can be fixed without moving energisation. Review the record every quarter and whenever Svk, Ei or the grid company changes a rule.
+
+**Artefact.** SRD-NR-1701 is Nordvik's record for its candidate site (illustrative; sizes and dates are assumptions).
+
+```yaml
+# SRD-NR-1701 site-readiness record, Nordvik Region (illustrative)
+id: SRD-NR-1701
+as_of: 2026-12-04
+status: draft            # draft | evidenced | gated | released
+site: {name: candidate-site-1, municipality: not stated in the book}
+load:                    # all values are assumptions
+  stages_mw: [{stage: 1, mw: 3, needed_by: 2028-12}, {stage: 2, mw: 6, needed_by: 2030-12}]
+  curtailable_share: 0.3
+  rack_kw_envelope: {design_max: 227, source: "Schneider reference design, E4"}
+power:
+  grid_company: not stated in the book
+  request_date: null
+  indication: requested
+  preliminary_notice: null
+  time_plan_received: false
+  quarterly_info_received: false
+  conditional_terms_accepted: null
+  svk_pause_applies: false   # below 50 MW; confirm if the regional grid needs more from Svk
+land_zoning:
+  detaljplan: {in_force: null, permits_use: null}
+  land_rights: null
+  municipal_position: null
+permits:
+  bygglov: {applied: null, limit_weeks: 10}
+  environmental: {needed: [cooling_plant_over_10_MW, combustion_over_500_kW], checked: false}
+  concession_own_line: {needed: null}
+fibre: {routes_separate: 2, evidenced: false}
+heat_sink:
+  network_within_reach: true   # from the profile; distance and temperature: Chapter 25
+  operator_letter: null
+  eed_art_26_6_applies: true   # above 1 MW rated energy input, if reached
+community: {consultation_held: false}
+maturity_evidence:
+  - zoned land and land rights
+  - municipal permission
+  - dialogue on permit times
+  - staged load description with curtailment terms
+decision_gates:
+  chip_bind_latest: null
+  review_every_months: 3
+```
+
+**Definition of done.** Every field holds a dated document reference or is null with an owner and a date; the grid company has confirmed the position in writing; the permit tracker names an authority and a date for each item; the binding date is set against the grid company's time plan; and a reviewer who did not write the record can say from it alone which item is slowest.
+
+## What this means
+
+*These are this book's conclusions from the evidence above, not findings of any source.*
+
+For T3, the evidence supports the claim at the connection and weakly at the building. Where a new transmission station is needed, the operator-stated Swedish path is 4.5 to 7.5 years, four to seven generations at one a year, and it exceeds the highest shell estimate on every stated value. For a regional connection the ranges overlap, and a shell with power in hand is reported at 16 months to three years, one to three generations and not an order of magnitude. T3 as worded in the thesis, that chips are replaced in quarters, goes beyond the ledger: it supports an annual cadence of new generations, and a buyer's own replacement is slower. The thesis stands with that correction, and a facility energised from the decision faster than the generation turns would refute it. The fastest candidate, xAI's 122 days, has no start point and reused a building with temporary power, so it does not decide the matter.
+
+For T0, the sources support the claim that the binding constraint on new capacity in Sweden, Norway and Denmark now sits in L5 Energy, at the connection: three transmission operators have paused or halted allocation to large loads in nine months (Energinet from March to June, Statnett and Svk from November 2026).
+
+For the order of decisions the evidence supports this sequence. First the site and the power request, staged in MW, with the evidence of Table 17.3's maturity tests assembled, because the queue is where time is spent and readiness is judged. Second the permits, in parallel, because they are gates and now evidence. Third the shell and plant, designed for steps in rack power and a stable cooling and electrical interface. Last the chip, bound at the latest date that does not move energisation. A buyer who cannot wait four to seven years has three routes the sources support: locate where capacity exists (Svk's advice and capacity map), rent from a provider that has queued (at the price of commitment before specification), or accept conditional connection if the load can be curtailed.
+
+What would change this reading: a Swedish allocation system or permanent conditional agreements that shorten the path (*expected* to be considered; none adopted); an end to Svk's pause on 2027-06-30 with a measured fall in notice times (*observable* date, outcome unknown); adoption of the Act's acceleration zones (*speculation* on timing); and evidence of priority for gigafactories in a national queue (not in the sources).
+
+### Across the usage modes
+
+A reading of the demand side, not a finding.
+
+| Usage mode | What it asks of site, power and time |
+|---|---|
+| Mode 0 Ambient AI | Served inside products and clouds; the organisation's site decisions are not engaged |
+| Mode 1 Conversational assistants | Rented capacity; time to first token is the provider's and the exposure is contractual |
+| Mode 2 Embedded workplace assistants | As Mode 1; residency and sovereignty can restrict where capacity sits, see *AI Platform and Security*, Chapter 13 ([3, Nordqvist, 2026](29_references.md#source-3)) |
+| Mode 3 Agentic work tools | Bursty inference at interactive latency; a fixed estate pays only at stable volume |
+| Mode 4 Built AI applications | The mode that justifies an own or colocated estate; needs the staged power request and the binding date |
+| Mode 5 Autonomous production agents | Continuous, latency-bound load with little tolerance of curtailment: weakest fit with conditional connection, strongest need for firm capacity and backup; *AI Environment*, Chapter 18 gives the data-centre setting in Europe ([14, Nordqvist, 2026](29_references.md#source-14)) |
+
+### Nordvik Region and Hansa Mutual
+
+*Illustrative; consistent with `docs/EXAMPLE_ORGANISATIONS.md`.* Nordvik Region, a regional public authority in Sweden, has no data centre and runs on a regional shared-services platform and a public cloud contract. A district-heating network run by a municipal company lies within reach of its candidate site; distance and temperature are set in Chapter 25 and nowhere else. SRD-NR-1701 above is its record. Its illustrative stages (3 MW and 6 MW) are assumptions; the second crosses the 5 MW line at which Ellevio's published process begins, so the published times cover larger connections than the first stage, and this book records the gap. Its first actions are to ask the grid company for the time plan and quarterly information that Ellagen 4 kap. 8 and 8 a §§ require, and the municipality for its position on the detaljplan. Whether Nordvik builds at all is for Chapters 21, 24 and 25.
+
+Hansa Mutual, an insurer headquartered in Hamburg, keeps a fixed-size inference estate in colocation space in Germany for regulated workloads. It does not hold the connection; its provider does, so the record asks the provider for four things: the energisation date of its capacity; the allocation procedure in its grid area (the Frankfurt operator's pro rata procedure shows what one can look like, if the provider is in that market, which the profile does not state); its position on §§ 11 and 12 EnEfG; and the pre-let commitment and term set against the binding date of the chip. SRD-HM-1701 is shown compactly; the 227 kW is a vendor design maximum and an assumption for Hansa.
+
+```yaml
+# SRD-HM-1701 site-readiness record, Hansa Mutual colocation (illustrative)
+id: SRD-HM-1701
+as_of: 2026-12-04
+status: draft
+provider: {name: not stated in the book, market: Germany}
+contract: {form: colocation, term_years: null, pre_let_committed: null}
+power:
+  provider_connection_agreement_seen: false
+  energisation_date_confirmed: null
+  allocation_procedure: null      # pro rata | maturity | other, as stated by the provider
+load:
+  stages_mw: [{stage: 1, mw: null}]   # assumption: set by the demand profile
+  rack_kw_envelope: {design_max: 227}  # assumption; E4 vendor design
+obligations_passed_through:
+  enefg_11_pue_and_reuse: null
+  enefg_12_management_system: null
+review: {chip_bind_latest: null, every_months: 3}
+```
 
 ## Summary
 
-TODO.
+This chapter asked how long it takes from the decision to the first token, which step sets the time, and in what order a buyer should decide. For **L4 Facility** and **L5 Energy**, the connection sets the time wherever a new transmission-level station is needed: Svk's stated phases sum to 4.5 to 7.5 years, four to seven vendor generations at an annual cadence, while shells with power in hand are reported at 16 months to three years. For regional connections the ranges overlap and the building can set the time at the low end. The ranges are operator-stated (E4) and summed by this book, and the duration of a Swedish detaljplan is unpublished.
+
+For the **binding constraint**, the sources support the move toward L5: three Nordic transmission operators paused or halted allocation to large loads in 2026, and the Swedish queue was 26,700 MW on 2026-11-01, more than the national peak. In six of seven countries the rules move toward readiness tests, conditional connection and requirements on the load, with instruments that differ in status: decided (Ireland, the Netherlands, Denmark's model, Svk's pause), proposed (Finland, Norway's functional requirements, the Swedish allocation system, the Cloud and AI Development Act) and announced (a Norwegian licensing scheme). Permits are shorter in the published figures, cannot be skipped and are now evidence in the queue. Prefabrication shortens on-site hours, not the connection; contractual forms move the queue position and the price, not the time in the market.
+
+**T3** is supported for the connection and weakly for the building, with one correction: the sources support an annual cadence of new generations, not replacement in quarters. **T0** is supported for new capacity in the Nordic countries examined. The thesis would be shown wrong by a facility energised faster than the generation turns, and the fastest candidate does not qualify. The consequence is an order of decisions: site and power first, staged in MW and backed by evidence; permits in parallel; a shell designed for steps in rack power; the chip last. Chapter 18 turns from the connection to the supply behind it: grid, contracts, generation and flexibility.
 
 ## Sources
 
-TODO.
+1. **Nordqvist, G. (2025).** *Architecture as Code.* The Transformed Architecture, Book 1, published at aac.geon.se. ([1, Nordqvist, 2025](29_references.md#source-1))
+2. **Nordqvist, G. (2026).** *AI Governance: Governing Artificial Intelligence in European Enterprises and Public Authorities.* The Transformed Architecture, Book 2, published at aig.geon.se. ([2, Nordqvist, 2026](29_references.md#source-2))
+3. **Nordqvist, G. (2026).** *AI Platform and Security.* The Transformed Architecture, Book 3, published at aips.geon.se. ([3, Nordqvist, 2026](29_references.md#source-3))
+4. **Nordqvist, G. (2026).** *AI Environment.* The Transformed Architecture, Book 14, published at environment.geon.se. ([14, Nordqvist, 2026](29_references.md#source-14))
+5. **Sveriges riksdag / Regeringskansliet (2026).** *Ellag (1997:857), consolidated text up to and including SFS 2026:1298 (repealed 2027-01-01 by Lag (2026:1282)).* Svensk författningssamling. ([1701, Sveriges riksdag / Regeringskansliet, 2026](29_references.md#source-1701))
+6. **Sveriges riksdag / Regeringskansliet (2026).** *Elmarknadslag (2026:1281), issued 2026-06-18, in force 2027-01-01.* Svensk författningssamling. ([1702, Sveriges riksdag / Regeringskansliet, 2026](29_references.md#source-1702))
+7. **Sveriges riksdag / Regeringskansliet (2026).** *Lag (1994:1776) om skatt på energi, consolidated text up to and including SFS 2026:1287.* Svensk författningssamling. ([1703, Sveriges riksdag / Regeringskansliet, 2026](29_references.md#source-1703))
+8. **Svenska kraftnät (2026).** *Besked om nya stora elanslutningar pausas för att värna elförsörjningen* (news item, 2026-12-03). Svenska kraftnät. ([1704, Svenska kraftnät, 2026](29_references.md#source-1704))
+9. **Svenska kraftnät (2026).** *Information om pågående anslutningsärenden* (queue per 1 November 2026). Svenska kraftnät, Aktörsportalen. ([1705, Svenska kraftnät, 2026](29_references.md#source-1705))
+10. **Svenska kraftnät (2026).** *Ansök effekt per elområde* (reviewed 2026-11-10). Svenska kraftnät, Aktörsportalen. ([1706, Svenska kraftnät, 2026](29_references.md#source-1706))
+11. **Svenska kraftnät (2026).** *Tilldelad, reserverad och ansökt effekt* (reviewed 2026-11-11). Svenska kraftnät, Aktörsportalen. ([1707, Svenska kraftnät, 2026](29_references.md#source-1707))
+12. **Svenska kraftnät (2026).** *Nära 5000 MW nya anslutningar beviljades 2025* (news item, 2026-02-02). Svenska kraftnät. ([1708, Svenska kraftnät, 2026](29_references.md#source-1708))
+13. **Svenska kraftnät (2025).** *Principer och vägledning för anslutning till Stamnätet* (2025-07-01). Svenska kraftnät. ([1709, Svenska kraftnät, 2025](29_references.md#source-1709))
+14. **Svenska kraftnät (2026).** *Se över anslutningsprocessen till elsystemet och tillträdet till elmarknaden* (regeringsuppdrag, ärende Svk 2025/5008, 2026-04-29). Svenska kraftnät. ([1710, Svenska kraftnät, 2026](29_references.md#source-1710))
+15. **Svenska kraftnät (2026).** *Kapacitetskarta transmissionsnätet.* Svenska kraftnät, Aktörsportalen. ([1711, Svenska kraftnät, 2026](29_references.md#source-1711))
+16. **Energimarknadsinspektionen (2025).** *Anslutningsprocessen: Ställningstagande Ei2025:02, version 1.0.* Energimarknadsinspektionen. ([1712, Energimarknadsinspektionen, 2025](29_references.md#source-1712))
+17. **Energimarknadsinspektionen (2026).** *Effektiva anslutningar till elnäten.* Energimarknadsinspektionen. ([1713, Energimarknadsinspektionen, 2026](29_references.md#source-1713))
+18. **Energimarknadsinspektionen (2026).** *Påminnelse: Anmäl dig till EFFEKT-dialogen om permanenta villkorade avtal* (news item, 2026-11-23). Energimarknadsinspektionen. ([1714, Energimarknadsinspektionen, 2026](29_references.md#source-1714))
+19. **European Parliament and Council (2024).** *Directive (EU) 2024/1711 amending Directives (EU) 2018/2001 and (EU) 2019/944 as regards improving the Union's electricity market design, Article 2(3) inserting Article 6a of Directive (EU) 2019/944.* Official Journal of the European Union. ([1715, European Union, 2024](29_references.md#source-1715))
+20. **Vattenfall Eldistribution (2025).** *Vägledning för anslutning till Vattenfall Eldistributions regionnät* (2025-10-21). Vattenfall Eldistribution AB. ([1716, Vattenfall Eldistribution, 2025](29_references.md#source-1716))
+21. **Ellevio (2026).** *Anslutning av större anläggningar till Ellevios regionnät.* Ellevio AB. ([1717, Ellevio, 2026](29_references.md#source-1717))
+22. **Energimyndigheten and RISE (2023).** *Energianvändning i datacenter och digitala system* (consultant report by RISE, dated 2023-01-05, published by Energimyndigheten 2023-02-02). Energimyndigheten. ([1718, Energimyndigheten and RISE, 2023](29_references.md#source-1718))
+23. **Skatteverket (2026).** *Energiskatter* (section Datorhallar). Skatteverket. ([1719, Skatteverket, 2026](29_references.md#source-1719))
+24. **Sveriges riksdag (2026).** *Nationell plan för nya datacenter, Interpellation 2025/26:414 av Isak From (S), with answer by Minister Ebba Busch, 2026-04-13.* Sveriges riksdag. ([1720, Sveriges riksdag, 2026](29_references.md#source-1720))
+25. **Sveriges riksdag (2026).** *Plan- och bygglag (2010:900), consolidated text including Lag (2025:974) and Lag (2026:406).* Svensk författningssamling. ([1721, Sveriges riksdag, 2026](29_references.md#source-1721))
+26. **Sveriges riksdag (2026).** *Miljöbalk (1998:808), consolidated text.* Svensk författningssamling. ([1722, Sveriges riksdag, 2026](29_references.md#source-1722))
+27. **Sveriges riksdag (2026).** *Miljöprövningsförordning (2013:251), consolidated text.* Svensk författningssamling. ([1723, Sveriges riksdag, 2026](29_references.md#source-1723))
+28. **Energimarknadsinspektionen (2026).** *Frågor och svar om koncessioner, elnätsföretag.* Ei. ([1725, Energimarknadsinspektionen, 2026](29_references.md#source-1725))
+29. **Energimarknadsinspektionen (2026).** *Ei fortsätter effektivisera tillståndsprocesserna för att bygga ut elnätet* (14 January 2026). Ei. ([1726, Energimarknadsinspektionen, 2026](29_references.md#source-1726))
+30. **Affärsverket svenska kraftnät (2026).** *Årsredovisning 2025* (Ärende 2026/60, 20 February 2026). Svenska kraftnät. ([1727, Affärsverket svenska kraftnät, 2026](29_references.md#source-1727))
+31. **Svenska kraftnät (2026).** *Se över anslutningsprocessen till elsystemet och tillträdet till elmarknaden* (Ärende Svk 2025/5008, 29 April 2026). Svenska kraftnät. ([1730, Svenska kraftnät, 2026](29_references.md#source-1730))
+32. **Statnett (2026).** *Midlertidige tiltak for fortsatt forsvarlig systemdrift* (9 November 2026). Statnett SF. ([1731, Statnett, 2026](29_references.md#source-1731))
+33. **Statnett (2026).** *Modenhetskrav for forbrukstilknytninger ≥ 100 MW* (June 2026). Statnett SF. ([1732, Statnett, 2026](29_references.md#source-1732))
+34. **Stortinget (2026).** *Innst. 140 S (2025-2026), Komiteens merknader (datasentre og nasjonalt konsesjonssystem).* Stortinget. ([1733, Stortinget, 2026](29_references.md#source-1733))
+35. **CMS Kluge (2026).** *Statnett stanser nye nettreservasjoner for datasentre og regjeringen vil innføre konsesjonsplikt* (9 November 2026). CMS Law. ([1736, CMS Kluge, 2026](29_references.md#source-1736))
+36. **Fingrid Oyj (2026).** *Fingrid group's half-year report 1.1.-30.6.2026* (23 July 2026, GlobeNewswire release as syndicated by The Manila Times). Fingrid Oyj. ([1737, Fingrid Oyj, 2026](29_references.md#source-1737))
+37. **Fingrid Oyj (2026).** *Fingrid's study: Locating industrial facilities close to electricity generation increases overall connectability of the transmission grid* (9 September 2026). Fingrid Oyj. ([1738, Fingrid Oyj, 2026](29_references.md#source-1738))
+38. **Fingrid Oyj (2026).** *Fingridin liittämisperiaatteet, webinaari 13.8.2026.* Fingrid Oyj. ([1739, Fingrid Oyj, 2026](29_references.md#source-1739))
+39. **Fingrid Oyj (2026).** *Grid connection agreement phases.* Fingrid Oyj. ([1740, Fingrid Oyj, 2026](29_references.md#source-1740))
+40. **Energinet (2026).** *Energinet indfører ny model for større tilslutninger og vil først underskrive nye nettilslutningsaftaler til efteråret* (27 May 2026). Energinet Elsystemansvar A/S, via Ritzau. ([1741, Energinet, 2026](29_references.md#source-1741))
+41. **Energinet (2026).** *Energinet vil igen fordele kapacitet i transmissionsnettet* (13 November 2026). Energinet Elsystemansvar A/S, via Ritzau. ([1742, Energinet, 2026](29_references.md#source-1742))
+42. **Klima-, Energi- og Forsyningsministeriet (2026).** *Fakta om Akutplanens prioriteringsmodel* (one-pager, undated). Klima-, Energi- og Forsyningsministeriet. ([1743, Klima- & Energi- og Forsyningsministeriet, 2026](29_references.md#source-1743))
+43. **Commission for Regulation of Utilities (2025).** *Large Energy Users Connection Policy: Decision Paper CRU/2025236 (published 12 December 2025).* Commission for Regulation of Utilities, Dublin. ([1746, Commission for Regulation of Utilities, 2025](29_references.md#source-1746))
+44. **EirGrid (2026).** *Data Centre Constrained Area Overview, May 2026 (revision R1, 20 May 2026).* EirGrid plc, Dublin. ([1747, EirGrid, 2026](29_references.md#source-1747))
+45. **Autoriteit Consument en Markt (2025).** *Besluit van de Autoriteit Consument en Markt van 2 december 2025 (ACM/UIT/652233) tot wijziging van de tarievenstructuren en voorwaarden ... inzake prioriteringsruimte transportverzoeken, met toelichting.* Staatscourant 2025, 42323, 12 December 2025. ([1748, Autoriteit Consument en Markt, 2025](29_references.md#source-1748))
+46. **Netbeheer Nederland (2026).** *Zo werkt het: de wachtlijst voor netcapaciteit (5 June 2026).* Netbeheer Nederland, Den Haag. ([1749, Netbeheer Nederland, 2026](29_references.md#source-1749))
+47. **Netbeheer Nederland (2026).** *Stand van de Uitvoering 2025: Netuitbreiding op recordtempo, toch groeit vraag sneller (April 2026).* Netbeheer Nederland, Den Haag. ([1750, Netbeheer Nederland, 2026](29_references.md#source-1750))
+48. **Ministerie van Binnenlandse Zaken en Koninkrijksrelaties (2023).** *Besluit van 20 december 2023 tot wijziging van het Besluit kwaliteit leefomgeving (hyperscale datacentra), met nota van toelichting.* Staatsblad 2023, 492. ([1752, Ministerie van Binnenlandse Zaken en Koninkrijksrelaties, 2023](29_references.md#source-1752))
+49. **Bundesrepublik Deutschland (2023).** *Gesetz zur Steigerung der Energieeffizienz in Deutschland (Energieeffizienzgesetz, EnEfG), § 11 Klimaneutrale Rechenzentren.* Bundesministerium der Justiz, Gesetze im Internet. ([1753, Bundesrepublik Deutschland, 2023](29_references.md#source-1753))
+50. **Bundesrepublik Deutschland (2023).** *Gesetz zur Steigerung der Energieeffizienz in Deutschland (Energieeffizienzgesetz, EnEfG), § 12 Energie- und Umweltmanagementsysteme in Rechenzentren.* Bundesministerium der Justiz, Gesetze im Internet. ([1754, Bundesrepublik Deutschland, 2023](29_references.md#source-1754))
+51. **Bundesregierung (2026).** *Entwurf eines Gesetzes zur Beschleunigung der Umsetzung der Energieeffizienzrichtlinie, Bundesrat Drucksache 388/26 (25 June 2026).* Bundesrat, Berlin. ([1755, Bundesregierung, 2026](29_references.md#source-1755))
+52. **Katzenmeyer, B., Mainova AG / NRM Netzdienste Rhein-Main GmbH (2025).** *Strombedarf von Rechenzentren in Deutschland – quo vadis? (presentation, ESYS Deep Dive, Frankfurt, 3 December 2025).* Energiesysteme der Zukunft. ([1756, Katzenmeyer & Mainova AG / NRM Netzdienste Rhein-Main GmbH, 2025](29_references.md#source-1756))
+53. **cash.ch / AWP (2026).** *Zu wenig Strom für weitere Rechenzentren im Rhein-Main-Gebiet (18 March 2026).* cash.ch. ([1757, cash.ch / AWP, 2026](29_references.md#source-1757))
+54. **ingenieur.de (2026).** *Zu wenig Strom für KI: Wie Deutschland jetzt Anschlüsse für Rechenzentren verteilt (8 October 2026).* VDI Verlag, ingenieur.de. ([1758, ingenieur.de, 2026](29_references.md#source-1758))
+55. **Enkhardt, S. (2026).** *54 neue Netzanschlüsse im ersten Reifegradverfahren der Übertragungsnetzbetreiber vergeben (1 December 2026).* pv magazine Deutschland. ([1759, Enkhardt, 2026](29_references.md#source-1759))
+56. **EuroHPC Joint Undertaking (2026).** *Call for Tenders for the selection of Artificial Intelligence Gigafactory Consortia and the establishment of AI Gigafactories, EUROHPC/2026/OP/0008: Tender Specifications (Ares(2026)7435477, 28 July 2026).* EuroHPC Joint Undertaking, Luxembourg. ([1761, EuroHPC JU, 2026](29_references.md#source-1761))
+57. **EuroHPC Joint Undertaking (2026).** *Call for tenders for the selection of Artificial Intelligence Gigafactory consortia and establishment of AI Gigafactories (notices of 5 and 25 November 2026).* EuroHPC Joint Undertaking, Luxembourg. ([1762, EuroHPC JU, 2026](29_references.md#source-1762))
+58. **EuroHPC Joint Undertaking (2026).** *The EuroHPC Joint Undertaking launches the AI Gigafactories Call (30 July 2026).* EuroHPC Joint Undertaking, Luxembourg. ([1763, EuroHPC JU, 2026](29_references.md#source-1763))
+59. **EuroHPC Joint Undertaking (2026).** *AI Factories.* EuroHPC Joint Undertaking, Luxembourg. ([1764, EuroHPC JU, 2026](29_references.md#source-1764))
+60. **EuroHPC Joint Undertaking (2024).** *Selection of the first seven AI Factories to drive Europe's leadership in AI (10 December 2024).* EuroHPC Joint Undertaking, Luxembourg. ([1765, EuroHPC JU, 2024](29_references.md#source-1765))
+61. **EuroHPC Joint Undertaking (2025).** *EuroHPC JU selects six additional AI Factories to expand Europe's AI capabilities (10 October 2025).* EuroHPC Joint Undertaking, Luxembourg. ([1766, EuroHPC JU, 2025](29_references.md#source-1766))
+62. **European Commission (2026).** *Proposal for a Regulation of the European Parliament and of the Council establishing a framework of measures for strengthening Europe's cloud and AI ecosystem (Cloud and AI Development Act), COM(2026) 502 final, 2026/0138(COD), 3 June 2026.* Publications Office of the European Union, Luxembourg. ([1767, European Commission, 2026](29_references.md#source-1767))
+63. **European Parliament (2026).** *Procedure file 2026/0138(COD): Cloud and AI Development Act.* Legislative Observatory, European Parliament, Brussels. ([1768, European Parliament, 2026](29_references.md#source-1768))
+64. **ENTSO-E (2026).** *Data centres and the power system: expected trends, challenges and opportunities (May 2026).* European Network of Transmission System Operators for Electricity, Brussels. ([1770, ENTSO-E, 2026](29_references.md#source-1770))
+65. **CoreWeave, Inc. (2026).** *Annual Report on Form 10-K for the fiscal year ended 31 December 2025 (signed 2 March 2026).* U.S. Securities and Exchange Commission filing, hosted by CoreWeave Investor Relations. ([1771, CoreWeave & Inc, 2026](29_references.md#source-1771))
+66. **CoreWeave, Inc. (2026).** *Quarterly Report on Form 10-Q for the quarterly period ended 30 September 2026 (signed 12 November 2026).* U.S. Securities and Exchange Commission filing, hosted by CoreWeave Investor Relations. ([1772, CoreWeave & Inc, 2026](29_references.md#source-1772))
+67. **Nebius Group N.V. (2026).** *Letter to shareholders Q3 2026 (12 November 2026), Exhibit 99.2 to Form 6-K.* U.S. Securities and Exchange Commission. ([1773, Nebius Group N.V, 2026](29_references.md#source-1773))
+68. **Nebius (2026).** *Nebius to construct 310 MW AI factory in Finland (31 March 2026).* Nebius newsroom. ([1774, Nebius, 2026](29_references.md#source-1774))
+69. **OpenAI (2025).** *Introducing Stargate Norway (31 July 2025).* OpenAI. ([1775, OpenAI, 2025](29_references.md#source-1775))
+70. **JLL (2026).** *EMEA data centre mid-year 2026 report (3 August 2026).* JLL Insights. ([1776, JLL, 2026](29_references.md#source-1776))
+71. **Epoch AI (2026).** *OpenAI Stargate Abilene (Frontier Data Centers directory, updated 1 November 2026).* Epoch AI. ([1777, Epoch AI, 2026](29_references.md#source-1777))
+72. **Epoch AI (2026).** *Meta Prometheus (Frontier Data Centers directory, updated 30 November 2026).* Epoch AI. ([1778, Epoch AI, 2026](29_references.md#source-1778))
+73. **Fortune (2024).** *Elon Musk's xAI brings Colossus 100k H100 cluster online (3 September 2024).* Fortune. ([1779, Fortune, 2024](29_references.md#source-1779))
+74. **Data Center Frontier (2026).** *xAI's AI Factories: From Colossus to MACROHARDRR in the Gigawatt Era (14 January 2026).* Data Center Frontier. ([1780, Data Center Frontier, 2026](29_references.md#source-1780))
+75. **Bhargava, R., Allison, T. and Petty, H. (2026).** *NVIDIA Vera Rubin POD: Seven Chips, Five Rack-Scale Systems, One AI Supercomputer (16 March 2026).* NVIDIA Technical Blog. ([1782, Bhargava et al., 2026](29_references.md#source-1782))
+76. **NVIDIA (2026).** *NVIDIA Vera Rubin Ramps Into Full Production to Power Agentic AI Factories Worldwide (31 May 2026).* NVIDIA Newsroom. ([1783, NVIDIA, 2026](29_references.md#source-1783))
+77. **NVIDIA (2025).** *GTC 2025 - Announcements and Live Updates (keynote summary).* NVIDIA Blog. ([1784, NVIDIA, 2025](29_references.md#source-1784))
+78. **The Next Platform (2026).** *Driving Down The AI System Roadmap With Nvidia (19 March 2026).* The Next Platform. ([1785, The Next Platform, 2026](29_references.md#source-1785))
+79. **AMD (2025).** *AMD Cements Data Center Leadership at Financial Analyst Day 2025 (11 November 2025).* AMD Blogs. ([1786, AMD, 2025](29_references.md#source-1786))
+80. **AMD (2026).** *AAI 2026: AMD Delivers Full-Stack Compute for the Agentic AI Era (23 July 2026).* AMD Investor Relations press release. ([1787, AMD, 2026](29_references.md#source-1787))
+81. **Vahdat, A. and Lohmeyer, M. (2025).** *Announcing Ironwood TPUs General Availability and new Axion VMs to power the age of inference (6 November 2025).* Google Cloud Blog. ([1788, Vahdat & A. and Lohmeyer, 2025](29_references.md#source-1788))
+82. **Chernicoff, D. (2026).** *Schneider Electric's AI Factory Strategy Moves Beyond the Modular Data Hall (16 November 2026).* Data Center Frontier. ([1789, Chernicoff, 2026](29_references.md#source-1789))
+83. **JLL (2024).** *Why data centers could hit obsolescence sooner than you think (19 March 2024).* JLL Insights. ([1790, JLL, 2024](29_references.md#source-1790))
+84. **STACK Infrastructure (2022).** *Aging Data Centers and why enterprises shouldn't retrofit them (white paper, March 2022).* STACK Infrastructure. ([1791, STACK Infrastructure, 2022](29_references.md#source-1791))
+85. **European Union (2023).** *Directive (EU) 2023/1791 of the European Parliament and of the Council of 13 September 2023 on energy efficiency (recast), Article 26.* Official Journal of the European Union, consolidated text read through the Publications Office Cellar service (CELEX 32023L1791). ([1792, European Union, 2023](29_references.md#source-1792))
+86. **Swedish Energy Agency (Energimyndigheten) (2026).** *Data centre energy performance reporting (page last updated 24 March 2026).* Energimyndigheten. ([1793, Swedish Energy Agency (Energimyndigheten), 2026](29_references.md#source-1793))
+87. **The Register (2026).** *Edinburgh councillors pull the plug on 'green' AI datacenter (10 February 2026).* The Register. ([1795, The Register, 2026](29_references.md#source-1795))
+88. **Sveriges riksdag / Regeringskansliet (2026).** *Lag (2026:1283) om elektriska ledningar, issued 2026-06-18, in force 2027-01-01.* Svensk författningssamling. ([1796, Sveriges riksdag / Regeringskansliet, 2026](29_references.md#source-1796))
+89. **Epoch AI (2026).** *OpenAI Stargate: where the US sites stand (17 April 2026, update note 23 April 2026).* Epoch AI. ([1797, Epoch AI, 2026](29_references.md#source-1797))
