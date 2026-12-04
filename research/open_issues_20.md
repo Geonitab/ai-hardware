@@ -38,3 +38,12 @@ Items the evidence record could not settle or that lie outside the files the wri
 20. **TSMC 30% of 2 nm-class capacity in Arizona.** The sentence was removed from the chapter: the ledger row (20A-09) is an analyst's question restated on the January 2026 call. Restore only after the original March 2025 statement is read.
 21. **Diagram (item 6) and Sources.** Diagram still to be changed by its owner. Source duplicates merged in the chapter: 2074 into 2007 and 2080 into 2010; 2027, 2031 and 2097 are no longer cited. The bibliography files should drop 2074, 2080 and the now uncited entries at integration. Source 2040 is not cited; "never enforced" is cited to the interim rule (2041).
 22. **Word count.** About 6,220 prose words by the strict method of item 18 (about 6,340 by the critic's method).
+
+## Added in Round 4
+
+23. **Source 2031 (ASE call transcript, ledger 20B-33 to 20B-35) is cited again** in the counter-position paragraph and listed as Sources entry 36; the earlier note in item 21 that it is uncited no longer holds. The CoWoS revenue figures are a machine summary line (E5), not management's words. The Amkor 2028 start remains secondary and is not carried.
+24. **TSMC 30% of 2 nm and more advanced capacity in Arizona (item 17, item 20)** is back in the chapter only as a restated spoken statement (IR director restating an analyst's question), labelled with timing as *speculation* and grade E4; the original March 2025 statement is still unread. The ledger row grades it E2; the chapter uses E4 for a restated call line, for the ledger owner to reconcile.
+25. **Samsung Taylor:** the release does not state the node; the chapter says so.
+26. **HBM 83% (SK hynix 50% plus Samsung 33%)** is the chapter's arithmetic; no ledger row states it.
+27. **Fact-check of the Round 3 and Round 4 delta (N5)** remains for the fact-checker: Federal Register "never been enforced" wording, Articles 67(3) and 18 of Directive 2014/24/EU, and the new Round 4 sentences. Diagram PNG and .mmd were not edited by the writer; the Figure 20.1 caption and alt text were set as instructed and must match the committed PNG (tariff arrow, legend).
+28. **Word count after Round 4:** about 6,386 by the writer's strict method (6,213 before); inside 5,800 to 6,500.
