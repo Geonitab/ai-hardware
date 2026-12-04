@@ -6,9 +6,9 @@ Training is the workload class **W1 Train**. It asks all five layers for everyth
 
 *Answer in brief: A run's demands can be computed in advance: about 6 FLOP per parameter per token and about 16 bytes of model state per parameter. Large runs report 38% to 56% model FLOPs utilisation and are interrupted every few hours at 16,000 GPUs; the sources do not say which layer accounts for the lost share. MLPerf Training, the audited comparison this chapter found, times slices and almost never measures energy. For a mixture of experts the AI Act guidelines leave the compute method open; 10^25 FLOP is about 12 days of all of JUPITER Booster under assumptions no allocation grants. Training is a small share of lifetime compute for organisations that do not release models; for developers the evidence is mixed. T0 and T1 are open, and T3 has no evidence here either way.*
 
-![Diagram of a training run's demands: model size and token count set compute and memory, and each parallelism family places its traffic on the scale-up or the scale-out fabric](images/diagram_13_training_demands.png)
+![Diagram of a training run's demands: model size and token count set compute and memory, and each parallelism family places its traffic on the scale-up fabric, the scale-out fabric or both](images/diagram_13_training_demands.png)
 
-*Figure 13.1: From model size and token count to compute, memory and fabric demand. Expert parallelism is drawn on the scale-up fabric, its preferred place; DeepSeek-V3 spans eight nodes with it, as the text notes.*
+*Figure 13.1: From model size and token count to compute, memory and fabric demand. Expert parallelism is drawn on both fabrics: the scale-up fabric is its preferred place, and the scale-out fabric carries it once it spans nodes, as in the DeepSeek-V3 run that the text describes.*
 
 The chapter covers pre-training and large-scale fine-tuning of language models; collectives (Chapter 11), inference (Chapter 14), the ledger record (Chapter 15), power (Chapter 16) and the AI Act duties (Chapter 22) belong to their chapters. Statuses are as of 4 December 2026. For MLPerf and the TOP500, E1 here means a result published under a stated method and audited or listed by the body that runs the benchmark; the submitter is a vendor or an operator, so neither meets the independence that T1's falsifier asks for.
 
