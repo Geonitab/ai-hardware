@@ -59,3 +59,6 @@ Rewrote the chapter against critic_02_r1, factcheck_02_r1, itarch_02_r1 and the 
 - Grading rule for MLPerf (audited E1, unaudited vendor submission E4, rules E2) must be shared by Chapters 4, 14 and 15.
 - Citation labels in table cells are not wrapped in parentheses; run format_citations --fix and correct the author fields of sources 247, 248, 261 to 265 and 277.
 - Sources 201 to 280 must be merged into docs/29_references.md (research/integrate_refs.py) before links resolve.
+
+# Revision round 2 (2026-12-04)
+Applied critic_02_r2 (S1 to S12, C1 to C5), factcheck_02_r2 (1 to 6) and itarch_02_r2 (D-1, D-2, W-1, W-2). Strict prose about 7,000 words. Row identifiers and the evidence-file sense of "ledger" removed from the text. open_issues_02.md written. Diagram redrawn (D-1: fit failure goes to the roofline with the batch capped; D-2: fabric only if several chips); PNG not rendered. Python block 42 lines; YAML blocks 37, 35 and 38 lines, all parse.
