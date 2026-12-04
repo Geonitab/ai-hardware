@@ -21,7 +21,7 @@ site:
   floor_area_m2: null
 scope:
   installed_it_kw: 1200              # assumption: a design case that crosses both thresholds, not a sizing; Chapter 25 sets site values
-  rated_energy_input_mw: 1.8         # assumption: 1,200 kW x PUE 1.5; theoretical maximum at the electricity delivery boundary
+  rated_energy_input_mw: 1.8         # assumption: 1,200 kW x design ratio of 1.5, the assumed ratio of total to IT power; theoretical maximum at the electricity delivery boundary
   eed_art12_report: true             # installed IT power at least 500 kW
   eed_art26_cba: true                # rated energy input above 1 MW, newly planned
   waste_heat_duty_sweden: proposed   # 4 a § lagen (2014:268), Prop. 2026/27:20, before the Riksdag, undecided
@@ -41,7 +41,7 @@ eed_data:                            # Delegated Regulation 2024/1364, Annexes I
     waste_heat_temperature: null
     set_point_temperature: null
   utilisation:
-    power_utilisation: null          # Annex VII indicator, as defined in the Regulation
+    power_utilisation: null          # Annex VII indicator; its definition in the Regulation was not established (22B-10)
   ict_capacity:
     servers_sert_sum: null           # SERT active-state performance (2019/424) or equivalent
     storage_raw_pb: null
