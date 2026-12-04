@@ -22,7 +22,7 @@ assumptions:
   hours_per_year: 8760
   load_factor:
     low: 0.34                       # EirGrid, about 34% of contracted capacity (C18-A27); fleet average of all data centres
-    central: 0.44                   # Ember, 44% of nominal rating, Europe 2024 (C18-A27); fleet average of all data centres
+    reference: 0.44                   # Ember, 44% of nominal rating, Europe 2024 (C18-A27); fleet average, a reference and not a prediction
     high: 0.70                      # assumption, steady inference estate
     ceiling: 1.0                    # the rating
   intensity_g_per_kwh:              # Ember 2025, lifecycle, generation-based (C18-B44)
@@ -30,13 +30,13 @@ assumptions:
     germany: 334.1
   joules_per_token_at_meter: 5      # assumption, no anchor; one generated token of an unstated model, precision, context and latency
 derived:
-  hall_energy_gwh: {low: 59.6, central: 77.1, high: 122.6, ceiling: 175.2}
-  share_of_german_data_centre_use_central_pct: 0.37
-  hansa_energy_gwh_central: 7.7
-  hall_tco2e_central: {germany: 25800, sweden: 2700}
-  tokens_per_year_central: 5.55e13
-  tokens_per_second_central_millions: 1.76
-  tokens_per_year_central_at_2_and_10_j: [1.39e14, 2.78e13]
+  hall_energy_gwh: {low: 59.6, reference: 77.1, high: 122.6, ceiling: 175.2}
+  share_of_german_data_centre_use_reference_pct: 0.37
+  hansa_energy_gwh_reference: 7.7
+  hall_tco2e_reference: {germany: 25800, sweden: 2700}
+  tokens_per_year_reference: 5.55e13
+  tokens_per_second_reference_millions: 1.76
+  tokens_per_year_reference_at_2_and_10_j: [1.39e14, 2.78e13]
 routes:
   - route: grid
     holder: colocation provider
@@ -72,9 +72,11 @@ ride_through:
     oscillation_limit_hz: [0.01, 50]
 evidence:
   - {ledger: C18-B01, source: 1821, grade: E2, note: Swedish queue 8200 MW on 2026-11-01}
-  - {ledger: C18-A27, source: 1817, grade: E5, note: use is 30 to 44 percent of rating}
+  - {ledger: C18-A27, source: 1817, grade: E5, note: use is 34 to 44 percent of contracted capacity or nominal rating (fleet averages); Norway 30 percent of connected capacity}
   - {ledger: C18-B44, source: 1839, grade: E5, note: grid intensity by country, 2025}
   - {ledger: C18-B39, source: 1831, grade: E2, note: renewable energy factor, annual volume basis}
+  - {ledger: C18-B58, source: 1890, grade: E2, note: Directive 2023/1791 Article 12, 500 kW reporting duty}
+  - {ledger: C18-B57, source: 1883, grade: E2, note: Regulation 2016/1388 Article 3, transmission-connected demand facilities}
 review:
   interval_days: 90
   triggers: [rule_change, queue_status_change, contract_change, ride_through_requirement_published]
@@ -100,27 +102,27 @@ note: The transmission-grid queue of Svenska kraftnät is not Nordvik's; the gri
 
 ### A.18.3 Worked-example calculation (Python)
 
-Recomputes every derived value of the worked example in Chapter 18. The load factors of 0.34 and 0.44, the intensities and the queue figures are cited values; the hall size, Hansa's share, the load factor of 0.70 and the joules per token are assumptions.
+Recomputes every derived value of the worked example in Chapter 18. The load factors of 0.34 (EirGrid, of contracted capacity) and 0.44 (Ember, of nominal rating), the intensities and the queue figures are cited values; the hall size, Hansa's share, the load factor of 0.70 and the joules per token are assumptions.
 
 ```python
 """Recompute the derived values of the Chapter 18 worked example (illustrative inputs)."""
 HOURS = 8760
 hall_mw = 20.0                       # assumption, at the meter
 hansa_mw = 2.0                       # assumption
-load_factor = {"low": 0.34, "central": 0.44, "high": 0.70, "ceiling": 1.0}   # EirGrid, Ember, assumption, rating
+load_factor = {"low": 0.34, "reference": 0.44, "high": 0.70, "ceiling": 1.0}   # EirGrid, Ember, assumption, rating
 intensity = {"sweden": 35.579, "germany": 334.117}             # gCO2e/kWh, Ember 2025
 joules_per_token = (2.0, 5.0, 10.0)  # assumptions, no anchor; one generated token of an unstated model
 de_use_twh = 21.0                    # German data centres 2025 (Borderstep, federal strategy)
 
 energy_gwh = {k: hall_mw * HOURS * v / 1000 for k, v in load_factor.items()}
 print("hall energy GWh:", {k: round(v, 1) for k, v in energy_gwh.items()})
-print("Hansa share GWh (central):", round(hansa_mw * HOURS * load_factor["central"] / 1000, 1))
-print("share of German data-centre use, central %:", round(energy_gwh["central"] / (de_use_twh * 1000) * 100, 2))
-kwh = energy_gwh["central"] * 1e6
-print("tCO2e at central, Sweden / Germany:", round(kwh * intensity["sweden"] / 1e6), round(kwh * intensity["germany"] / 1e6),
+print("Hansa share GWh (reference):", round(hansa_mw * HOURS * load_factor["reference"] / 1000, 1))
+print("share of German data-centre use, reference %:", round(energy_gwh["reference"] / (de_use_twh * 1000) * 100, 2))
+kwh = energy_gwh["reference"] * 1e6
+print("tCO2e at reference, Sweden / Germany:", round(kwh * intensity["sweden"] / 1e6), round(kwh * intensity["germany"] / 1e6),
       "| ratio:", round(intensity["germany"] / intensity["sweden"], 1))
-joules = energy_gwh["central"] * 1e9 * 3600
-print("energy J at central: %.4g" % joules)
+joules = energy_gwh["reference"] * 1e9 * 3600
+print("energy J at reference: %.4g" % joules)
 for e in joules_per_token:
     tokens = joules / e
     print("J per token", e, "| tokens per year: %.3g" % tokens,
