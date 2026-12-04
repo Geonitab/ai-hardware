@@ -1,6 +1,16 @@
-# Open issues, Chapter 21 (Round 2 revision, 2026-12-04)
+# Open issues, Chapter 21 (Round 3 revision, 2026-12-04)
 
 Prose word count of `docs/21_economics.md`: about 6,070 by a count that includes headings, captions and the Answer in brief and excludes tables, code, citations and Sources (the round 1 chapter counted 5,986 by the same method, 5,882 by the critic's strict count). Expect about 5,950 to 6,000 by the critic's method; a further cut of about 80 words is advisable if the lead's counter reads higher.
+
+## Round 3 changes and items for the lead
+
+- **Figure 21.1 diagram not redrawn (outside my files).** Caption and alt text now say pay-per-use rent crosses owned cost at break-even and committed rent does not. `docs/images/diagram_21_economics.mmd` and `.png` still show both lines "divided by utilisation" and "lines cross"; redraw: committed rent and own cost both divided by u (constant ratio, no crossing), pay-per-use rent divided by headroom b, crossing at u*.
+- **Nscale (2170) removed from the text and Sources** (list now 68 entries, renumbered): the S-1 was never read, so the chapter cites no source for it. Prose names the secondary basis (Computing, Data Center Knowledge, The Next Web, October 2026), grade E5, no contract value. These three reports need bibliography entries (URLs from the fact-check search) before a citation is added; 2170 becomes uncited in the fragment (drop or keep for Chapter 20).
+- **Committed-offer range 1.9 to 6.7** uses H100 offers (AWS p5 three-year 2.59, Google a3-highgpu 4.86, Azure H100 three-year 5.40) against the H200 own cost (H100 server and power assumed equal to the H200: USD 1.343 per GPU-hour). Pay-per-use range restated from Table 21.5 rows: 4.0 to 10.3 (H200), 3.6 to 8.5 (B200; Lambda 3.64, the earlier "3.7" was a rounding), a* 10% to 27%. No new ledger row; derived from 21G-02, 05, 06, 11, 12, 13, 15, 16, 18, 22, 23 and the model.
+- **1.08** (1/0.93) replaces 1.07; 1.11 and 1.44 described as cross-source comparisons. The fact-check's 3.08/2.88 = 1.069 is a different calculation and is not used.
+- **Hansa** restated to a regulated workload on the colocation estate; cloud agents priced by Table 21.5 lines; compute outside the Union stated as not priced, pointing to Chapter 20. EXAMPLE_ORGANISATIONS.md not edited; its pointer "compute may sit outside the Union (Chapter 21)" should read Chapter 20 for the integrators.
+- **Unresolved cosmetic:** C2 (Answer in brief omits Propositions 5 and 7, left for length); C10 (Nebius US GAAP label counted in "seven of eight", cover-page tick only); C13 (bibliography label fixes at integration, see item 14); C14 (DeepSeek-R1 benchmark workload for an insurer, item 9); code-block comments still cite internal row IDs and `research/claims_21.md` (item 2). Fact-check minor items on bibliography entries (nine corrected entries) remain for the fragments and 29_references.md.
+- **Length:** strict prose count 5,916 (previous 5,906).
 
 ## Resolved in round 2 (for the record)
 
