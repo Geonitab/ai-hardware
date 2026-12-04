@@ -22,7 +22,7 @@ Writers' scripts (exclude tables, code, citations, Sources): Chapter 4 about 6,9
 
 ## Rounds
 
-Research round (8 researchers, 330 claim rows); then Chapter 4: draft, critic r1-r4, fact-check r1-r2, it-architect validation, editor; Chapter 5: draft, critic r1-r3, fact-check r1-r3, editor. Chapter 4 critic r4 verdict: closable. Chapter 5 critic r3 found three substantive objections, all fixed in the final revision; **the final Chapter 5 text (Proposition 7 restatement, 1.0 to 2.4 factor, Qualcomm DL2q source 560, Trainium3 unit conversion) has not been through a further critic and fact-check pass.** The stop rule's last condition is therefore met for Chapter 4 and not fully for Chapter 5.
+Research round (8 researchers, 330 claim rows); then Chapter 4: draft, critic r1-r4, fact-check r1-r2, it-architect validation, editor; Chapter 5: draft, critic r1-r3, fact-check r1-r3, editor. Chapter 4 critic r4 verdict: closable. Chapter 5 critic r3 found three substantive objections, all fixed in the final revision; a final verification pass on the last text (critic r4, with its own recomputation of prices, premiums and conversions) found two wording-sized substantive objections and seven minor ones; all were fixed in a last edit (`critic_05_r4_response.md`) that has not itself been re-reviewed. The stop rule is met for Chapter 4; for Chapter 5 only the final wording edit is unreviewed.
 
 ## What could not be done in this session
 
