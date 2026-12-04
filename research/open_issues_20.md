@@ -1,4 +1,4 @@
-# Open issues, Chapter 20 (Round 2 revision, 2026-12-04)
+# Open issues, Chapter 20 (Round 3 revision, 2026-12-04)
 
 Items the evidence record could not settle or that lie outside the files the writer may edit. None is stated as fact in the chapter.
 
@@ -31,3 +31,10 @@ Items the evidence record could not settle or that lie outside the files the wri
 16. **Intel 18A.** No source read states its node class against N2 or where its wafers are made; Proposition 4 says so and does not count it.
 17. **Ledger row 20A-09 (TSMC 30% of 2 nm in Arizona).** Given only as a restated analyst question in the January 2026 call; check the original March 2025 TSMC statement before the sentence is strengthened.
 18. **Word count.** About 6,470 prose words by a strict count (headings and Refuted-if lines included, citation labels, tables, code and Sources excluded); the critic's method gave 6,112 for the previous draft. Within 5,800 to 6,500 but near the top.
+
+## Added in Round 3
+
+19. **Search scope for Proposition 5.** The chapter now states only that the evidence base is the documents cited in it. No separate search of Dell, Supermicro, Micron or CoreWeave documents for export-control or European effects is recorded; run and log one (terms and documents) before the absence claim is strengthened. The NVIDIA 10-Q of 26 July 2026 MD&A and risk factors were not read (item 1).
+20. **TSMC 30% of 2 nm-class capacity in Arizona.** The sentence was removed from the chapter: the ledger row (20A-09) is an analyst's question restated on the January 2026 call. Restore only after the original March 2025 statement is read.
+21. **Diagram (item 6) and Sources.** Diagram still to be changed by its owner. Source duplicates merged in the chapter: 2074 into 2007 and 2080 into 2010; 2027, 2031 and 2097 are no longer cited. The bibliography files should drop 2074, 2080 and the now uncited entries at integration. Source 2040 is not cited; "never enforced" is cited to the interim rule (2041).
+22. **Word count.** About 6,220 prose words by the strict method of item 18 (about 6,340 by the critic's method).
