@@ -264,7 +264,7 @@
       "filter": "datum.date == datum.last"
      },
      {
-      "calculate": "datum.tokens_per_s_per_accelerator + (datum.accelerator == 'H100 SXM' ? (0 - 500) : datum.scenario == 'Server' ? (datum.accelerator == 'GB300 NVL72' ? 450 : datum.accelerator == 'GB200 NVL72' ? (0 - 450) : 0) : (datum.accelerator == 'B200 SXM' ? 250 : datum.accelerator == 'GB200 NVL72' ? (0 - 300) : 0))",
+      "calculate": "toNumber(datum.tokens_per_s_per_accelerator) + (datum.accelerator == 'H100 SXM' ? (0 - 500) : datum.scenario == 'Server' ? (datum.accelerator == 'GB300 NVL72' ? 450 : datum.accelerator == 'GB200 NVL72' ? (0 - 450) : 0) : (datum.accelerator == 'B200 SXM' ? 250 : datum.accelerator == 'GB200 NVL72' ? (0 - 300) : 0))",
       "as": "ly"
      }
     ],

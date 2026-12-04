@@ -1,6 +1,6 @@
 {
  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
- "description": "List price per million output tokens of named hosted models by announcement date, USD, OpenAI, Anthropic and Google, provider announcement and pricing pages (sources 1564, 1565, 1574, 1566, 1567, 1568, 1569, 1570, 1571, 1573, 1575), retrieved 2026.",
+ "description": "List price per million output tokens of named hosted models by announcement date, USD, OpenAI, Anthropic and Google, provider announcement and pricing pages (sources 1564, 1565, 1574, 1566, 1567, 1568, 1569, 1570, 1571, 1573, 1575), retrieved 2026. Opus 5.5 is also shown per the same text as Opus 4.5 (open diamond, about 30 per cent tokenizer adjustment, approximate).",
  "landscape": {
   "figure": "chart_hosted_model_output_price",
   "source": "Provider announcement and pricing pages read 2026-12-04, rows with a verified announcement date and a cited source (see data/hosted_model_prices/SOURCE.md)",
@@ -17,8 +17,9 @@
   {
    "mark": {
     "type": "point",
-    "filled": true,
-    "size": 90
+    "size": 90,
+    "strokeWidth": 2,
+    "filled": true
    },
    "encoding": {
     "x": {
@@ -63,13 +64,56 @@
       ]
      },
      "title": "Provider"
+    },
+    "shape": {
+     "field": "kind",
+     "type": "nominal",
+     "scale": {
+      "domain": [
+       "list price",
+       "adjusted"
+      ],
+      "range": [
+       "circle",
+       "diamond"
+      ]
+     },
+     "title": "Point",
+     "legend": {
+      "orient": "bottom"
+     }
+    },
+    "fillOpacity": {
+     "condition": {
+      "test": "datum.kind == 'adjusted'",
+      "value": 0
+     },
+     "value": 1
+    },
+    "stroke": {
+     "field": "provider",
+     "type": "nominal",
+     "scale": {
+      "domain": [
+       "OpenAI",
+       "Anthropic",
+       "Google"
+      ],
+      "range": [
+       "#1B3A7A",
+       "#C88000",
+       "#40A090"
+      ]
+     },
+     "title": "Provider",
+     "legend": null
     }
    }
   },
   {
    "transform": [
     {
-     "filter": "datum.model != 'Claude 3 Sonnet'"
+     "filter": "datum.label != ''"
     }
    ],
    "mark": {
@@ -77,7 +121,7 @@
     "align": "left",
     "dx": 8,
     "dy": -8,
-    "fontSize": 11
+    "fontSize": 10
    },
    "encoding": {
     "x": {
@@ -89,7 +133,7 @@
      "type": "quantitative"
     },
     "text": {
-     "field": "model",
+     "field": "label",
      "type": "nominal"
     },
     "color": {

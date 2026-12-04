@@ -75,3 +75,9 @@ Everything below was unverifiable in the research round, was dropped from the ch
 
 - The Chapter 15 fragments contain sources with the same address as Chapter 14 sources: 1507 (= 1449 MLPerf rules), 1517 (= 1435 MLPerf Inference v6.0 results), 1544 (= 1419 H200), 1545 (= 1418 GB200 NVL72), 1568 (= 1426 Vera Rubin NVL72). `renumber_sources --apply` merges them.
 - The reserved range 1401 to 1499 is used for 1401 to 1459 (59 sources); 1460 to 1499 are free.
+
+## Removed or narrowed in round 3 (2026-12-04)
+
+- Usami et al. (1433): the "GPUs excel in prefill" verb is no longer used; the chapter states the single-A100, batch-1 GroqRack measurement. The GroqRack prefill gap is an implementation property (token-by-token prompt processing) and is not evidence about the architecture.
+- Epoch AI chart (absolute averages): not inspected; the chapter no longer says the averages appear "only in a chart". MLPerf v6.1 `summary.json` and `summary.xlsx` not opened.
+- Latency tier changing which architecture fits remains a hypothesis (Proposition 7); no comparison of architectures under two tiers was found.

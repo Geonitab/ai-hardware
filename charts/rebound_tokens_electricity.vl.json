@@ -20,29 +20,32 @@
      "filter": "datum.panel == 'tokens'"
     },
     {
-     "calculate": "datum.value >= 1e15 ? format(datum.value/1e15,'.3~g') + ' quadrillion' : format(datum.value/1e12,'.3~g') + ' trillion'",
+     "calculate": "[(datum.value >= 1e15 ? format(datum.value/1e15,'.3~g') + ' quadrillion' : format(datum.value/1e12,'.3~g') + ' trillion'), '(' + datum.scope_wording + ')']",
      "as": "lab"
     }
    ],
    "layer": [
     {
      "mark": {
-      "type": "line",
-      "strokeWidth": 2.5,
-      "point": {
-       "filled": true,
-       "size": 70
-      },
+      "type": "point",
+      "filled": true,
+      "size": 80,
       "color": "#1B3A7A"
      },
      "encoding": {
       "x": {
        "field": "date",
        "type": "temporal",
-       "title": "Date reported",
+       "title": "Date of the figure",
        "axis": {
         "format": "%b %Y",
         "tickCount": 5
+       },
+       "scale": {
+        "domain": [
+         "2024-01-01",
+         "2026-12-31"
+        ]
        }
       },
       "y": {
@@ -72,7 +75,7 @@
     {
      "transform": [
       {
-       "filter": "datum.value > 1e13"
+       "filter": "datum.value > 1e13 && datum.value != 9.8e14 && datum.value != 4.8e14"
       }
      ],
      "mark": {
@@ -80,6 +83,64 @@
       "align": "right",
       "dx": -8,
       "dy": -10,
+      "fontSize": 11,
+      "color": "#182033"
+     },
+     "encoding": {
+      "x": {
+       "field": "date",
+       "type": "temporal"
+      },
+      "y": {
+       "field": "value",
+       "type": "quantitative"
+      },
+      "text": {
+       "field": "lab",
+       "type": "nominal"
+      }
+     }
+    },
+    {
+     "transform": [
+      {
+       "filter": "datum.value == 9.8e14"
+      }
+     ],
+     "mark": {
+      "type": "text",
+      "align": "left",
+      "dx": 10,
+      "dy": 22,
+      "fontSize": 11,
+      "color": "#182033"
+     },
+     "encoding": {
+      "x": {
+       "field": "date",
+       "type": "temporal"
+      },
+      "y": {
+       "field": "value",
+       "type": "quantitative"
+      },
+      "text": {
+       "field": "lab",
+       "type": "nominal"
+      }
+     }
+    },
+    {
+     "transform": [
+      {
+       "filter": "datum.value == 4.8e14"
+      }
+     ],
+     "mark": {
+      "type": "text",
+      "align": "left",
+      "dx": 10,
+      "dy": 22,
       "fontSize": 11,
       "color": "#182033"
      },
