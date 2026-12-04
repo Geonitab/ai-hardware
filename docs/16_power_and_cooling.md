@@ -34,12 +34,12 @@ At the other end NVIDIA specifies about 120 kW for the GB200 NVL72 ([1603, NVIDI
 | Four DGX H100 in one rack | Vendor design guide | 40.8 kW | E3 | ([1641, NVIDIA, 2023](29_references.md#source-1641)) | Four nodes at maximum |
 | GB200 NVL72 rack | Shipped 2024 (NVIDIA) | About 120 kW | E3 | ([1603, NVIDIA, n.d.](29_references.md#source-1603)) | "Approximately"; OEM sheets quote more (not opened) |
 | GB300 NVL72 rack | Shipped 2025 (NVIDIA) | 135 kW designed | E3 | ([1609, NVIDIA, n.d.](29_references.md#source-1609)) | Software guide's design figure |
-| Vera Rubin NVL72 rack | In production; first customer 30 Sept 2026; no delivery count | 156, 187 or 227 kW by profile | E3 | ([1610, NVIDIA, 2026](29_references.md#source-1610)) | Profiles undefined; no customer shown running MaxP |
-| MGX 1.2 architecture | Specified 12 Oct 2026 | Up to 250 kW | E3 | ([1613, NVIDIA, 2026](29_references.md#source-1613)) | A ceiling, not a load |
+| Vera Rubin NVL72 rack | In production; first customer 30 September 2026; no delivery count | 156, 187 or 227 kW by profile | E3 | ([1610, NVIDIA, 2026](29_references.md#source-1610)) | Profiles undefined; no customer shown running MaxP |
+| MGX 1.2 architecture | Specified 12 October 2026 | Up to 250 kW | E3 | ([1613, NVIDIA, 2026](29_references.md#source-1613)) | A ceiling, not a load |
 | AMD Helios, 72 MI455X GPUs | In production; AMD gives first deployment as Q4 2026 | No rack kW public | E3 | ([1617, AMD, 2026](29_references.md#source-1617)) | Power only under non-disclosure ([1682, AMD, 2026](29_references.md#source-1682)) |
 | NVIDIA Kyber | Announced; 2027 per NVIDIA's 2025 post (*speculation*) | 600 kW reported at GTC 2025, not restated | E5 | ([1695, Lockwood, 2026](29_references.md#source-1695)) | No NVIDIA document opened gives kW |
 | Google ±400 VDC rack | Announced | Up to 1 MW | E4 | ([1618, Iyengar & Huffman, 2025](29_references.md#source-1618)) | Design direction, no date |
-| Mt. Diablo power rack | Specification effective 8 Oct 2026 | 800 kW to 1 MW or more | E3 | ([1649, Microsoft, 2026](29_references.md#source-1649)) | A sidecar rack, not an IT rack |
+| Mt. Diablo power rack | Specification effective 8 October 2026 | 800 kW to 1 MW or more | E3 | ([1649, Microsoft, 2026](29_references.md#source-1649)) | A sidecar rack, not an IT rack |
 
 The factor of 11 to 29 (120 kW against 11 kW, 227 kW against 7.8 kW; the book's arithmetic) compares a modal rack with a flagship's maximum, so it is a distance and not a rise in one quantity. The matched steps are smaller, each over a different interval and boundary: Uptime's series without outliers moved from 7.5 to 7.8 kW in one year, the DGX node maximum from 6.5 kW (A100) to 15 kW (B300) by 2.3, and four DGX H100 at node maxima to a GB200 NVL72 at its designed rack power by 2.9 (the H100 to the 2024 rack; Proposition 2).
 
@@ -93,7 +93,7 @@ Products now sit in the top band. The Vera Rubin NVL72 datasheet specifies a 45 
 
 Warm water is not free. HPE and the Leibniz Supercomputing Centre raised the inlet of a four-node Cray EX2500 test system from 25 to 40 °C. Under HPL, node power rose from 2,582 to 2,651 W (2.7 per cent, the book's arithmetic), performance fell 1.4 per cent and efficiency 4.0 per cent; HPCG efficiency fell 5.95 per cent; the drop is larger between 35 and 40 °C, nearest the 45 °C class ([1640, Wilde et al., 2024](29_references.md#source-1640)). The grade is E4 (four nodes, constant flow, an MI250X that is not a current accelerator): it shows the cost steepening towards 40 °C, not the cost at 45 °C for current parts, which was not found.
 
-The return temperature decides what heat can be reused (Chapter 19, which tests T4). The one specified value is QCT's 65 °C maximum return (E3); it is not a measurement, and NVIDIA's 55 °C is a chip-level statement. At the two operating sites opened the outlet is lower: about 40 °C, or +44 °C in a CSC diagram, at LUMI ([1639, Robertsén, 2024](29_references.md#source-1639)) ([1671, Kerttula & Heiskanen, 2024](29_references.md#source-1671)) and 42 to 44 °C at JUPITER ([1674, von St. Vieth, 2025](29_references.md#source-1674)), both E4. The heat leaves the rack between 40 and 65 °C depending on the system, not at one figure. The book's reading: the rack inlet sets the hours of mechanical cooling, whether evaporative water is needed on the hottest hours (Proposition 5) and the quality of the heat.
+The return temperature sets what heat can be reused (Chapter 19, which tests T4). The one specified value is QCT's 65 °C maximum return (E3); it is not a measurement, and NVIDIA's 55 °C is a chip-level statement. At the two operating sites opened the outlet is lower: about 40 °C, or +44 °C in a CSC diagram, at LUMI ([1639, Robertsén, 2024](29_references.md#source-1639)) ([1671, Kerttula & Heiskanen, 2024](29_references.md#source-1671)) and 42 to 44 °C at JUPITER ([1674, von St. Vieth, 2025](29_references.md#source-1674)), both E4. The heat leaves the rack between 40 and 65 °C depending on the system, not at one figure. The book's reading: the rack inlet sets the hours of mechanical cooling, whether evaporative water is needed on the hottest hours (Proposition 5) and the quality of the heat.
 
 ### Worked example: heat and coolant flow for a stated rack
 
@@ -180,7 +180,7 @@ The second is events documented at large computing loads, none attributed to tra
 
 **The counter-position at its best.** Operators manage swings before they reach a grid. NVIDIA reports that energy-storage power shelves cut the peak demand an instrumented rack presented to the grid by 30 per cent in one Megatron training run (a GB200 rack fitted with the new shelf; E4) ([1653, Dimitrov et al., 2025](29_references.md#source-1653)), and Choukse et al. evaluate software, a firmware power floor and storage, with a simulated energy overhead of 10.5 per cent at a 90 per cent floor ([1654, Choukse et al., 2025](29_references.md#source-1654)). Conceded as far as products and incident evidence go, but mitigation does not remove a grid operator's request for load-step data, and it has a cost (the energy overhead, and a lifetime counter that limits the GB200 feature).
 
-## Proposition 8: climate sets the extremes, and the rack inlet decides how much mechanical cooling remains; the size of the Nordic advantage for liquid-cooled sites was not measured
+## Proposition 8: climate sets the extremes, and the rack inlet sets how much mechanical cooling remains; the size of the Nordic advantage for liquid-cooled sites was not measured
 
 The case for the advantage rests on documented sites: CSC reports for Kajaani, the site of LUMI, free cooling around the year and a free-cooling PUE below 1.05 for 2023, its boundary undefined (the same site's PUE with heat reuse was 1.31, Chapter 19; E4) ([1671, Kerttula & Heiskanen, 2024](29_references.md#source-1671)); Green Mountain states a design PUE of 1.2 or below with fjord water at 8 °C (E4, marketing page) ([1676, Green Mountain, 2026](29_references.md#source-1676)); and Uptime notes that many new high-latitude facilities have PUEs of 1.3 or better, and 15 per cent of respondents report a PUE in that range (E5) ([1601, Uptime Institute, 2025](29_references.md#source-1601)).
 
@@ -267,6 +267,8 @@ reporting: ["Directive (EU) 2023/1791 Art. 12", "Delegated Regulation (EU) 2024/
 ### Across the usage modes
 
 The modes are the demand side; the table is the book's reading, not evidence of rack counts, except Uptime's finding that inference matches training as a driver of dense racks ([1602, Uptime Institute, 2026](29_references.md#source-1602)).
+
+*Table 16.4: What each usage mode asks of the rack class.*
 
 | Mode | How demand reaches the facility | Consequence for rack class (the book's reading) |
 |---|---|---|

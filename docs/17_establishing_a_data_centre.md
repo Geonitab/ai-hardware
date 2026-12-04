@@ -84,7 +84,7 @@ Three readings follow. First, on matched activity the station's construction (2 
 
 ## Proposition 2. Queue rules for large loads are being rewritten, at different legal stages and not in one direction
 
-A connection queue allocates a scarce good, and its rule decides who gets it: arrival order, pro rata, readiness, purpose or the shape of the load. Table 17.4 gives each instrument with its legal status as the source states it: a pause (Sweden), a halt (Norway), proposed principles (Finland), a model approved in the Folketing as the operator states (Denmark), decisions of the regulator (Ireland, the Netherlands), and a maturity cycle reported by trade press with one operator's pro rata practice (Germany). The kinds differ too: a pause or halt, a readiness test, a pro rata share, a requirement on the load, and an exclusion of data centres from priority.
+A connection queue allocates a scarce good, and its rule determines who gets it: arrival order, pro rata, readiness, purpose or the shape of the load. Table 17.4 gives each instrument with its legal status as the source states it: a pause (Sweden), a halt (Norway), proposed principles (Finland), a model approved in the Folketing as the operator states (Denmark), decisions of the regulator (Ireland, the Netherlands), and a maturity cycle reported by trade press with one operator's pro rata practice (Germany). The kinds differ too: a pause or halt, a readiness test, a pro rata share, a requirement on the load, and an exclusion of data centres from priority.
 
 *Table 17.4: Connection rules for data centres in the comparison countries (as of 2026-12-04; status as stated).*
 
