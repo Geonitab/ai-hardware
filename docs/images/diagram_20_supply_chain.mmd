@@ -1,15 +1,15 @@
 flowchart TB
     D[Design houses]:::geon-primary --> F[Foundry, mostly Taiwan]:::geon-accent
     L[EUV tools and optics]:::geon-accent --> F
-    F --> P[Advanced packaging]:::geon-accent
-    H[HBM stacks]:::geon-accent --> P
+    F --> P[Advanced packaging]:::geon-primary
+    H[HBM stacks]:::geon-primary --> P
     P --> A[Accelerator package]:::geon-primary
     A --> I[Board and rack makers]:::geon-primary
     I --> R[Rack in a data centre]:::geon-primary
     E[Power and cooling]:::geon-muted --> R
-    X1[Export controls]:::geon-outline -.-> F
+    X1[Export controls]:::geon-outline -.-> A
     X3[Commitments]:::geon-outline -.-> P
-    X2[Tariffs]:::geon-outline -.-> I
+    X2[US import tariff]:::geon-outline -.-> A
     D ~~~ H
     D ~~~ X1
     F ~~~ X3
