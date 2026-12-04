@@ -1,10 +1,12 @@
 flowchart TB
-    A[Workload and data class]:::geon-primary --> B{Weights and KV cache fit device?}
+    A[Workload and data class]:::geon-primary --> B{Fits in device memory?}
     B -- No --> C[Data centre or cascade]:::geon-accent
-    B -- Yes --> D{Residency or offline duty binds?}
-    D -- Yes --> E[Edge, fleet security duty accepted]:::geon-highlight
-    D -- No --> F{Round trip inside latency budget?}
+    B -- Yes --> Q{Small model good enough?}
+    Q -- No or partly --> C
+    Q -- Yes --> D{Residency or offline duty?}
+    D -- Yes --> E[Edge, accept fleet security duty]:::geon-highlight
+    D -- No --> F{Inside latency budget?}
     F -- No --> E
-    F -- Yes --> G{Can a server batch the load?}
+    F -- Yes --> G{Can a server pool load?}
     G -- Yes --> C
-    G -- No --> H[Edge or small server: measure]:::geon-pattern
+    G -- No --> H[Edge or small server]:::geon-pattern
