@@ -45,17 +45,17 @@ HW = {
     # rent: CoreWeave on-demand 13.77 per GPU [21G-18]; Azure ND GB200 v6 3-year reservation 47.59 per hour / 4 GPUs = 11.90 [21G-14]
     "GB200": dict(gpus=72, capex=3.9e6, kw=120.0, prov=1.0, rent=(13.77, 11.90)),
 }
-# anchors: (label, hw, MLPerf Server tokens/s per system, ledger, precision, TTFT/TPOT limit)
+# anchors: (label, hw, MLPerf Server tokens/s per system, ledger, precision, TTFT/TPOT limit, submitter, TPOT limit in ms)
 ANCH = [
-    ("Llama 2 70B  H200 (v5.1)", "H200", 34029.4, "21K-03", "fp8", "2000/200 ms"),
-    ("Llama 2 70B  B200 (v5.1)", "B200", 99123.0, "21K-04", "fp4", "2000/200 ms"),
-    ("Llama 2 70B  B200 (v6.1)", "B200", 102398.0, "21K-05", "fp4", "2000/200 ms"),
-    ("Llama 3.1 405B H200 (v5.1)", "H200", 295.36, "21K-08", "fp8", "6000/175 ms"),
-    ("Llama 3.1 405B B200 (v5.1)", "B200", 1240.42, "21K-08", "fp4", "6000/175 ms"),
-    ("DeepSeek-R1  B200 (v5.1)", "B200", 18592.2, "21K-09", "fp4", "2000/80 ms"),
-    ("DeepSeek-R1  B200 (v6.1)", "B200", 56121.3, "21K-09", "fp4", "2000/80 ms"),
-    ("gpt-oss-120b B200 (v6.1)", "B200", 90204.7, "21K-10", "fp4", "3000/80 ms"),
-    ("DeepSeek-R1  GB200 NVL72 (v6.1)", "GB200", 395940.0, "21K-09", "fp4", "2000/80 ms"),
+    ("Llama 2 70B  H200 (v5.1)", "H200", 34029.4, "21K-03", "fp8", "2000/200 ms", "Nebius", 200),
+    ("Llama 2 70B  B200 (v5.1)", "B200", 99123.0, "21K-04", "fp4", "2000/200 ms", "NVIDIA (power: Lenovo run, 21K-14)", 200),
+    ("Llama 2 70B  B200 (v6.1)", "B200", 102398.0, "21K-05", "fp4", "2000/200 ms", "CoreWeave", 200),
+    ("Llama 3.1 405B H200 (v5.1)", "H200", 295.36, "21K-08", "fp8", "6000/175 ms", "Nebius", 175),
+    ("Llama 3.1 405B B200 (v5.1)", "B200", 1240.42, "21K-08", "fp4", "6000/175 ms", "NVIDIA", 175),
+    ("DeepSeek-R1  B200 (v5.1)", "B200", 18592.2, "21K-09", "fp4", "2000/80 ms", "NVIDIA", 80),
+    ("DeepSeek-R1  B200 (v6.1)", "B200", 56121.3, "21K-09", "fp4", "2000/80 ms", "CoreWeave (different submitter from v5.1)", 80),
+    ("gpt-oss-120b B200 (v6.1)", "B200", 90204.7, "21K-10", "fp4", "3000/80 ms", "CoreWeave", 80),
+    ("DeepSeek-R1  GB200 NVL72 (v6.1)", "GB200", 395940.0, "21K-09", "fp4", "2000/80 ms", "NVIDIA", 80),
 ]
 HOSTED_USD_PER_M_OUT = {"Together AI": 0.60, "Fireworks AI": 0.60, "DeepInfra": 0.17}  # gpt-oss-120b output [21K-25]
 EPOCH_CRF = {"5y server 0.24": (5, 0.24), "14y facility 0.13": (14, 0.13)}              # [21H-12]
@@ -151,9 +151,9 @@ def main():
     rows = []
     for a in ANCH:
         mt = mtok_hour(a[2], p)
-        rows.append([a[0], a[4], a[5], a[3], f"{a[2]:,.1f}", fmt(mt)] + [fmt(own(a, u, p)) for u in (.3, .6, .9)]
+        rows.append([a[0], a[4], a[5], f"{1000 / a[7]:.1f}", a[6], a[3], f"{a[2]:,.1f}", fmt(mt)] + [fmt(own(a, u, p)) for u in (.3, .6, .9)]
                     + [fmt(rent_committed(a, u, p)) for u in (.3, .6, .9)] + [fmt(rent_ondemand(a, p))])
-    table(["Anchor", "Prec.", "TTFT/TPOT", "Ledger", "Tokens/s", "M tok/h", "Own 30%", "Own 60%", "Own 90%", "Committed 30%",
+    table(["Anchor", "Prec.", "TTFT/TPOT", "Min tokens/s per user at the limit", "Submitter", "Ledger", "Tokens/s", "M tok/h", "Own 30%", "Own 60%", "Own 90%", "Committed 30%",
            "Committed 60%", "Committed 90%", "On-demand (any u)"], rows)
 
     print("## 3. Break-even utilisation u* (own equals pay-per-use rent; own is cheaper above u*)\n")
@@ -255,11 +255,11 @@ def main():
 
     print("## 9. Tornado: swing in EUR per million output tokens (own, u = 60% unless the row varies u)\n")
     VAR = [  # name, (low label, low dict), (high label, high dict)
-        ("Utilisation u (30% / 90%)", ("90%", dict(u=.9)), ("30%", dict(u=.3))),
+        ("Utilisation u (1% / 90%, observed span)", ("90%", dict(u=.9)), ("1%", dict(u=.01))),
         ("Life (years)", ("6", dict(life=6)), ("3", dict(life=3))),
-        ("Cost of capital", ("4%", dict(wacc=.04)), ("12%", dict(wacc=.12))),
+        ("Cost of capital (4% / 15%, ledger borrowing 9 to 15%, 21I-02)", ("4%", dict(wacc=.04)), ("15%", dict(wacc=.15))),
         ("Server capex (A: -25% / +25%)", ("-25%", dict(capex_mult=.75)), ("+25%", dict(capex_mult=1.25))),
-        ("Tokens/s realised vs anchor (A: +20% / -20%)", ("+20%", dict(tps_mult=1.2)), ("-20%", dict(tps_mult=.8))),
+        ("Tokens/s realised vs anchor (A: 1.0x / 0.15x, 0.15 reproduces 21K-22)", ("1.0x", dict(tps_mult=1.0)), ("0.15x", dict(tps_mult=.15))),
         ("Facility cost (x0.5 / colocation CBRE A)", ("x0.5", dict(fac_mult=.5)), ("colo", dict(fac_override_eur=COLO_EUR_KW_YEAR))),
         ("Ops uplift (0% / 20%)", ("0%", dict(ops=0)), ("20%", dict(ops=.2))),
         ("Electricity price (SE excl. / DE incl.)", ("SE excl.", dict(kwh=.0728)), ("DE incl.", dict(kwh=.1869))),
@@ -279,6 +279,7 @@ def main():
         rows.sort(key=lambda r: -r[0])
         print(f"{a[0]}, base {fmt(base)} EUR per million tokens (u = 60%)\n")
         table(["Rank", "Input", "Low case", "High case", "Swing EUR/Mtok", "Swing / base"], [[i + 1] + r[1] for i, r in enumerate(rows)])
+        print("Without the two ranges that are proportional to 1/u by construction, the order is: " + ", ".join(r[1][0] for r in rows if not r[1][0].startswith(("Utilisation", "Tokens/s"))) + ".\n")
     print("Elasticity of own cost per token with respect to each input (percentage change of cost for +1% of the input, central difference), Llama 2 70B B200, u = 60%:\n")
     a = ANCH[1]
     rows = []
@@ -328,3 +329,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    main2()
