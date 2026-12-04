@@ -92,7 +92,7 @@ Dispositions: FIXED, REJECTED, CUT. Reports: C = critic, A = fact-check A, B = f
 | I7 | FIXED | Hansa slices 800 items against 0.02 with a stated bound of 1.4 points; Nordvik 400 against 0.04; template headline 0.02 on 1,000 items. |
 | I8 | FIXED | "slices may overlap; items are counted per slice"; workload items raised in the fragments. |
 | I9 | FIXED | Nominal 70 billion stated; exact count not in the evidence base; BF16 H200 cell "about 1, no practical room"; 1.4 GB per cent sensitivity stated. |
-| I10 | FIXED | (a) SXM assumption stays; a lower-bandwidth variant would raise the fraction (qualitative, no number invented); (b) 8.5 GiB called the preprint's figure then cut for length (the E5 and single-author caveats stay); (c) already cited; (d) inputs for Table 10.2 ratios added as Appendix A.10.4. |
+| I10 | FIXED | (a) SXM assumption stays; a lower-bandwidth variant would raise the fraction (qualitative, no number invented); (b) 8.5 GiB is stated as the preprint's report (E5, single-author); (c) already cited; (d) inputs for Table 10.2 ratios added as Appendix A.10.4. |
 | I11 | FIXED | As B3. |
 | I12 | FIXED | As A2. |
 | I13 | FIXED | B300 INT8 mixing removed; sentence now compares dense FP4 only and notes INT8 and FP64 cut. |

@@ -1,18 +1,17 @@
 flowchart TB
-    A["Precision chosen per tensor"]:::geon-primary
-    B["L1 Silicon: native format and rate"]:::geon-accent
-    C["L2 Memory: bytes per element"]:::geon-accent
-    D["Quality at deployed precision"]:::geon-highlight
-    E["W2 Prefill: limited by operations"]:::geon-pattern
-    F["W3 Decode: limited by bytes"]:::geon-pattern
-    G["Acceptance test on own workload"]:::geon-pattern
-    H["Ledger entry: precision and quality delta"]:::geon-primary
+    A["Workload class and quality tolerance"]:::geon-primary
+    B["Candidate format per tensor"]:::geon-primary
+    C["Native rate on this chip? Datasheet, E3"]:::geon-accent
+    D["Weights plus KV cache fit? Derived bytes"]:::geon-accent
+    E["Speed on own engine and batch? Measure"]:::geon-accent
+    F["Quality within tolerance? Own slices, flips"]:::geon-highlight
+    G["No: next candidate or reference format"]:::geon-muted
+    H["Yes: ledger entry and precision-record"]:::geon-primary
     A --> B
-    A --> C
-    A --> D
-    B --> E
-    C --> F
-    D --> G
-    E --> H
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
     F --> H
-    G --> H
+    G --> B
