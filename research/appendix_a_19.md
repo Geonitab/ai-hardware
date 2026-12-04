@@ -16,8 +16,8 @@ facility:
   pue_design: 1.2               # assumption; German limit for new data centres, EnEfG 11(2), source 1976
   facility_input_mw: 24.0       # derived: it_load_mw * pue_design
   boundary_note: "heat pump outside the data-centre boundary; sensitivity with it inside"
-  liquid_capture_share: 0.80    # assumption; vendor range 0.80-0.85 without rear-door exchanger, source 1940
-  loop_return_c: 40             # assumption; no verified return temperature for direct-to-chip systems
+  liquid_capture_share: 0.80    # assumption; Lenovo middle tier 0.80-0.85 without rear-door exchanger (supply 27-32 C), source 1940
+  loop_return_c: 40             # assumption, above the 27-32 C supply of that tier; no verified return temperature
 heat_pump:
   supply_c: 70                  # Danish average supply, source 1949
   cop: 4.5                      # assumption; catalogue 4.52 at 70 C from a 30-20 C source, source 1947
@@ -26,14 +26,14 @@ heat_pump:
   life_years: 25                # source 1947
 network:
   demand_gwh_per_year: [300, 100]    # assumptions
-  acceptance_cap_share: [0.50, 0.30] # assumption: share of instantaneous demand the network will take
+  acceptance_cap_share: [0.50, 0.30] # assumption: share of period-average demand the network will take
   periods:
     - {name: winter,   days: 151, hours: 3624, demand_share: 0.60}   # November to March
     - {name: shoulder, days: 122, hours: 2928, demand_share: 0.28}   # April, May, September, October
     - {name: summer,   days: 92,  hours: 2208, demand_share: 0.12}   # June to August
   profile_basis: "assumption; no source gives a monthly profile (open issue)"
 prices:
-  heat_eur_per_mwh: 24          # derived from source 1921: EUR 190,000 per MW per year at an assumed 8,000 h
+  heat_eur_per_mwh: [14.3, 24, 50]   # 24 derived from source 1921 (EUR 190,000 per MW at an assumed 8,000 h); 14.3 and 50 are the Espoo buy-in range, source 1945
   electricity_eur_per_mwh: [50, 161]   # 2019 and 2022 values of the Finnish model, source 1945
 results_300_gwh_cap_50:
   heat_delivered_mw: 20.57
@@ -41,15 +41,22 @@ results_300_gwh_cap_50:
   heat_taken_gwh: 134.6
   share_of_deliverable: 0.747
   heat_pump_electricity_gwh: 29.9
+  connection_added_mw: 4.57       # about 19 % of the 24 MW facility input, at winter peak
   source_heat_taken_gwh: 104.7
-  facility_electricity_gwh: 210.2
+  facility_electricity_gwh: 210.2   # held by assumption; a cooling-side saving would lower it
   metrics_pump_outside: {pue: 1.20, erf: 0.50, ere: 0.60}
   metrics_pump_inside:  {pue: 1.37, erf: 0.56, ere: 0.60}
   revenue_meur: 3.23
   margin_meur: {at_50: 1.73, at_161: -1.58}
-  breakeven_electricity_eur_per_mwh: 108
+  breakeven_electricity_eur_per_mwh: 108   # at heat price 24 only; 64 at 14.3, 225 at 50
   capex_meur: 23.5
-  simple_payback_years_at_50: 13.6
+  simple_payback_years_at_50: 13.5
+sensitivities:
+  summer_share_8_pct_heat_taken_gwh: 128.6
+  summer_share_16_pct_heat_taken_gwh: 140.6
+  cap_30_pct_heat_taken_gwh: 90.0
+  cop_3_7: {electricity_share: 0.27, breakeven_eur_per_mwh: 89}
+  margin_meur_at_electricity_50: {heat_14_3: 0.43, heat_24: 1.73, heat_50: 5.23}
 results_100_gwh_cap_50:
   heat_taken_gwh: 50.0
   share_of_deliverable: 0.277
@@ -94,6 +101,11 @@ def heat_taken(demand_gwh, cap):
     return total
 
 
+def heat_taken_shares(demand_gwh, cap, shares):
+    return sum(min(q_mw, cap * demand_gwh * sh * 1e3 / (d * 24)) * d * 24 / 1e3
+               for (d, _), sh in zip(PERIODS.values(), shares))
+
+
 for demand, cap in ((300, 0.5), (100, 0.5), (300, 0.3)):
     t = heat_taken(demand, cap)
     w = t / COP
@@ -107,4 +119,9 @@ print("inside:  PUE %.2f ERF %.2f ERE %.2f" % (e / it_gwh, t / e, (e - t) / it_g
 for p in ELEC_EUR:
     print(f"electricity {p:.0f}: margin {(t * HEAT_EUR - w * p) / 1e3:.2f} MEUR")
 print("break-even electricity", HEAT_EUR * COP, "EUR/MWh; capex", round(CAPEX_PER_MW * q_mw, 1), "MEUR")
+print("pump electricity MW", round(q_mw / COP, 2), "share of facility input", round(q_mw / COP / fac_mw, 3))
+for shares in ((0.64, 0.28, 0.08), (0.56, 0.28, 0.16)):
+    print("shares", shares, "taken", round(heat_taken_shares(300, 0.5, shares), 1), "GWh")
+for price in (14.3, 24.0, 50.0):
+    print(f"heat price {price}: break-even {price * COP:.1f}, margin at 50 {(t * price - w * 50) / 1e3:.2f} MEUR")
 ```
