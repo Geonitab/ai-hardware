@@ -1,0 +1,6 @@
+# Open issues, Chapter 3 (2026-12-04)
+
+Items that could not be verified or decided for `docs/03_from_cpu_to_accelerator.md`. None is stated in the chapter at a higher grade than its source supports.
+
+No E1 evidence for any generation step and no search for documents naming a different limit (the argument-table rows are not a systematic sample); 16 of the 19 AI Factory sites not looked up and no Axelera or SiPearl volumes; no Article 4(2) report or revised target under Decision (EU) 2022/2481 found (absence of evidence), the Commission's 2027 review is *expected*; the Digital Decade Board opinion is retrievable only from a copy hosted by the Slovenian government and is an expert-group opinion, not a Commission position; first delivery of the V100, general availability of the A100 and H100, the month of the first TPU's deployment and TPU v2 as such not found; whether a delegated act under AI Act Article 51(3) changed 10^25 not searched; Intel Crescent Island row rests on the evidence file (page returned 403); Hennessy and Patterson, Dennard and Horowitz were read from course-page or mirror copies; Hernandez and Brown, Ho et al., Kaplan and Hoffmann are preprints with no peer-reviewed version checked; derived dates (the 13-week quarter, the Blackwell Ultra quarter end) come from the fiscal calendar.
+
