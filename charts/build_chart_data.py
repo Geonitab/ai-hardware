@@ -25,50 +25,53 @@ def llama(num):
             if key in r['accelerator'] and int(r['accelerators_in_system'])==n and not (key=='MI300X' and 'MI350' in r['accelerator']):
                 prec=r['precision']
                 prec='not stated' if prec.startswith('not stated') else prec.upper()
-                out.append([r['round'],label[r['round']],r['date'],r['scenario'],vendor,lab,n,r['system_tokens_per_s'],r['tokens_per_s_per_accelerator'],prec,num[rsrc[r['round']]],'E1 (derived per accelerator)'])
+                sub=re.search(r'submitter ([^;]+);',r['notes']); sub=sub.group(1).strip() if sub else 'not recorded'
+                out.append([r['round'],label[r['round']],r['date'],r['scenario'],vendor,lab,n,r['system_tokens_per_s'],r['tokens_per_s_per_accelerator'],prec,num[rsrc[r['round']]],'E1 (derived per accelerator)',sub,'no' if r['round']=='v6.1' else 'yes'])
     order={k:i for i,k in enumerate(label)}
     out.sort(key=lambda x:(x[4],x[5],x[3],order[x[0]]))
     # sanity: unique cells
     cells={(x[0],x[3],x[5]) for x in out}; assert len(cells)==len(out),'duplicate cells'
-    write(ROOT/'data/llama2_70b_series/tidy.csv',['round','round_label','date','scenario','vendor','accelerator','accelerators_in_system','system_tokens_per_s','tokens_per_s_per_accelerator','weights_precision','source_id','grade'],out)
+    write(ROOT/'data/llama2_70b_series/tidy.csv',['round','round_label','date','scenario','vendor','accelerator','accelerators_in_system','system_tokens_per_s','tokens_per_s_per_accelerator','weights_precision','source_id','grade','submitter','in_compatibility_range'],out)
     return len(out)
 
 def prices(num):
     rows=list(csv.DictReader(open(ROOT/'data/token_prices/tidy.csv')))
     keep={('OpenAI','gpt-4 (8k)'):'D1561',('OpenAI','gpt-4-turbo'):'D1563',('OpenAI','gpt-4o (gpt-4o-2024-05-13)'):'D1565',('OpenAI','gpt-4o (gpt-4o-2024-08-06)'):'D1565',
-          ('OpenAI','gpt-4o-mini'):'D1564',('OpenAI','gpt-5'):'D1566',('OpenAI','gpt-5-mini'):'D1566',('OpenAI','gpt-5-nano'):'D1566',('OpenAI','gpt-5.5'):'X6',('OpenAI','gpt-5.5-pro'):'X6',
-          ('Anthropic','claude-3-opus'):'D1569',('Anthropic','claude-3-sonnet'):'D1569',('Anthropic','claude-3-haiku'):'D1569',('Anthropic','claude-opus-4.5'):'D1572',('Anthropic','claude-opus-5.5'):'X12',
+          ('OpenAI','gpt-4o-mini'):'D1564',('OpenAI','gpt-5'):'D1566',('OpenAI','gpt-5-nano'):'D1566',('OpenAI','gpt-5.5'):'X6',
+          ('Anthropic','claude-3-opus'):'D1569',('Anthropic','claude-opus-4.5'):'D1572',('Anthropic','claude-opus-5.5'):'X12',
           ('Google','gemini-1.5-flash (after cut)'):'D1574',('Google','gemini-2.5-flash'):'X14'}
     lab={'gpt-4 (8k)':'GPT-4','gpt-4-turbo':'GPT-4 Turbo','gpt-4o (gpt-4o-2024-05-13)':'GPT-4o (May 2024)','gpt-4o (gpt-4o-2024-08-06)':'GPT-4o (Aug 2024)','gpt-4o-mini':'GPT-4o mini','gpt-5':'GPT-5','gpt-5-mini':'GPT-5 mini','gpt-5-nano':'GPT-5 nano','gpt-5.5':'GPT-5.5','gpt-5.5-pro':'GPT-5.5 Pro',
          'claude-3-opus':'Claude 3 Opus','claude-3-sonnet':'Claude 3 Sonnet','claude-3-haiku':'Claude 3 Haiku','claude-opus-4.5':'Opus 4.5','claude-opus-5.5':'Opus 5.5','gemini-1.5-flash (after cut)':'Gemini 1.5 Flash (cut)','gemini-2.5-flash':'Gemini 2.5 Flash'}
-    show={'GPT-4','GPT-5.5','GPT-5.5 Pro','GPT-5 nano','GPT-4o mini','Claude 3 Opus','Opus 4.5','Opus 5.5','Gemini 1.5 Flash (cut)','Gemini 2.5 Flash'}
+    show=set(lab.values())
     out=[]
     for r in rows:
         k=(r['provider'],r['model'])
         if k in keep and re.fullmatch(r'\d{4}-\d{2}-\d{2}',r['date_available']):
             m=lab[r['model']]
-            out.append([r['provider'],m,r['date_available'],r['input_usd_per_mtok'],r['output_usd_per_mtok'],num[keep[k]],r['grade'],m if m in show else ''])
+            out.append([r['provider'],m,r['date_available'],r['input_usd_per_mtok'],r['output_usd_per_mtok'],num[keep[k]],r['grade'],m if m in show else '','list price'])
+    # derived marker: Opus 5.5 output price per the same text as under the pre-4.7 tokenizer (about 30 per cent more tokens, source 1572); approximate
+    out.append(['Anthropic','Opus 5.5 per same text as Opus 4.5','2026-09-22','','26.00',num['D1570'],'E5 (derived, approximate)','Opus 5.5 per same text (about 26)','adjusted'])
     out.sort(key=lambda x:(x[0],x[2]))
-    write(ROOT/'data/hosted_model_prices/tidy.csv',['provider','model','date_announced','input_usd_per_mtok','output_usd_per_mtok','source_id','grade','label'],out)
+    write(ROOT/'data/hosted_model_prices/tidy.csv',['provider','model','date_announced','input_usd_per_mtok','output_usd_per_mtok','source_id','grade','label','kind'],out)
     return len(out)
 
 def rebound(num):
     out=[
-     ['tokens','Google tokens per month (vendor-reported, lower bound)','2024-05-01',9.7e12,'tokens per month','E4',num['1581'],'about May 2024; "products and APIs"'],
-     ['tokens','Google tokens per month (vendor-reported, lower bound)','2025-05-20',4.8e14,'tokens per month','E4',num['1581'],'"products and APIs"'],
-     ['tokens','Google tokens per month (vendor-reported, lower bound)','2025-07-23',9.8e14,'tokens per month','E4',num['1582'],'"across our surfaces"'],
-     ['tokens','Google tokens per month (vendor-reported, lower bound)','2025-10-29',1.3e15,'tokens per month','E4',num['1583'],'"monthly tokens"'],
-     ['tokens','Google tokens per month (vendor-reported, lower bound)','2026-05-19',3.2e15,'tokens per month','E4',num['1584'],'"across our surfaces"'],
-     ['electricity','US data centres (LBNL)','2018-07-01',76,'TWh a year','E2 (model estimate)',num['1591'],'observed estimate, 2024 report'],
-     ['electricity','US data centres (LBNL)','2023-07-01',176,'TWh a year','E2 (model estimate)',num['1591'],'observed estimate, 2024 report'],
-     ['electricity','US data centres (LBNL)','2024-07-01',192,'TWh a year','E2 (model estimate)',num['1592'],'observed estimate, 2025 update'],
-     ['electricity','US data centres (LBNL)','2030-07-01',649,'TWh a year','E2 (scenario)',num['1592'],'Reference Case scenario'],
-     ['electricity','World data centres (IEA)','2024-07-01',415,'TWh a year','E2 (model estimate)',num['1589'],'observed estimate'],
-     ['electricity','World data centres (IEA)','2030-07-01',945,'TWh a year','E2 (scenario)',num['1589'],'Base Case scenario'],
+     ['tokens','Google tokens per month (vendor-reported, lower bound)','2024-05-01',9.7e12,'tokens per month','E4',num['1581'],'about May 2024, as restated at I/O 2025 ("across our products and APIs") and at I/O 2026 ("across our surfaces")','products and APIs'],
+     ['tokens','Google tokens per month (vendor-reported, lower bound)','2025-05-20',4.8e14,'tokens per month','E4',num['1581'],'I/O 2025: no scope phrase; the Q2 2025 post says "across our surfaces"','no scope phrase'],
+     ['tokens','Google tokens per month (vendor-reported, lower bound)','2025-07-23',9.8e14,'tokens per month','E4',num['1582'],'"monthly tokens", no scope phrase','no scope phrase'],
+     ['tokens','Google tokens per month (vendor-reported, lower bound)','2025-10-29',1.3e15,'tokens per month','E4',num['1583'],'"monthly tokens", no scope phrase','no scope phrase'],
+     ['tokens','Google tokens per month (vendor-reported, lower bound)','2026-05-19',3.2e15,'tokens per month','E4',num['1584'],'no scope phrase','no scope phrase'],
+     ['electricity','US data centres (LBNL)','2018-07-01',76,'TWh a year','E2 (model estimate)',num['1591'],'observed estimate, 2024 report',''],
+     ['electricity','US data centres (LBNL)','2023-07-01',176,'TWh a year','E2 (model estimate)',num['1591'],'observed estimate, 2024 report',''],
+     ['electricity','US data centres (LBNL)','2024-07-01',192,'TWh a year','E2 (model estimate)',num['1592'],'observed estimate, 2025 update (earlier years revised slightly down in that report)',''],
+     ['electricity','US data centres (LBNL)','2030-07-01',649,'TWh a year','E2 (scenario)',num['1592'],'Reference Case scenario',''],
+     ['electricity','World data centres (IEA)','2024-07-01',415,'TWh a year','E2 (model estimate)',num['1589'],'observed estimate',''],
+     ['electricity','World data centres (IEA)','2030-07-01',945,'TWh a year','E2 (scenario)',num['1589'],'Base Case scenario',''],
     ]
     # panel, series, date, value, unit, grade, source_id, note ; kind column derived from grade
-    rows=[[p,s,d,v,u,g,sid,n,('scenario' if 'scenario' in g else 'estimate')] for p,s,d,v,u,g,sid,n in out]
-    write(ROOT/'data/rebound_panels/tidy.csv',['panel','series','date','value','unit','grade','source_id','note','kind'],rows)
+    rows=[[p,s,d,v,u,g,sid,n,('scenario' if 'scenario' in g else 'estimate'),sc] for p,s,d,v,u,g,sid,n,sc in out]
+    write(ROOT/'data/rebound_panels/tidy.csv',['panel','series','date','value','unit','grade','source_id','note','kind','scope_wording'],rows)
     return len(rows)
 
 
@@ -77,10 +80,12 @@ def cost(num):
     spec=importlib.util.spec_from_file_location('cm',ROOT/'charts/cost_model_15.py'); cm=importlib.util.module_from_spec(spec)
     sys.argv=['x',str(ROOT/'charts/cost_model_15.yaml')]; spec.loader.exec_module(cm)
     acc=cm.a['accelerators']; rows=[]
+    combos=(('h100_sxm','H100 SXM, FP8',(('aws_stockholm_on_demand','AWS Stockholm on-demand'),('nebius_on_demand','Nebius on-demand'),('aws_reserved_3y_no_upfront','AWS Stockholm 3-year reserved'))),
+            ('b200_sxm','B200 SXM, FP4',(('aws_stockholm_on_demand','AWS Stockholm on-demand'),('nebius_on_demand','Nebius on-demand'))))
     for u in [x/100 for x in range(5,101,5)]:
-        for name,label in (('h100_sxm','H100 SXM, FP8'),('b200_sxm','B200 SXM, FP4')):
-            for basis,bl in (('aws_stockholm_on_demand','AWS Stockholm on-demand'),('nebius_on_demand','Nebius on-demand')):
-                rows.append([label,bl,u,round(cm.rented_eur_per_mtok(acc[name],basis,u),4),num['1594'] if basis.startswith('aws') else num['OV08']])
+        for name,label,bases in combos:
+            for basis,bl in bases:
+                rows.append([label,bl,u,round(cm.rented_eur_per_mtok(acc[name],basis,u),4),num['OV08'] if basis.startswith('nebius') else num['1594']])
     write(ROOT/'data/cost_per_mtok/tidy.csv',['accelerator','price_basis','utilisation','eur_per_mtok','price_source_id'],rows)
 
 if __name__=='__main__':

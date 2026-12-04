@@ -1,12 +1,12 @@
-panel,series,date,value,unit,grade,source_id,note,kind
-tokens,"Google tokens per month (vendor-reported, lower bound)",2024-05-01,9700000000000.0,tokens per month,E4,1584,"about May 2024; ""products and APIs""",estimate
-tokens,"Google tokens per month (vendor-reported, lower bound)",2025-05-20,480000000000000.0,tokens per month,E4,1584,"""products and APIs""",estimate
-tokens,"Google tokens per month (vendor-reported, lower bound)",2025-07-23,980000000000000.0,tokens per month,E4,1585,"""across our surfaces""",estimate
-tokens,"Google tokens per month (vendor-reported, lower bound)",2025-10-29,1300000000000000.0,tokens per month,E4,1586,"""monthly tokens""",estimate
-tokens,"Google tokens per month (vendor-reported, lower bound)",2026-05-19,3200000000000000.0,tokens per month,E4,1587,"""across our surfaces""",estimate
-electricity,US data centres (LBNL),2018-07-01,76,TWh a year,E2 (model estimate),1594,"observed estimate, 2024 report",estimate
-electricity,US data centres (LBNL),2023-07-01,176,TWh a year,E2 (model estimate),1594,"observed estimate, 2024 report",estimate
-electricity,US data centres (LBNL),2024-07-01,192,TWh a year,E2 (model estimate),1595,"observed estimate, 2025 update",estimate
-electricity,US data centres (LBNL),2030-07-01,649,TWh a year,E2 (scenario),1595,Reference Case scenario,scenario
-electricity,World data centres (IEA),2024-07-01,415,TWh a year,E2 (model estimate),1592,observed estimate,estimate
-electricity,World data centres (IEA),2030-07-01,945,TWh a year,E2 (scenario),1592,Base Case scenario,scenario
+panel,series,date,value,unit,grade,source_id,note,kind,scope_wording
+tokens,"Google tokens per month (vendor-reported, lower bound)",2024-05-01,9700000000000.0,tokens per month,E4,1584,"about May 2024, as restated at I/O 2025 (""across our products and APIs"") and at I/O 2026 (""across our surfaces"")",estimate,products and APIs
+tokens,"Google tokens per month (vendor-reported, lower bound)",2025-05-20,480000000000000.0,tokens per month,E4,1584,"I/O 2025: no scope phrase; the Q2 2025 post says ""across our surfaces""",estimate,no scope phrase
+tokens,"Google tokens per month (vendor-reported, lower bound)",2025-07-23,980000000000000.0,tokens per month,E4,1585,"""monthly tokens"", no scope phrase",estimate,no scope phrase
+tokens,"Google tokens per month (vendor-reported, lower bound)",2025-10-29,1300000000000000.0,tokens per month,E4,1586,"""monthly tokens"", no scope phrase",estimate,no scope phrase
+tokens,"Google tokens per month (vendor-reported, lower bound)",2026-05-19,3200000000000000.0,tokens per month,E4,1587,no scope phrase,estimate,no scope phrase
+electricity,US data centres (LBNL),2018-07-01,76,TWh a year,E2 (model estimate),1594,"observed estimate, 2024 report",estimate,
+electricity,US data centres (LBNL),2023-07-01,176,TWh a year,E2 (model estimate),1594,"observed estimate, 2024 report",estimate,
+electricity,US data centres (LBNL),2024-07-01,192,TWh a year,E2 (model estimate),1595,"observed estimate, 2025 update (earlier years revised slightly down in that report)",estimate,
+electricity,US data centres (LBNL),2030-07-01,649,TWh a year,E2 (scenario),1595,Reference Case scenario,scenario,
+electricity,World data centres (IEA),2024-07-01,415,TWh a year,E2 (model estimate),1592,observed estimate,estimate,
+electricity,World data centres (IEA),2030-07-01,945,TWh a year,E2 (scenario),1592,Base Case scenario,scenario,
