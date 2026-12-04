@@ -4,7 +4,7 @@ Illustrative formats of the book. Identifiers marked "illustrative" are this cha
 
 ## A.1 Metrics definition for the token ledger in operation (Chapter 23)
 
-The chapter prints an excerpt of this block with the same keys. Boundary names `it_at_ups`, `facility_at_wall` and `facility_at_meter` are those of Chapter 22; `gpu` and `system` are device-level names of this chapter that sit inside `it_at_ups` and map to no Chapter 22 value. The optional keys `unit` and `note` appear only here.
+The chapter prints an excerpt of this block with the same keys. Boundary names `it_at_ups`, `wall`, and `meter` are those of Chapter 22; `gpu` and `system` are device-level names of this chapter that sit inside `it_at_ups` and map to no Chapter 22 value. The optional keys `unit` and `note` appear only here.
 
 ```yaml
 metrics_definition:
@@ -12,7 +12,7 @@ metrics_definition:
   owner: "platform operations lead"
   review: "quarterly, and at any driver, DCGM or OpenTelemetry version change"
   stated_with: [model, precision, context_tokens, latency_target_ms]
-  boundaries: [gpu, system, it_at_ups, facility_at_wall, facility_at_meter]
+  boundaries: [gpu, system, it_at_ups, wall, meter]
   rules: ["one boundary per energy figure", "one goodput definition per figure", "metric name checked against the tool version"]
   terms:
     - term: tokens_counted_output
@@ -75,19 +75,19 @@ metrics_definition:
       boundary: "system: system as submitted; cooling excluded; switches estimated at 10,000-GPU scale"
       maturity: "published method"
     - term: joules_per_token_it_at_ups
-      metric: "E_IT, energy at the UPS output, / tokens"
+      metric: "E_IT, energy measured at every UPS connected to IT equipment, / tokens"
       defined_by: "Delegated Regulation (EU) 2024/1364 for E_IT [2226]"
-      boundary: "it_at_ups: IT equipment energy at the UPS output; cooling and conversion before the UPS excluded"
+      boundary: "it_at_ups: IT equipment energy measured at the UPS (EN 50600-4-2 category 1); cooling and conversion before the UPS excluded"
       maturity: "defined for reporting; the token join is the book's"
     - term: joules_per_token_wall
       metric: "facility energy at the supply input / tokens"
       defined_by: "none; E_DC of Regulation 2024/1364 [2226] is the facility-side figure"
-      boundary: "facility_at_wall: supply input before the transfer switchgear, whole building or a stated share"
+      boundary: "wall: supply input before the transfer switchgear, whole building or a stated share"
       maturity: "no source gives a published fleet method"
     - term: joules_per_token_meter
       metric: "facility energy at a named meter / tokens"
       defined_by: "named meter; PUE categories in ISO/IEC 30134-2 [2324]"
-      boundary: "facility_at_meter: state the meter, the PUE category and the share of the building it serves"
+      boundary: "meter: state the meter, the PUE category and the share of the building it serves"
       maturity: "no source gives a published fleet method; edition in force unverified"
     - term: gpu_utilisation_driver
       metric: "DCGM field 203 (GPU_UTIL_RATIO in current documentation)"

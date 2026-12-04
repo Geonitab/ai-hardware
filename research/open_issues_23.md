@@ -9,7 +9,7 @@ Date: 2026-12-04. Drafted from `research/claims_23.md` and `research/claims_22.m
 3. **23C-16.** The abstract says below 7 per cent and the body below 9 per cent; the chapter gives both.
 4. **23B-16 and the driver table.** The count of 5 CVEs for the January 2026 bulletin comes from source X8, which has no number in the range. The table cites 2330, 2331 and 2332 for "5, 15 and 114"; 2332 lists the bulletins and does not give counts. X8 needs a number or the "5" should be cited from it once numbered.
 5. **23A-44.** The review does not name Virginia in the passages read; the chapter says only "Eastern Interconnection".
-6. **Citation of the ledger's E-grades.** 23C-16 and 23C-19 are graded E1 in the ledger although they are preprints and not independent replications; the chapter says so in the text and uses E1 only as the ledger does for the Zhu et al. study.
+6. **Citation of the ledger's E-grades.** Superseded in round 2 (revision 2): 23C-16, 23C-17 and 23C-19 are graded E5 in the ledger and the chapter (preprints, no confirmed venue, no replication); the chapter grades nothing E1.
 
 ## Left out of the text, and why
 
@@ -51,12 +51,25 @@ Resolved: ledger row 23A-05 corrected (nine listed rows sum to 389; the six GPU 
 
 Still open:
 
-1. **Intel and AMD scoping.** The chapter attributes the "outside the threat model" statements to what the researchers report on their project pages (WireTap, Battering RAM). No Intel or AMD document and no TEE.fail paper was opened. A reviewer with access should read the three pages once more before print.
+1. **Intel and AMD scoping.** Superseded in revision 2: AMD's own bulletin AMD-SB-3024 is now cited (source 2397). For Intel the scoping of SGX and TDX is still stated only by the researchers; Intel's announcement of 28 October 2025 and its page on encrypted memory frameworks concern SGX and AES-XTS memory encryption and do not mention TDX, and no bibliography number was free for them.
 2. **Cloud-sovereignty and EUCS status** are as of 3 November 2025 and 2026 guidance; re-check at print.
-3. **Uncited by this chapter, still in the bibliography:** 2260, 2261 (ESPR Article 79 and the working plan, now left to Chapter 22), 2277 (Cybersäkerhetsförordning), 2293 (NIS 2 simplification procedure), 2337 (BleepingComputer), 2397 (Microsoft water). They fall out at `renumber_sources` unless Chapter 22 or another chapter cites them.
+3. **Uncited by this chapter, still in the bibliography:** 2260, 2261 (ESPR Article 79 and the working plan, now left to Chapter 22), 2277 (Cybersäkerhetsförordning), 2293 (NIS 2 simplification procedure). They fall out at `renumber_sources` unless Chapter 22 or another chapter cites them. (Revision 2: the numbers 2337 and 2397, formerly BleepingComputer and the Microsoft water blog, are now Google Project Zero 2023 and AMD-SB-3024; the two old entries are removed.)
 4. **Sources without a number:** X2 (NVIDIA blog on kill switches), X3 (House committee press release), X6 (ENISA), X7 (NIS 2 on EUR-Lex, cited through 2275). The chapter does not rely on them.
 5. **Depreciation table.** The six-filer table is kept because Chapter 21 as it now stands does not hold it, although the Blueprint assigns the disclosed lives to Chapter 21. If Chapter 21 prints the table, remove it here.
 6. **Export classification source.** 3A090 and 4A090 are described only through *AI Export Control*, Chapter 6; no external United States regulation source is in the bibliography (range full). The EU Annex I statement itself rests on the book's own text search of the consolidated Annex.
 7. **Inference-fleet evidence.** No inference interruption or goodput figure was found. A later round could search operator papers on serving-fleet failures.
 8. **Grades.** The ledger still grades the GPUThor secondary report E2 and the discoverers' write-ups E2 in some rows; the chapter applies the rule stated in Proposition 1 (press reports of a discoverer's claim E4). The ledger rows should be aligned at the next pass.
 9. **Chapter 21 and 24 pointers** and the registration of RDR and DCGM-style identifiers in `docs/EXAMPLE_ORGANISATIONS.md` remain for the integrators.
+
+## Round 3 (revision 2, after the second critic and fact-check)
+
+Decisions the lead should confirm:
+
+1. **Grades.** A benchmark preprint with no confirmed venue and no replication is graded E5 (Zhu et al., Wang et al.), as the lead directed; the rule in Proposition 1 now says so and states that nothing is graded E1. Hu et al. (Acme) and Gu et al. (H100 analysis) are also arXiv papers with unconfirmed venues and stay E2; apply E5 to them if the lead wants one rule for all preprints.
+2. **Confidential-computing verdict.** One four-part test (adversary, platform and mode, overhead within a threshold the buyer sets in advance, verifier with an exit path); no source sets a threshold, and the chapter says so. The verdict is "defensible in production, not assured".
+3. **Boundary vocabulary.** Chapter 23 now uses `it_at_ups`, `wall`, `meter` (Chapter 22), plus `gpu` and `system`, mapped explicitly to sit inside `it_at_ups`. Appendix A matches.
+4. **Length.** Prose 6,996 words excluding citation labels, tables and code (7,233 with citation labels counted). The critic's independent count was higher; if the engine's counter disagrees, the first cuts are the six-filer table (when Chapter 21 holds it), the e-waste table, and the DORA paragraph.
+5. **Chapter 21.** The six-filer depreciation table stays here until Chapter 21 is written; Chapter 21 must cite this table and not repeat it, or the table is removed here.
+6. **Chapter 22 duplicate.** `docs/22_law_regulation_and_reporting.md` appears to contain repeated blocks (line 428 onward repeat lines 122 onward); this is the Chapter 22 writer's file and was not touched.
+7. **Intel evidence.** No Intel document scoping TDX was found; Intel's 2025-10-28 announcement and encrypted-memory page could be added if a bibliography number is freed.
+8. **AMD.** AMD-SB-3024 was opened this round (browser-like User-Agent, HTTP/1.1). AMD's bulletin index and advisory history remain unsurveyed; T5 stays open for AMD.
