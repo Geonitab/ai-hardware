@@ -65,6 +65,14 @@ def crf(n, r):
     return r / (1 - (1 + r) ** -n)
 
 
+def implied_rate(n, c):
+    lo, hi = 1e-4, 0.5
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if crf(n, mid) < c else (lo, mid)
+    return mid
+
+
 def fac_eur_kw_year(p):
     if p["fac_override_eur"] is not None:
         return p["fac_override_eur"] * p["fac_mult"]
@@ -137,7 +145,7 @@ def main():
            "Capital share", "Facility share", "Energy share"], rows)
     print("Check of the capital recovery factors against Epoch (21H-12):\n")
     table(["Case", "CRF at WACC 8%", "Epoch CRF", "WACC implied by Epoch CRF"],
-          [[k, f"{crf(n, p['wacc']):.4f}", c, f"{next(r / 1000 for r in range(1, 30000) if crf(n, r / 1000) >= c):.3f}"] for k, (n, c) in EPOCH_CRF.items()])
+          [[k, f"{crf(n, p['wacc']):.4f}", c, f"{implied_rate(n, c):.3f}"] for k, (n, c) in EPOCH_CRF.items()])
 
     print("## 2. Own and rent per anchor at u = 30, 60, 90% (EUR per million output tokens)\n")
     rows = []

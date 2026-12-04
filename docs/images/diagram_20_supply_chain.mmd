@@ -4,9 +4,13 @@ flowchart TB
     F --> P[Advanced packaging]:::geon-accent
     H[HBM stacks]:::geon-accent --> P
     P --> A[Accelerator package]:::geon-primary
-    A --> I[Board and rack integrators]:::geon-primary
+    A --> I[Board and rack makers]:::geon-primary
     I --> R[Rack in a data centre]:::geon-primary
-    E[Facility power and cooling]:::geon-muted --> R
+    E[Power and cooling]:::geon-muted --> R
     X1[Export controls]:::geon-outline -.-> F
+    X3[Commitments]:::geon-outline -.-> P
     X2[Tariffs]:::geon-outline -.-> I
-    X3[Purchase commitments]:::geon-outline -.-> P
+    D ~~~ H
+    D ~~~ X1
+    F ~~~ X3
+    P ~~~ X2
