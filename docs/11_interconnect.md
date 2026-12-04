@@ -50,7 +50,7 @@ Table 11.2 records the scale-up domains found. Where the sources do not show shi
 
 | System | Domain | Per-accelerator bandwidth | Medium | Status | Grade, source |
 |---|---|---|---|---|---|
-| NVIDIA H100 (HGX) | 8 | 900 GB/s, total over 18 links | Not stated | Hopper description of March 2022 | E3 ([1151, NVIDIA, 2022](29_references.md#source-1151)) |
+| NVIDIA H100 (HGX) | 8 | 900 GB/s, total over 18 links | Not stated | Hopper description of March 2022 | E3 ([1151, NVIDIA, 2022](29_references.md#source-1151)) ([1102, NVIDIA, n.d.](29_references.md#source-1102)) |
 | AMD MI300X | 8, full mesh, no switch | 7 × 128 GB/s = 896 GB/s (derived) | Not stated | 2023 product | E3 ([1113, AMD, 2025](29_references.md#source-1113)) |
 | AMD MI355X | 8 | 1.07 or 1.01 TB/s (see above) | Not stated | 2026 documents | E3 ([1114, AMD, 2026](29_references.md#source-1114)) |
 | Intel Gaudi 3 | 8, all-to-all | 21 × 200 GbE (RoCE) | Ethernet | Intel paper of March 2025; current product status not checked | E3 ([1120, Intel, 2025](29_references.md#source-1120)) |
@@ -241,7 +241,7 @@ The optics evidence is dominated by vendors, and I say so for each item.
 
 **Standards and pluggables.** IEEE 802.3df, 400 and 800 Gb/s Ethernet, was approved on 16 February 2024 ([1179, IEEE, 2024](29_references.md#source-1179)). The P802.3dj project has objectives for 1.6 Tb/s over eight lanes, including twinaxial copper to at least 1.0 m and single-mode fibre to at least 500 m and 2 km ([1180, IEEE, 2024](29_references.md#source-1180)). The second recirculation ballot closed on 15 August 2026 with 86 per cent approval against 75 per cent required; I found no notice of final approval, so I do not call 802.3dj published ([1181, IEEE, 2026](29_references.md#source-1181)). Approval is *expected* on that ballot. Linear pluggable optics remove the digital signal processing function from the module ([1182, LPO MSA, 2024](29_references.md#source-1182)).
 
-**Co-packaged optics (CPO).** NVIDIA announced Quantum-X Photonics (144 ports of 800 Gb/s) and Spectrum-X Photonics (128 ports for 100 Tb/s or 512 ports for 400 Tb/s) on 18 March 2025, claiming 3.5 times the power efficiency, 63 times the signal integrity and 10 times the resilience of traditional methods ([1170, NVIDIA, 2025](29_references.md#source-1170)). The claims drift between NVIDIA's own pages: 64 times the signal integrity in August 2025 ([1171, NVIDIA, 2025](29_references.md#source-1171)); 5 times lower power per 1.6 Tb/s port in January 2026, without explaining the change from 3.5 times ([1172, NVIDIA, 2026](29_references.md#source-1172)). Availability moved from "later this year" 2025 ([1170, NVIDIA, 2025](29_references.md#source-1170)) to "early 2026" for Quantum-X ([1171, NVIDIA, 2025](29_references.md#source-1171)), and Spectrum-X is listed for the second half of 2026 ([1173, NVIDIA, n.d.](29_references.md#source-1173)). Trade press reports full production in August 2026 ([1174, Beeler, 2026](29_references.md#source-1174)), and TechTarget reports on 17 November 2026 that Lambda deployed NVIDIA CPO in a cluster of more than 10,000 Blackwell Ultra GPUs, ([1175, TechTarget, 2026](29_references.md#source-1175)). All of this is E4 or E5. Broadcom reports one million cumulative 400G-equivalent port device hours of flap-free operation at Meta, in a high-temperature laboratory characterisation with sample size and baseline undisclosed ([1176, Broadcom, 2025](29_references.md#source-1176)); trade press quotes the unit as plain "device hours" ([1177, The Next Platform, 2025](29_references.md#source-1177)), which is not the same unit.
+**Co-packaged optics (CPO).** NVIDIA announced Quantum-X Photonics (144 ports of 800 Gb/s) and Spectrum-X Photonics (128 ports for 100 Tb/s or 512 ports for 400 Tb/s) on 18 March 2025, claiming 3.5 times the power efficiency, 63 times the signal integrity and 10 times the resilience of traditional methods ([1170, NVIDIA, 2025](29_references.md#source-1170)). The claims drift between NVIDIA's own pages: 64 times the signal integrity in August 2025 ([1171, NVIDIA, 2025](29_references.md#source-1171)); 5 times lower power per 1.6 Tb/s port in January 2026, without explaining the change from 3.5 times ([1172, NVIDIA, 2026](29_references.md#source-1172)). Availability moved from "later this year" 2025 ([1170, NVIDIA, 2025](29_references.md#source-1170)) to "early 2026" for Quantum-X ([1171, NVIDIA, 2025](29_references.md#source-1171)), and Spectrum-X is listed for the second half of 2026 ([1173, NVIDIA, n.d.](29_references.md#source-1173)). Trade press reports full production in August 2026 ([1174, Beeler, 2026](29_references.md#source-1174)), and TechTarget reports on 17 November 2026 that Lambda deployed NVIDIA CPO in a cluster of more than 10,000 Blackwell Ultra GPUs ([1175, TechTarget, 2026](29_references.md#source-1175)). All of this is E4 or E5. Broadcom reports one million cumulative 400G-equivalent port device hours of flap-free operation at Meta, in a high-temperature laboratory characterisation with sample size and baseline undisclosed ([1176, Broadcom, 2025](29_references.md#source-1176)); trade press quotes the unit as plain "device hours" ([1177, The Next Platform, 2025](29_references.md#source-1177)), which is not the same unit.
 
 **What is not known.** There is no independent figure for the share of a GPU cluster's power that goes to optics. The only figure found is NVIDIA's Ian Buck saying that pluggable optics consume 10 per cent of total GPU compute power, which IEEE Spectrum's editor turns into 40 MW for a 400,000-GPU facility ([1178, Moore, 2025](29_references.md#source-1178)); that is a vendor executive's remark reported by the press (E5). There is no public failure rate for optical modules: MegaScale traced link flapping to link quality between NIC, active optical cable and switch without giving a rate ([1165, Jiang et al., 2024](29_references.md#source-1165)), and Llama 3 counts 35 switch or cable and 7 NIC interruptions in 54 days, not optics-specific ([1123, Grattafiori et al., 2024](29_references.md#source-1123)). There is no copper reach in metres and no field failure rate for CPO. Serviceability is open: light sources are field-replaceable, but the optical engines sit in the switch package, and NVIDIA did not detail how a failed one would be repaired ([1175, TechTarget, 2026](29_references.md#source-1175)).
 
@@ -284,7 +284,7 @@ For the buyer, the fabric is a dependency layer in three places. The scale-up fa
 
 ```yaml
 # fabric-acceptance: illustrative defaults, adapt to the contract
-id: FA-HM-1101
+name: fabric-acceptance
 status: illustrative
 contracted:
   nic_gbps: 400
@@ -300,7 +300,7 @@ tests:
     pass: multi-node busbw >= 0.85 * nics_per_node * nic_gbps / 8 at 16GiB
     anchor: source 1150, E4, 89 to 92 percent
   alltoall:
-    tool: nccl-tests alltoall_perf
+    tool: nccl-tests, all-to-all test
     sizes: [1MiB, 64MiB, 1GiB]
     scales_gpus: [8, 64, 256, full]
     pass: busbw >= 0.80 * supplier demonstrated figure at the same scale
@@ -363,7 +363,7 @@ ledger_terms: set in Chapter 25
 id: TKL-HM-1101
 status: illustrative
 workload: W1 (research cluster)
-acceptance: FA-HM-1101
+acceptance: fabric-acceptance (practical guide of Chapter 11)
 dependencies:
   scale_up_fabric: bound to the accelerator vendor
   scale_out_fabric: second source to be assessed (Chapters 12 and 20)
