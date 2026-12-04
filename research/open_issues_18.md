@@ -1,0 +1,76 @@
+# Open issues, Chapter 18 (energy supply)
+
+As of 2026-12-04. Written with the chapter draft `docs/18_energy_supply.md`. Prose count: about 6,830 words by the strict rule (everything outside tables, code blocks, figure and table captions, the ledger-ID lists of the seven propositions, citations and `## Sources`); 7,050 words on a raw whitespace count of everything outside tables, code and Sources. Chapter 19 shares the working tree and committed my in-progress files in its commits 94bc3e4 and 5dbd141 (see section 6).
+
+## 1. Ledger rows not used in the chapter (40 of 172 not cited, plus the reasons)
+
+| Rows | Reason |
+|---|---|
+| C18-A08, A15, A28, A19 | Superseded or duplicated by a row used: A08 (CSO revision of 4 GWh), A15 (Eurostat via CBS, different definition), A28 (the earlier Berkeley Lab figures, A29 carries the revision), A19 (German 25 to 35 TWh by 2030, dropped for length) |
+| C18-A11, A13 | A11: the ledger itself asks the writer to check page 59 of the EirGrid report before choosing the reading (32% of demand by 2030 or 32% of growth); not used. A13: press report of the Irish decision (E5), replaced by C18-B23 and the date conflict handled in section 3 |
+| C18-A20, A21, A25 | A20 is the same slide as C18-B04 and B05, cited through them; A21 (7,000 MW, trade press) superseded by the primary table C18-B01; A25 (Ember city shares and European 96 TWh) dropped for length and because the source is untraced |
+| C18-B10, B12, B21, B22, B30, B34, B45 to B49 | Dropped for length or relevance: government commission dates (B10), Nordic system price (B12), German PPA volumes and prices (B21, B22), Article 19(2)(c) (B30), geographical correlation (B34), generation mix, EEA and Ember methodology (B45 to B47), European PPA volume and LevelTen prices (B48, B49) |
+| C18-C15, C19, C22, C33, C34, C38 to C41 | Dropped for length or for lack of a numbered source: X-energy permit (C15), Oklo Aurora-INL (C19, source X5 not numbered), Swedish state-aid application (C22), IEA slide figures of 47 GW and the 17% against almost 20% conflict (C33, C34), Cleanview (C38), Oracle and Bloom (C39), Microsoft UPS in Dublin (C40), Google 1 GW (C41, same source as C18-D28) |
+| C18-D07, D13, D14, D15, D23, D24, D26, D32, D34, D36, D39, D40, D42 | D13 and D14 (PJM event of 22 July 2026): the ledger says to re-open the page before printing; dropped. D15 (Texas incidents, law-firm memorandum citing NERC): dropped. D23 and D24 (Regulation (EU) 2016/1388, Regulation (EU) 2019/943): no bibliography entry exists for either, so they cannot be cited. D26, D32, D36: figures read through a summarising fetch ("re-check before printing"); dropped. D34 (EPRI 30 to 40%) dropped for length. D39 duplicates C18-B06. D40 replaced by C18-B19 (official statute page). D42 (draft PUE limits) belongs to Chapter 19. D07 superseded by D08 and D12 |
+
+## 2. Rows used that still carry a flag (stated in the chapter text)
+
+1. **Irish decision CRU2025236, parameters (C18-B24 to B26).** Tiers, 100% de-rated on-site requirement, 80% annual matching and the new-applications-only scope rest on two law-firm summaries (Matheson, DLA Piper; sources 1888, 1889). The decision PDF was not opened. The chapter says so and asks for a re-check before printing.
+2. **FERC order of 16 July 2026 (C18-D12).** Read through a law-firm memorandum (source 1864, E5); stated as such. The order (196 FERC 61,031, Docket RD26-7-000) was not opened.
+3. **EnEfG amendment (C18-B20, D41).** Bill status after 17 September 2026 not found; cabinet date 24 June 2026 (CMS, Bundestag note) against 10 July 2026 (one search snippet). The chapter states 24 June and labels the status observable.
+4. **Hermes 1 deadline extension (C18-C14).** The World Nuclear News page returned no date; the chapter table and text say "page date to be confirmed". The NRC amendment itself was not opened.
+5. **Spot prices by area (C18-B13).** E5, derived from a consumer site that includes 25% VAT; no official full-year per-area table could be opened. The chapter says so.
+6. **Crane and Palisades dates (C18-C03, C04, C07).** Company or contractual targets, labelled *expected* with the stated basis; the PJM 2031 analysis was not opened.
+7. **Statnett (C18-A23).** Graded E4 (TSO press release). The national peak ("just over 25 GW") is only in a secondary source outside the bibliography; the chapter does not compute a share of peak.
+8. **Svenska kraftnät long-term analysis (C18-A22).** The report gives 2.5 TWh (table 4) and 3 TWh (text) for the present; the chapter shows 2.5 TWh and notes the text value. The 1.8% share is the book's arithmetic (2.5 / 136).
+9. **IEA.** No IEA page was opened. The chapter uses only the Commission's second-hand IEA figures (C18-A03, 415 TWh and 945 TWh, reference year of the first not stated) and the IEA presentation hosted by the Asia Clean Energy Forum (C18-C35 only). Lift-Off, High Efficiency and World Energy Outlook 2026 figures from search snippets are not used.
+10. **EU law quotations.** Taken from the researchers' ledger rows, which were verified with `fetch_eu_law`. I re-read Directive 2018/2001 Article 15(8) and Delegated Regulation 2023/1184 Articles 6 and 10 against Cellar on 2026-12-04 and found them as stated; I did not re-run the other articles. `fetch_eu_law check` reports 0 references for this chapter because its sentences do not name an instrument and an article together in the pattern the checker reads.
+
+## 3. Conflicts between ledger rows (how the chapter handles them)
+
+| Item | Values | Chapter treatment |
+|---|---|---|
+| EU data-centre use, 2024 | 68 TWh (Commission, September 2026, C18-A01) against about 70 TWh (Commission, November 2025, C18-A02) against Ember 96 TWh for "Europe" including the United Kingdom (C18-A25) | 68 TWh stated with the 70 TWh note; Ember's 96 TWh not used because the region differs |
+| Swedish data-centre queue | 5,500 MW (mid-November 2025, C18-B04, A20); 6,984 MW (1 September 2026, secondary, XB16, not numbered); 7,000 MW (September 2026, trade press, C18-A21); 8,200 MW (1 November 2026, primary, C18-B01) | 8,200 MW and 5,500 MW from Svenska kraftnät used; the others dropped. A rise from about 7,000 MW in September to 8,200 MW in November is not explained by the sources (scope or timing) |
+| Swedish present data-centre use | 2.5 TWh (table 4) against 3 TWh (text), same report (C18-A22) | 2.5 TWh in the table with the text value noted |
+| Irish decision date | 12 December 2025 (CRU page, C18-B23; Irish Times, C18-A13) against 16 December 2025 (EirGrid, C18-A13 limitation, source 1808) | 12 December used; the chapter does not mention the other date (dropped for length) |
+| Irish 2024 share | CSO 22% (C18-A08); Eurostat via CBS 21.3% (A15); Ember 19% (A25); JRC 18% for 2022 (A06) | Different definitions and years; the chapter uses CSO 2025 (23%) and EirGrid's 24% of energy requirement (different boundary: data centres and new-technology loads) |
+| German applications | 211 GW is battery storage alone (C18-B17); 156 GW is all types in the first cycle (C18-B18) | Both stated with their scope; the 78% storage share is the book's arithmetic on the Q3 2025 figures |
+| EnEfG cabinet date | 24 June 2026 (CMS, C18-D41) against 10 July 2026 (one snippet) | 24 June stated |
+| Crane | 835 MW (dependable) against 837 MW (pre-retirement); 2027 (2026 statements) against 2028 (2024 release); PJM analysis 2031 (C18-C03, C04) | 835 MW, 2027, noted that 2024 said 2028; the PJM analysis in the table limitation as reported |
+| Duane Arnold | "as soon as late 2028" against 2029 (C18-C09) | 2029 with the earlier date in the table |
+| IEA data-centre growth 2025 | "almost 20%" in the caption against "+17%" in the chart label of one slide (C18-C34) | Dropped (not used) |
+| NERC July 2024 event | "approximately 1,500 MW" (NERC) against "about 1,500 MW across 60 points and 25 substations" (Willkie memorandum citing NERC; the 60 and 25 are not in the NERC text read) | NERC figure only |
+| Ledger C and D | C18-C41 (source X10) and C18-D28 (source 1867) are the same Google page | 1867 used; X10 not numbered |
+
+## 4. Bibliography issues for the integrators
+
+1. **Overflow numbering done in this session.** Twenty overflow sources were numbered 1880 to 1899 in `research/bibliography_18_b.md` and `research/bibliography_18_c.md`: XB1 = 1880, XB2 = 1881, XB5 = 1882, XB6 = 1883, XB7 = 1884, XB8 = 1885, XB9 = 1886, XB10 = 1887, XB13 = 1888, XB14 = 1889, XB15 = 1890, X1 = 1891, X2 = 1892, X3 = 1893, X4 = 1894, X8 = 1895, X9 = 1896, X11 = 1897, X12 = 1898, X14 = 1899. A note was added to each affected ledger row. Not numbered and not cited: XB3, XB4, XB11, XB12, XB16, X5, X6, X7, X10, X15 (X13 does not exist in the fragment). In three numbered entries I changed only the author string so that the engine derives a correct label: 1884 ("Riepin, I. & Brown, T."), 1885 (no comma in the institution name), 1887 ("Scholta, H. F. & Blaschke, M. J."); 1884 also had its year moved to the standard position.
+2. **Duplicates inside Chapter 18.** 1811 and 1823 (same slide deck); 1820 and 1874 (same Svenska kraftnät report); 1877 and 1880 (EnEfG § 11, third-party and official page); 1878 (CMS, German) and the unnumbered XB3 (CMS, English); 1867 and the unnumbered X10. `integrate_refs.py --check` reports 1823 and 1874. The chapter cites 1823 and 1820, so 1811 and 1874 are uncited.
+3. **Duplicates with the Chapter 19 fragments** (output of `integrate_refs.py --check`): 1915 = 1831; 1916 = 1801; 1918 = 1803; 1976 = 1880; Chapter 19 sources 1950, 1951, 1959, 1971 and 1979 duplicate each other or sources within Chapter 19. `renumber_sources` merges by address; labels and `Referenced in` lists then need the usual pass.
+4. **Labels derived by the engine are poor for some entries I did not edit** (the fragment lines of other researchers were left unchanged): 1804 "Kamiya & G. and Bertoldi", 1805 and 1806 "Central Statistics Office & Ireland", 1817 "Cremona & E. and Czyzak", 1836 and 1837 "TransnetBW & on behalf of the four German transmission system operators", 1842, 1848, 1855 and 1897 "American Nuclear Society & Nuclear News", 1859 "Kauf & International Energy Agency", 1849 "World Nuclear News (undated in extraction), n.d.". The fix is in the entries: author strings without "and" or commas inside an institution name, and a year in parentheses directly after the author.
+5. **Entries with placeholders or flags:** 1853 (address is the Riksdag home page; replace with the statute's address); 1846, 1856 and 1893 (headline taken from the page address; check the printed headline); 1814 (headline not captured); 1849 (year and date to be confirmed); 1857 (plaintiffs' advocacy source); 1838 (publication page only); 1864 (law-firm memorandum).
+6. **Sources numbered but not cited in the final text** (the integrators' `renumber_sources` will remove them): 1807, 1811, 1813, 1816, 1818, 1834, 1835, 1850, 1863, 1874, 1875, 1877; and the other numbered fragment entries whose rows were not used.
+7. **`.format_citations` labels** were derived in a throwaway copy with the fragments merged; the chapter in the repository carries those labels. After the integrators merge and renumber, run `format_citations --fix` again.
+
+## 5. Gaps (stated as gaps in the chapter)
+
+1. No IEA report page opened; no IEA figure other than the Commission's citations and the presentation of 11 June 2026.
+2. No measured AI share of European data-centre electricity (Germany: 15% of IT load in 2025; United States: modelled 55% in 2030).
+3. No verified waiting time for a European grid connection. Frankfurt 24 to 36 months, a vendor survey of 6.1 years, Amazon "up to seven years" and similar are in circulation and were not verified.
+4. No independent measurement of the shiftable share of AI load; no verified hourly data-centre response in Europe; no Swedish capacity-market or flexibility-market material for data centres.
+5. Svenska kraftnät regional-grid (regionnät) queues and the role of local-grid companies; Ei and Energimyndigheten documents; official 2025 spot prices per area.
+6. Commission targeted review of the renewable-fuels delegated act (May 2026) and the industry request to relax hourly correlation: search results only.
+7. Status after 4 December 2026 of: the EnEfG bill, the Swedish proposals of 29 April 2026, the FERC filing of 31 December 2026, the Crane and Palisades approvals, the Talen reconfiguration, the Irish implementing proposals of March 2026.
+8. Finland (Fingrid), Denmark (Energinet) and the Netherlands (TenneT) primary sources; Norway's national peak.
+9. The Duke report itself (read in the lead author's testimony); the Joule, Nature Climate Change and Energy Strategy Reviews articles (read through news pages or the preprint abstract); Google's methodology document; whether the Google and Microsoft reports are assured.
+
+## 6. For the integrators and other chapter owners
+
+1. **Shared working tree.** Chapter 19's commits 94bc3e4 and 5dbd141 also committed my in-progress files at those moments (the diagram source, the overflow numbering in the bibliography fragments and ledgers, an intermediate state of `docs/18_energy_supply.md`, `glossary_18.md`, `tools_18.md` and `appendix_a_18.md`). The final chapter text and this file are not committed. I did not commit or push.
+2. **Chapter 17.** This chapter says that Chapter 17 treats the connection sequence from the site's side and that this chapter takes what the grid and the supply contracts impose. Chapter 17's owner should check that the Swedish process (regional-grid company applies to Svenska kraftnät; order of arrival with maturity requirement) is not stated differently there.
+3. **Chapter 19.** Chapter 19 defines the Renewable Energy Factor and the reporting scheme; this chapter uses the factor in one sentence and refers to Delegated Regulation (EU) 2024/1364 only for the duty at 500 kW. Both chapters cite the same Commission pages and the delegated regulation under different numbers (section 4.3).
+4. **Chapter 22.** The chapter leaves open whether a colocation tenant is a "data-centre operator" under EnEfG § 11(5), and states that Hansa's DORA position is for Chapter 22. It also states the legal status of the Commission Recommendation (EU) 2026/917 as non-binding.
+5. **Chapter 25.** Nordvik's electricity area (SE1 to SE4) must be fixed there; the chapter shows the data-centre queue by area. Identifiers used: SRD-HM-1801 and SRD-NR-1801 (record type SRD, chapter 18, sequence 01). The worked example uses a 20 MW hall and a 2 MW share for Hansa, 5 J per token at the meter; all are assumptions marked illustrative, and `docs/EXAMPLE_ORGANISATIONS.md` has not been changed. Chapter 15 holds the measured joules per token; the integrators may wish to replace the 5 J.
+6. **Chapters 1 and 26.** T0 is stated here as supported for the power layer in named grid areas and open for Europe as a whole; T3 as supported for generation and equipment and open for the length of European connection queues. Chapter 26 should use these words or revise them with evidence.
+7. **Series references.** *AI Environment*, Chapter 10 is used only for the rebound as a conclusion of the series, and *AI Governance*, Chapter 2 only for the usage modes; neither stands in for an outside fact.
