@@ -4,7 +4,7 @@ Items that could not be verified or decided for `docs/02_foundations.md`. None i
 
 ## Not re-opened or not verifiable
 - **AMD Instinct MI300X and MI355X datasheets (sources 266 and 267).** The datasheet PDFs and AMD product pages returned HTTP 503 or an empty reply at fact-check. AMD's ROCm documentation (MI300 and MI350 series microarchitecture pages) corroborates BF16, FP8 and bandwidth values to the precision it prints; the exact 2,516.6 TFLOP/s of the MI355X, the document number, and the 750 W and 1,400 W board powers rest on the datasheets as recorded in the claims file.
-- **Published versions of Pope et al. (MLSys 2023) and PaLM (JMLR 2023).** Found by search; not opened and not compared with the arXiv versions the chapter quotes.
+- **Published versions of Pope et al. (MLSys 2023) and PaLM (JMLR 24(240), 2023).** Opened and checked at the figures quoted (round 3 fact-check); the bibliography entries should name the venues.
 - **Llama 3.** No peer-reviewed version found; the chapter grades the technical report E4.
 - **SemiAnalysis InferenceMAX article (source 242).** Paywalled; only the excerpt was read. TCO method not checked.
 - **Mixtral, DeepSeek-V3, DistServe, Splitwise, Vaswani, vLLM, FlashAttention, Kaplan, Hoffmann, Shazeer and GQA quotes.** Carried from round 1; not re-opened in round 2.
@@ -14,7 +14,7 @@ Items that could not be verified or decided for `docs/02_foundations.md`. None i
 ## Gaps in the evidence
 - No H200 (or other same-peak, different-bandwidth) specification, so no pair that would discriminate bandwidth from peak ranking; no measured H100, MI300X or B200 decode comparison; sustained bandwidth as a fraction of the datasheet figure is absent.
 - No AMD-originated vendor claim and no AMD reply to NVIDIA's 2023 post (could not be opened).
-- No figure for communication time (fabric test) in any source opened; the fabric test is defined and not computed.
+- No measured communication time or per-collective latency for the cases in any source opened (NVLink 1.8 TB/s for the HGX B200 is a specification); the fabric test is defined and not computed.
 - No source row on Multi-head Latent Attention, sliding-window attention, KV quantisation, prefix caching, offload, speculative decoding, or the bytes per step of mixture-of-experts layers; the chapter states these are outside its evidence.
 - W4 and W5 limits and units are the book's classification, not evidenced.
 - Fleet (production) utilisation is absent; all utilisation sources are builders' best-tuned runs.
@@ -25,3 +25,7 @@ Items that could not be verified or decided for `docs/02_foundations.md`. None i
 - Claims-file rows needing correction by their owner: C2-B34 (InferenceMAX limits), C2-C23 (Patterson boundary and grade), C2-B18 (review committee, source 236), C2-C09 (GB200 wording).
 - Sources 201 to 280 must be merged into `docs/29_references.md`; labels and author fields via `format_citations --fix`.
 - The H100 and MI300X examples assume HBM fully usable and no fabric time; Chapter 4 should replace them with measured or vendor-reported serving results.
+
+- MI300X capacity unit: ROCm prints 192 GiB, the datasheet unit is not confirmed; the chapter gives the sensitivity (24 sequences, about 622 tokens/s).
+- ISO/IEC 30134-2 (source 272 removed from the bibliography) is named without a citation and was not consulted.
+- Decode bounds assume HBM fully usable and no fabric time; the TPOT target of 50 ms is the book's assumption.

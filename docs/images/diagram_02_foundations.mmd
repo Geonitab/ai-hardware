@@ -1,12 +1,12 @@
 flowchart TD
-    W[Workload at a stated operating point]:::geon-primary --> F[Fit test: weights and KV in HBM]:::geon-accent
-    F -->|No: cap the batch| C[Capacity binds: L2 Memory]:::geon-pattern
-    F -->|Yes| R[Roofline: intensity against ridge point]:::geon-accent
-    C --> R
-    R -->|Above| A[Compute-bound: L1 Silicon]:::geon-pattern
-    R -->|Below| B[Bandwidth-bound: L2 Memory]:::geon-pattern
-    A --> X[Fabric test if several chips: L3]:::geon-accent
-    B --> X
-    X --> S[Site test: L4 Facility, L5 Energy]:::geon-accent
-    S --> N[Binding layer: lowest attainable rate]:::geon-highlight
-    N --> T[Ledger line, grade E1 to E5]:::geon-primary
+    W[Workload and operating point]:::geon-primary --> F[Fit test: weights and KV]:::geon-accent
+    F -->|No: cap batch| C[Capacity: L2 Memory]:::geon-pattern
+    F -->|Yes| K[Batch: largest meeting TPOT]:::geon-accent
+    C --> K
+    K --> R[Roofline: L1 or L2]:::geon-pattern
+    K --> X[Fabric if several: L3]:::geon-pattern
+    K --> S[Site: L4 and L5]:::geon-pattern
+    R --> N[Binding layer: lowest bound]:::geon-highlight
+    X --> N
+    S --> N
+    N --> T[Ledger line and grade]:::geon-primary

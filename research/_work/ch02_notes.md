@@ -62,3 +62,6 @@ Rewrote the chapter against critic_02_r1, factcheck_02_r1, itarch_02_r1 and the 
 
 # Revision round 2 (2026-12-04)
 Applied critic_02_r2 (S1 to S12, C1 to C5), factcheck_02_r2 (1 to 6) and itarch_02_r2 (D-1, D-2, W-1, W-2). Strict prose about 7,000 words. Row identifiers and the evidence-file sense of "ledger" removed from the text. open_issues_02.md written. Diagram redrawn (D-1: fit failure goes to the roofline with the batch capped; D-2: fabric only if several chips); PNG not rendered. Python block 42 lines; YAML blocks 37, 35 and 38 lines, all parse.
+
+# Revision round 3 (2026-12-04)
+Applied critic_02_r3 (N1 to N6, C1 to C4), factcheck_02_r3 (1 to 6) and itarch_02_r3 (E-1 to E-4, R-1, R-2, D-4, D-5). TPOT target of 50 ms added to both cases and to the code (batch = min of fit batch and TPOT batch; capacity sets the batch in all cases). Fabric observable has a latency term. Grading rule restated once (type of version cited). Pope and PaLM E2 (published versions checked by the coordinator's source check); Llama 3, Mixtral, DeepSeek-V3 E4. Source 272 was removed from the bibliography, so the chapter names ISO/IEC 30134-2 without a citation and says it was not consulted. Diagram: parallel bounds into "lowest of the bounds", 9 boxes. Python 45 lines; YAML blocks 37, 35, 36 lines, all parse.
