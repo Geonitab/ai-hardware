@@ -193,7 +193,7 @@ Reading notes: "Quote" is copied from the opened page or PDF (line breaks remove
 
 ### C16-A-19
 - **Claim:** AMD Helios (72 MI455X GPUs, ORW rack, UALink over Ethernet): AMD launched it on 23 July 2026, says Helios racks are "now in production", and says OpenAI expects to bring Helios online from Q4 2026 with deployments accelerating through 2027. AMD publishes no rack power figure in the pages opened; AMD states that "actual power consumption, thermal design" is available to qualified customers under NDA.
-- **Source:** [1617] AMD press release 23 July 2026; [1616] AMD Helios MI455X brochure; [X21b] AMD launch blog 23 July 2026 (footnote)
+- **Source:** [1617] AMD press release 23 July 2026; [1616] AMD Helios MI455X brochure; [1682] AMD launch blog 23 July 2026 (footnote)
 - **URL:** https://ir.amd.com/news-events/press-releases/detail/1294/aai-2026-amd-delivers-full-stack-compute-for-the-agentic-ai-era ; https://www.amd.com/en/blogs/2026/amd-launches-helios-the-highest-performing-rackscale-ai-infrastructure-solution.html
 - **Retrieved:** 2026-12-04
 - **Quote:** "AMD Helios rackscale solutions, now in production to be deployed by leading AI companies at gigawatt scale." ; "OpenAI expects to bring Helios online beginning in the fourth quarter of 2026, with deployments accelerating throughout 2027." ; "Actual power consumption, thermal design, and system configuration may vary by deployment and are available to qualified customers and partners under a mutual non-disclosure agreement."
@@ -337,7 +337,7 @@ Reading notes: "Quote" is copied from the opened page or PDF (line breaks remove
 
 ### C16-A-33
 - **Claim:** Open Rack Wide (ORW): Meta introduced ORW at the OCP Global Summit in October 2025 as an open, double-wide rack for the power, cooling and serviceability demands of AI systems; AMD Helios is built on it, with backside quick-disconnect liquid cooling and a double-wide layout that "reduces weight density".
-- **Source:** [X21] Meta (2025), Open Hardware Is the Future of AI Data Center Infrastructure; [X22] AMD (2025), AMD Helios blog
+- **Source:** [X21] Meta (2025), Open Hardware Is the Future of AI Data Center Infrastructure; [1637] AMD (2025), AMD Helios blog
 - **URL:** https://about.fb.com/news/2025/10/open-hardware-future-data-center-infrastructure/ ; https://amd.com/en/blogs/2025/amd-helios-ai-rack-built-on-metas-2025-ocp-design.html
 - **Retrieved:** 2026-12-04
 - **Quote:** Meta: "We also introduced specifications for the Open Rack Wide (ORW) form factor, a new open source data rack standard for AI design." AMD: "the ORW specification defines an open, double-wide rack optimized for the power, cooling, and serviceability demands of next generation AI systems."
@@ -375,7 +375,7 @@ Reading notes: "Quote" is copied from the opened page or PDF (line breaks remove
 - **Limitation:** An expectation by Uptime Intelligence (label expected); no DLC share is given in the opened pages.
 - **Status:** expected
 
-## Extra sources without a number in the range (proposed bibliography lines, for numbers 1621 onwards if the parent adopts them)
+## Extra sources without a number in the range (proposed bibliography lines, for numbers 1619 onwards if the parent adopts them)
 
 - [**Source [X1]:**]{#source-X1} NVIDIA (n.d.). *NVIDIA A100 Tensor Core GPU* (product page). NVIDIA Corporation. Available at: [https://www.nvidia.com/en-us/data-center/a100/](https://www.nvidia.com/en-us/data-center/a100/) (accessed 2026-12-04).
 - [**Source [X2]:**]{#source-X2} NVIDIA (n.d.). *NVIDIA H100 Tensor Core GPU* (product page). NVIDIA Corporation. Available at: [https://www.nvidia.com/en-us/data-center/h100/](https://www.nvidia.com/en-us/data-center/h100/) (accessed 2026-12-04).
@@ -399,7 +399,7 @@ Reading notes: "Quote" is copied from the opened page or PDF (line breaks remove
 - [**Source [X20]:**]{#source-X20} NVIDIA (2026). *NVIDIA and Oracle Expand NVIDIA Vera Rubin to Multi-Gigawatt Scale and Bring NVIDIA Vera CPU to Oracle Cloud Infrastructure.* Press release, 27 October 2026. Available at: [https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-and-Oracle-Expand-NVIDIA-Vera-Rubin-to-Multi-Gigawatt-Scale-and-Bring-NVIDIA-Vera-CPU-to-Oracle-Cloud-Infrastructure/default.aspx](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-and-Oracle-Expand-NVIDIA-Vera-Rubin-to-Multi-Gigawatt-Scale-and-Bring-NVIDIA-Vera-CPU-to-Oracle-Cloud-Infrastructure/default.aspx) (accessed 2026-12-04).
 - [**Source [X21]:**]{#source-X21} Meta (2025). *Open Hardware Is the Future of AI Data Center Infrastructure.* Meta Newsroom, October 2025. Available at: [https://about.fb.com/news/2025/10/open-hardware-future-data-center-infrastructure/](https://about.fb.com/news/2025/10/open-hardware-future-data-center-infrastructure/) (accessed 2026-12-04).
 - [**Source [X22]:**]{#source-X22} Advanced Micro Devices (2025). *AMD Helios: Advancing Openness in AI Infrastructure Built on Meta's 2025 OCP Open Rack for AI Design.* AMD Blog. Available at: [https://amd.com/en/blogs/2025/amd-helios-ai-rack-built-on-metas-2025-ocp-design.html](https://amd.com/en/blogs/2025/amd-helios-ai-rack-built-on-metas-2025-ocp-design.html) (accessed 2026-12-04).
-- [**Source [X21b]:**] Advanced Micro Devices (2026). *AMD Launches Helios: The Highest Performing Rackscale AI Infrastructure Solution.* AMD Blog, 23 July 2026. Available at: [https://www.amd.com/en/blogs/2026/amd-launches-helios-the-highest-performing-rackscale-ai-infrastructure-solution.html](https://www.amd.com/en/blogs/2026/amd-launches-helios-the-highest-performing-rackscale-ai-infrastructure-solution.html) (accessed 2026-12-04).
+- [**Source [1682]:**] Advanced Micro Devices (2026). *AMD Launches Helios: The Highest Performing Rackscale AI Infrastructure Solution.* AMD Blog, 23 July 2026. Available at: [https://www.amd.com/en/blogs/2026/amd-launches-helios-the-highest-performing-rackscale-ai-infrastructure-solution.html](https://www.amd.com/en/blogs/2026/amd-launches-helios-the-highest-performing-rackscale-ai-infrastructure-solution.html) (accessed 2026-12-04).
 
 ## Unverified
 
@@ -432,7 +432,7 @@ Method note. "Opened" means the page or file was read in this session; for PDFs 
 
 ### C16-B-01
 - **Claim:** In the Fifth Edition of ASHRAE's Thermal Guidelines (2021) the liquid-cooling (W) classes are renamed with the upper facility-water temperature in the name: W17 (previously W1), W27 (W2), W32 (W3), W40 (new), W45 (W4), W+ (W5); all carry a lower limit of 2 °C.
-- **Source:** [1621] ASHRAE TC 9.9 (2021), Emergence and Expansion of Liquid Cooling in Mainstream Data Centers
+- **Source:** [1619] ASHRAE TC 9.9 (2021), Emergence and Expansion of Liquid Cooling in Mainstream Data Centers
 - **URL:** https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/Emergence-and-Expansion-of-Liquid-Cooling-in-Mainstream-Data-Centers_WP.pdf
 - **Retrieved:** 2026-12-04
 - **Quote:** "All classes will carry a lower temperature limit of 2°C (35.6°F). The classes are newly named as follows: W17 (previously W1), W27 (W2), W32 (W3), W40 (new), W45 (W4), and W+ (W5)."
@@ -442,7 +442,7 @@ Method note. "Opened" means the page or file was read in this session; for PDFs 
 
 ### C16-B-02
 - **Claim:** A server is only in a class if it delivers full performance over the whole class range: "operating within a particular environmental class requires full performance of the equipment over the entire environmental range of the specified class, based on nonfailure conditions" (Fifth Edition wording as quoted by TC 9.9).
-- **Source:** [1621] ASHRAE TC 9.9 (2021)
+- **Source:** [1619] ASHRAE TC 9.9 (2021)
 - **URL:** same as C16-B-01
 - **Retrieved:** 2026-12-04
 - **Quote:** "operating within a particular environmental class requires full performance of the equipment over the entire environmental range of the specified class, based on nonfailure conditions."
@@ -452,7 +452,7 @@ Method note. "Opened" means the page or file was read in this session; for PDFs 
 
 ### C16-B-03
 - **Claim:** The Fifth Edition adds an air-cooled high-density class H1 with an allowable range of 15 to 25 °C and a recommended range of 18 to 22 °C, for equipment that cannot meet the A2 range when loaded.
-- **Source:** [1621] ASHRAE TC 9.9 (2021)
+- **Source:** [1619] ASHRAE TC 9.9 (2021)
 - **URL:** same as C16-B-01
 - **Retrieved:** 2026-12-04
 - **Quote:** "a new H1 class is created for high density, air cooled IT equipment with an allowable range of 15°C to 25°C (59°F to 77°F)and a recommended range of 18°C to 22°C (64.4°F to 71.6°F)."
@@ -472,7 +472,7 @@ Method note. "Opened" means the page or file was read in this session; for PDFs 
 
 ### C16-B-05
 - **Claim:** TC 9.9 notes that A4 (45 °C air) support, once easy to obtain, has slipped back for hyper-dense platforms to A3 or A2, and that facility temperatures "may need to decrease" as socket power rises (300 to 400 W socket power makes 1U/2U air cooling difficult; case temperature limits are moving from 80 to 90 °C towards low 70s °C for CPUs with HBM).
-- **Source:** [1621] ASHRAE TC 9.9 (2021)
+- **Source:** [1619] ASHRAE TC 9.9 (2021)
 - **URL:** same as C16-B-01
 - **Retrieved:** 2026-12-04
 - **Quote:** "Most cold plate solutions today can live easily on W32 water with case temperatures in the 80°C–90°C range. It won't be long before case temperature requirements drop into the low 70°C temperatures, especially for CPUs with high-bandwidth memory."
@@ -566,7 +566,7 @@ Method note. "Opened" means the page or file was read in this session; for PDFs 
 
 ### C16-B-14
 - **Claim:** NVIDIA's DGX B200 user guide lists system power of 14.3 kW max, 1,550 CFM airflow, 48,794 BTU/hr heat output and an operating temperature of 10 to 35 °C (an air-cooled eight-GPU server).
-- **Source:** [1642] NVIDIA (2025), Introduction to NVIDIA DGX B200 Systems
+- **Source:** [1605] NVIDIA (2025), Introduction to NVIDIA DGX B200 Systems
 - **URL:** https://docs.nvidia.com/dgx/dgxb200-user-guide/introduction-to-dgxb200.html
 - **Retrieved:** 2026-12-04
 - **Quote:** "14.3 kW max."; "1,550 CFM"; "48,794 BTU/hr"; "10°C to 35°C (50˚F to 95˚F)" [fetch summary]
@@ -628,7 +628,7 @@ Method note. "Opened" means the page or file was read in this session; for PDFs 
 
 ### C16-B-20
 - **Claim:** TC 9.9 states that fan power in servers has fallen from as high as 20 % to as low as 2 % of server power in some cases, but that 10 to 20 % is not uncommon for some dense servers; in a 50 kW rack this is at least 5 kW.
-- **Source:** [1621] ASHRAE TC 9.9 (2021)
+- **Source:** [1619] ASHRAE TC 9.9 (2021)
 - **URL:** same as C16-B-01
 - **Retrieved:** 2026-12-04
 - **Quote:** "might consider total cost of ownership (TCO) implications of 10% to 20% fan power inside the server. In a 50 kW rack, the fan power translates to be at least 5 kW."
@@ -690,7 +690,7 @@ Method note. "Opened" means the page or file was read in this session; for PDFs 
 
 ### C16-B-26
 - **Claim:** Google states that it has deployed liquid cooling "at GigaWatt scale across more than 2000 TPU Pods in the past seven years" with fleet-wide CDU availability of about 99.999 % since 2020; the Hot Chips/ITherm 2025 deck puts the liquid-cooled fleet at about 1 GW of total deployed capacity by 2024.
-- **Source:** [1629] Iyengar and Huffman (2025), Google Cloud Blog; [1630] Padilla (2025)
+- **Source:** [1618] Iyengar and Huffman (2025), Google Cloud Blog; [1630] Padilla (2025)
 - **URL:** https://cloud.google.com/blog/topics/systems/enabling-1-mw-it-racks-and-liquid-cooling-at-ocp-emea-summit ; https://hc2025.hotchips.org/assets/program/tutorials/HC2025.T1DCRacks.S3.Padilla.pdf
 - **Retrieved:** 2026-12-04
 - **Quote:** "we've deployed liquid cooling at GigaWatt scale across more than 2000 TPU Pods in the past seven years with remarkable uptime — consistently at about 99.999%." [fetch summary]; slide: "By 2024, Google's liquid cooled fleet had grown to ~1 GW total deployed fleet capacity" (read from PDF text)
@@ -710,7 +710,7 @@ Method note. "Opened" means the page or file was read in this session; for PDFs 
 
 ### C16-B-28
 - **Claim:** Google gives the physical reason for liquid: water carries about 4,000 times more heat per unit volume than air for the same temperature change, and its thermal conductivity is about 30 times greater.
-- **Source:** [1629] Iyengar and Huffman (2025)
+- **Source:** [1618] Iyengar and Huffman (2025)
 - **URL:** https://cloud.google.com/blog/topics/systems/enabling-1-mw-it-racks-and-liquid-cooling-at-ocp-emea-summit
 - **Retrieved:** 2026-12-04
 - **Quote:** "Water can transport approximately 4000 times more heat per unit volume than air for a given temperature change, while the thermal conductivity of water is roughly 30 times greater than air." [fetch summary]
@@ -812,7 +812,7 @@ Method note. "Opened" means the page or file was read in this session; for PDFs 
 
 ### C16-B-38
 - **Claim:** Uptime's 2026 Global Data Center Survey finds that 53 % of operators collect water-usage data for sustainability purposes (47 % in 2025; n=593 in 2026), and that colocation providers record water usage at 71 %; Uptime attributes the rise to "growing public pressure and new legislation". The 2026 industry average PUE is 1.52 (n=644).
-- **Source:** [1637] Uptime Institute (2026), Global Data Center Survey 2026
+- **Source:** [1602] Uptime Institute (2026), Global Data Center Survey 2026
 - **URL:** https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/UptimeInstitute.GlobalDataCenterSurvey.2026.pdf?version=0
 - **Retrieved:** 2026-12-04
 - **Quote:** "The increase in water consumption data collection is likely due to growing public pressure and new legislation"; "The 2026 industry average PUE is 1.52"
@@ -824,7 +824,7 @@ Method note. "Opened" means the page or file was read in this session; for PDFs 
 
 ### C16-B-39
 - **Claim:** For the strongest case for air: Uptime's 2026 survey finds the average of operators' most common rack densities has only just passed 11 kW (7.8 kW without a few new high-density sites; 9 kW in 2025), that 4 to 5 kW remains the most common design density, and that most facilities still have no racks at 30 kW or more (76 % under 30 kW at the highest density deployed; 24 % have some racks at or above 30 kW, up from 19 % in 2025).
-- **Source:** [1637] Uptime Institute (2026)
+- **Source:** [1602] Uptime Institute (2026)
 - **URL:** https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/UptimeInstitute.GlobalDataCenterSurvey.2026.pdf?version=0
 - **Retrieved:** 2026-12-04
 - **Quote:** "For the first time, the average of modal (most typical) rack densities surpassed 11 kW in our sample"; "The majority of facilities still do not have any racks at 30 kW or above in deployment."
@@ -834,7 +834,7 @@ Method note. "Opened" means the page or file was read in this session; for PDFs 
 
 ### C16-B-40
 - **Claim:** Within the same survey, AI inference has risen to match AI training as a workload driving the highest-density racks (21 % of respondents each), while at densities under 50 kW enterprise applications such as databases and ERP dominate; Uptime also expects densities to track "Nvidia's product roadmaps" at the high end.
-- **Source:** [1637] Uptime Institute (2026)
+- **Source:** [1602] Uptime Institute (2026)
 - **URL:** same as C16-B-39
 - **Retrieved:** 2026-12-04
 - **Quote:** "AI inference has risen to match AI training for the first time in this survey, with more than a fifth (21%) of respondents now reporting each as a workload driver for more powerful racks."
@@ -844,7 +844,7 @@ Method note. "Opened" means the page or file was read in this session; for PDFs 
 
 ### C16-B-41
 - **Claim:** Evidence against air as adequate: TC 9.9 and Vertiv say that, as rack power passes 20 kW and socket power 300 to 400 W, air cooling "simply does not have the thermal transfer properties required" and "becomes untenable from an economic and sustainability perspective"; NVIDIA's DGX H100 guide limits air-cooled racks by cooling capacity; the rack-scale GB200 NVL72 is a liquid-cooled design (C16-B-11, C16-B-12).
-- **Source:** [1628] Vertiv (2021); [1621] ASHRAE TC 9.9 (2021)
+- **Source:** [1628] Vertiv (2021); [1619] ASHRAE TC 9.9 (2021)
 - **URL:** https://www.vertiv.com/globalassets/documents/white-papers/vertiv-liquid-cooling-wp-en-na-sl-70807-web_332687_0.pdf
 - **Retrieved:** 2026-12-04
 - **Quote:** "As more high-power racks are deployed, air cooling becomes untenable from an economic and sustainability perspective."
@@ -905,7 +905,7 @@ Method note. Quotes marked [PDF] were copied from text I extracted from the docu
 
 ### C16-C-02
 - **Claim:** Google's 2025 post describes the move "from 48 VDC to the new +/-400 VDC", which it says lets IT racks scale from 100 kW up to 1 MW, and says 48 VDC was adopted "almost 10 years ago" to cut losses against typical 12 VDC solutions.
-- **Source:** [1650] Iyengar and Huffman (2025), Google Cloud Blog, 29 April 2025
+- **Source:** [1618] Iyengar and Huffman (2025), Google Cloud Blog, 29 April 2025
 - **URL:** https://cloud.google.com/blog/topics/systems/enabling-1-mw-it-racks-and-liquid-cooling-at-ocp-emea-summit
 - **Retrieved:** 2026-12-04
 - **Quote:** "we are excited to introduce +/-400 VDC power delivery that can support up to 1 MW per rack." [fetch]
@@ -915,7 +915,7 @@ Method note. Quotes marked [PDF] were copied from text I extracted from the docu
 
 ### C16-C-03
 - **Claim:** Google states that ML will need more than 500 kW per IT rack before 2030 (Google's projection, rack boundary).
-- **Source:** [1650]
+- **Source:** [1618]
 - **URL:** https://cloud.google.com/blog/topics/systems/enabling-1-mw-it-racks-and-liquid-cooling-at-ocp-emea-summit
 - **Retrieved:** 2026-12-04
 - **Quote:** "The first is simply that ML will require more than 500 kW per IT rack before 2030." [fetch]
@@ -925,7 +925,7 @@ Method note. Quotes marked [PDF] were copied from text I extracted from the docu
 
 ### C16-C-04
 - **Claim:** Google states the sidecar +/-400 VDC solution improves end-to-end efficiency by about 3 percent while freeing the whole IT rack for xPUs; the baseline and the loss boundary are not given.
-- **Source:** [1650]
+- **Source:** [1618]
 - **URL:** https://cloud.google.com/blog/topics/systems/enabling-1-mw-it-racks-and-liquid-cooling-at-ocp-emea-summit
 - **Retrieved:** 2026-12-04
 - **Quote:** "This solution improves the end-to-end efficiency by ~ 3% while enabling the entire IT rack to be used for xPUs." [fetch]
@@ -975,7 +975,7 @@ Method note. Quotes marked [PDF] were copied from text I extracted from the docu
 
 ### C16-C-09
 - **Claim:** NVIDIA's technical blog (20 May 2025) states that an 800 VDC architecture "improves end-to-end efficiency by up to 5% compared to current 54 V systems", converts 13.8 kV AC to 800 VDC at the data-centre perimeter, cuts copper by 45 percent for row-level 800 V busways versus 415 VAC, and targets 1 MW IT racks "starting in 2027".
-- **Source:** [1646] Blake et al. (2025), NVIDIA Technical Blog
+- **Source:** [1614] Blake et al. (2025), NVIDIA Technical Blog
 - **URL:** https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/
 - **Retrieved:** 2026-12-04
 - **Quote:** "Improves end-to-end efficiency by up to 5% compared to current 54 V systems, ensuring better energy utilization." [fetch]
@@ -985,7 +985,7 @@ Method note. Quotes marked [PDF] were copied from text I extracted from the docu
 
 ### C16-C-10
 - **Claim:** NVIDIA's 2025 blog states that full-scale production of 800 VDC data centres will coincide with NVIDIA Kyber rack-scale systems in 2027, and says that at GTC 2025 NVIDIA showed an 800 V sidecar to power 576 Rubin Ultra GPUs in one Kyber rack.
-- **Source:** [1646]
+- **Source:** [1614]
 - **URL:** https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/
 - **Retrieved:** 2026-12-04
 - **Quote:** "Full-scale production of 800 VDC data centers will coincide with NVIDIA Kyber rack-scale systems in 2027." [fetch]
@@ -995,7 +995,7 @@ Method note. Quotes marked [PDF] were copied from text I extracted from the docu
 
 ### C16-C-11
 - **Claim:** The NVIDIA 800 VDC blog names the partners: silicon providers (Analog Devices, Infineon, Innoscience, MPS, Navitas, onsemi, Renesas, ROHM, STMicroelectronics, Texas Instruments), power system components (Delta, Flex Power, Lead Wealth, LiteOn, Megmeet) and data-centre power systems (Eaton, Schneider Electric, Vertiv).
-- **Source:** [1646]
+- **Source:** [1614]
 - **URL:** https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/
 - **Retrieved:** 2026-12-04
 - **Quote:** "Analog Devices, Infineon, Innoscience, MPS, Navitas, OnSemi, Renesas, ROHM, STMicroelectronics, Texas Instruments." [fetch]
@@ -1035,7 +1035,7 @@ Method note. Quotes marked [PDF] were copied from text I extracted from the docu
 
 ### C16-C-15
 - **Claim:** NVIDIA's OCP Global Summit post (12 October 2026) states that the MGX 1.2 specification "supports rack deployments up to 250kW", that Visionbay "unveiled plans for K-1" around an 800 VDC architecture "built with future NVIDIA Vera Rubin deployments in mind", and that the Vera Rubin design "phases in 800 VDC distribution where it delivers the greatest benefit"; the post names Google, Meta, Microsoft and NVIDIA as publishers of an OCP Grid Resilience Specification. The post does not mention Kyber, does not give an 800 VDC ship date and confirms no hardware as shipping.
-- **Source:** [1665] NVIDIA (2026), OCP Global Summit blog
+- **Source:** [1613] NVIDIA (2026), OCP Global Summit blog
 - **URL:** https://blogs.nvidia.com/blog/ocp-global-summit-vera-rubin-scale-ai-factories/
 - **Retrieved:** 2026-12-04
 - **Quote:** "supports rack deployments up to 250kW" [fetch]
@@ -1565,7 +1565,7 @@ Method note. Quotes marked [PDF] were copied from text I extracted from the docu
 
 ### C16-D-29
 - **Claim:** Uptime Institute's Global Data Center Survey 2025 (April to May 2025; more than 800 owners and operators): the weighted average annual PUE was 1.54, "the sixth consecutive year" with virtually no change; facilities commissioned in about the last five years averaged 1.48; facilities of 20 MW and above averaged 1.44; and "Many new facilities in high latitudes in North America and Europe have PUEs of 1.3 or better", which 15 % of respondents report.
-- **Source:** [1682] Donnellan and Judge (2025), Uptime Institute
+- **Source:** [1601] Donnellan and Judge (2025), Uptime Institute
 - **URL:** https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2025.Annual.Survey.Report.pdf?version=0
 - **Retrieved:** 2026-12-04
 - **Quote:** "Many new facilities in high latitudes in North America and Europe have PUEs of 1.3 or better. This year, 15% of respondents report their PUE in this range."
@@ -1575,7 +1575,7 @@ Method note. Quotes marked [PDF] were copied from text I extracted from the docu
 
 ### C16-D-30
 - **Claim:** Uptime's 2025 survey on rack density: the average of respondents' modal rack densities was almost 9 kW (8.3 kW in 2024); excluding facilities with typical density of 30 kW or above, 7.5 kW (6.8 kW in 2024). More than 80 % of responding operators say their facility has no racks above 30 kW (about the same share as the year before); around one in eight has some racks in the 30 to 59 kW range; cabinets above 100 kW exist but are rare. HPC or AI becomes the main driver of densified racks only above 60 kW per rack.
-- **Source:** [1682] Donnellan and Judge (2025), Uptime Institute
+- **Source:** [1601] Donnellan and Judge (2025), Uptime Institute
 - **URL:** https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2025.Annual.Survey.Report.pdf?version=0
 - **Retrieved:** 2026-12-04
 - **Quote:** "More than 80% of the operators responding to our survey say their facility has no racks above 30 kW" ; "it is only above 60 kW per rack that these computationally intense workloads take primacy over enterprise software as the main driver of densified infrastructure."
@@ -1585,7 +1585,7 @@ Method note. Quotes marked [PDF] were copied from text I extracted from the docu
 
 ### C16-D-31
 - **Claim:** Uptime's survey notes that collection of water-usage data was the only sustainability metric to rise slightly, led by a 5 percentage point increase in Europe, "presumably motivated by the EU's Energy Efficiency Directive (EED), which requires reporting of water usage"; worldwide, collection of water-consumption data stands at 47 %; energy consumption and PUE are tracked by 84 % and 74 % of respondents.
-- **Source:** [1682] Donnellan and Judge (2025)
+- **Source:** [1601] Donnellan and Judge (2025)
 - **URL:** https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2025.Annual.Survey.Report.pdf?version=0
 - **Retrieved:** 2026-12-04
 - **Quote:** "led by a 5 percentage point increase in Europe, presumably motivated by the EU’s Energy Efficiency Directive (EED), which requires reporting of water usage."
@@ -1645,3 +1645,51 @@ Method note. Quotes marked [PDF] were copied from text I extracted from the docu
 - **LUMI heat share:** 20 % of Kajaani district heat (2020 announcement, C16-D-09) against 26.7 GWh in 2023 (C16-D-06), roughly 9.5 % of 2019 sales; the figures differ in year and basis, and the project's realised share is not stated by CSC in the sources opened.
 - **Rack density, Uptime against EUDCA:** Uptime reports a global modal average of about 9 kW (7.5 kW excluding high-density outliers) and more than 80 % of operators with no rack above 30 kW; EUDCA's high-end-skewed European sample reports that 42.4 % of respondents average 30 kW or more per AI rack (8.5 + 19.1 + 14.8). These measure different things (all racks against AI racks; global against European colocation and hyperscale), not a contradiction.
 - **PUE, Nordic against temperate:** Google's table shows Hamina (about 1.09 to 1.10) similar to Dublin, St. Ghislain and Eemshaven (1.07 to 1.09) and above Fredericia (1.06 to 1.07). Green Mountain and Uptime claim a cold-climate advantage. For hyperscale, with liquid or advanced air systems, the climate advantage in PUE is small; for smaller or older air-cooled halls the climate matters more (the EUDCA report says small, older facilities with no water-based cooling have higher PUE). I do not claim to resolve this.
+
+## Part E: additions and corrections after round 1 (2026-12-04)
+
+Duplicate source numbers were merged: 1682 into 1601, 1637 into 1602, 1665 into 1613, 1646 into 1614, 1629 and 1650 into 1618, 1621 into 1619; every earlier row now cites the surviving number. The numbers 1637 and 1682 were then reused for the two AMD blog posts below, and 1696 was assigned to the PJM note.
+
+### C16-E-01
+- **Claim:** PJM's account of the 22 July 2026 event (reviewed with Dominion at PJM's Operating Committee on 6 August 2026): at 7:56 a.m. a mechanical failure caused a 230 kV line in Northern Virginia to be removed automatically from service; data centres in the Dominion zone then disconnected and transferred to backup generation in two waves, 2,970 MW first and 1,099 MW second, "approximately 3,800 MW" in all; PJM's load fell from 99,984 MW to 96,205 MW and the area control error was back within limits in nine minutes. Similar transfers of about 1,500 MW each occurred in the Dominion zone on 10 July 2024 and 17 February 2025. PJM's operating committee chair said a normally cleared fault should not cause data centres to disconnect.
+- **Source:** [1696] PJM (2026), PJM Inside Lines, 11 August 2026
+- **URL:** https://insidelines.pjm.com/pjm-dominion-review-large-load-transfer-event/
+- **Retrieved:** 2026-12-04 (raw page read)
+- **Quote:** "In all, approximately 3,800 MW of Large Load disconnected and transferred without warning, Starling said."; "Upon the line's failure, the first load drop of 2,970 MW took place"; "a second wave of 1,099 MW"; "a mechanical failure caused a 230 kV line to be automatically removed from service in Northern Virginia"
+- **Grade:** E4 (grid operator's report of preliminary findings; not a final report)
+- **Limitation:** Preliminary; the loads are described as "data centers" and "computational loads", not as AI loads, and the mechanism is loss of load on a voltage disturbance (ride-through), not training power oscillation. Resolves the Texas RE figure of roughly 3,000 MW (C16-C-23): that is the first wave.
+- **Status:** observable
+
+### C16-E-02
+- **Claim:** AMD's launch blog of 23 July 2026 states in its footnote that performance measurements were obtained on pre-production or reference hardware and that actual power consumption, thermal design and system configuration may vary by deployment and "are available to qualified customers and partners under a mutual non-disclosure agreement"; figures are projected and subject to change.
+- **Source:** [1682] AMD (2026), AMD launch blog, 23 July 2026
+- **URL:** https://www.amd.com/en/blogs/2026/amd-launches-helios-the-highest-performing-rackscale-ai-infrastructure-solution.html
+- **Retrieved:** 2026-12-04 (raw page read)
+- **Quote:** "Actual power consumption, thermal design, and system configuration may vary by deployment and are available to qualified customers and partners under a mutual non-disclosure agreement."
+- **Grade:** E3 (vendor statement)
+- **Limitation:** A footnote to performance claims; it supports "AMD publishes no rack power on the pages opened", not that no figure exists.
+- **Status:** n/a
+
+### C16-E-03
+- **Claim:** AMD's blog of 14 October 2025 says Helios is built on the ORW (Open Rack Wide) specification that Meta submitted to OCP, which "defines an open, double-wide rack"; the double-wide layout "reduces weight density and improves serviceability". The blog concerns the MI450 series.
+- **Source:** [1637] AMD (2025), AMD blog, 14 October 2025
+- **URL:** https://amd.com/en/blogs/2025/amd-helios-ai-rack-built-on-metas-2025-ocp-design.html
+- **Retrieved:** 2026-12-04 (raw page read)
+- **Quote:** "the ORW specification defines an open, double-wide rack optimized for the power, cooling, and serviceability demands of next generation AI systems"; "Double-wide layout reduces weight density and improves serviceability."
+- **Grade:** E3
+- **Limitation:** Product naming differs (MI450 series in 2025, MI455X in 2026); no rack power.
+- **Status:** announced
+
+### Corrections to earlier rows (fact-check round 1)
+- C16-A-19 and the Helios table row: the NDA sentence is in C16-E-02, not in the press release [1617] or the brochure [1616]; "double-wide" is in C16-E-03; the brochure says only "ORW-aligned rack design".
+- C16-B-12 and B-13: QCT states 17 kW to air, 115 kW to liquid, 130 LPM and an ambient of "up to 35° Celsius"; it states no rack total and no power-shelf rating. The 132 kW is the book's sum of the two figures, and equals half of NVIDIA's 264 kW installed shelf input (eight 33 kW shelves, N+N), so it is not independent evidence of load.
+- C16-B-16: [1624] attributes the 4 per cent per degree of chiller-plant temperature to unnamed "industry estimates" and states cooling energy costs; no method or baseline.
+- C16-C-15: the "phases in 800 VDC distribution where it delivers the greatest benefit" sentence concerns Visionbay's K-1 platform "built with future NVIDIA Vera Rubin deployments in mind", not NVIDIA's Vera Rubin design itself; no ship date.
+- C16-C-23: the Texas RE figure of roughly 3,000 MW is the first wave of the PJM figure (C16-E-01); PJM gives the cause as a mechanical failure of a 230 kV line.
+- C16-C-25: the ENTSO-E text says "To refer to a minimum set of common connection requirements for data centres as basis for stakeholders' engagement and national use."
+- C16-C-30: the Linesight and Wood Mackenzie figures give 30 to 44 weeks for switchgear, UPS and air-cooled chillers; the 46 is the upper end of mechanical equipment and modular mechanical solutions, not these items.
+- C16-D-24: Delegated Regulation (EU) 2024/1364 Annex II (k) asks for the annual average temperature of the fluid used to cool the IT equipment, measured where the heated fluid enters the heat exchanger at the computer-room boundary (T_WH), and (l) the average intake-air setpoint (T_IN); it does not ask for coolant supply temperature or rack return temperature.
+- C16-D-27, D-28: the Official Journal text of Annex IV point 7(d) reads "with a GWP of 750" without "or more"; verified in Cellar (celex 32024R0573); the book reads 750 as the threshold.
+- C16-A-26: [1614] says "Full-scale production of 800 VDC data centers will coincide with NVIDIA Kyber rack-scale systems in 2027"; [1612] gives no date.
+- Authors of [1618]: Madhusudan Iyengar and Amber Huffman.
+- JUPITER (C16-D-11): the slide's "~24000 NVIDIA H100 GPUs" and heise's "around 24,000 Nvidia GH200 Grace Hopper superchips" agree, since a GH200 superchip carries one H100-class GPU.
