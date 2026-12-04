@@ -19,3 +19,5 @@
 **Data-centre disclosure record (DCDR)** — this book's own illustrative format for a version-controlled record of the data a data centre reports under Directive (EU) 2023/1791 Article 12 and Delegated Regulation 2024/1364, with optional voluntary token-ledger fields; no instrument defines it (Chapter 22).
 
 **Obligation register** — a table that lists, per organisation, each instrument and provision that applies to it, the owner by role, the date and the label for the future; the artefact of the worked example (Chapter 22).
+
+**Token-ledger block (DCDR)** — one entry of the voluntary `token_ledger` of the data-centre disclosure record: a workload class at a stated model, precision, context length and latency target, with tokens served, tokens per second (per user, accelerator, rack), joules per token at the boundaries `it_at_ups`, `wall` and `meter`, euro per million tokens and an energy-allocation method (Chapter 22).

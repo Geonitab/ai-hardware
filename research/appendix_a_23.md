@@ -4,25 +4,26 @@ Illustrative formats of the book. Identifiers marked "illustrative" are this cha
 
 ## A.1 Metrics definition for the token ledger in operation (Chapter 23)
 
+The chapter prints an excerpt of this block with the same keys. Boundary names `it_at_ups`, `facility_at_wall` and `facility_at_meter` are those of Chapter 22; `gpu` and `system` are device-level names of this chapter that sit inside `it_at_ups` and map to no Chapter 22 value. The optional keys `unit` and `note` appear only here.
+
 ```yaml
 metrics_definition:
   version: "2026-12-04"
   owner: "platform operations lead"
   review: "quarterly, and at any driver, DCGM or OpenTelemetry version change"
-  rules:
-    - "Every energy figure carries one boundary: gpu, system or meter."
-    - "Every goodput figure names one definition; never compare across definitions."
-    - "A metric name is checked against the version of the tool that emits it."
+  stated_with: [model, precision, context_tokens, latency_target_ms]
+  boundaries: [gpu, system, it_at_ups, facility_at_wall, facility_at_meter]
+  rules: ["one boundary per energy figure", "one goodput definition per figure", "metric name checked against the tool version"]
   terms:
     - term: tokens_counted_output
-      metric: gen_ai.client.inference.usage.output_tokens
+      metric: "gen_ai.client.inference.usage.output_tokens"
       unit: "{token}"
       note: "counter; includes reasoning tokens; do not sum token attributes over all spans"
       defined_by: "OpenTelemetry GenAI conventions [2315]"
       boundary: "API client or gateway; tokens as reported by software"
-      maturity: "Development; the earlier gen_ai.client.token.usage was superseded"
+      maturity: "Development; names have changed"
     - term: tokens_counted_input
-      metric: gen_ai.client.inference.usage.input_tokens
+      metric: "gen_ai.client.inference.usage.input_tokens"
       unit: "{token}"
       note: "counter; includes cached tokens"
       defined_by: "OpenTelemetry GenAI conventions [2315]"
@@ -51,42 +52,52 @@ metrics_definition:
     - term: tokens_per_second_per_rack
       metric: "tokens_counted_output / window_seconds / rack_count"
       defined_by: "derived by the book; no source defines it"
-      boundary: "state the rack definition and the model, precision and context length"
+      boundary: "state the rack definition"
       maturity: "derived"
     - term: gpu_board_power
-      metric: "DCGM field 155 (BOARD_POWER_WATTS in current documentation; POWER_USAGE in earlier releases)"
+      metric: "DCGM field 155 (BOARD_POWER_WATTS in current documentation)"
       defined_by: "NVIDIA DCGM [2312]"
-      boundary: "GPU board; not wall power"
-      maturity: "vendor documentation; name differs by DCGM version"
+      boundary: "gpu: GPU board; not wall power"
+      maturity: "vendor documentation; names differ by DCGM release"
     - term: gpu_energy
       metric: "DCGM field 156, millijoules since the driver was loaded"
       defined_by: "NVIDIA DCGM [2312]"
-      boundary: "GPU board; resets at driver reload, so use deltas"
+      boundary: "gpu: GPU board; resets at driver reload, so use deltas"
       maturity: "vendor documentation"
     - term: joules_per_token_gpu
-      metric: "gpu_energy delta / tokens_counted_output delta"
+      metric: "DCGM total energy (mJ) delta / tokens_counted_output delta"
       defined_by: "NVIDIA DCGM [2312], derived"
-      boundary: "GPU board only; excludes host CPU, memory, network, conversion, cooling"
+      boundary: "gpu: GPU board only; excludes host CPU, memory, network, conversion, cooling"
       maturity: "vendor documentation; derived"
     - term: joules_per_token_system
       metric: "system energy under the MLPerf Power method / tokens"
       defined_by: "MLPerf Power [2316]"
-      boundary: "system as submitted; cooling excluded; estimates for switches at 10,000-GPU scale"
+      boundary: "system: system as submitted; cooling excluded; switches estimated at 10,000-GPU scale"
       maturity: "published method"
+    - term: joules_per_token_it_at_ups
+      metric: "E_IT, energy at the UPS output, / tokens"
+      defined_by: "Delegated Regulation (EU) 2024/1364 for E_IT [2226]"
+      boundary: "it_at_ups: IT equipment energy at the UPS output; cooling and conversion before the UPS excluded"
+      maturity: "defined for reporting; the token join is the book's"
+    - term: joules_per_token_wall
+      metric: "facility energy at the supply input / tokens"
+      defined_by: "none; E_DC of Regulation 2024/1364 [2226] is the facility-side figure"
+      boundary: "facility_at_wall: supply input before the transfer switchgear, whole building or a stated share"
+      maturity: "no source gives a published fleet method"
     - term: joules_per_token_meter
       metric: "facility energy at a named meter / tokens"
-      defined_by: "ISO/IEC 30134-2 for PUE [2324]"
-      boundary: "state the meter, the PUE category and the share of the building it serves"
+      defined_by: "named meter; PUE categories in ISO/IEC 30134-2 [2324]"
+      boundary: "facility_at_meter: state the meter, the PUE category and the share of the building it serves"
       maturity: "no source gives a published fleet method; edition in force unverified"
     - term: gpu_utilisation_driver
       metric: "DCGM field 203 (GPU_UTIL_RATIO in current documentation)"
       defined_by: "NVIDIA DCGM [2312]"
-      boundary: "share of time a kernel runs; not FLOPs achieved"
+      boundary: "gpu: share of time a kernel runs; not FLOPs achieved"
       maturity: "vendor documentation; a weak indicator [2303]"
     - term: tensor_pipe_activity
       metric: "DCGM profiling field 1004"
       defined_by: "NVIDIA DCGM [2312]"
-      boundary: "cycles any tensor pipe is active over peak sustained elapsed cycles"
+      boundary: "gpu: cycles any tensor pipe is active over peak sustained elapsed cycles"
       maturity: "vendor documentation; name differs by version"
     - term: scheduler_allocation
       metric: "allocated GPU-hours / available GPU-hours"
@@ -96,7 +107,7 @@ metrics_definition:
     - term: goodput
       metric: "one of: Meta ETTR, ByteDance effective training time, Google ML Productivity Goodput"
       defined_by: "[2302], [2304], [2317]"
-      boundary: "name the definition; state what counts as productive and as elapsed"
+      boundary: "name the definition; state what counts as productive and as elapsed; never compare across definitions"
       maturity: "authors' definitions; not interchangeable"
     - term: model_flops_utilisation
       metric: "observed tokens per second / theoretical maximum at peak FLOPs, forward and backward only"
@@ -116,7 +127,7 @@ metrics_definition:
     - term: device_error_counters
       metric: "DCGM XID (230), ECC single and double bit (310 to 313), retired pages (390 to 392), row remapping (393 to 396)"
       defined_by: "NVIDIA DCGM [2312]"
-      boundary: "GPU-reported"
+      boundary: "gpu: GPU-reported"
       maturity: "vendor documentation"
     - term: euro_per_million_tokens
       metric: "cost model of Chapter 21 / tokens_counted_output"
@@ -164,7 +175,7 @@ tenant_register:
 
 ## A.4 Retirement record, long version (Chapter 23)
 
-Illustrative format `RDR-HM-2301`; the example gives no instruction for performing any step.
+Illustrative format `RDR-HM-2301`; the example gives no instruction for performing any step. The chapter prints an excerpt with three of the five assets and the same keys.
 
 ```yaml
 retirement_record:
