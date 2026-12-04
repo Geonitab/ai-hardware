@@ -24,3 +24,8 @@
 - Resolved: Willow author correction (figure labels only); Quantum Echoes Nature paper opened (source 865); Hala Point footnote 2 read in full; IBM word error rate and drift read in the full text; AI Environment Chapter 10 characterisation re-checked; Euro-Q-Exa gives two dates; Mythic live wording.
 - Still open: Nechipurenko et al. body (13 systems, N of about 100, modulator count, the sentence 'behind digital electronics') could not be re-read (paywall; escholarship returned 403), so the chapter uses the abstract only; the D-Wave rebuttal; Broadcom's own release; the LRZ test report; Euro-Q-Exa upgrade and SOL user availability; Gimlet Labs post; MLPerf Tiny results table; a source for the optical-link share of cluster power or cost; GPU joules-per-token anchor (Chapter 15); precedent data on past hardware transitions.
 - Wording to re-check: 'expected' includes a vendor's roadmap under WRITING_PLAN 1.1 rule 2; the chapter says so.
+
+## Round 3 revision, 2026-12-04
+
+- Resolved: LRZ test report located (Zenodo 24112408, source 866, abstract read; body not read in full); Q.ANT page tags; Innatera city; Mythic alt text; *AI Export Control* Chapter 8.
+- Still open: availability of any approach to a European buyer; delivery of Corsair units; the body of the LRZ report; Euro-Q-Exa installation and SOL user access (dates past or near, unconfirmed).

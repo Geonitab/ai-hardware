@@ -30,7 +30,7 @@ entries:                     # best_result_grade: best grade of a figure in Tabl
     sources: [837, 838, 839, 841, 842, 844]
     note: three vendor statements on different products and metrics (3.5x, 5x, up to 5x; 10x, 15x); not comparable
     promote_when: field data on power and failure rate from a second operator
-    second_source_condition: a second supplier offered in the platform bought
+    second_source_condition: a second supplier orderable in the platform bought
   - id: W-02
     approach: digital in-memory and in-DRAM inference
     layer: L2
@@ -45,10 +45,10 @@ entries:                     # best_result_grade: best grade of a figure in Tabl
     layer: L1
     workload_classes: [W3, W4]
     readiness: limited_product
-    best_result_grade: E2        # laboratory results (830, 832); the offered product is E5
-    offered_product_grade: E5
-    sources: [830, 831, 832, 833, 834, 835, 836]
-    note: per-channel rate only; modified model in the hybrid demonstration; LRZ reports 50 to 84 percent lower power between generations without a workload or boundary
+    best_result_grade: E2        # laboratory results (830, 832); the vendor's product page is E4
+    vendor_page_grade: E4
+    sources: [830, 831, 832, 833, 834, 835, 836, 866]
+    note: per-channel rate only; modified model in the hybrid demonstration; LRZ reports 50 to 84 percent lower power between generations without a workload or boundary; the page tags Gen 2 and Gen 2+ 'Available now' and 'Available as proof of concept'; the LRZ report has a Q.ANT co-author
     promote_when: E1 node-level result including conversion, memory and host
   - id: W-04
     approach: analogue in-memory
@@ -66,8 +66,8 @@ entries:                     # best_result_grade: best grade of a figure in Tabl
     readiness: demonstrator
     best_result_grade: E4        # NorthPole efficiency, Innatera, Akida; Hala Point specification is E3
     sources: [802, 805, 809, 811]
-    note: edge parts vendor-reported only
-    promote_when: matched transformer-class task at E1
+    note: edge parts vendor-reported only; large systems and edge parts tested on different tasks
+    promote_when: matched transformer-class task at E1 for large systems; joules per inference at a stated sensor task at E1 or E2 against a conventional microcontroller for edge parts
   - id: W-06
     approach: superconducting and reversible logic
     layer: L1
