@@ -6,7 +6,7 @@
 **Coolant distribution unit (CDU)** — the unit that transfers heat between the rack's technology loop and the facility water and controls the technology loop's flow and temperature (Chapter 16).
 **Approach temperature** — the difference between the temperature of the fluid leaving a heat exchanger and that of the other fluid or air entering it; the smaller it is, the larger and costlier the exchanger (Chapter 16).
 **Facility water class** — an ASHRAE class (W17, W27, W32, W40, W45, W+) named after the upper facility-water temperature in degrees Celsius that equipment in the class must tolerate while delivering full performance (Chapter 16).
-**Coolant supply class** — the book's term for the facility-water temperature class chosen for a hall; it fixes the hours of mechanical cooling, the need for evaporative water and the quality of the heat (Chapter 16).
+**Rack inlet** — the temperature of the coolant where it enters the rack (45 °C in the NVIDIA Vera Rubin NVL72 datasheet); the facility-water supply, from the heat-rejection plant to the CDU, is lower by the CDU approach (Chapter 16).
 **Coolant rise** — the temperature difference between coolant leaving and entering the rack; for a given heat load it sets the volume flow (Chapter 16).
 **Liquid-to-air unit** — a rack-side or in-row unit that moves liquid-loop heat into the room's air, so that cold-plate servers can run in a hall without a facility water loop; it relocates the air limit and does not remove it (Chapter 16).
 **Immersion cooling** — cooling in which IT equipment sits in a dielectric liquid, single-phase (circulated) or two-phase (boiling and condensing) (Chapter 16).
@@ -18,4 +18,4 @@
 **Power smoothing** — firmware, scheduling or energy storage that limits the swing of a training job's power between compute-heavy and communication-heavy phases, at a cost in energy or equipment (Chapter 16).
 **Design ambient** — the outdoor air temperature a heat-rejection plant is designed to serve; the book takes the hottest hour of at least ten years of local hourly data and not the mean (Chapter 16).
 **Reserved route** — space, structure, pipe and busbar routes held free in a hall for a future rack class, with no equipment installed (Chapter 16).
-**Rack class** — one of the book's design classes of rack, each with a power limit, cooling method and structural requirement: A air to 40 kW, B liquid-to-air, C direct liquid to 250 kW, D reserved route to 1 MW (Chapter 16).
+**Rack class** — one of the book's design classes of rack, each with a power limit, cooling method and structural requirement: A air to 41 kW, B liquid-to-air, C direct liquid to 250 kW, D reserved route to 1 MW (Chapter 16).
