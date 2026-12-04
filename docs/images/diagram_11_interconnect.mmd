@@ -1,0 +1,23 @@
+flowchart LR
+    subgraph UP["Scale-up domain"]
+        TP["Tensor parallelism: layer all-reduce"]:::geon-primary
+        EP["Expert parallelism: all-to-all"]:::geon-primary
+        SU["NVLink, ICI, UALoE, NeuronLink"]:::geon-accent
+        CU["Copper reach bounds the domain"]:::geon-muted
+    end
+    subgraph OUT["Scale-out network"]
+        DP["Data parallelism: gradient reduction"]:::geon-primary
+        PP["Pipeline parallelism: stage hand-off"]:::geon-primary
+        SO["InfiniBand or Ethernet"]:::geon-accent
+        CG["Hashing and congestion set the tail"]:::geon-muted
+    end
+    TP --> SU
+    EP --> SU
+    DP --> SO
+    PP --> SO
+    CU -.-> SU
+    CG -.-> SO
+    SU ==>|"6 to 18 times the bandwidth"| SO
+    OP["Optics: pluggable, linear, co-packaged"]:::geon-highlight
+    OP -.-> CU
+    OP -.-> CG
