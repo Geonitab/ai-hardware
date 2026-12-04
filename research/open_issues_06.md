@@ -69,3 +69,7 @@ Items left out of the chapter or hedged in it, with the reason.
 53. Cerebras release (616) calls the Norway and Finland contracts an expansion of "European capacity"; the chapter quotes it and says no European customer is named. Groq Helsinki: "in collaboration with Equinix" (698); the Equinix director's "hosting" is attributed in the text.
 54. Open question of Proposition 1: the arithmetic (6Z-22) leaves the pipeline-latency reading, low utilisation and a 450 that is not per user; the sources cannot separate them. A per-user figure for Llama 3.1 70B on the hosted service at a stated date would.
 55. Cerebras speed ratio against SambaNova: 3.7 on the headline; 3.3 against SambaNova's plain mean of four workloads (6Z-20).
+
+## Round 6 closing note (2026-12-04)
+
+Round 6 critic objection 1 ("the off-chip ceiling" used for two ceilings) was fixed in three phrases (Answer in brief, Open question, Summary) after the last fact-check. The edited sentences were checked by the book's owner session against the Table 6.1 ceilings and the 330 to 1,300 times range already verified in round 6; no independent fact-check of the new wording was run (six rounds are the maximum).
