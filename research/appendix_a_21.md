@@ -60,14 +60,14 @@ The model gives euro per million output tokens for a stated model, precision, co
 ```python
 # Chapter 21: EUR per million output tokens, own-and-colocate against rent. ILLUSTRATIVE.
 # [21x-nn] = ledger row; A = ASSUMPTION (illustrative, not a source); FX is not an ECB rate.
-FX, WACC, LIFE, PUE, OPS, B = 1.15, 0.08, 5, 1.3, 0.10, 0.75  # all A: USD/EUR, cost of capital, life (y), PUE, ops uplift, headroom
+FX, WACC, LIFE, PUE, OPS = 1.15, 0.08, 5, 1.3, 0.10   # all A: USD/EUR, cost of capital, life (y), PUE, ops uplift
 KWH = 0.0728                  # EUR/kWh, Sweden band IF excl. taxes, H2 2025 [21H-26]; Germany incl. taxes 0.1869
 crf = lambda n: WACC / (1 - (1 + WACC) ** -n)          # capital recovery factor
 FAC = 11433 * crf(14) + 309   # USD per kW-year: facility capex [21H-10], 14 y [21H-12], opex ex energy [21H-11]
 PROV = 14.3 / 10.437          # provisioned kW per loaded kW: DGX B200 max [21K-17] / measured wall [21K-14]
 HW = {"H200": (250e3, 7.0), "B200": (400e3, 10.437)}   # USD per 8-GPU server, kW at load
 # H200: A = H100 server [21H-18]; kW = 8 x 700 W [21K-16] x 1.25 (A). B200: A = 1.6 x H100 [21H-18]; kW [21K-14]
-RENT = {"H200": (5.40, 3.76), "B200": (8.50, 7.64)}    # USD per GPU-h: on-demand [21G-22], market index [21G-25]
+RENT = {"H200": (5.40, 3.76), "B200": (8.50, 7.64)}    # USD per GPU-h: on-demand list [21G-22] (E3), Silicon Data index [21G-25] (E5)
 ANCHORS = [("Llama2-70B  H200 fp8 Nebius", "H200", 34029.4),  # MLPerf Server tokens/s per 8-GPU system [21K-03]
            ("Llama2-70B  B200 fp4 NVIDIA", "B200", 99123.0),  # [21K-04]; power is a Lenovo run [21K-14]
            ("Llama3.1-405B B200 NVIDIA", "B200", 1240.42),    # [21K-08]
@@ -79,32 +79,31 @@ def own_hour(hw):             # EUR per server-hour, paid whether used or not
     fac = kw * PROV * FAC / FX / 8760
     return (cap + fac + kw * PUE * KWH) * (1 + OPS)
 
-print("EUR per million output tokens. u = billable tokens / (anchor tokens/s x paid seconds), same basis for own and rent.")
-print("a* = own/h over on-demand rent/h (share of hours with load); u* = B x a* in saturation terms (B = headroom, A)")
-print(f"{'anchor':28}{'own/h':>6}{'a*':>5}{'u*':>5} | own u=30/60/90 | committed rent | pay-per-use rent")
+print("EUR per million output tokens. u = billable tokens / (anchor tokens/s x paid seconds); b = headroom of a pay-per-use renter (A)")
+print("pay-per-use = R/(b*M), paid only for hours with load; u* = b * own/h / R/h; committed = R/(u*M), paid every hour, same u as own")
+print(f"{'anchor':28}{'own/h':>6} | own u=30/60/90 | pay-per-use b=1.0 (u*) | pay-per-use b=0.8 (u*) | committed u=30/60/90")
 for name, hw, tps in ANCHORS:
     mt, h = tps * 3.6e-3, own_hour(hw)            # million tokens per hour at u = 1
-    od = 8 * RENT[hw][0] / FX / mt                # pay per use: only hours with load, at full saturation
-    res = [8 * RENT[hw][1] / FX / (u * mt) for u in (.3, .6, .9)]   # committed: paid every hour, same u as own
+    r = 8 * RENT[hw][0] / FX                      # EUR per hour, on-demand list for 8 GPUs
+    pu = [f"{r / (b * mt):.3g} ({b * h / r:.0%})" for b in (1.0, 0.8)]
     own = [h / (u * mt) for u in (.3, .6, .9)]
-    a = h / (8 * RENT[hw][0] / FX)
-    print(f"{name:28}{h:6.2f}{a:5.0%}{B * a:5.0%} | " + "/".join(f"{x:.3g}" for x in own)
-          + " | " + "/".join(f"{x:.3g}" for x in res) + f" | {od:.3g}")
-print("Committed rent / own cost = %.1f (B200), %.1f (H200) at any u; a* does not depend on the anchor." % tuple(
+    res = [8 * RENT[hw][1] / FX / (u * mt) for u in (.3, .6, .9)]
+    print(f"{name:28}{h:6.2f} | " + "/".join(f"{x:.3g}" for x in own) + f" | {pu[0]:>22} | {pu[1]:>22} | " + "/".join(f"{x:.3g}" for x in res))
+print("Index rent / own cost = %.1f (B200), %.1f (H200) at any u (E5 index, not a contract); u* does not depend on the anchor." % tuple(
     8 * RENT[k][1] / FX / own_hour(k) for k in ("B200", "H200")))
 ```
 
 Output:
 
 ```
-EUR per million output tokens. u = billable tokens / (anchor tokens/s x paid seconds), same basis for own and rent.
-a* = own/h over on-demand rent/h (share of hours with load); u* = B x a* in saturation terms (B = headroom, A)
-anchor                       own/h   a*   u* | own u=30/60/90 | committed rent | pay-per-use rent
-Llama2-70B  H200 fp8 Nebius   9.34  25%  19% | 0.254/0.127/0.0847 | 0.712/0.356/0.237 | 0.307
-Llama2-70B  B200 fp4 NVIDIA  14.67  25%  19% | 0.137/0.0685/0.0457 | 0.496/0.248/0.165 | 0.166
-Llama3.1-405B B200 NVIDIA    14.67  25%  19% | 11/5.48/3.65 | 39.7/19.8/13.2 | 13.2
-gpt-oss-120b B200 CoreWeave  14.67  25%  19% | 0.151/0.0753/0.0502 | 0.546/0.273/0.182 | 0.182
-Committed rent / own cost = 3.6 (B200), 2.8 (H200) at any u; a* does not depend on the anchor.
+EUR per million output tokens. u = billable tokens / (anchor tokens/s x paid seconds); b = headroom of a pay-per-use renter (A)
+pay-per-use = R/(b*M), paid only for hours with load; u* = b * own/h / R/h; committed = R/(u*M), paid every hour, same u as own
+anchor                       own/h | own u=30/60/90 | pay-per-use b=1.0 (u*) | pay-per-use b=0.8 (u*) | committed u=30/60/90
+Llama2-70B  H200 fp8 Nebius   9.34 | 0.254/0.127/0.0847 |            0.307 (25%) |            0.383 (20%) | 0.712/0.356/0.237
+Llama2-70B  B200 fp4 NVIDIA  14.67 | 0.137/0.0685/0.0457 |            0.166 (25%) |            0.207 (20%) | 0.496/0.248/0.165
+Llama3.1-405B B200 NVIDIA    14.67 | 11/5.48/3.65 |             13.2 (25%) |             16.6 (20%) | 39.7/19.8/13.2
+gpt-oss-120b B200 CoreWeave  14.67 | 0.151/0.0753/0.0502 |            0.182 (25%) |            0.228 (20%) | 0.546/0.273/0.182
+Index rent / own cost = 3.6 (B200), 2.8 (H200) at any u (E5 index, not a contract); u* does not depend on the anchor.
 ```
 
 ## A.4 The full model
@@ -367,7 +366,7 @@ def main():
 
     print("## 9. Tornado: swing in EUR per million output tokens (own, u = 60% unless the row varies u)\n")
     VAR = [  # name, (low label, low dict), (high label, high dict)
-        ("Utilisation u (1% / 90%, observed span)", ("90%", dict(u=.9)), ("1%", dict(u=.01))),
+        ("Utilisation u (1% / 90%, ASSUMED span: no observation of billable u exists in the ledger)", ("90%", dict(u=.9)), ("1%", dict(u=.01))),
         ("Life (years)", ("6", dict(life=6)), ("3", dict(life=3))),
         ("Cost of capital (4% / 15%, ledger borrowing 9 to 15%, 21I-02)", ("4%", dict(wacc=.04)), ("15%", dict(wacc=.15))),
         ("Server capex (A: -25% / +25%)", ("-25%", dict(capex_mult=.75)), ("+25%", dict(capex_mult=1.25))),
@@ -595,14 +594,78 @@ def main2():
     table(["Ratio", "Value"], rows)
 
 
+def main3():
+    """Sections 20 to 22, added after round 2 of the review."""
+    p = BASE
+    a = ANCH[6]  # DeepSeek-R1 B200 v6.1 (CoreWeave)
+    mt = mtok_hour(a[2], p)
+    claims, tok_claim, n_srv = 4e6, 200e3, 2
+    demand = claims * tok_claim / 1e6                       # million tokens a year
+    u_h = demand / (n_srv * mt * 8760)
+    print("## 20. Hansa on the colocation basis: sign and size of the annual gap on each basis\n")
+    print(f"Estate: {n_srv} x 8x B200, u = {u_h:.1%} (800 bn tokens a year against {n_srv * mt * 8760 / 1e3:,.0f} bn capacity), colocation rent EUR 145 per kW-month on provisioned kW "
+          "(A: monthly; power added separately; CBRE does not say whether power is inside it, 21H-29). Own cost does not depend on b. A pay-per-use renter serving the same tokens "
+          "pays R x demand / (b M): hours with load only, with headroom b. Gap = own minus rent: positive means rent is cheaper, negative means the owner wins.\n")
+    rows = []
+    for plab, kwh_ in (("DE excl. taxes 0.1283", .1283), ("DE incl. taxes 0.1869", .1869)):
+        for flab, fo in (("colocation", COLO_EUR_KW_YEAR), ("owned-facility (Epoch-derived)", None)):
+            q = dict(p, kwh=kwh_, fac_override_eur=fo)
+            own_y = n_srv * server_hour("B200", q)["total"] * 8760
+            for b in (1.0, 0.8, 0.75):
+                rent_y = rent_hour("B200", 0, q) * demand / (b * mt)
+                rows.append([plab, flab, f"{b:.2f}", f"{own_y:,.0f}", f"{rent_y:,.0f}", f"{own_y - rent_y:+,.0f}", "rent cheaper" if own_y > rent_y else "owner cheaper"])
+    table(["Power price", "Facility basis", "Headroom b of the renter", "Own EUR per year", "Pay-per-use rent EUR per year", "Gap own minus rent", "Result"], rows)
+    q = dict(p, kwh=.1869, fac_override_eur=COLO_EUR_KW_YEAR)
+    own_y = n_srv * server_hour("B200", q)["total"] * 8760
+    com_same = n_srv * rent_hour("B200", 1, q) * 8760
+    com_one = rent_hour("B200", 1, q) * 8760
+    print(f"Committed rent (Silicon Data B200 index USD 7.64, E5), paid for every hour: the same {n_srv} servers EUR {com_same:,.0f} a year; "
+          f"one server (enough capacity at b = 0.75: {mt * 0.75 * 8760:,.0f} M tokens against demand {demand:,.0f}) EUR {com_one:,.0f}. "
+          f"Own, colocation, DE incl. taxes: EUR {own_y:,.0f}; gap own minus committed rent EUR {own_y - com_same:+,.0f} (same servers) and {own_y - com_one:+,.0f} (one server).\n")
+    print("Which is right: both, on different inputs. The round 1 and 2 chapter figure (rent cheaper by EUR 37,000 to 53,000 with the Epoch facility, 45,805 to 61,128 with colocation) "
+          "gives the renter b = 1, no headroom. The critic's figure (owner cheaper by about EUR 25,000 to 41,000) gives the renter b = 0.75 on the Epoch facility. "
+          "With b = 1 the break-even is occupancy a* = 26% to 29% and Hansa's u of 22.6% is below it, so rent wins; with b = 0.75 the break-even in u-terms is 20% to 21% "
+          "and Hansa is above it, so the owner wins. At b = 0.8 the colocation result lies between EUR 12,700 in the owner's favour (DE excl. taxes) and EUR 2,600 in the renter's favour (DE incl. taxes). The sign therefore depends on b, which the ledger does not measure.\n")
+
+    print("## 21. Which price series each rent ratio uses (rent per GPU-hour / modelled own cost per GPU-hour)\n")
+    S = [  # label, hw, USD per GPU-h (or EUR), cur, kind, grade, ledger
+        ("Nebius on-demand list", "H200", 5.40, "USD", "list price, pay per use", "E3", "21G-22"),
+        ("OVHcloud h200-1920 catalogue", "H200", 5.25, "EUR", "list price, pay per use", "E3", "21G-23"),
+        ("AWS p5en on-demand us-east-1", "H200", 7.912, "USD", "list price, pay per use", "E3", "21G-03"),
+        ("AWS Capacity Block p5e", "H200", 6.866, "USD", "list price for a fixed reserved period", "E3", "21G-08"),
+        ("Azure H200 Sweden Central 3-year reservation", "H200", 54.90 / 8, "USD", "price-list contract offer (term total / hours, derived)", "E3", "21G-13"),
+        ("Google a3-ultragpu 3-year commitment", "H200", 37.208420822 / 8, "USD", "price-list contract offer", "E3", "21G-16"),
+        ("Silicon Data H200 index", "H200", 3.76, "USD", "index, standardised for term (vendor index, not a contract)", "E5", "21G-25"),
+        ("Nebius on-demand list", "B200", 8.50, "USD", "list price, pay per use", "E3", "21G-22"),
+        ("Lambda 8-GPU on-demand", "B200", 7.69, "USD", "list price, pay per use", "E3", "21G-20"),
+        ("AWS p6-b200 on-demand us-east-1", "B200", 14.2416, "USD", "list price, pay per use", "E3", "21G-04"),
+        ("AWS Capacity Block p6-b200", "B200", 14.208, "USD", "list price for a fixed reserved period", "E3", "21G-08"),
+        ("Google a4-highgpu 3-year commitment", "B200", 7.09, "USD", "price-list contract offer (column assignment inferred)", "E3", "21G-16"),
+        ("Silicon Data B200 index", "B200", 7.64, "USD", "index, standardised for term (vendor index, not a contract)", "E5", "21G-25"),
+    ]
+    rows = []
+    for lab, hw, pr, cur, kind, gr, led in S:
+        r_eur = pr if cur == "EUR" else pr / p["fx"]
+        rows.append([lab, hw, f"{pr:.2f} {cur}", kind, gr, led, f"{r_eur / gpuh(hw, p):.2f}"])
+    table(["Series", "Class", "Price per GPU-h", "What the series is", "Grade", "Ledger", "Rent / own"], rows)
+    print("The headline 2.8 (H200) and 3.6 (B200) use the Silicon Data index (E5). Price-list contract offers (E3) give 3.46 (Google three-year, H200), 3.36 (Google three-year, B200) and 5.11 (Azure three-year, H200); "
+          "pay-per-use lists give 4.0 to 5.9 (H200) and 3.7 to 6.8 (B200); on-demand ratios are not committed ratios.\n")
+    print("Exact values: Germany excl. taxes raises the Llama 2 70B B200 cost per token at u = 60%% by %.2f%% (0.07240 / 0.06853) and Germany incl. taxes by %.2f%% (0.07649 / 0.06853); "
+          "B200 own cost EUR %.4f per hour x 730 = EUR %.1f a month (EUR %.3f per million tokens at 2 bn a month). "
+          "Alphabet 2023 (21F-05): 3.9 / (11.946 + 3.9) = %.2f%%; with the rounded 11.9 it would read 24.7%%.\n"
+          % ((own(ANCH[1], .6, dict(p, kwh=.1283)) / own(ANCH[1], .6, p) - 1) * 100, (own(ANCH[1], .6, dict(p, kwh=.1869)) / own(ANCH[1], .6, p) - 1) * 100,
+             server_hour("B200", p)["total"], server_hour("B200", p)["total"] * 730, server_hour("B200", p)["total"] * 730 / 2000, 3.9 / (11.946 + 3.9) * 100))
+
+
 if __name__ == "__main__":
     main()
     main2()
+    main3()
 ```
 
 ## A.5 Outputs and sensitivity tables
 
-The outputs below are the unabridged output of `python3 -I research/model_21/full_model.py`. Sections 12 to 19 were added after round 1 (headroom and break-even, capex variants, cost of capital and the committed-rent ratio, electricity share, Hansa and Nordvik with the German price, small buyer, cross-checks, exact ratios).
+The outputs below are the unabridged output of `python3 -I research/model_21/full_model.py`. Sections 12 to 19 were added after round 1 and sections 20 and 21 after round 2 (Hansa on the colocation basis with headroom b of 1.0, 0.8 and 0.75; the price series behind each rent ratio, with grades).
 
 ### 1. Base inputs and derived hourly costs (EUR per system-hour)
 
@@ -765,7 +828,7 @@ Llama 2 70B  B200 (v5.1), base 0.0685 EUR per million tokens (u = 60%)
 
 | Rank | Input | Low case | High case | Swing EUR/Mtok | Swing / base |
 |---|---|---|---|---|---|
-| 1 | Utilisation u (1% / 90%, observed span) | 90%: 0.0457 | 1%: 4.11 | 4.07 | 5933% |
+| 1 | Utilisation u (1% / 90%, ASSUMED span: no observation of billable u exists in the ledger) | 90%: 0.0457 | 1%: 4.11 | 4.07 | 5933% |
 | 2 | Tokens/s realised vs anchor (A: 1.0x / 0.15x, 0.15 reproduces 21K-22) | 1.0x: 0.0685 | 0.15x: 0.457 | 0.388 | 567% |
 | 3 | Life (years) | 6: 0.0616 | 3: 0.0966 | 0.035 | 51% |
 | 4 | Server capex (A: -25% / +25%) | -25%: 0.0558 | +25%: 0.0813 | 0.0255 | 37% |
@@ -782,7 +845,7 @@ Llama 2 70B  H200 (v5.1), base 0.127 EUR per million tokens (u = 60%)
 
 | Rank | Input | Low case | High case | Swing EUR/Mtok | Swing / base |
 |---|---|---|---|---|---|
-| 1 | Utilisation u (1% / 90%, observed span) | 90%: 0.0847 | 1%: 7.63 | 7.54 | 5933% |
+| 1 | Utilisation u (1% / 90%, ASSUMED span: no observation of billable u exists in the ledger) | 90%: 0.0847 | 1%: 7.63 | 7.54 | 5933% |
 | 2 | Tokens/s realised vs anchor (A: 1.0x / 0.15x, 0.15 reproduces 21K-22) | 1.0x: 0.127 | 0.15x: 0.847 | 0.72 | 567% |
 | 3 | Life (years) | 6: 0.114 | 3: 0.178 | 0.0638 | 50% |
 | 4 | Server capex (A: -25% / +25%) | -25%: 0.104 | +25%: 0.15 | 0.0465 | 37% |
@@ -980,6 +1043,51 @@ InferenceX v2 (21K-22): about USD 0.56 per million output tokens for DeepSeek R1
 | Azure list 15.977 / Silicon Data index 3.19 | 5.008 |
 | Nebius B200 / H200 on-demand | 1.574 |
 | Capex multiple for own = committed rent, H200 / B200 | 3.46 / 4.52 |
+
+### 20. Hansa on the colocation basis: sign and size of the annual gap on each basis
+
+Estate: 2 x 8x B200, u = 22.6% (800 bn tokens a year against 3,540 bn capacity), colocation rent EUR 145 per kW-month on provisioned kW (A: monthly; power added separately; CBRE does not say whether power is inside it, 21H-29). Own cost does not depend on b. A pay-per-use renter serving the same tokens pays R x demand / (b M): hours with load only, with headroom b. Gap = own minus rent: positive means rent is cheaper, negative means the owner wins.
+
+| Power price | Facility basis | Headroom b of the renter | Own EUR per year | Pay-per-use rent EUR per year | Gap own minus rent | Result |
+|---|---|---|---|---|---|---|
+| DE excl. taxes 0.1283 | colocation | 1.00 | 279,942 | 234,137 | +45,805 | rent cheaper |
+| DE excl. taxes 0.1283 | colocation | 0.80 | 279,942 | 292,672 | -12,729 | owner cheaper |
+| DE excl. taxes 0.1283 | colocation | 0.75 | 279,942 | 312,183 | -32,241 | owner cheaper |
+| DE excl. taxes 0.1283 | owned-facility (Epoch-derived) | 1.00 | 271,593 | 234,137 | +37,455 | rent cheaper |
+| DE excl. taxes 0.1283 | owned-facility (Epoch-derived) | 0.80 | 271,593 | 292,672 | -21,079 | owner cheaper |
+| DE excl. taxes 0.1283 | owned-facility (Epoch-derived) | 0.75 | 271,593 | 312,183 | -40,590 | owner cheaper |
+| DE incl. taxes 0.1869 | colocation | 1.00 | 295,265 | 234,137 | +61,128 | rent cheaper |
+| DE incl. taxes 0.1869 | colocation | 0.80 | 295,265 | 292,672 | +2,594 | rent cheaper |
+| DE incl. taxes 0.1869 | colocation | 0.75 | 295,265 | 312,183 | -16,918 | owner cheaper |
+| DE incl. taxes 0.1869 | owned-facility (Epoch-derived) | 1.00 | 286,916 | 234,137 | +52,778 | rent cheaper |
+| DE incl. taxes 0.1869 | owned-facility (Epoch-derived) | 0.80 | 286,916 | 292,672 | -5,756 | owner cheaper |
+| DE incl. taxes 0.1869 | owned-facility (Epoch-derived) | 0.75 | 286,916 | 312,183 | -25,267 | owner cheaper |
+
+Committed rent (Silicon Data B200 index USD 7.64, E5), paid for every hour: the same 2 servers EUR 931,150 a year; one server (enough capacity at b = 0.75: 1,327,381 M tokens against demand 800,000) EUR 465,575. Own, colocation, DE incl. taxes: EUR 295,265; gap own minus committed rent EUR -635,884 (same servers) and -170,309 (one server).
+
+Which is right: both, on different inputs. The round 1 and 2 chapter figure (rent cheaper by EUR 37,000 to 53,000 with the Epoch facility, 45,805 to 61,128 with colocation) gives the renter b = 1, no headroom. The critic's figure (owner cheaper by about EUR 25,000 to 41,000) gives the renter b = 0.75 on the Epoch facility. With b = 1 the break-even is occupancy a* = 26% to 29% and Hansa's u of 22.6% is below it, so rent wins; with b = 0.75 the break-even in u-terms is 20% to 21% and Hansa is above it, so the owner wins. At b = 0.8 the colocation result lies between EUR 12,700 in the owner's favour (DE excl. taxes) and EUR 2,600 in the renter's favour (DE incl. taxes). The sign therefore depends on b, which the ledger does not measure.
+
+### 21. Which price series each rent ratio uses (rent per GPU-hour / modelled own cost per GPU-hour)
+
+| Series | Class | Price per GPU-h | What the series is | Grade | Ledger | Rent / own |
+|---|---|---|---|---|---|---|
+| Nebius on-demand list | H200 | 5.40 USD | list price, pay per use | E3 | 21G-22 | 4.02 |
+| OVHcloud h200-1920 catalogue | H200 | 5.25 EUR | list price, pay per use | E3 | 21G-23 | 4.50 |
+| AWS p5en on-demand us-east-1 | H200 | 7.91 USD | list price, pay per use | E3 | 21G-03 | 5.89 |
+| AWS Capacity Block p5e | H200 | 6.87 USD | list price for a fixed reserved period | E3 | 21G-08 | 5.11 |
+| Azure H200 Sweden Central 3-year reservation | H200 | 6.86 USD | price-list contract offer (term total / hours, derived) | E3 | 21G-13 | 5.11 |
+| Google a3-ultragpu 3-year commitment | H200 | 4.65 USD | price-list contract offer | E3 | 21G-16 | 3.46 |
+| Silicon Data H200 index | H200 | 3.76 USD | index, standardised for term (vendor index, not a contract) | E5 | 21G-25 | 2.80 |
+| Nebius on-demand list | B200 | 8.50 USD | list price, pay per use | E3 | 21G-22 | 4.03 |
+| Lambda 8-GPU on-demand | B200 | 7.69 USD | list price, pay per use | E3 | 21G-20 | 3.65 |
+| AWS p6-b200 on-demand us-east-1 | B200 | 14.24 USD | list price, pay per use | E3 | 21G-04 | 6.75 |
+| AWS Capacity Block p6-b200 | B200 | 14.21 USD | list price for a fixed reserved period | E3 | 21G-08 | 6.74 |
+| Google a4-highgpu 3-year commitment | B200 | 7.09 USD | price-list contract offer (column assignment inferred) | E3 | 21G-16 | 3.36 |
+| Silicon Data B200 index | B200 | 7.64 USD | index, standardised for term (vendor index, not a contract) | E5 | 21G-25 | 3.62 |
+
+The headline 2.8 (H200) and 3.6 (B200) use the Silicon Data index (E5). Price-list contract offers (E3) give 3.46 (Google three-year, H200), 3.36 (Google three-year, B200) and 5.11 (Azure three-year, H200); pay-per-use lists give 4.0 to 5.9 (H200) and 3.7 to 6.8 (B200); on-demand ratios are not committed ratios.
+
+Exact values: Germany excl. taxes raises the Llama 2 70B B200 cost per token at u = 60% by 5.65% (0.07240 / 0.06853) and Germany incl. taxes by 11.61% (0.07649 / 0.06853); B200 own cost EUR 14.6735 per hour x 730 = EUR 10711.7 a month (EUR 5.356 per million tokens at 2 bn a month). Alphabet 2023 (21F-05): 3.9 / (11.946 + 3.9) = 24.61%; with the rounded 11.9 it would read 24.7%.
 
 
 ## A.6 Limits of the model
