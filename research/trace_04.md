@@ -77,7 +77,7 @@ Maps each numbered proposition and each table row to the ledger rows of `researc
 
 ## Changes of round 4 (2026-12-04)
 
-- Added: Table 6 MI455X row (ridge FP16 215, FP8 863, batch 431, bound 582.5, spare 392 GB; 04e-01); MI355X to MI455X steps (FP8 4.0, bandwidth 2.9, capacity 288 to 432 GB); FP8/FP16 ratio 4.0 for the MI455X; 34 per cent FP8 rise at 22 TB/s; Rubin InferenceX 276 / 172 = 1.6 against 2.3, 2.4 and 3.5; MI455X FP64 5 TFLOPS; Rubin FP64 DGEMM 200 TFLOPS by emulation; announcement date 18 March 2024 (new source 500).
+- Added: Table 6 MI455X row (ridge FP16 215, FP8 863, batch 431, bound 582.5, spare 392 GB; 04e-01); MI355X to MI455X steps (FP8 4.0, bandwidth 2.9, capacity 288 to 432 GB); FP8/FP16 ratio 4.0 for the MI455X; 34 per cent FP8 rise at 22 TB/s; Rubin InferenceX 276 / 172 = 1.6 against 2.3, 2.4 and 3.5; MI455X FP64 5 TFLOPS; Rubin FP64 DGEMM 200 TFLOPS by emulation; announcement date 18 March 2024 (new source 452).
 - Removed: the sentence on an "excess over the hardware ratios" (Rubin InferenceX, section 6); the author's L4 projection in Conclusion 2 (belongs in Chapter 26); "about 2 elsewhere" (the ratio is 2.0 on four parts and 4.0 on the MI455X); the "not re-verified" labels for AMD figures (04b-43 to 04b-51); "the 2.91 times" as the basis of 23.3 (white paper and page now cited).
 - Moved: B200 row from Table 1 to Table 4. New Status column in Table 3.
 - Rack dates now compare like with like: "racks online" for both vendors (04a-38, 04b-52).
