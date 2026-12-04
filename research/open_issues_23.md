@@ -65,7 +65,7 @@ Still open:
 
 Decisions the lead should confirm:
 
-1. **Grades.** A benchmark preprint with no confirmed venue and no replication is graded E5 (Zhu et al., Wang et al.), as the lead directed; the rule in Proposition 1 now says so and states that nothing is graded E1. Hu et al. (Acme) and Gu et al. (H100 analysis) are also arXiv papers with unconfirmed venues and stay E2; apply E5 to them if the lead wants one rule for all preprints.
+1. **Grades.** Resolved in round 3 (lead decision): unreviewed arXiv preprints are E5 (Hu et al., Zhu et al., Wang et al.); Gu et al. (MLSys 2026) and Martínez Ibarra et al. (ICDCS 2025) are peer-reviewed per the ledger and stay E2; the book's E1 to E5 are not redefined. The chapter says why at the grade rule in Proposition 1.
 2. **Confidential-computing verdict.** One four-part test (adversary, platform and mode, overhead within a threshold the buyer sets in advance, verifier with an exit path); no source sets a threshold, and the chapter says so. The verdict is "defensible in production, not assured".
 3. **Boundary vocabulary.** Chapter 23 now uses `it_at_ups`, `wall`, `meter` (Chapter 22), plus `gpu` and `system`, mapped explicitly to sit inside `it_at_ups`. Appendix A matches.
 4. **Length.** Prose 6,996 words excluding citation labels, tables and code (7,233 with citation labels counted). The critic's independent count was higher; if the engine's counter disagrees, the first cuts are the six-filer table (when Chapter 21 holds it), the e-waste table, and the DORA paragraph.

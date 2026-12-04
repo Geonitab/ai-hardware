@@ -13,6 +13,7 @@ metrics_definition:
   review: "quarterly, and at any driver, DCGM or OpenTelemetry version change"
   stated_with: [model, precision, context_tokens, latency_target_ms]
   boundaries: [gpu, system, it_at_ups, wall, meter]
+  evidence_grade: "grade of the weakest input to the figure (E1 to E5)"
   rules: ["one boundary per energy figure", "one goodput definition per figure", "metric name checked against the tool version"]
   terms:
     - term: tokens_counted_output
@@ -228,10 +229,10 @@ retirement_record:
       kind: host_firmware_and_tpm
       persistent_state: "BIOS settings, TPM keys"
       volatility_statement: {requested: true, received: false, reference: ""}
-      method: "vendor secure erase"
+      method: "vendor secure erase, pending the vendor statement"
       standard: "NIST SP 800-88 Rev 2"
-      verified_by: "asset manager"
-      evidence: "EVD-0005"
+      verified_by: ""
+      evidence: "vendor statement not yet received"
   export_check:
     destination: "inside the Union"
     re_export_considered: true                     # Regulation (EU) 2021/821 Art 2(2)
