@@ -12,6 +12,8 @@
 
 **Dense and sparse peak** — The two ways a vendor states a tensor-core peak: dense, for any operands, and sparse, which assumes a pattern such as 2:4 structured sparsity and is attainable only on a network pruned to it; the sparse figure is twice the dense one on the vendors' pages read for this book (Chapter 4; Chapter 10 treats sparsity).
 
+**Model FLOPs utilisation (MFU) and hardware FLOPs utilisation (HFU)** — Two bases for the ratio of delivered to peak arithmetic in training: MFU counts only the operations the model needs, HFU also counts operations repeated by activation recomputation, so HFU is the larger for the same run; sources that do not state their basis are not comparable with either (Chapter 2 defines MFU; Chapter 4).
+
 **Ridge point** — The arithmetic intensity, in operations per byte of memory traffic, at which a part's peak arithmetic rate equals its peak bandwidth; below it a kernel is bandwidth-bound (Chapter 4 uses it for decode; Chapter 2 defines the roofline model).
 
 **Board power (TDP, TGP, TBP)** — The power figure a vendor states for one GPU module, as thermal design power, total graphics power or total board power; it excludes host, networking, cooling and power conversion (Chapter 4).
