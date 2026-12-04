@@ -1,0 +1,23 @@
+**SIMT (single-instruction, multiple-threads)** — The execution model of NVIDIA GPUs in which one instruction controls many independent threads, each able to branch, executed in groups of 32; full efficiency requires that the threads of a group take the same path (Chapter 4).
+
+**Warp** — The group of 32 threads that a streaming multiprocessor schedules and executes together under SIMT; the size has been 32 in NVIDIA's documentation from 2008 to 2026 (Chapter 4).
+
+**Streaming multiprocessor (SM)** — The replicated unit of a GPU that holds the registers, the combined L1 cache and shared memory, the schedulers and the tensor cores, and on which all threads of a thread block run (Chapter 4).
+
+**Thread block and thread block cluster** — A group of threads that run on one SM and share on-chip memory, and (from compute capability 9.0) a group of blocks with a shared level between block and grid (Chapter 4).
+
+**Tensor core** — The hardware unit that performs a small matrix multiply-accumulate, D = A x B + C, as one operation; its supported formats widened from FP16 on Volta to FP4 on Blackwell (Chapter 4).
+
+**Dense and sparse peak** — The two ways a vendor states a tensor-core peak: dense, for any operands, and sparse, which assumes a pattern such as 2:4 structured sparsity and is attainable only on a network pruned to it; the sparse figure is twice the dense one on the vendors' pages read for this book (Chapter 4; Chapter 10 treats sparsity).
+
+**Ridge point** — The arithmetic intensity, in operations per byte of memory traffic, at which a part's peak arithmetic rate equals its peak bandwidth; below it a kernel is bandwidth-bound (Chapter 4 uses it for decode; Chapter 2 defines the roofline model).
+
+**Board power (TDP, TGP, TBP)** — The power figure a vendor states for one GPU module, as thermal design power, total graphics power or total board power; it excludes host, networking, cooling and power conversion (Chapter 4).
+
+**Scale-up domain** — The set of GPUs connected by the vendor's high-bandwidth fabric so that they behave as one device: eight on an HGX or MI355X platform, 72 in a GB200 NVL72, Vera Rubin NVL72 or Helios rack (Chapter 4; Chapter 11 treats the fabric).
+
+**NVL72** — NVIDIA's rack-scale system in which 72 GPUs and 36 CPUs form one NVLink domain; GB200, GB300 and Vera Rubin generations carry the name (Chapter 4).
+
+**Preview (MLPerf category)** — A submission for a system that did not qualify as Available at the previous submission date and is expected to qualify at the next; a commitment by the submitter and not a result on a shipping product (Chapter 4).
+
+**CUDA, ROCm and HIP** — NVIDIA's programming platform for its GPUs, AMD's open software platform for Instinct GPUs, and AMD's CUDA-like programming interface within ROCm, which AMD states is not a drop-in replacement for CUDA (Chapter 4; Chapter 12 develops the software stack).
