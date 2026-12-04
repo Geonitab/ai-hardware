@@ -1712,7 +1712,7 @@ Dated corrections to earlier rows. Where a row below names an earlier row, the c
 - **Retrieved:** 2026-12-04 (the writer's own request to the host failed through the proxy; the text is the fact-check copy of the same date, kept in the session scratchpad)
 - **Quote:** "ab dem 1. Juli 2027 eine Energieverbrauchseffektivität von kleiner oder gleich 1,5 und ab dem 1. Juli 2030 eine Energieverbrauchseffektivität von kleiner oder gleich 1,3"; "ab dem 1. Januar 2027 zu 100 Prozent durch Strom aus erneuerbaren Energien"; "nicht redundanten Nennanschlussleistung ab 1 Megawatt ... ab dem 1. Januar 2026 die Pflicht zur Validierung oder Zertifizierung"
 - **Grade:** E2 (statute)
-- **Limitation:** The writer could not re-read the host in round 3 and relies on the fact-check copy; the chapter states only that §§ 11 and 12 set PUE, renewable-cover and certification duties (Chapters 19 and 22).
+- **Limitation (corrected 2026-12-04, round 3):** The earlier limitation (the host could not be re-read) is outdated. The round-3 fact-check re-read § 11 on gesetze-im-internet.de and § 12 in the official complete text PDF (https://www.gesetze-im-internet.de/enefg/EnEfG.pdf, same host, "Textnachweis ab: 18.11.2023", no amendment trace) and confirmed every figure above. Original wording: the writer relied on the fact-check copy; the chapter states only that §§ 11 and 12 set PUE, renewable-cover and certification duties (Chapters 19 and 22).
 - **Status:** in force (current text); the bill is proposed
 
 ### C17-E-16
