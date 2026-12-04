@@ -1,16 +1,18 @@
 ## Appendix A.5: Chapter 5 artefacts (TPUs and custom ASICs)
 
-Three artefacts: the full script behind Table 5.7 of Chapter 5, a template for the five questions of the practical guide, and an illustrative AI Decision Record for Nordvik Region. All values are illustrative or taken from the ledger `research/claims_05.md` as of 2026-12-04; the grade of every derived number is E5.
+Three artefacts: the full script behind Table 5.7 of Chapter 5 (what a chip-hour list price buys, with no price per token), a template for the five questions of the practical guide, and an illustrative AI Decision Record for Nordvik Region. All values are illustrative or taken from the ledger `research/claims_05.md` as of 2026-12-04; the grade of every derived number is E5.
 
-### A.5.1 Decode ceiling and chip-hour calculator (Python)
+### A.5.1 Chip-hour calculator: bandwidth and capacity per list dollar (Python)
 
 ```python
-"""Chapter 5 worked example: bandwidth-bound decode ceiling per chip-hour.
+"""Chapter 5 worked example: what a chip-hour list price buys.
 
-Reads the YAML block of the worked example (saved as ch05_ceiling.yaml) and prints Table 5.7.
-Boundary: chip-hour at list price; excludes KV cache, interconnect, utilisation, power and staff.
-Result is a ceiling (a lower bound on chip cost per million tokens), not a measured cost per token.
+Reads the YAML block of the worked example (saved as ch05_chip_hour.yaml) and prints Table 5.7.
+Boundary: chip-hour at list price; memory only; no interconnect, utilisation, power or staff.
+The result is a ratio of two vendor numbers and a memory-fit count. It is not a price per token:
+that needs a measured throughput at a stated model and latency.
 """
+import math
 import sys
 import yaml
 
@@ -18,37 +20,30 @@ def load(path):
     with open(path, encoding="utf-8") as fh:
         return yaml.safe_load(fh)
 
-def ceiling_tokens_per_s(hbm_gb_s, weight_gb, batch=1):
-    """Each decoded token reads all weights once; batch tokens share one read while bandwidth-bound."""
-    return batch * hbm_gb_s / weight_gb
-
-def usd_per_million_tokens(usd_per_hour, tokens_per_s):
-    return usd_per_hour / (tokens_per_s * 3600.0) * 1.0e6
-
-def compute_ceiling_tokens_per_s(peak_tflops, params_billion, flop_per_param=2):
-    """Compute-bound ceiling per chip at the stated peak (precision and dense/sparse as in the source)."""
-    return peak_tflops * 1.0e12 / (flop_per_param * params_billion * 1.0e9)
+def kv_gb_per_sequence(m):
+    """K and V, all layers, 16-bit by default, for one sequence of context_tokens."""
+    return 2 * m["layers"] * m["kv_heads"] * m["head_dim"] * m["kv_bytes"] * m["context_tokens"] / 1.0e9
 
 def main(path):
     d = load(path)
-    w = d["model"]["weight_gb"]
-    print(f"{'part':16s} {'GB/s':>6s} {'USD/h':>8s} {'tok/s b1':>9s} {'USD/M b1':>9s} {'USD/M b64':>10s}")
+    m = d["model"]
+    per_seq = kv_gb_per_sequence(m)
+    print(f"KV cache per sequence: {per_seq:.3f} GB at {m['context_tokens']} tokens")
+    print(f"{'block':20s} {'part':16s} {'GB/s':>6s} {'USD/h':>8s} {'GB/s per USD-h':>15s} {'sequences':>10s}")
     for c in d["chips"]:
-        t1 = ceiling_tokens_per_s(c["hbm_gb_s"], w)
-        print(f"{c['name']:16s} {c['hbm_gb_s']:6d} {c['usd']:8.4f} {t1:9.1f} "
-              f"{usd_per_million_tokens(c['usd'], t1):9.2f} "
-              f"{usd_per_million_tokens(c['usd'], 64 * t1):10.3f}")
-    # Ridge for Ironwood at FP8 (4,614 TFLOPS peak, dense or sparse not stated by the vendor)
-    t_c = compute_ceiling_tokens_per_s(4614, d["model"]["parameters_billion"],
-                                       d["model"]["flop_per_parameter_per_token"])
-    t_b = ceiling_tokens_per_s(7380, w)
-    print(f"Ironwood compute ceiling {t_c:,.0f} tok/s; bandwidth ceiling reaches it at batch {t_c / t_b:.0f}")
-    # European premium on Google list prices (same product, different region)
-    for name, eu, us in (("Ironwood", 13.20, 12.00), ("Trillium", 2.97, 2.70), ("v5e", 1.56, 1.20)):
-        print(f"{name}: European list premium {100 * (eu / us - 1):.0f}%")
+        ratio = math.floor(c["hbm_gb_s"] / c["usd"] + 0.5)   # round half up, as in Table 5.7
+        fit = math.floor((c["hbm_gb"] - m["weight_gb"]) / per_seq)
+        print(f"{c['block']:20s} {c['name']:16s} {c['hbm_gb_s']:6d} {c['usd']:8.4f} {ratio:15.0f} {fit:10d}")
+    # Regional premium: same product, a European region against US East (Ohio) or us-central1.
+    pairs = (("inf2.48xlarge Stockholm", 14.2793900, 12.9812700), ("inf2.48xlarge Ireland", 16.2265800, 12.9812700),
+             ("inf2.48xlarge Frankfurt", 19.4719000, 12.9812700), ("p5.48xlarge Stockholm", 58.8928, 55.04),
+             ("p5.48xlarge Frankfurt", 68.80, 55.04), ("Ironwood europe-west2", 13.20, 12.00),
+             ("Trillium europe-west4", 2.97, 2.70), ("v5e europe-west4", 1.56, 1.20))
+    for name, eu, base in pairs:
+        print(f"{name}: list premium {100 * (eu / base - 1):.0f}%")
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "ch05_ceiling.yaml")
+    main(sys.argv[1] if len(sys.argv) > 1 else "ch05_chip_hour.yaml")
 ```
 
 ### A.5.2 Custom-silicon figure intake record (YAML template)
@@ -79,7 +74,7 @@ price_basis:
 throughput_measured:
   model: null                            # required before a chip-hour price becomes a token price
   tokens_per_s: null
-vendor_support_lifetime_years: null      # ask; Inf1 support ended less than seven years after launch
+vendor_support_lifetime_years: null      # ask in writing; Inf1 virtual environments ended about six years after launch
 decision: do-not-compare-until-basis-stated
 ```
 

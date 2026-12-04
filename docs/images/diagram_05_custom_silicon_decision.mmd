@@ -6,7 +6,9 @@ flowchart TB
     R["Rent as a cloud service"]:::geon-accent
     P["Custom accelerator programme"]:::geon-accent
     N1["Priced per chip-hour, not per token"]:::geon-muted
-    N2["Buyer carries volume risk and NRE"]:::geon-muted
+    N2["In-house: buyer carries NRE and volume risk"]:::geon-muted
+    N3["Partner model: buyer pays NRE by milestone"]:::geon-muted
+    N4["Partner model: supplier carries volume risk"]:::geon-muted
 
     D1 -->|No| O1
     D1 -->|Yes| D2
@@ -16,3 +18,5 @@ flowchart TB
     D3 -->|Yes| P
     R -.- N1
     P -.- N2
+    P -.- N3
+    P -.- N4
