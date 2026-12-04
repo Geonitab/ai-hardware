@@ -42,3 +42,13 @@ for bytes_per_weight in (1, 2):
 Reading: a ceiling is an upper bound for one stream, not a prediction; a candidate that fails the target is rejected, a candidate that passes is asked for a measured result at stated model, precision, context and concurrency. Where bandwidth is null the source gives no per-unit figure.
 
 Round 3 note: the YAML and script are unchanged. `kv_cache_included: false` means every unit count is a minimum for weights only; for a dense 70B model at 100,000 tokens of context a 16-bit KV cache adds about 33 GB per user (Chapter 6, counter-position; 6Z-09), so a screening at long context must add units. A ceiling above the target is an upper bound on speed.
+
+Round 4 note: the chapter YAML gained one decision-rule line (ceilings are short-context; add the KV cache per user, about 33 GB at 100,000 tokens for a dense 70B model at 16 bits, to the memory before counting units) and the `sram_rack_lpx` comment now reads that attention on GPUs adds time to every token, so the ceiling is an upper bound on the system. The YAML and script here are otherwise unchanged. A long-context intensity check, for the batch argument (6Z-15):
+
+```python
+w, kv = 140e9, 2*80*8*128*2*1e5            # weight bytes; cache bytes per user (16-bit)
+wo, ao = 2*70e9, 2*2*64*128*1e5*80          # weight ops; attention ops per user per step
+for b in (1, 5, 100):
+    print(b, round(wo*b/(w+kv*b), 2), round((wo+ao)*b/(w+kv*b), 2))   # weights only; with attention
+```
+

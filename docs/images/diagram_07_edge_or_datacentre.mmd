@@ -1,12 +1,12 @@
 flowchart TB
-    A[Workload and data class]:::geon-primary --> B{Fits in device memory?}
+    A[Workload and data class]:::geon-primary --> B{Fits in memory?}
     B -- No --> N{Offline or on-site duty?}
-    B -- Yes --> Q{Small model good enough?}
-    Q -- No or partly --> N
-    Q -- Yes --> D{Offline, or data stays on site?}
-    N -- No --> C[Data centre, near-data server or cascade]:::geon-accent
-    N -- Yes --> S[On-site server or smaller model]:::geon-highlight
-    D -- Yes --> E[Edge, accept fleet security duty]:::geon-highlight
+    B -- Yes --> Q{Small model enough?}
+    Q -- No --> N
+    Q -- Yes --> D{Offline or on-site data?}
+    N -- No --> C[Near-data or cascade]:::geon-accent
+    N -- Yes --> E[Edge or on-site, fleet duty]:::geon-highlight
+    D -- Yes --> E
     D -- No --> F{Inside latency budget?}
     F -- No --> E
     F -- Yes --> G{Can a server pool load?}

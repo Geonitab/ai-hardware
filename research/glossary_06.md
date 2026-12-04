@@ -13,3 +13,5 @@
 **Memory capacity** — the bytes of memory needed to hold a model's weights (and, in practice, its KV cache); with memory bandwidth it makes up L2 Memory, and it limits the size of model a system can hold and so its cost (Chapter 6).
 
 **Time per task (Artificial Analysis)** — in the snapshot of Table 6.3, a fixed token count (73,460 for every provider listed) divided by the provider's headline output speed; the same measurement as speed, not a second one (Chapter 6).
+
+**KV-cache traffic** — the bytes of keys and values read for attention at each decode step; unlike the weights, which one read serves every stream in a batch, each user reads their own cache, so it does not amortise with batch (Chapter 6).

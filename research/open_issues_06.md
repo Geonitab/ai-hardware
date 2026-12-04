@@ -57,3 +57,14 @@ Items left out of the chapter or hedged in it, with the reason.
 41. No in-Union operating service of the family was verified (Groq Helsinki and Cerebras Finland are announced or signed; Norway is in the EEA, not the Union; EPCC is in the United Kingdom). Hansa's candidacy for a latency tier is stated as conditional on one.
 42. Chapter 2 is a stub: the definitions of binding constraint (two senses), roofline and token ledger used here must be re-checked against Chapter 2 when it is written (fact-check B25).
 43. B21: the statement that no primary NVIDIA statement on the Groq transaction was opened rests on the sources opened (626 is about LPX production), not on a documented search.
+
+## Added in round 4 (2026-12-04)
+44. Source 716: bibliography_06.md now carries the exact entry text as a comment (the entry lives in bibliography_07.md); Sources item 74 in the chapter has the comma ("specifications, marked preliminary"). Keep one entry 716.
+45. Norway and EEA, United Kingdom outside the Union: the statement was removed from the chapter (no source in the bibliography). If wanted, add an EEA or EU source and restore it.
+46. Long-context batch argument (6Z-15): the intensity figures are the book's arithmetic from cited architecture parameters (606) and the H100 page (677); the cache precision (16-bit) and 2 operations per multiply-add are assumptions; no measured long-context result for any design was read.
+47. Whether the 450 tokens per second (605) is per user is not stated; the chapter states the condition. A Cerebras or Artificial Analysis per-user figure for Llama 3.1 70B at a stated date would close it.
+48. Cerebras 700 MW and 750 MW "capacity" and Groq 54 MW "live capacity": whether system or facility power is not stated; no system count is given (6Z-19). Norway and Finland contracts: signing date not stated; not shown to serve European customers.
+49. Blackhole (180 MB SRAM, 641) and Corsair (2 GB SRAM, 603) pair SRAM with a larger tier; a decode result isolating the effect for either is missing (6Z-14 corrected).
+50. Hansa estate: the profile gives no size, power budget or rack density; the screening gives no verdict. Chapter 16 is the cross-reference for rack density and liquid cooling.
+51. Prose length: 6,275 words by the counting rule below (tables, code, headings, citation links and Sources excluded); the critic's method gave 6,380 for the round 3 text, which read 6,232 by this rule, so the critic's method would read about 6,420 now.
+
