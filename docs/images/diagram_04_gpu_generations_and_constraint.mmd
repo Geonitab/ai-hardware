@@ -1,4 +1,12 @@
 flowchart TB
+    subgraph AM["AMD generations"]
+        direction TB
+        E["MI300X<br/>L2 Memory: capacity"]:::geon-accent
+        F["MI355X<br/>Eight-GPU scale-up domain"]:::geon-outline
+        G["MI455X<br/>L3: 72-GPU Helios rack"]:::geon-highlight
+        E --> F
+        F --> G
+    end
     subgraph NV["NVIDIA generations"]
         direction TB
         A["V100 and A100<br/>L1 Silicon: arithmetic"]:::geon-primary
@@ -8,12 +16,4 @@ flowchart TB
         A --> B
         B --> C
         C --> D
-    end
-    subgraph AM["AMD generations"]
-        direction TB
-        E["MI300X<br/>L2 Memory: capacity"]:::geon-accent
-        F["MI355X<br/>Eight-GPU scale-up domain"]:::geon-outline
-        G["MI455X<br/>L3: 72-GPU Helios rack"]:::geon-highlight
-        E --> F
-        F --> G
     end
