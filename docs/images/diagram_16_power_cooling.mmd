@@ -1,8 +1,9 @@
 flowchart TB
-    A[Hottest hour, Stockholm<br/>34.0 °C]:::geon-highlight --> B[Dry cooler<br/>approach not documented]:::geon-pattern
-    B --> C[Facility-water supply<br/>inlet less CDU approach]:::geon-accent
-    C --> D[CDU approach<br/>3 K, Deschutes case]:::geon-accent
-    D --> E[Rack inlet<br/>32 to 45 °C]:::geon-accent
-    E --> F[Chip case limit<br/>70 to 90 °C]:::geon-primary
+    E[Rack inlet<br/>32 to 45 °C]:::geon-accent --> F[Chip case limit<br/>80 to 90 °C]:::geon-primary
     F --> G[Rack outlet<br/>40 to 65 °C]:::geon-accent
     G --> H[Heat reuse<br/>tested in Chapter 19]:::geon-muted
+    G --> D[CDU approach<br/>3 K, Deschutes case]:::geon-accent
+    D --> C[Facility-water supply<br/>inlet less CDU approach]:::geon-accent
+    C --> B[Dry cooler<br/>approach not documented]:::geon-pattern
+    B --> A[Hottest hour, Stockholm<br/>34.0 °C]:::geon-highlight
+    C -.->|plus approach| E
