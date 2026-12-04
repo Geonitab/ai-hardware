@@ -1,5 +1,5 @@
 # Chapter 21: EUR per million output tokens, own-and-colocate against rent. ILLUSTRATIVE.
-# [21x-nn] = ledger row; A = ASSUMPTION (illustrative, not a source); FX is not an ECB rate.
+# [21x-nn] = row of the evidence record research/claims_21.md; A = ASSUMPTION (illustrative, not a source); FX is not an ECB rate.
 FX, WACC, LIFE, PUE, OPS = 1.15, 0.08, 5, 1.3, 0.10   # all A: USD/EUR, cost of capital, life (y), PUE, ops uplift
 KWH = 0.0728                  # EUR/kWh, Sweden band IF excl. taxes, H2 2025 [21H-26]; Germany incl. taxes 0.1869
 crf = lambda n: WACC / (1 - (1 + WACC) ** -n)          # capital recovery factor
