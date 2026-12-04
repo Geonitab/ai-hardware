@@ -1,0 +1,18 @@
+flowchart TB
+    D1("Workload stable and high volume?"):::geon-primary
+    O1["Merchant GPU or rented service"]:::geon-outline
+    D2("Own software and compiler capacity?"):::geon-primary
+    D3("Design partner and financing in place?"):::geon-primary
+    R["Rent as a cloud service"]:::geon-accent
+    P["Custom accelerator programme"]:::geon-accent
+    N1["Priced per chip-hour, not per token"]:::geon-muted
+    N2["Buyer carries volume risk and NRE"]:::geon-muted
+
+    D1 -->|No| O1
+    D1 -->|Yes| D2
+    D2 -->|No| R
+    D2 -->|Yes| D3
+    D3 -->|No| R
+    D3 -->|Yes| P
+    R -.- N1
+    P -.- N2
