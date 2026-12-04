@@ -18,7 +18,7 @@ def kv_bytes_per_token(layers, kv_heads, head_dim, kv_bits):
     return 2 * layers * kv_heads * head_dim * kv_bits / 8
 
 
-def ceiling(weight_bits, bandwidth_tbs, capacity_gb, context=0, kv_bits=16, **m):
+def decode_ceiling(weight_bits, bandwidth_tbs, capacity_gb, context=0, kv_bits=16, **m):
     weight_gb = m["params"] * weight_bits / 8 / 1e9
     kv_gb = kv_bytes_per_token(m["layers"], m["kv_heads"], m["head_dim"], kv_bits) * context / 1e9
     read_gb = weight_gb + kv_gb
@@ -34,9 +34,9 @@ def table_10_3():
         cells = []
         for gpu, (cap, bw) in GPUS.items():
             if fmt in NATIVE_4BIT and gpu not in NATIVE_4BIT[fmt]:
-                cells.append("not native")
+                cells.append("not sized (no native rate)")
                 continue
-            r = ceiling(bits, bw, cap, **MODEL)
+            r = decode_ceiling(bits, bw, cap, **MODEL)
             cells.append("does not fit" if r is None else f"{r['tok_s']:.1f} ({r['spare_gb']:.1f})")
         rows.append((fmt, bits, MODEL["params"] * bits / 8 / 1e9, cells))
     return rows
@@ -48,7 +48,7 @@ def context_cases():
     for ctx in (8192, 32768, 131072):
         row = [ctx]
         for kv_bits in (16, 8):
-            r = ceiling(8.0, bw, cap, context=ctx, kv_bits=kv_bits, **MODEL)
+            r = decode_ceiling(8.0, bw, cap, context=ctx, kv_bits=kv_bits, **MODEL)
             row += [round(r["kv_gb"], 1), round(r["tok_s"], 1)]
         rows.append(row)
     return rows
@@ -67,8 +67,8 @@ if __name__ == "__main__":
         print(row)
     c, f = measured_fraction()
     print(f"8B FP8 ceiling {c:.0f} tok/s, measured fraction {f:.2f}")
-    assert round(ceiling(8, 3.35, 80, **MODEL)["tok_s"], 1) == 47.9
-    assert round(ceiling(4.5, 8.0, 180, **MODEL)["tok_s"], 1) == 203.2
+    assert round(decode_ceiling(8, 3.35, 80, **MODEL)["tok_s"], 1) == 47.9
+    assert round(decode_ceiling(4.5, 8.0, 180, **MODEL)["tok_s"], 1) == 203.2
     assert context_cases()[2] == [131072, 42.9, 42.5, 21.5, 52.5]
     assert round(f, 2) == 0.54
 ```

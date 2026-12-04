@@ -19,7 +19,7 @@ Supports: C10-A38, C10-A39, C10-C01 to C10-C06, C10-C08, C10-C10 to C10-C20, C10
 Weakens or limits (counter-position): C10-C20 (one family, tuned recipes, authors' affiliation), C10-C22 and C10-C23 (96.1 to 97.4 per cent cells; GPQA and MuSR near random belongs to the Llama-3.1-Instruct results, not to the R1-Distill table; AIME24 intervals larger than the gap), C10-C25 (Kurtic did not quantise the KV cache; no multilingual), C10-C28 (Liu's KV is bundled; plain MXFP4; 11.8 and 2.9 are points; FlatQuant lost 10.9 and 11.8 points on the 1.5B and 7B models (C10-H01), plain MXFP4 took the 1.5B from 49.0 to 4.0), C10-C30 to C10-C37 (flips, languages, long context), C10-C44, C10-C45 (Meta), C10-C48 (NVFP4 code scores lower), C10-C51 to C10-C55 and C10-F05 (permissive gate; audits at most two submissions per round; audit guidelines not read; no claim about gaming), C10-C56 (the +/- 3 points belongs to the RAG workload). No KV-cache-only quality row exists.
 
 ## P5. Structured sparsity realised less than its datasheet factor
-Supports: C10-B30, C10-D01, C10-D02, C10-D03, C10-D07, C10-D16, C10-D17, C10-D20, C10-D21, C10-D22 to D26.
+Supports: C10-B30, C10-D01, C10-D02, C10-D03, C10-D07, C10-D16, C10-D17, C10-D20, C10-D21, C10-D22 to D26, C10-I01 (INT8 H100 kernel 2.39x, the exception to 'below two').
 Weakens or limits: D01, D02, D07 (vendor's own 2x and nearly 2x); D23, D24 (prefill +27 per cent, decode +16 to +18 per cent, 28 per cent fewer bytes; E5; different checkpoint); D25 (BF16 path slower); D26 (retraining restores perplexity before reasoning); D20 and D21 (A6000, CUTLASS simulation, E2; D20's 1.24x latency is not a test of the factor); decode gains are bound by bytes and do not test it. C10-D28 (the vLLM pull request, relayed, HTTP 403) is no longer used: cut in revision 1. No E1 measurement found.
 
 ## P6. Law reaches precision only indirectly
@@ -33,4 +33,4 @@ Rests on: C10-F06 and C10-B36 (the 5.58x is not decomposable; both live, E2), P1
 None remain in the chapter: the Williams and Pope facts are C10-L01, L02 and F01; the AI Act search is C10-E13.
 
 ## Every ledger ID cited in the chapter
-C10-A01, A02, A03, A07 to A14, A20, A27, A38 to A40, A42, A43, A46, A55, A57, A58, A60 to A66, B04, B07, B09, B11, B15 to B17, B24 to B28, B30, B31, B33, B36, B38, B40, C01 to C06, C08, C10 to C23, C26, C28, H01, C30 to C37, C38, C43 to C49, C51 to C56, D01 to D03, D07, D12, D13, D16, D17, D20, D21, D22 to D26, D30 to D38, D42 to D45, D47 to D49, D52, E01 to E13, F01 to F08, G01 to G05, L01.
+C10-A01, A02, A03, A07 to A14, H01, I01, I02, A20, A27, A38 to A40, A42, A43, A46, A55, A57, A58, A60 to A66, B04, B07, B09, B11, B15 to B17, B24 to B28, B30, B31, I02 (derived 632 against 671), B33, B36, B38, B40, C01 to C06, C08, C10 to C23, C26, C28, H01, C30 to C37, C38, C43 to C49, C51 to C56, D01 to D03, D07, D12, D13, D16, D17, D20, D21, D22 to D26, D30 to D38, D42 to D45, D47 to D49, D52, E01 to E13, F01 to F08, G01 to G05, L01.
