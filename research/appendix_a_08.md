@@ -25,19 +25,19 @@ entries:
     approach: co-packaged optics
     layer: L3
     workload_classes: [W1, W3]
-    readiness: product
+    readiness: limited_product   # vendor statements move an entry one class at most
     best_result_grade: E4
     sources: [837, 838, 839, 841, 842, 844]
-    note: vendor-reported gains moved between statements (3.5x, 5x; 10x, 15x)
+    note: three vendor statements on different products and metrics (3.5x, 5x, up to 5x; 10x, 15x); not comparable
     promote_when: field data on power and failure rate from a second operator
     second_source_condition: a second supplier offered in the platform bought
   - id: W-02
-    approach: digital in-memory inference
+    approach: digital in-memory and in-DRAM inference
     layer: L2
     workload_classes: [W3]
-    readiness: product
+    readiness: limited_product
     best_result_grade: E4
-    sources: [816, 817]
+    sources: [816, 817, 818, 819]
     note: one latency result, no energy figure
     promote_when: E1 energy per token at equal accuracy on a decoder model
   - id: W-03
@@ -68,15 +68,6 @@ entries:
     note: edge parts vendor-reported only
     promote_when: matched transformer-class task at E1
   - id: W-06
-    approach: quantum for AI
-    layer: none
-    workload_classes: []
-    readiness: research
-    best_result_grade: E2
-    sources: [847, 849, 851, 852, 857]
-    note: access through EuroHPC for evaluation only
-    promote_when: end-to-end resource estimate for a named machine-learning task
-  - id: W-07
     approach: superconducting and reversible logic
     layer: L1
     workload_classes: []
@@ -84,6 +75,15 @@ entries:
     best_result_grade: E5
     sources: [845, 846]
     promote_when: published chip energy with cooling power inside the boundary
+  - id: W-07
+    approach: quantum for AI
+    layer: none
+    workload_classes: []
+    readiness: research
+    best_result_grade: E2
+    sources: [847, 849, 851, 852, 857, 865]
+    note: access through EuroHPC for evaluation only
+    promote_when: end-to-end resource estimate for a named machine-learning task
 review_log:
   - date: 2026-12-04
     change: register created
@@ -94,16 +94,25 @@ review_log:
 
 ```python
 # Inputs from source 801 (Ambrogio et al., 2023) unless marked A (assumption).
-eff = 12.4e12                      # operations per joule, chip-sustained, 8-bit inputs
+eff = 12.4e12                # operations per joule, best of five chips, 8-bit inputs
+eff_sys = 6.7e12             # the paper's estimated system-sustained figure
 dev_per_chip = 35e6
-dev_per_weight = 140e6 / 45e6      # about 3.1, speech-model mapping
-for weights in (7e9, 70e9, 400e9):  # A: model sizes in weights
-    for ops_per_weight in (2,):     # A: multiply and accumulate counted as two
-        chips = weights * dev_per_weight / dev_per_chip
-        chips_obs = weights / 9e6   # 45 million weights over five chips
-        joule = weights * ops_per_weight / eff
-        print(f"{weights:.0e} weights: {chips:,.0f} to {chips_obs:,.0f} chips, "
-              f"{joule*1e3:.2f} mJ per token (weight matrices, chip boundary only)")
+cases = [                    # (label, weights, devices per weight, operations per joule)
+    ("70e9, 3.1 dev/weight (A1, A3)", 70e9, 3.1, eff),
+    ("70e9, 2.0 dev/weight (best chip)", 70e9, 2.0, eff),
+    ("70e9, system estimate", 70e9, 3.1, eff_sys),
+    ("13e9, 3.1 dev/weight", 13e9, 3.1, eff),
+    ("7e9, 3.1 dev/weight", 7e9, 3.1, eff),
+]
+for label, w, dpw, e in cases:
+    chips = w * dpw / dev_per_chip
+    mj = w * 2 / e * 1e3     # A2: two operations per weight (weight matrices only)
+    print(f"{label}: {chips:,.0f} chips, {mj:.2f} mJ per token")
+print(f"paper's mapping, 9e6 weights per chip: {70e9 / 9e6:,.0f} chips")
+layers, width = 80, 8192     # A4
+for ctx in (8192, 131072):
+    ops = 4 * layers * width * ctx   # score and value products, two operations each
+    print(f"attention at {ctx} tokens: {ops:.2e} operations, {ops / 1.4e11:.2f} of the weight operations")
 ```
 
-Output: 7e+09 weights: 622 to 778 chips, 1.13 mJ per token; 7e+10: 6,222 to 7,778 chips, 11.29 mJ; 4e+11: 35,556 to 44,444 chips, 64.52 mJ. The chapter text rounds the 70-billion case to 6,200 chips (using 3.1 devices per weight) and about 7,800.
+Output: 6,200 chips and 11.29 mJ; 4,000 chips and 11.29 mJ; 6,200 chips and 20.90 mJ; 1,151 chips and 2.10 mJ; 620 chips and 1.13 mJ; 7,778 chips at the paper's mapping; attention 2.15e+10 operations (0.15 of the weight operations) at 8,192 tokens and 3.44e+11 (2.45) at 131,072. Attention runs digitally, at an efficiency the sources do not give, so these counts are not converted to joules. The 11.29 mJ is a floor for the weight matrices at the chip boundary, not joules per token at the wall.

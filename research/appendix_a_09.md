@@ -14,7 +14,7 @@ units: {gb: 1.0e+9 bytes, bandwidth: peak, specification}
 assumptions:
   weight_bytes_per_param: 2        # BF16
   kv_bytes_per_element: 2          # BF16 cache
-  reserve_fraction: 0.0            # activations, fragmentation, runtime; measure it
+  reserve_fraction: 0.10           # activations, fragmentation, runtime; measure it; 0.0 gives a ceiling
   contexts: [8192, 32768, 131072]
 node:
   accelerators: 8
@@ -36,6 +36,7 @@ models:
   deepseek-v2:                     # sources 955, 956
     attention: mla
     parameters: null               # not verified in the evidence base
+    context_stated: 131072         # 128K by the authors (source 955); the config file allows 163840 (source 956)
     layers: 60
     kv_lora_rank: 512
     qk_rope_head_dim: 64
@@ -89,14 +90,14 @@ if __name__ == "__main__":
 
 ### Output on 2026-12-04
 
-The output below is the result of running the script on the file above. DeepSeek-V2 shows cache sizes only, because its parameter count is not verified in the evidence base; the 405B model does not fit on the node at BF16 because its nominal weights (810 GB) exceed 640 GB.
+The output below is the result of running the script on the file above. DeepSeek-V2 shows cache sizes only, because its parameter count is not verified in the evidence base; the 405B model does not fit on the node at BF16 because its nominal weights (810 GB) exceed 640 GB. The budget file carries a 10 per cent reserve; setting `reserve_fraction` to 0.0 gives the ceiling of 186, 46 and 11 sequences for Llama 3.1 70B.
 
 ```text
 node: 640 GB, 26.8 TB/s aggregate peak
 llama-3.1-70b: 327,680 B per token (320.0 KiB), weights 140.0 GB
-  context   8,192:    2.68 GB per sequence, 186 fit, step floor 23.9 ms, 7,797 tokens/s per node
-  context  32,768:   10.74 GB per sequence, 46 fit, step floor 23.7 ms, 1,945 tokens/s per node
-  context 131,072:   42.95 GB per sequence, 11 fit, step floor 22.9 ms, 481 tokens/s per node
+  context   8,192:    2.68 GB per sequence, 162 fit, step floor 21.5 ms, 7,552 tokens/s per node
+  context  32,768:   10.74 GB per sequence, 40 fit, step floor 21.2 ms, 1,882 tokens/s per node
+  context 131,072:   42.95 GB per sequence, 10 fit, step floor 21.2 ms, 471 tokens/s per node
 llama-3.1-405b: 516,096 B per token (504.0 KiB), weights 810.0 GB
   context   8,192:    4.23 GB per sequence, weights exceed node memory
   context  32,768:   16.91 GB per sequence, weights exceed node memory
@@ -106,7 +107,7 @@ deepseek-v2: 69,120 B per token (67.5 KiB), weights None GB
   context  32,768:    2.26 GB per sequence
   context 131,072:    9.06 GB per sequence
 llama-3.1-70b-mha-counterfactual: 2,621,440 B per token (2560.0 KiB), weights 140.0 GB
-  context   8,192:   21.47 GB per sequence, 23 fit, step floor 23.7 ms, 972 tokens/s per node
+  context   8,192:   21.47 GB per sequence, 20 fit, step floor 21.2 ms, 941 tokens/s per node
   context  32,768:   85.90 GB per sequence, 5 fit, step floor 21.2 ms, 235 tokens/s per node
   context 131,072:  343.60 GB per sequence, 1 fit, step floor 18.0 ms, 55 tokens/s per node
 ```

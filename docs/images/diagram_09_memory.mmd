@@ -1,8 +1,8 @@
 flowchart TB
     D[W3 Decode reads weights<br/>and KV cache]:::geon-primary
     D --> S[SRAM: 44 GB<br/>wafer-scale only]:::geon-pattern
-    D --> H[HBM: 288 GB<br/>8 to 22 TB/s]:::geon-primary
-    D --> G[GDDR7: 96 GB<br/>1.6 TB/s]:::geon-accent
+    D --> H[HBM: 288 GB<br/>8 TB/s Blackwell Ultra]:::geon-primary
+    D --> G[GDDR7 alternative<br/>96 GB, 1.6 TB/s]:::geon-accent
     H --> L[LPDDR5X: up to 480 GB<br/>0.5 TB/s]:::geon-accent
-    L --> C[CXL: 128 or 256 GB<br/>per module]:::geon-muted
-    C --> N[NVMe SSD:<br/>offload tier]:::geon-muted
+    L --> C[CXL: up to 256 GB<br/>no bandwidth]:::geon-muted
+    C --> N[NVMe SSD offload<br/>no bandwidth]:::geon-muted
