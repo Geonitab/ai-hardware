@@ -79,7 +79,7 @@ def main(path):
                 line += f", {fit} fit"
                 if fit:
                     step_ms = (weights + fit * seq) / bw_gb_s * 1000
-                    line += f", step floor {step_ms:.1f} ms, {fit / step_ms * 1000:,.0f} tokens/s per node"
+                    line += f", step floor {step_ms:.2f} ms, {fit / step_ms * 1000:,.0f} tokens/s per node"
             elif free is not None:
                 line += ", weights exceed node memory"
             print(line)
@@ -95,9 +95,9 @@ The output below is the result of running the script on the file above. DeepSeek
 ```text
 node: 640 GB, 26.8 TB/s aggregate peak
 llama-3.1-70b: 327,680 B per token (320.0 KiB), weights 140.0 GB
-  context   8,192:    2.68 GB per sequence, 162 fit, step floor 21.5 ms, 7,552 tokens/s per node
-  context  32,768:   10.74 GB per sequence, 40 fit, step floor 21.2 ms, 1,882 tokens/s per node
-  context 131,072:   42.95 GB per sequence, 10 fit, step floor 21.2 ms, 471 tokens/s per node
+  context   8,192:    2.68 GB per sequence, 162 fit, step floor 21.45 ms, 7,552 tokens/s per node
+  context  32,768:   10.74 GB per sequence, 40 fit, step floor 21.25 ms, 1,882 tokens/s per node
+  context 131,072:   42.95 GB per sequence, 10 fit, step floor 21.25 ms, 471 tokens/s per node
 llama-3.1-405b: 516,096 B per token (504.0 KiB), weights 810.0 GB
   context   8,192:    4.23 GB per sequence, weights exceed node memory
   context  32,768:   16.91 GB per sequence, weights exceed node memory
@@ -107,7 +107,7 @@ deepseek-v2: 69,120 B per token (67.5 KiB), weights None GB
   context  32,768:    2.26 GB per sequence
   context 131,072:    9.06 GB per sequence
 llama-3.1-70b-mha-counterfactual: 2,621,440 B per token (2560.0 KiB), weights 140.0 GB
-  context   8,192:   21.47 GB per sequence, 20 fit, step floor 21.2 ms, 941 tokens/s per node
-  context  32,768:   85.90 GB per sequence, 5 fit, step floor 21.2 ms, 235 tokens/s per node
-  context 131,072:  343.60 GB per sequence, 1 fit, step floor 18.0 ms, 55 tokens/s per node
+  context   8,192:   21.47 GB per sequence, 20 fit, step floor 21.25 ms, 941 tokens/s per node
+  context  32,768:   85.90 GB per sequence, 5 fit, step floor 21.25 ms, 235 tokens/s per node
+  context 131,072:  343.60 GB per sequence, 1 fit, step floor 18.04 ms, 55 tokens/s per node
 ```
