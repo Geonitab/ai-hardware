@@ -25,3 +25,7 @@
 **Preview (MLPerf category)** — A submission for a system that did not qualify as Available at the previous submission date and is expected to qualify at the next; a commitment by the submitter and not a result on a shipping product (Chapter 4).
 
 **CUDA, ROCm, HIP and oneAPI** — NVIDIA's programming platform for its GPUs, AMD's open software platform for Instinct GPUs, AMD's CUDA-like programming interface within ROCm, which AMD states is not a drop-in replacement for CUDA, and Intel's multi-vendor programming layer built on SYCL (Chapter 4; Chapter 12 develops the software stack).
+
+**Engineering projection** — A vendor's figure for an unreleased part that the vendor itself labels as a projection and not a measurement; AMD's Helios brochure says its 19.6 TB/s per GPU is "based on engineering projections" of September 2025, and its MI455X page and white paper give 23.3 TB/s (Chapter 4).
+
+**Tensor Core emulation (FP64 DGEMM)** — A method that reaches a double-precision matrix-multiply rate by computing it with lower-precision tensor-core operations; NVIDIA's Rubin page footnotes its 200 TFLOPS of FP64 DGEMM as "peak performance using Tensor Core-based emulation algorithms", against 33 TFLOPS of native FP64 (Chapter 4).

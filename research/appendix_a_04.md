@@ -1,6 +1,6 @@
 ## Appendix A: Chapter 4, ridge points, decode bounds and generation steps
 
-The long version of the artefact of Chapter 4, section 4. It extends the 26-line version in the chapter with FP16 ridge points, four model sizes, the ratios between consecutive parts of one line and power per GPU by boundary. Inputs are vendor peak specifications (E3), per GPU, dense, as of 2026-12-04, one top SKU per generation (the Blackwell FP16 is the rack figure divided by 72, so that FP16 and FP8 describe the same SKU); every output is derived arithmetic (E5). The Rubin FP16 and FP8 rows are footnoted dense on the vendor page and the Rubin FP8 row is the page's training row for FP8 and FP6; the Rubin FP8 to FP16 ratio of 4.4 is an outlier (about 2 on every other part), and the chapter reports it. The AMD rows are read from AMD's ROCm documentation (MI300X: source 499; MI355X: source 498); the MI325X and MI455X are omitted because AMD's product pages could not be re-opened on 2026-12-04 and their figures are not re-verified. Run with `python3 -I appendix_ch04.py`.
+The long version of the artefact of Chapter 4, section 4. It extends the 26-line version in the chapter with FP16 ridge points, four model sizes, the ratios between consecutive parts of one line and power per GPU by boundary. Inputs are vendor peak specifications (E3), per GPU, dense, as of 2026-12-04, one top SKU per generation (the Blackwell FP16 is the rack figure divided by 72, so that FP16 and FP8 describe the same SKU); every output is derived arithmetic (E5). The Rubin FP16 and FP8 rows are footnoted dense on the vendor page and the Rubin FP8 row is the page's training row for FP8 and FP6; the Rubin FP8 to FP16 ratio of 4.4 and the MI455X's 4.0 are 2.0 on Hopper, Blackwell, the MI300X and the MI355X, and the chapter reports both. The AMD rows are read from AMD's ROCm documentation (MI300X: source 499; MI355X: source 498) and, for the MI455X, from AMD's product page (source 433: FP16 5 PFLOPS, FP8 20.1 PFLOPS taken as dense because the page marks no sparse FP8 figure, 23.3 TB/s, 432 GB); the MI325X is omitted, its compute being the MI300X's. Run with `python3 -I appendix_ch04.py`.
 
 ```python
 """Appendix A, Chapter 4: ridge points, decode bounds and the memory-led/precision-led split.
@@ -28,10 +28,11 @@ GPUS = [
     Gpu("B300 top SKU", 2025, 2500.0, 5000.0, 8.0, 288, "415,416", "top SKU; FP16 2,500 = GB300 NVL72 360 / 2 / 72 (derived); FP8 unchanged from B200"),
     Gpu("Rubin page", 2026, 4000.0, 17500.0, 19.2, 288, "419", "FP16 and FP8 rows footnoted dense on the page; HBM 19.2 TB/s"),
     Gpu("Rubin blog", 2026, 4000.0, 17500.0, 22.0, 288, "420", "as above with the 22 TB/s of the markdown copy and blog"),
-    Gpu("MI250X", 2021, 383.0, None, 3.2, 128, "430,474", "383 as stated by the LUMI blog; 3.2 TB/s not re-verified"),
+    Gpu("MI250X", 2021, 383.0, None, 3.2, 128, "430,474", "383 as stated by the LUMI blog and the AMD page; 3.2 TB/s from the page"),
     Gpu("MI300X", 2023, 1307.4, 2614.9, 5.3, 192, "499", "ROCm table, dense"),
     Gpu("MI355X", 2025, 2500.0, 5000.0, 8.0, 288, "498", "ROCm table, dense, rounded to 2.5 and 5.0 PFLOPS"),
-    # MI325X and MI455X omitted: AMD's product pages could not be re-opened on 2026-12-04 (figures not re-verified).
+    Gpu("MI455X", 2026, 5000.0, 20100.0, 23.3, 432, "433", "AMD page; FP8 has no sparse marker, taken as dense; 23.3 TB/s, the brochure's 19.6 is a 2025 projection"),
+    # MI325X omitted: compute as the MI300X (256 GB, 6 TB/s, source 429).
 ]
 
 def table_ridge():
@@ -54,7 +55,7 @@ def decode_bound(weights_gb, bytes_per_weight=1.0):
 def generation_steps():
     print("\nWhat changed between consecutive parts of one line (ratios, new / old)")
     pairs = [("H100 SXM", "H200 SXM"), ("H200 SXM", "B200 top SKU"), ("MI300X", "MI355X"),
-             ("B200 top SKU", "B300 top SKU"), ("B300 top SKU", "Rubin page")]
+             ("B200 top SKU", "B300 top SKU"), ("B300 top SKU", "Rubin page"), ("MI355X", "MI455X")]
     by = {g.name: g for g in GPUS}
     for a, b in pairs:
         x, y = by[a], by[b]
