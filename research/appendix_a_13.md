@@ -144,7 +144,7 @@ The MLPerf Training Llama 3.1 405B rows at 512 accelerators (E1, vendor-run), th
 """Appendix A, Chapter 13: MLPerf Training Llama 3.1 405B at 512 accelerators, time and
 energy at stated boundaries, and a pre-view of the training ledger terms (Chapter 15 owns
 the record). Time derived from E1 (source 1335, retrieved 2026-12-04); power E3 (1356,
-1359, 1392) and one E1 measurement of another run (1335, v4.0 GPT-3); full-run inputs E4
+1359, 1392) and one E1 measurement of another benchmark result (1335, v4.0 GPT-3); full-run inputs E4
 (1312, 1342). Everything computed here is E5. Energy is before facility overhead."""
 
 N = 512
@@ -166,7 +166,7 @@ print(f"H200 / GB200 v5.1 {t[('v5.1','H200','Nebius')] / gb51:.2f}; "
       f"H200 / GB300 v5.1 {t[('v5.1','H200','Nebius')] / t[('v5.1','GB300','NVIDIA')]:.2f}; "
       f"H100 v5.0 / GB300 v6.0 {h100 / t[('v6.0','GB300','NVIDIA')]:.2f} (mixes silicon, software, precision)")
 
-KW = {"H100 node maximum": 10.2 / 8, "H100 measured, other run": 0.973, "H100 board TDP": 0.700,
+KW = {"H100 node maximum": 10.2 / 8, "H100 measured, other slice": 0.973, "H100 board TDP": 0.700,
       "GB200 rack provisioned": 125 / 72, "GB200 rack nominal": 120 / 72, "GB200 rack limited": 90 / 72}
 MIN = {"H100": h100, "GB200 v5.0": gb, "GB200 v5.1": gb51}
 def kwh(label, run):
@@ -176,7 +176,7 @@ for label in KW:
     run = "H100" if label.startswith("H100") else "GB200 v5.0"
     print(f"  {label:26s} {KW[label]:6.3f} kW/acc {N * KW[label]:7.1f} kW {kwh(label, run):6.0f} kWh")
 print(f"  GB200 v5.1 rack nominal (newer software) {kwh('GB200 rack nominal', 'GB200 v5.1'):.0f} kWh")
-for a, b in [("H100 node maximum", "GB200 rack provisioned"), ("H100 measured, other run", "GB200 rack nominal")]:
+for a, b in [("H100 node maximum", "GB200 rack provisioned"), ("H100 measured, other slice", "GB200 rack nominal")]:
     print(f"  ratio {a} / {b}: {kwh(a, 'H100') / kwh(b, 'GB200 v5.0'):.2f}")
 
 # full run, Meta model card (1342) and paper (1312): a pre-view of the training ledger terms
@@ -215,14 +215,14 @@ silicon-only ratio if the same software factor applied: 1.54
 H200 / GB200 v5.1 2.80; H200 / GB300 v5.1 3.68; H100 v5.0 / GB300 v6.0 4.61 (mixes silicon, software, precision)
 energy of the 512-accelerator slice, kWh (E5)
   H100 node maximum           1.275 kW/acc   652.8 kW   2928 kWh
-  H100 measured, other run    0.973 kW/acc   498.2 kW   2234 kWh
+  H100 measured, other slice  0.973 kW/acc   498.2 kW   2234 kWh
   H100 board TDP              0.700 kW/acc   358.4 kW   1608 kWh
   GB200 rack provisioned      1.736 kW/acc   888.9 kW   1804 kWh
   GB200 rack nominal          1.667 kW/acc   853.3 kW   1732 kWh
   GB200 rack limited          1.250 kW/acc   640.0 kW   1299 kWh
   GB200 v5.1 rack nominal (newer software) 1208 kWh
   ratio H100 node maximum / GB200 rack provisioned: 1.62
-  ratio H100 measured, other run / GB200 rack nominal: 1.29
+  ratio H100 measured, other slice / GB200 rack nominal: 1.29
 full Llama 3.1 405B run, before facility overhead; boundary beside each figure
   GPU board power         21.6 GWh  4.98 J per trained token [accelerator only]
   measured H100 anchor    30.0 GWh  6.92 J per trained token [AC system, GPT-3 512-GPU run extrapolated, no scale-out network]
