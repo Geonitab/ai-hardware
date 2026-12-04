@@ -2,7 +2,7 @@
 
 ## A.10.1 Batch-1 decode ceiling: the long version
 
-Reproduces Tables 10.3 and 10.4 of Chapter 10. Inputs are vendor peak bandwidths and capacities (decimal units); every input is cited in the chapter or marked there as an assumption. The checks at the end fail if the chapter's figures drift.
+Reproduces Table 10.3 of Chapter 10 and the context cases quoted in its text. Inputs are vendor peak bandwidths and capacities (decimal units); every input is cited in the chapter or marked there as an assumption. The checks at the end fail if the chapter's figures drift.
 
 ```python
 """Batch-1 decode ceiling for Llama 3.1 70B (Chapter 10). Ceiling, not a prediction."""
@@ -75,15 +75,14 @@ if __name__ == "__main__":
 
 ## A.10.2 Precision record: the long version
 
-A complete `precision-record` with the fields the short version in the chapter leaves out: per-slice sizes, tolerances by slice, the sampling settings, the sign-off and the declaration reference. Values are illustrative; identifiers follow the book's reserved formats.
+A complete `precision-record` with the fields the short version in the chapter leaves out: per-slice sizes, the decision rule, the sampling settings, the sign-off and the declaration reference. Values are illustrative; identifiers follow the book's reserved formats. The keys for sign-off are the same in every record of the chapter: `owner`, `validator`, `agreed_by` (tolerance) and `signed_by` (decision).
 
 ```yaml
 precision_record:
-  ledger_entry: TKL-NR-1001
+  ledger_entry: "TKL-<NR|HM>-10SS"   # token-ledger target; the placeholder is filled per organisation
   as_of: 2026-12-04
   owner: model-owner
   validator: validation-function
-  approvers: [service-owner, compliance-officer]
   model:
     name: "<model and version>"
     source_hash: "<hash of the reference checkpoint>"
@@ -97,8 +96,9 @@ precision_record:
     kernels: "<names and versions, including any 2:4 kernel>"
   formats:
     weights:     {format: fp8_e4m3, scale: per_channel, effective_bits: 8.0}
-    activations: {format: fp8_e4m3, scale: dynamic_per_token, scale_upper_bound: "<stated if used>"}
+    activations: {format: fp8_e4m3, scale: dynamic_per_token, effective_bits: 8.0, scale_upper_bound: "<stated if used>"}
     kv_cache:    {format: fp8_e4m3, effective_bits: 8.0}
+    average_bits_all_parameters: "<model bytes x 8 / parameters>"
     kept_higher: [embeddings, output_head, attention_scores, normalisation]
     sparsity: {pattern: none, peak_convention: dense}
   calibration:
@@ -107,23 +107,65 @@ precision_record:
     excluded_from_test: true
   tests:
     workload_set: {name: "<held-out set>", items: 1000, sha256: "<hash>", source: "<traffic or tasks>"}
-    slices:
-      - {name: language_primary, items: 300}
-      - {name: language_secondary, items: 200}
-      - {name: long_context_max, items: 200, context_tokens: "<longest served>"}
-      - {name: hard_task_class, items: 200}
-      - {name: declared_accuracy_metric, items: 200}
+    slices:                      # items counted per slice; slices may overlap
+      - {name: language_primary, items: 250}
+      - {name: language_secondary, items: 250}
+      - {name: long_context_max, items: 250, context_tokens: "<longest served>"}
+      - {name: hard_task_class, items: 250}
+      - {name: declared_accuracy_metric, items: 250}
     measures: [score_per_slice, flip_rate, score_spread_over_repeats, reward_distribution_check]
     sampling: {temperature: "<as deployed>", top_p: "<as deployed>"}
     repeats: 3
   tolerance:
     fixed_on: "<date, before the first run>"
-    score_delta_max: 0.01
-    slice_score_delta_max: {default: 0.03, hard_task_class: 0.05}
-    flip_rate_max: 0.05
+    rule: "observed_delta + z * sqrt(flip_rate / items) <= max"
+    z_headline: 1.645
+    z_slice: 2.33
+    assumed_flip_rate: 0.05
+    score_delta_max: 0.02
+    slice_score_delta_max: 0.05
+    flip_rate_max: 0.05          # compared as observed
+    agreed_by: service-owner
   results_ref: "<path in version control>"
   retest_on: [driver, kernel, inference_engine, model, calibration, precision, hardware_generation]
   retest_interval_months: 6
   decision: {status: pending, date: null, signed_by: [validation-function, model-owner]}
-  declared_in_instructions_for_use: {article: "15(3)", metrics_ref: "<where the declared metrics are>"}
+  declared_in_instructions_for_use: {applies_if: high_risk, article: "15(3)", metrics_ref: "<where the declared metrics are>"}
 ```
+
+## A.10.3 The decision rule of the practical guide
+
+The rule of step 5: a score passes if the observed delta plus z times the square root of the flip rate over the items is within the tolerance. The standard-error term is the binomial approximation for a paired score difference when flips run in both directions, an assumption of the book. The checks reproduce the figures in the chapter.
+
+```python
+from math import sqrt
+
+def bound(z, flip_rate, items):
+    return z * sqrt(flip_rate / items)
+
+def min_items(z, flip_rate, tolerance):
+    return z * z * flip_rate / tolerance ** 2          # no observed delta; the default is twice this
+
+assert round(bound(1.645, 0.05, 1000), 3) == 0.012     # template headline, 1.2 points
+assert round(bound(2.33, 0.05, 250), 3) == 0.033       # template slice, 3.3 points
+assert round(bound(2.33, 0.05, 400), 3) == 0.026       # Nordvik slice against 0.04
+assert round(bound(2.33, 0.03, 800), 3) == 0.014       # Hansa slice against 0.02
+assert round(bound(2.33, 0.05, 200), 3) == 0.037       # a 200-item slice: 3.7 points
+assert round(min_items(2.33, 0.05, 0.05)) == 109 and round(2 * min_items(2.33, 0.05, 0.05)) == 217
+```
+
+## A.10.4 Inputs behind the ratios of Table 10.2
+
+Peak specifications from the cited vendor pages, as recorded in the ledger (`research/claims_10.md`). Units as printed. The ratios of the table are the quotients of these figures; the Trainium3 per-NeuronCore ratio is AWS's statement.
+
+| Chip | Figures used | Ledger rows |
+|---|---|---|
+| A100 | BF16 312, INT8 624, INT4 1,248 (dense) | C10-B04 |
+| H100, H200 | With sparsity: FP8 3,958, BF16 1,979 TFLOPS; dense is half, derived | C10-B07 |
+| HGX B200, B300 | Eight-GPU baseboards, as printed (sparse unless marked; dense is half): B200 FP4 144 sparse and 72 dense, FP8/FP6 72, FP16/BF16 36 PFLOPS; B300 FP4 dense 108, FP8/FP6 72 and FP16/BF16 36 PFLOPS as B200. Ratios: FP8 : BF16 = 72/36 = 2.0 on both; FP4 dense : FP8 dense = 72/36 = 2.0 (B200) and 108/36 = 3.0 (B300) | C10-B11, C10-B15 |
+| Vera Rubin | Per GPU: FP8/FP6 training 17.5, FP16/BF16 4, NVFP4 training 35 (dense) and NVFP4 inference 50 (sparse) PFLOPS; HGX NVL8 system 400 and 270 PFLOPS | C10-B16, C10-F02 |
+| MI355X | FP8 5.0332, BF16 2.5166, FP4 10.0663 PFLOPS (dense) | C10-B24 |
+| TPU v5p, v6e, Ironwood | v5p 459 and v6e 918 TFLOPS, FP8 row equal to BF16; Ironwood FP8 4,614, BF16 2,307 TFLOPS | C10-B27, C10-B28 |
+| Trainium2 | FP8 1,299, BF16 667, sparse 2,563 TFLOPS | C10-B30 |
+| Trainium3 | Chip: MX 2,517, BF16 671 TFLOPS; per NeuronCore 315 and 79; sparse row 2,517 for three formats | C10-B31, C10-A66, C10-F03 |
+| Gaudi 3 | FP8 and BF16 both 1,678 TFLOPS | C10-B33 |

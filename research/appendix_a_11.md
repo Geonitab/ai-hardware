@@ -2,7 +2,7 @@
 
 ## A.11.1 Collective-cost model (long version)
 
-Long version of the helper in the chapter. It reproduces Table 11.4 (0.509 s and 0.790 s), the latency terms of the first sensitivity (20.46 ms for a ring and 0.20 ms for halving and doubling at p = 1,024, with an assumed latency of 10 microseconds) and the hierarchical cross-check (0.69 s). Inputs marked as assumptions are assumptions of the worked example, not measurements.
+Long version of the helper in the chapter. It reproduces Table 11.4 (0.509 s and 0.790 s at the assumed 140 GB; the chapter helper also prints the 16 GB measured size), the latency terms of the first sensitivity (20.46 ms for a ring and 0.20 ms for halving and doubling at p = 1,024, with an assumed latency of 10 microseconds) and the hierarchical cross-check (0.69 s). Inputs marked as assumptions are assumptions of the worked example, not measurements.
 
 ```python
 """Appendix A (Chapter 11): collective-cost model, long version."""
@@ -81,36 +81,40 @@ Long version of the `fabric-acceptance` artefact. Thresholds are defaults to ada
 ```yaml
 # fabric-acceptance (long version): illustrative defaults, adapt to the contract
 name: fabric-acceptance
-version: 1
+version: 2
 status: illustrative
 owner_role: infrastructure architect
 contracted:
-  nic_gbps: 400                     # per GPU, from the order
+  nic_gbit_per_s: 400               # Gb/s per NIC, from the order
   nics_per_node: 8
   scale_up_domain_gpus: 8
-  scale_up_gbs_per_gpu: null        # copy from the datasheet and state the direction
+  scale_up_gbyte_per_s_per_gpu: null  # GB/s; copy from the datasheet and state the direction
   direction_convention: bidirectional
   topology: rail-optimised fat tree # as contracted
-  oversubscription: null            # state the ratio at every tier
+  oversubscription: null            # state the ratio at every tier; check against the order
+software:
+  nccl_version: null                # record it; compare results at one version only
+  nccl_algo: default                # or the NCCL_ALGO value, if set
 tests:
   allreduce:
     tool: nccl-tests all_reduce_perf
-    sizes: [8B, 1KiB, 1MiB, 64MiB, 1GiB, 16GiB]
+    command: "mpirun -np <ranks> -N <gpus_per_node> ./build/all_reduce_perf -b 8 -e 16G -f 2 -g 1 -n 20 -w 5 -c 1"
+    note: flags as documented in the NCCL-tests README; take the launcher from the README or the scheduler
     scales_gpus: [8, 64, 256, full]
     record: [algbw_gbs, busbw_gbs, time_us]
-    predict_before_run: "t = 2(n-1)/n * S / busbw_contracted"
-    pass: multi-node busbw >= 0.85 * nics_per_node * nic_gbps / 8 at 16GiB
-    anchor: source 1150, E4, 89 to 92 percent of a 400 GB/s ceiling
-    note: in-node results may exceed the link rate where NVLS or in-network reduction is used
+    ceiling_before_run: "nics_per_node * nic_gbit_per_s / 8 GB/s per node, stated before the run"
+    pass: multi-node busbw >= 0.80 * ceiling at 16G
+    stretch: 0.90 * ceiling
+    anchor: source 1150, E4, one operator and one vendor stack; 88.6 to 91.8 percent of a 400 GB/s ceiling; Microsoft expected about 330 (82.5 percent) by default
+    note: in-node results can differ from link rates; the formula assumes one NIC per GPU
   alltoall:
-    tool: nccl-tests, all-to-all test
-    sizes: [1KiB, 1MiB, 64MiB, 1GiB]
+    tool: nccl-tests alltoall_perf    # same flags; confirm the binary name in the build
     scales_gpus: [8, 64, 256, full]
-    pass: busbw >= 0.80 * supplier demonstrated figure at the same scale
+    pass: busbw >= 0.80 * supplier demonstrated figure at the same scale  # the book's proposal
     note: no public anchor in the evidence; fix the figure in the contract before the run
   repeat:
     runs: 5
-    pass: spread <= 0.05
+    pass: (max - min) / median of busbw over the runs <= 0.05
   concurrent_jobs:
     jobs: 2
     placement: disjoint nodes, same fabric
@@ -119,11 +123,10 @@ tests:
     cases: [link, nic, switch_port]
     during: running all-reduce job
     record: [detection_seconds, recovery_seconds, busbw_after]
-    pass: recovery_seconds <= 300
-    bound: at the Llama 3 interruption rate, 90 percent effective time leaves about 19 minutes per interruption in total
+    pass: recovery_seconds <= 300     # judgement, set from the supplier contract
 service:
   spares_on_site: [optical_module, cable, nic]
-  spares_basis: Llama 3, 42 switch, cable and NIC interruptions in 54 days on 16,384 GPUs, scaled linearly
+  spares_basis: supplier failure-rate data and measured repair time; interruption counts are only a proxy
   mttr_measured_by_real_swap: true
   co_packaged_optics:
     record: [field_replaceable_parts, parts_that_need_a_switch_swap]
