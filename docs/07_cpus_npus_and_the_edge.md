@@ -108,22 +108,22 @@ Table 7.1 lists the devices of this chapter. The year is the year of first avail
 
 | Product | Year | Figure (precision, scope) | Grade | Source | Limitation |
 |---|---|---|---|---|---|
-| Grace CPU in GB200 NVL72 | listed 2026; first availability not verified | 72 Neoverse V2 cores, up to 480 GB LPDDR5X at up to 512 GB/s per CPU; 900 GB/s NVLink-C2C to two GPUs | E3 | [702](29_references.md#source-702), [707](29_references.md#source-707) | Peak; C2C "total", direction not stated |
-| Vera CPU | 2026 (first deliveries May; at scale from 27 August) | 88 Olympus cores; up to 1.5 TB LPDDR5X at up to 1.2 TB/s; 1.8 TB/s coherent C2C | E3 (spec), E4 (status) | [704](29_references.md#source-704), [705](29_references.md#source-705), [706](29_references.md#source-706) | No independent measurement; efficiency claims contested by AMD |
-| Xeon 6980P, two-socket node, MLPerf v6.1 | 2024 chip; 2026 round | Llama 3.1 8B, INT8: 1,139.51 tokens/s Server, 1,916.74 Offline | E1 | [713](29_references.md#source-713), [709](29_references.md#source-709) | Vendor-submitted; whole node; not single-stream |
-| EPYC 9006 (Venice), 9996 | 2026 (availability announced 10 Nov) | 256 cores, 600 W default; tested with 16 DDR5-8000 RDIMMs per socket | E3 | [712](29_references.md#source-712) | Memory bandwidth not stated; no stand-alone MLPerf result |
-| Snapdragon X Elite | 2024 (first laptops 18 June) | NPU 45 TOPS, precision not stated; LPDDR5x 135 GB/s | E3 | [723](29_references.md#source-723), [775](29_references.md#source-775) | Peak; undated brief |
-| Snapdragon X2 Elite | N 2025 | NPU 80 TOPS INT8 (85 in some SKU columns); 152 or 228 GB/s | E3 | [724](29_references.md#source-724) | Retail availability not verified |
-| Core Ultra X9 388H | launch Q1 2026 | NPU 50 TOPS Int8; GPU 122 Int8; "up to 180 Platform TOPS" for the platform | E3, platform E4 | [725](29_references.md#source-725), [727](29_references.md#source-727) | Platform figure has no breakdown |
-| Ryzen AI 300 | N 2024 | NPU 50 TOPS, "may not be typical" | E4 | [728](29_references.md#source-728) | Precision not stated |
-| Apple M4 | N 2024 | Neural Engine up to 38 TOPS | E4 | [729](29_references.md#source-729) | Precision not stated |
-| Jetson AGX Thor T5000 | 2025 (25 August) | 2,070 sparse FP4 TFLOPS (1,035 dense); 40 to 130 W; 128 GB at 273 GB/s | E3 | [741](29_references.md#source-741), [742](29_references.md#source-742) | Module power; peak, no workload |
-| DRIVE AGX Thor | developer kit, target Q4 2025 | Up to 1,000 INT8 TOPS, 2,000 FP4 TFLOPS per SoC; kit 350 W | E3 | [743](29_references.md#source-743) | Development kit; series production not verified |
-| Jetson AGX Orin | year not stated on page | Up to 275 sparse INT8 TOPS; 15 to 60 W; up to 64 GB at 204.8 GB/s | E3 | [744](29_references.md#source-744) | Page inconsistent for smaller modules |
-| R-Car X5H | N 2024; production planned 2H 2027 | Up to 400 TOPS, basis not stated | E3, E4 | [747](29_references.md#source-747) | Plan, *expected* |
-| Hailo-10H | year not stated | 40 TOPS INT4, 20 TOPS INT8; 2.5 W typical | E3 | [756](29_references.md#source-756) | Peak against typical power |
-| Axelera Embedded 110m | datasheet 3 Aug 2026 | Up to 214 TOPS, precision not stated; 1 GB LPDDR4X; 3.5 to 9 W typical | E3 | [757](29_references.md#source-757) | Peak; renamed in 2026 |
-| MLPerf Tiny v1.4 | 2026 (7 July) | 22.2 microjoules per Visual Wake Words inference, one submitter | E1 | [748](29_references.md#source-748) | Boundary not stated; submitters differ |
+| Grace CPU in GB200 NVL72 | listed 2026; first availability not verified | 72 Neoverse V2 cores, up to 480 GB LPDDR5X at up to 512 GB/s per CPU; 900 GB/s NVLink-C2C to two GPUs | E3 | 702, 707 | Peak; C2C "total", direction not stated |
+| Vera CPU | 2026 (first deliveries May; at scale from 27 August) | 88 Olympus cores; up to 1.5 TB LPDDR5X at up to 1.2 TB/s; 1.8 TB/s coherent C2C | E3 (spec), E4 (status) | 704, 705, 706 | No independent measurement; efficiency claims contested by AMD |
+| Xeon 6980P, two-socket node, MLPerf v6.1 | 2024 chip; 2026 round | Llama 3.1 8B, INT8: 1,139.51 tokens/s Server, 1,916.74 Offline | E1 | 713, 709 | Vendor-submitted; whole node; not single-stream |
+| EPYC 9006 (Venice), 9996 | 2026 (availability announced 10 Nov) | 256 cores, 600 W default; tested with 16 DDR5-8000 RDIMMs per socket | E3 | 712 | Memory bandwidth not stated; no stand-alone MLPerf result |
+| Snapdragon X Elite | 2024 (first laptops 18 June) | NPU 45 TOPS, precision not stated; LPDDR5x 135 GB/s | E3 | 723, 775 | Peak; undated brief |
+| Snapdragon X2 Elite | N 2025 | NPU 80 TOPS INT8 (85 in some SKU columns); 152 or 228 GB/s | E3 | 724 | Retail availability not verified |
+| Core Ultra X9 388H | launch Q1 2026 | NPU 50 TOPS Int8; GPU 122 Int8; "up to 180 Platform TOPS" for the platform | E3, platform E4 | 725, 727 | Platform figure has no breakdown |
+| Ryzen AI 300 | N 2024 | NPU 50 TOPS, "may not be typical" | E4 | 728 | Precision not stated |
+| Apple M4 | N 2024 | Neural Engine up to 38 TOPS | E4 | 729 | Precision not stated |
+| Jetson AGX Thor T5000 | 2025 (25 August) | 2,070 sparse FP4 TFLOPS (1,035 dense); 40 to 130 W; 128 GB at 273 GB/s | E3 | 741, 742 | Module power; peak, no workload |
+| DRIVE AGX Thor | developer kit, target Q4 2025 | Up to 1,000 INT8 TOPS, 2,000 FP4 TFLOPS per SoC; kit 350 W | E3 | 743 | Development kit; series production not verified |
+| Jetson AGX Orin | year not stated on page | Up to 275 sparse INT8 TOPS; 15 to 60 W; up to 64 GB at 204.8 GB/s | E3 | 744 | Page inconsistent for smaller modules |
+| R-Car X5H | N 2024; production planned 2H 2027 | Up to 400 TOPS, basis not stated | E3, E4 | 747 | Plan, *expected* |
+| Hailo-10H | year not stated | 40 TOPS INT4, 20 TOPS INT8; 2.5 W typical | E3 | 756 | Peak against typical power |
+| Axelera Embedded 110m | datasheet 3 Aug 2026 | Up to 214 TOPS, precision not stated; 1 GB LPDDR4X; 3.5 to 9 W typical | E3 | 757 | Peak; renamed in 2026 |
+| MLPerf Tiny v1.4 | 2026 (7 July) | 22.2 microjoules per Visual Wake Words inference, one submitter | E1 | 748 | Boundary not stated; submitters differ |
 
 *Table 7.1: Dated record of host-CPU, CPU, NPU and edge products, as of 4 December 2026.*
 
