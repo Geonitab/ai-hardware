@@ -163,11 +163,11 @@ Only AlexNet and the first TPU state a limit in the source's own words, and both
 | 2023 | Microsoft Maia 100 | Announced 15 November; deployment date not found | E3, ([384, Khan, 2023](29_references.md#source-384)) |
 | 2023 | TPU v5p | Announced 6 December; general availability not found | E3, ([378, Vahdat & A. and Lohmeyer, 2023](29_references.md#source-378)) |
 | 2023 | AMD Instinct MI300X | "Announced the availability" on 6 December (AMD) | E3, ([388, AMD, 2023](29_references.md#source-388)) |
-| 2024 | H200 | Available at CoreWeave by 28 August (NVIDIA) | E4, ([374, NVIDIA, 2024](29_references.md#source-374)) |
 | 2024 | Blackwell | Announced 18 March | E3, ([370, NVIDIA, 2024](29_references.md#source-370)) |
 | 2024 | Meta MTIA | "Deployed ... and is now serving models in production", 10 April (Meta) | E4, ([386, Meta, 2024](29_references.md#source-386)) |
-| 2024 | AWS Trainium2 | Generally available 3 December (AWS) | E4, ([382, AWS, 2024](29_references.md#source-382)) |
+| 2024 | H200 | Available at CoreWeave by 28 August (NVIDIA) | E4, ([374, NVIDIA, 2024](29_references.md#source-374)) |
 | 2024 | Blackwell | Production systems shipping in NVIDIA Q4 of fiscal 2025, to 26 January 2025 (filing) | E2, ([372, NVIDIA Corporation, 2025](29_references.md#source-372)) |
+| 2024 | AWS Trainium2 | Generally available 3 December (AWS) | E4, ([382, AWS, 2024](29_references.md#source-382)) |
 | 2024 | Trillium (TPU v6e) | Generally available, release note of 16 December (Google) | E3, ([379, Google Cloud, 2026](29_references.md#source-379)) |
 | 2025 | AMD MI350 Series | Unveiled 12 June; first shipment not found | E4, ([389, AMD, 2025](29_references.md#source-389)) |
 | 2025 | Blackwell Ultra (GB300) | Production units shipping in NVIDIA Q2 of fiscal 2026, to 27 July 2025 (filing) | E2, ([373, NVIDIA Corporation, 2026](29_references.md#source-373)) |

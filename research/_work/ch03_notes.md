@@ -60,3 +60,27 @@ File: `docs/03_from_cpu_to_accelerator.md`. Diagram: `docs/images/diagram_03_fro
 - The ridge-point arithmetic (TPU v1 2,706; V100 139; A100 201) is the book's own derived observation from E3 inputs. It is labelled E5 and "not comparable across rows".
 - The chapter reports that the Networking share of NVIDIA's Data Center revenue fell before it rose (18, 11, 16 percent) as evidence that does not straightforwardly support the L3 reading.
 - A claim-dating record (YAML) is used instead of a new identifier range, because no record type in `docs/EXAMPLE_ORGANISATIONS.md` fits and the profile must not be extended from this chapter.
+
+
+# Revision round 1 (2026-12-04)
+
+Prose now about 6,720 words by the same count (box, propositions, Summary included; tables, code, Sources excluded): above the 6,500 target, inside the 7,000 ceiling. Sources cited: 88 (the register uses most of them). Removed from the chapter: 303/304 kept as one clause; 313, 325, 345, 306, 391, 357, 355, 367, 350, 344 no longer cited.
+
+## Open items resolved in the text
+- FY2026 Data Center split: the ledger's Compute 162,361 + Networking 31,334 = 193,695, not 193,737. SEC page read through the fetch tool gave only the total growth (Data Center up 68 percent, computing 59 percent, networking 142 percent as printed in the MD&A text). The chapter uses the printed total and printed rates only. Ledger row C3-C16 needs re-opening (31,334 implies 141 percent growth, so the networking amount is probably mistyped).
+- Q3 FY2027: 107.6 bn is Data Center, with NVIDIA's 110 percent; the 13-week length is inferred from the fiscal calendar and says so. 1.21 dropped.
+- TPU ridge point: 2,706 counts a MAC as two operations (as the 92 TOPS and Chapter 2); the paper's 1,350 counts one. Both shown.
+- Decision (EU) 2022/2481 cited as Article 4(1), point (2)(b) per the fact-check; the Article 4(2) review due 30 June 2026 is stated as not checked.
+- Regulation (EU) 2026/150: supply-chain, strategic-autonomy, Article 12b(3) and framework-contract points added from the fact-check's reading of the Cellar text (not re-read by me).
+- Arm: two events, 25 April (Furber) and 26 April (Walshe); 2016 SoftBank date from source 351. The 'UK left the EU' date removed (no source). Intel date 25 July 2025 as report date.
+
+## Not resolved, with reasons
+- Critic 3: no HBM, NVLink, InfiniBand rows were added (no ledger rows; scope paragraph says they belong to Chapters 9 and 11). The L3 step is stated to rest on one vendor post.
+- Critic 6: no 'hardware lottery' or 'bitter lesson' source exists in the bibliography; the chapter says they are not tested. Data is stated as not measured.
+- Critic 10(d): AI Factory accelerator choices still not established (no ledger row; a research task for EuroHPC pages). Graphcore shipments not in ledger.
+- Critic 13(c) kernel-level reuse is stated as a limit; no cache data added (not in ledger).
+- Critic 21 forward label for Esmaeilzadeh: stated as not tested. Critic 22 (glosses): added for MOSFET, subthreshold leakage, SPECint, Amdahl's law, deep belief network; no boxed plain readings (length).
+- MLPerf E1 evidence: none in this chapter's ledger.
+- 'Focuses on ASICs' (ECA) is quoted from the Part D bullet list (C3-D32 context), not from an exact-quote cell; fact-check should confirm the sentence and paragraph.
+- AI Act: 'high impact capabilities pursuant to Article 51(1), point (a)' is in the ledger quote; the link to 'systemic risk' is stated from the instrument's structure and should be confirmed with fetch_eu_law.
+- Register: TPU v2/v3 general availability dates (27 June 2018, 31 January 2019 per the fact-check's reading of Cloud TPU release notes) were not added because that page is source 379 only for later entries; add if the integrators extend the ledger.
