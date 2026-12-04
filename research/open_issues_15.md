@@ -49,3 +49,8 @@ E. Ledger E: later Google, OpenAI and Microsoft monthly token figures, any Anthr
 ## State of the test suite in the working tree
 
 The failures of `bookengine test` that remain in a copy of the tree concern other chapters (stubs, the table of contents while Chapter 14 is being written, figure captions without a source in Chapters 1 and 26, whitepaper counts); the files of Chapter 15 pass `format_citations --check`, `audit_references`, `check_mermaid_diagrams` (for its own diagram), `check_charts` and `validate_diagram_readability`.
+
+## Not re-read in fact-check round 3
+
+- Lenovo raw log average of 9,650 W (spl.txt): taken from the earlier open-issues note, not re-read; the published 10,401 W and the ratio were recomputed.
+- Google blog of 6 November 2025 ("will be generally available in the coming weeks") and the 9 April 2025 Ironwood announcement date: not re-opened; the release-notes dates were verified.
