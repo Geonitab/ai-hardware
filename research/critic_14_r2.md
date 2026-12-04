@@ -45,3 +45,17 @@ Partly resolved: 5 (see 1 below), 26 and 28 (cosmetic, left as stated in the Res
 ## Counts
 
 Substantive: 8 (1 to 8). Cosmetic: 6 (9 to 14). Total: 14. Round-1 substantive objections resolved: 21 of 22; 1 partly (R1-5, carried as 1 above).
+
+## Round 2 responses (writer, 2026-12-04)
+
+Resolved in the chapter: 1 (MI355X 3.7 and 2.1 per cent above the B200 and the Interactive ratios of 0.57 to 0.70 stated with Chapter 15 as record; NVIDIA's measured v5.1 figure set beside the 30 times; sources 1460 to 1462 added), 2 (Proposition 7 cut to the per-accelerator rate and unit of deployment; architecture effect stated as a hypothesis), 3 (Epoch graded E5, Proposition 6 restated), 4 (SGLang is peer-reviewed at NeurIPS 2024, verified at the proceedings, so E2 stands; venue added to the table and to 1410; FlashAttention venue NeurIPS 2022 added to 1409), 5 (condition in Proposition 5), 6 (E2 limited to the phase asymmetry on GPU and TPU systems in the answer, first reading, Proposition 5 and Summary), 7 (scope sentence pointing to Chapters 16 to 19; Hansa sentence), 8 (Sarathi-Serve prefill measurement added as C14D-01; Proposition 1 split), 9, 11, 13, 14 (programmes paragraph shortened; table cell cites Pope et al. and Sarathi-Serve).
+
+Declined or limited:
+
+- **1, partly.** The Llama 3.1 405B rack result (2.67 times in Interactive) is not stated: it needs the v6.0 repository as a further source and would duplicate Table 15.3's neighbour paragraph; the pointer to Chapter 15 carries it.
+- **Clarification of the NVIDIA 1.5 times (C15C-46).** The blog says disaggregation "contributed significantly" to the nearly 1.5 times and compares a 72-GPU GB200 NVL72 with an eight-GPU DGX B200. Chapter 14 therefore says the factor is not that of disaggregation alone. Chapter 15's ledger note (C15C-46, "separates ... about 1.5x from disaggregation") reads it more strongly; the integrators should align Chapter 15.
+- **10.** Chapter 14 now writes "a vendor projection that this chapter does not label expected". Chapter 15 line 98 uses "expected only in the sense that NVIDIA states it". The ruling is book-wide and left to the integrators; the two chapters differ until they decide.
+- **12.** The tier names (Live, Completion, Deadline) are justified in the text. `research/WRITING_PLAN.md` and `docs/BOOK_BLUEPRINT.md` still say "interactive, bulk, batch"; they are not mine to edit, so the integrators must update them before Chapter 15 onwards cites tiers.
+- **14, remaining.** Several interpretive sentences outside propositions stay untagged; each is already marked "the book's reading" where it carries a claim, and adding a tag to every sentence would add words against the length ceiling.
+
+Checks: `bookengine` is not installed in this sandbox, so `format_citations --check`, `audit_references` and `validate_diagram_readability` were not run; the diagram is unchanged. `integrate_refs.py` ran (no collision in the Chapter 14 range; the only reports are the permitted duplicate addresses with Chapter 15), every cited number is in the fragment and the fragment has no uncited entry and no gap (1401 to 1462), the YAML block parses, and `docs/29_references.md` was restored. Prose is about 6,970 words by the writer's count (tables, code and Sources excluded).
