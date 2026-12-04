@@ -1,6 +1,6 @@
 # Appendix A fragment, Chapter 7: arithmetic check and placement record
 
-Illustrative. The Python script recomputes every derived number of Chapter 7 (decode ceiling, operations per byte, fibre delay, transfer time, bandwidth ratios). Run it with `python3 calc.py`; the YAML record of the chapter is repeated below.
+Illustrative. The Python script recomputes every derived number of Chapter 7 (decode ceiling, operations per byte, fibre delay, transfer-time sensitivity, bandwidth ratios, the batch regime of the MLPerf CPU result). Run it with `python3 calc.py`; the YAML record of the chapter is repeated below.
 
 ```python
 """Chapter 7 arithmetic: decode ceiling, operations per byte, fibre delay, transfer time."""
@@ -37,6 +37,19 @@ if __name__ == "__main__":
     print("4B 2.5GB assumption", 135 / 2.5, 14.19 / (135 / 2.5), 8.17 / (135 / 2.5), 4.65/(135/2.5))
     print("Xeon peak bw", 12 * 8800 * 8 / 1000, 12 * 6400 * 8 / 1000, 4800 / 844.8, 4800 / 614.4)
     print("llm 27/42 %", 1139.51 / 4173.25, 1916.74 / 4613.28)
+    for name, s, o in (("H200", 7376.60, 7796.59), ("B300", 20420.4, 21266.1), ("8xB300", 156867, 161767)):
+        print("cpu node as % of", name, round(100 * 1139.51 / s, 1), round(100 * 1916.74 / o, 1))
+    # batch regime of the MLPerf CPU result (source 713): 8 GB INT8 weights, two sockets at 844.8 GB/s peak
+    bw_node = 2 * 12 * 8800 * 8 / 1000            # GB/s
+    ceiling = bw_node / 8                         # tokens/s at batch 1
+    print("batch-1 ceiling", bw_node, round(ceiling, 1), "x Server", round(1139.51 / ceiling, 2), "x Offline", round(1916.74 / ceiling, 2))
+    print("TB/s needed if weights streamed once per token", 8 * 1139.51 / 1000, 8 * 1916.74 / 1000)
+    print("assumed AMX peak TOPS per socket at 2.0 GHz", 128 * 2048 * 2.0e9 / 1e12)
+    print("max streams at 10 tokens/s each", 1139.51 / 10)
+    print("measured NPU decode as share of 45 TOPS peak", 0.263 * 4 / (45e12 / 135e9))
+    for gbit in (0.1, 1, 10):
+        for km in (50, 500):
+            print("transfer/propagation", gbit, "Gbit/s", km, "km", round(transfer_s(53.5, gbit * 1000) * 1000 / rtt_ms(km)))
     print("GB200 ratios", 16000 / 512, 900 / 512, 900 / 16000)
     print("Vera/Grace", 1.2/0.512, 1.8/0.9, 1200/ 128, 900/128)
     for mb in (8.4, 53.5):
@@ -56,16 +69,16 @@ question: run image analysis at the modality, or on the regional platform?
 workload: {class: W5 Perceive at the edge, data: health records, gdpr_article: 9}
 inputs:
   payload_mb:     {low: 8.4, high: 53.5, source: 798, grade: E5, note: "2007 mammography"}
-  uplink_mbit_s:  {value: 100, basis: assumption}
-  distance_km:    {value: 500, basis: assumption}
+  uplink_mbit_s:  {value: 1000, basis: assumption, sensitivity: [100, 10000]}
+  distance_km:    {value: 500, basis: assumption, sensitivity: [50]}
   fibre_index:    {value: 1.4682, source: 795, grade: E3}
   module_memory_gb: {value: 16, basis: assumption}
   usable_share:   {value: 0.5, basis: assumption}
   model_gb:       {value: 2.0, basis: assumption, note: "imaging model, not sourced"}
 derived:                          # recomputed by the Python check in Appendix A
   rtt_propagation_ms: 4.9
-  transfer_s: {low: 0.67, high: 4.3}
-  transfer_over_propagation: 870  # at the high payload
+  transfer_s: {low: 0.067, high: 0.428}
+  transfer_over_propagation: 87   # at the high payload and 1 Gbit/s; 870 at 100 Mbit/s
 rules:
   - id: R1
     test: model_gb <= module_memory_gb * usable_share
@@ -80,8 +93,8 @@ rules:
     test: fleet_security_duty_accepted   # GDPR Article 32
     result: open
 outcome:
-  latency_argument: does not decide   # payload time is about 870 times propagation
-  decided_by: [residency, availability, fleet security duty]
+  latency_argument: undecided     # transfer is about 87 times propagation at 1 Gbit/s
+  decided_by: [latency_budget, residency, availability, fleet security duty]
   review_after: 2027-06-30
   evidence_to_collect: [joules per image at the meter, images by location]
 ```
