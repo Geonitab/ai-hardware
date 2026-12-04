@@ -54,7 +54,7 @@ entries:                     # best_result_grade: best grade of a figure in Tabl
     approach: analogue in-memory
     layer: L2
     workload_classes: [W5]
-    readiness: demonstrator
+    readiness: limited_product   # Mythic evaluation kit, EnCharge early access; IBM is a demonstrator
     best_result_grade: E2
     sources: [801, 814, 815]
     note: weight-stationary; attention digitised

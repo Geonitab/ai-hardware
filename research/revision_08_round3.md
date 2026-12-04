@@ -21,3 +21,20 @@ Date: 2026-12-04. Inputs: `research/critic_08_round3.md`, `research/factcheck_08
 | Bibliography | Fixed | The Aaronson address is now a markdown link in the fragment; the merged copy passes the URL-format test. Source 835's link in the chapter is well formed. |
 
 No objection was rejected. Not done: the body of the LRZ report was not read in full.
+
+## Round 4
+
+Date: 2026-12-04. Input: `research/critic_08_round4.md`. Prose after revision: about 5,335 words by the round 3 counting (5,349 by a stricter script), under the 5,350 ceiling. New ledger rows: C8A-66, C8B-63. Checks: `integrate_refs.py` (0 problems), `format_citations --check` (0), `audit_references` (no missing anchors), `check_mermaid_diagrams` and `validate_diagram_readability` (pass; the diagram source is unchanged, so only the caption changed), `bookengine test -q -k "standard_format or url_references_format"` (pass); `docs/29_references.md` restored. Both YAML blocks parse (7 entries each).
+
+| Id | Verdict | Resolution |
+|---|---|---|
+| S1 | Fixed | Definition widened to "ships, is commercially available or is in volume production"; Innatera's release passes, its page of 2026-12-04 ("now open to early adopters") is noted; Answer in brief, Summary and Mode 0 row name Innatera (one part) in place of "neuromorphic microcontrollers"/"parts"; Table 8.1 row updated. |
+| S2 | Fixed | Sentence added: "Stated as shipped" describes the evidence, not a class. Figure 8.1 caption aligned (graphite: limited product stated as shipped; copper: demonstrator or other limited product); the .mmd has no legend text, so source and PNG are unchanged. EnCharge reclassed limited product (early access); Axelera, Euro-Q-Exa and SOL reclassed demonstrator. Register W-04 moved to limited_product (EnCharge, Mythic), chapter and Appendix A. |
+| S3 | Fixed | Q.ANT 2H 2027 labelled *expected* in place (attributed, unconfirmed), added to the Table 8.2 row and as a Table 8.3 row. |
+| C1 | Fixed | "NVIDIA is the one vendor stating volume with named adopters"; d-Matrix without named customers. |
+| C2 | Fixed | Answer in brief: answered for vendor statements, open for European ordering. |
+| C3 | Fixed | Table 8.2 Q.ANT grade is E4 throughout (tags, LRZ news page, report), as the ledger grades them; the E5 is removed. |
+| C4 | Fixed | LRZ belief labelled *speculation*, IBM 2029 labelled *expected* in place. |
+| C5 | Fixed | The report's conclusion that the results "support further investigation" added. |
+
+To offset the additions, about 140 words were trimmed from other prose without removing any claim. Not done: the d-Matrix release could not be re-opened (Cloudflare).
