@@ -1,6 +1,6 @@
 # Appendix A: cost-per-token model (Chapter 21)
 
-*Working draft of the appendix for Chapter 21. Illustrative: every number depends on stated assumptions (A) and on ledger inputs at the as-of date 2026-12-04. The model is the book's own worked example, not a quotation or a forecast. FX of 1.15 USD per EUR is illustrative and is not an ECB reference rate.*
+*Appendix to Chapter 21. Illustrative: every number depends on stated assumptions (A) and on inputs from the evidence record (research/claims_21.md) at the as-of date 2026-12-04. The model is the book's own worked example, not a quotation or a forecast. FX of 1.15 USD per EUR is illustrative and is not an ECB reference rate.*
 
 ## A.1 Purpose and definitions
 
