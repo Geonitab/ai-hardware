@@ -20,7 +20,7 @@ rules:
   removal: no new evidence for 24 months, or source corrected or withdrawn
   regrade_after_correction_days: 30
   max_entries: 8
-entries:
+entries:                     # best_result_grade: best grade of a figure in Tables 8.1 and 8.2; specifications, roadmaps and reviews are not results
   - id: W-01
     approach: co-packaged optics
     layer: L3
@@ -37,17 +37,18 @@ entries:
     workload_classes: [W3]
     readiness: limited_product
     best_result_grade: E4
-    sources: [816, 817, 818, 819]
-    note: one latency result, no energy figure
+    sources: [816, 817, 818, 819, 826]
+    note: one speedup at equal energy (Gimlet Labs, partly modelled), no joules per token
     promote_when: E1 energy per token at equal accuracy on a decoder model
   - id: W-03
     approach: photonic co-processor
     layer: L1
     workload_classes: [W3, W4]
     readiness: limited_product
-    best_result_grade: E5
-    sources: [831, 833, 834, 835, 836]
-    note: per-channel rate only; modified model in the hybrid demonstration
+    best_result_grade: E2        # laboratory results (830, 832); the offered product is E5
+    offered_product_grade: E5
+    sources: [830, 831, 832, 833, 834, 835, 836]
+    note: per-channel rate only; modified model in the hybrid demonstration; LRZ reports 50 to 84 percent lower power between generations without a workload or boundary
     promote_when: E1 node-level result including conversion, memory and host
   - id: W-04
     approach: analogue in-memory
@@ -63,7 +64,7 @@ entries:
     layer: L1
     workload_classes: [W5]
     readiness: demonstrator
-    best_result_grade: E2
+    best_result_grade: E4        # NorthPole efficiency, Innatera, Akida; Hala Point specification is E3
     sources: [802, 805, 809, 811]
     note: edge parts vendor-reported only
     promote_when: matched transformer-class task at E1
@@ -108,11 +109,11 @@ for label, w, dpw, e in cases:
     chips = w * dpw / dev_per_chip
     mj = w * 2 / e * 1e3     # A2: two operations per weight (weight matrices only)
     print(f"{label}: {chips:,.0f} chips, {mj:.2f} mJ per token")
-print(f"paper's mapping, 9e6 weights per chip: {70e9 / 9e6:,.0f} chips")
+print(f"A5, 9e6 weights per chip (45e6 weights / 5 chips, derived from 801): {70e9 / 9e6:,.0f} chips")
 layers, width = 80, 8192     # A4
 for ctx in (8192, 131072):
-    ops = 4 * layers * width * ctx   # score and value products, two operations each
-    print(f"attention at {ctx} tokens: {ops:.2e} operations, {ops / 1.4e11:.2f} of the weight operations")
+    ops = 4 * layers * width * ctx   # score and value products, two operations each, unscaled
+    print(f"attention at {ctx} tokens: {ops:.3e} operations, {ops / 1.4e11:.2f} of the weight operations")
 ```
 
-Output: 6,200 chips and 11.29 mJ; 4,000 chips and 11.29 mJ; 6,200 chips and 20.90 mJ; 1,151 chips and 2.10 mJ; 620 chips and 1.13 mJ; 7,778 chips at the paper's mapping; attention 2.15e+10 operations (0.15 of the weight operations) at 8,192 tokens and 3.44e+11 (2.45) at 131,072. Attention runs digitally, at an efficiency the sources do not give, so these counts are not converted to joules. The 11.29 mJ is a floor for the weight matrices at the chip boundary, not joules per token at the wall.
+Output: 6,200 chips and 11.29 mJ; 4,000 chips and 11.29 mJ; 6,200 chips and 20.90 mJ; 1,151 chips and 2.10 mJ; 620 chips and 1.13 mJ; 7,778 chips at A5; attention 2.147e+10 operations (0.15 of the weight operations) at 8,192 tokens and 3.436e+11 (2.45) at 131,072. Attention runs digitally, at an efficiency the sources do not give, so these counts are not converted to joules. The 11.29 mJ is a floor, at the best chip's efficiency, for the weight matrices at the chip boundary, not joules per token at the wall.
