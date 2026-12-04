@@ -1,10 +1,12 @@
 flowchart TB
-    A[Accelerators, network, power, staff]:::geon-accent --> O[Owned: cost per hour]:::geon-primary
-    L[Useful life, capital recovery]:::geon-outline --> O
-    CL[Cloud, neocloud list price]:::geon-accent --> RT[Rented: price per hour]:::geon-primary
-    O --> U[Both divided by utilisation]:::geon-highlight
-    RT --> U
+    A[Hardware, power, staff, life]:::geon-accent --> O[Owned: cost per hour]:::geon-primary
+    CL[Cloud list price]:::geon-accent --> RT[Pay-per-use: price per hour]:::geon-primary
+    CL --> CM[Committed rent per hour]:::geon-outline
+    O --> U[Divided by utilisation]:::geon-highlight
+    RT -->|headroom| U
+    CM --> U
     U --> R[EUR per million tokens]:::geon-primary
-    T[Tokens per hour, benchmark]:::geon-accent --> R
-    R --> X[Lines cross: break-even utilisation]:::geon-highlight
-    L ~~~ CL
+    T[Tokens per hour]:::geon-accent --> R
+    R --> X[Owned and pay-per-use cross]:::geon-highlight
+    X --> Y[Break-even utilisation]:::geon-highlight
+    R -.-> N[Committed: no crossing]:::geon-outline
