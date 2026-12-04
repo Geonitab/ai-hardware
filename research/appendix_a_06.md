@@ -4,10 +4,10 @@ Illustrative. Inputs are cited specifications (source numbers in the chapter); e
 
 ```yaml
 screening_record:
-  id: HWD-NR-0601
+  id: HWD-NR-0602
   as_of: 2026-12-04
   workload: {class: "W3 Decode", model_parameters: 70000000000, bytes_per_weight: 1, kv_cache_included: false}
-  target: {tokens_per_second_per_user: 100}
+  target: {tokens_per_second_per_user: 20}
   candidates:
     - {name: hbm_gpu_h100_sxm,  memory_gb_per_unit: 80,    bandwidth_gb_s_per_unit: 3350,     source: 677}
     - {name: wafer_scale_wse3,  memory_gb_per_unit: 44,    bandwidth_gb_s_per_unit: 21000000, source: 601}
@@ -15,9 +15,9 @@ screening_record:
     - {name: lp30_chip,         memory_gb_per_unit: 0.5,   bandwidth_gb_s_per_unit: 150000,   source: 624}
     - {name: groq_gen1_chip,    memory_gb_per_unit: 0.2307, bandwidth_gb_s_per_unit: null,    source: 622}
     - {name: graphcore_gc200,   memory_gb_per_unit: 0.9,   bandwidth_gb_s_per_unit: null,     source: 637}
-    - {name: sn40l_sram_tier,   memory_gb_per_unit: 0.5453, bandwidth_gb_s_per_unit: null,    source: 656}
     - {name: sn40l_hbm_tier,    memory_gb_per_unit: 68.72, bandwidth_gb_s_per_unit: 1800,     source: 656}
-    - {name: galaxy_blackhole_sram, memory_gb_per_unit: 6.2, bandwidth_gb_s_per_unit: 2900000, source: 643}
+    - {name: blackhole_p150_gddr6, memory_gb_per_unit: 32, bandwidth_gb_s_per_unit: 512,     source: 641}
+    - {name: corsair_capacity_mem, memory_gb_per_unit: 256, bandwidth_gb_s_per_unit: null,   source: 647}
     - {name: fpga_hbm_v80,      memory_gb_per_unit: 32,    bandwidth_gb_s_per_unit: 820,      source: 665}
   review_point: "next generation of any candidate, or a result published under a stated method"
   grade: E5

@@ -17,7 +17,7 @@ Items left out of the chapter or hedged in it, with the reason.
 12. Brainwave as a programme: no Microsoft primary document says it was retired; only the NP-series (U250) retirement of 31 May 2027 is verified. The chapter makes no claim about Brainwave's end. The brief's proposition 4 text on "Brainwave retirement" is therefore not supported and was not written.
 13. FPGA prices (no verified list price for Alveo, Versal, Agilex), so no throughput-per-euro figure; the chapter rests the FPGA argument on bandwidth. Agilex AI tensor figures, Agilex 3 availability, Achronix and Lattice were not verified or used. FPGA toolchain effort: no quantitative source.
 14. Alveo V70 discontinuation date and notice; XCN24001 and XCN23004 (read, no bibliography slot) could add dated evidence.
-15. H100 SXM 3.35 TB/s and 80 GB (source 677): the page extraction interleaved SXM and PCIe columns (6D-28 attribution risk); re-check against the datasheet PDF before print. The same figure drives the 48 tokens/s ceiling in the chapter.
+15. H100 SXM 3.35 TB/s and 80 GB (source 677): closed against the live page in round 1 (columns SXM and NVL; fact-check F30); the SXM datasheet PDF was not obtained.
 16. Roofline: the chapter cites the 2008 technical report (687) only. Source 658 (Communications of the ACM, 2009) was pruned because its year and page were not verified (6E-13, 6E-UNVERIFIED 4).
 17. Hot Chips 2024 and 2025 programme absences (including the absence of European presenters) were read from fetch summaries only; sources 688 and 689 pruned. No statement about them is in the chapter.
 18. MLPerf: absence of Cerebras, Groq, SambaNova, Tenstorrent, d-Matrix and FPGA vendors is checked against submitter lists only, not the results tables or the Edge, Mobile and Tiny suites.
@@ -28,3 +28,10 @@ Items left out of the chapter or hedged in it, with the reason.
 - Rows with "no exact quote captured" or summarising-tool text are used only with attribution: 6A-13 and 6A-30 to 6A-31 (not used), 6B-29, 6B-32 (Graphcore page read through a summarising tool, stated in Table 6.3), 6B-36 (press, E5), 6C-04 to 6C-07, 6C-12 to 6C-15 (d-Matrix, vendor-reported).
 - Internal inconsistencies of vendor figures are stated in Table 6.3: LPX rack 315 PFLOPS against 16 trays of 19.2 PFLOPS; SN40L HBM bandwidth 1.8 TB/s in the paper's table against about 2 TB/s in its text.
 - Table 6.2 is a rolling five-day average captured once; hardware attribution of providers is the vendors', not the benchmarker's (E5).
+
+## Added in round 1 (2026-12-04)
+21. Gimlet Labs article (gimletlabs.ai, 11 Mar 2026) read by the fact-check but has no bibliography number; the chapter cites only d-Matrix's release (648) for it. Add as a source (title, URL verified) in round 2.
+22. SambaNova European capacity (OVHcloud AI Endpoints, 20 Nov 2025; Argyll UK sovereign cloud) has no bibliography number; the chapter says SambaNova's European capacity was not examined.
+23. Source 602 (Lie): year 2025 rests on PDF metadata; the printed document is undated.
+24. Not used after trimming in round 1: sources 603, 645, 651, 652, 671, 672, 690, 694 (removed from Sources; bibliography fragment unchanged).
+25. Open: independent tokens per second per provider for one model; a batch sweep for one model on one system; Graphcore present product status; whether 2 GB of Corsair performance memory is SRAM.
