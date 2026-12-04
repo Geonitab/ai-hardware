@@ -1,4 +1,5 @@
-**Time to first token** — the delay from the decision to build or rent capacity to the first token produced on it; a term of this book, not held in the token ledger, and set by the slowest of grid connection, permits, shell and plant, and chips (Chapter 17).
+**Time to service** — the years from the decision to establish capacity to the first production workload on it; set by the slowest of grid connection, permits, shell and plant, and chips; not the serving latency of Chapter 14 (Chapter 17).
+**System generation** — a rack-scale system named in a vendor's roadmap (for example GB200 NVL72, GB300 NVL72, Vera Rubin NVL72); a refresh within one architecture counts as a generation, so counting architectures alone gives about half as many (Chapter 17).
 **Grid connection tier** — the level of the electricity system a facility connects to: the transmission grid run by the transmission system operator (in Sweden Svenska kraftnät, 220 kV and 400 kV), a regional grid, or a local grid; the tier decides who holds the queue and which stated process times apply (Chapter 17).
 **Connection queue** — the ordered list of applications for new grid capacity; its ordering rule (arrival, pro rata, readiness, purpose or load shape) is the allocation rule for a scarce good (Chapter 17).
 **Preliminary notice (förhandsbesked)** — in the Swedish transmission process, the operator's notice that capacity has been reserved and on what terms; the queue as published counts applications up to this point (Chapter 17).
@@ -7,7 +8,6 @@
 **Detaljplan** — the Swedish detailed development plan by which a municipality assesses the suitability of land for new coherent development (PBL 4 kap. 2 §); the first item a grid operator or regulator asks for in a readiness check (Chapter 17).
 **Bygglov** — the Swedish building permit, required for new construction and extension (PBL 9 kap. 3 and 9 §§) (Chapter 17).
 **Nätkoncession** — the Swedish grid concession required to build or use a power line; Ellagen 2 kap. 1 § until 2026-12-31 and Lag (2026:1283) om elektriska ledningar 2 kap. 1 § from 2027-01-01 (Chapter 17).
-**Powered shell** — in this book, a leased building with the grid connection secured and the fit-out left to the tenant; no source in this chapter measures its lead time (Chapter 17).
 **Pre-let** — a commitment to lease capacity before it is built; a broker reports partial pre-lets as the norm in major European markets in 2026 (Chapter 17).
-**Late binding** — fixing the chip generation as late as the schedule allows, after the site and the staged power request are secured and with the facility designed for steps in rack power (Chapter 17).
+**Late binding** — fixing the system generation as late as the schedule allows, after the site and the staged power request are secured; the book's inference in Chapter 17, not a documented practice.
 **Site-readiness record (SRD)** — a version-controlled record of a site's power, land and zoning, permits, fibre, heat sink, community and maturity evidence, identified SRD-NR-NNSS or SRD-HM-NNSS (Chapter 17).

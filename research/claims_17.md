@@ -1556,3 +1556,147 @@ Access note: iea.org, x.ai, cbre.com, se.com, vertiv.com, microsoft.com, uptimei
 - European vacancy: JLL 6.4% (Q2 2026, FLAP-D colocation) versus CBRE figures seen only in search summaries (5.8% in Q3 2026; a different H1 figure); definitions and periods differ and CBRE could not be opened.
 - Facility life: STACK says 20 to 30 years physical and 10 to 15 years economically productive; Uptime and DCD figures (about 25 years) were seen only in search summaries. Different scopes (building, M&E, IT), so not comparable until the primary pages are opened.
 - NVIDIA Rubin Ultra timing: the GTC 2025 live-update text gives both "second half of next year" (for Vera Rubin NVL144) and "second half of 2027" for Rubin Ultra systems; the GTC 2026 pages read give no year for Rubin Ultra.
+
+## E. Round 2 additions (2026-12-04; from the critic, fact-check and IT-architecture reports of round 1)
+
+Rows below add or correct ledger rows after live re-reading of the sources by the fact-check session, or record the book's own arithmetic. Where a row corrects an earlier row it names it.
+
+### C17-E-01
+- **Claim:** On 2026-11-30 Energinet stated that no capacity is left to allocate to categories 3 and 4 (batteries and data centres): new projects in those categories cannot be connected to the transmission grid until it is expanded or other solutions are found; it is not possible now to conclude grid-connection agreements with new data centres or new battery plants; agreements already concluded or connected for data centres total about 2 GW; applications from batteries and data centres are several times the current total Danish consumption. Supersedes C17-B-38 as the source for the outcome.
+- **Source:** [1745] Energinet (2026), press release via Ritzau, 30 November 2026
+- **URL:** https://via.ritzau.dk/pressemeddelelse/15320214/ingen-kapacitet-til-fordeling-i-kategori-3-og-4-alle-veje-skal-afsoges-for-at-batterier-kan-tilsluttes-og-datacentre-fa-strom
+- **Retrieved:** 2026-12-04
+- **Quote:** "Beregninger viser, at nye projekter i kategori 3 og 4 - herunder batteriparker og datacentre – ikke kan blive tilsluttet, før transmissionsnettet er udbygget, eller der er fundet andre nye løsninger." and "Det er ikke muligt her-og-nu at indgå nettilslutningsaftaler med nye datacentre eller nye batterianlæg. Der er lige nu ikke mere ledig kapacitet i transmissionsnettet." and "Der er tidligere tilsluttet eller indgået nettilslutningsaftaler med datacentre, som samlet set løber op i 2 GW."
+- **Grade:** E4
+- **Limitation:** The operator's own press release (read through Ritzau); concerns the transmission grid, and local grid companies answer their own customers; the acting chief executive "cannot hold out concrete solutions in the short term"; no date for resumption.
+- **Status:** observable (statement dated 2026-11-30)
+
+### C17-E-02
+- **Claim:** In the Schneider Electric reference design for NVIDIA Vera Rubin racks (RapidScale Reference Design 115), the Max-P operating point draws about 227 kW per AI rack and the documented Max-P configuration has 42 AI racks and about 10.4 MW of total IT demand including networking equipment; the Max-Q point draws about 188 kW per rack, with all 56 AI racks and about 11.4 MW of aggregate IT demand; the design assigns 4,032 GPUs to 56 AI racks plus 32 networking racks and a total peak facility power of about 13.25 MW; operating more Max-P racks is possible "when additional electrical capacity is made available". Book's arithmetic: 42 x 227 kW = 9.53 MW, so networking and other load is about 0.87 MW by difference; 56 x 188 kW = 10.53 MW, giving about 0.87 MW again; 56 x 227 kW = 12.7 MW is not a documented configuration.
+- **Source:** [1789] Chernicoff (2026), Data Center Frontier
+- **URL:** https://www.datacenterfrontier.com/design/article/55414793/schneider-electrics-ai-factory-strategy-moves-beyond-the-modular-data-hall
+- **Retrieved:** 2026-12-04
+- **Quote:** "At the Max-P operating point, each AI rack draws approximately 227 kW ... At Max-Q, power consumption falls to approximately 188 kW per rack" and "In the design's tabulated Max-P configuration, 42 AI racks operate with approximately 10.4 MW of total IT demand, including networking equipment. The Max-Q configuration supports all 56 AI racks, with approximately 11.4 MW of aggregate IT demand."
+- **Grade:** E4 (vendor design) reported by E5 (trade press)
+- **Limitation:** Reference design, not an installed facility; the difference of 0.87 MW is the book's inference from the stated totals, not a figure in the source. Corrects the reading of C17-D-31 that "10.4 to 11.4 MW" corresponds to 56 racks at 227 kW.
+- **Status:** announced
+
+### C17-E-03
+- **Claim:** Svk reports that the main explanation for the fall in its queue is active queue management (following up the maturity of connecting customers and of signed agreements, and referring actors to the right grid level); the maturity-requirement principles introduced in 2024 alone account for a reduction of 14,300 MW, of which 12,290 MW concerns injection (generation) and 2,050 MW withdrawal. Corrects C17-B-21 and the reading in the round-1 chapter that 14,300 MW was withdrawal.
+- **Source:** [1708] Svenska kraftnät (2026), news item 2026-02-02
+- **URL:** https://www.svk.se/press-och-nyheter/nyheter/allmanna-nyheter/2026/nara-5000-mw-nya-anslutningar-beviljades-2025/
+- **Retrieved:** 2026-12-04
+- **Quote:** "Men huvudförklaringen är aktiv köhantering, där vi har följt upp anslutande kunders mognadsgrad, följt upp anslutningsavtal samt hänvisat aktörer till rätt nätnivå" and "Bara principerna för mognadskrav, som infördes 2024, svarar ensamt för att kön har krympt med 14 300 MW ... Merparten av dessa 14 300 MW ... avser inmatning (12 290 MW) och en mindre del uttag (2 050 MW)."
+- **Grade:** E4
+- **Limitation:** Operator-reported; the period over which the 14,300 MW left the queue is not stated in the extract.
+- **Status:** observable
+
+### C17-E-04
+- **Claim:** Svk's notice of 2026-12-03 gives as background "the strongly increasing demand from, among others, data centres"; the pause applies to large users by power need (50 MW or more), "not which industry"; the exception for users creating matching new generation still requires the combined need to be investigated. Svk's tables of applied-for power show the maximum applied-for power and "say nothing about how the power is used" (Svk, 2026-11-11). Corrects the wording of C17-A-14 ("gives the reason as demand from data centres") and C17-A-12 (a "forecast" caution not found verbatim).
+- **Source:** [1704] and [1707] Svenska kraftnät (2026)
+- **URL:** https://www.svk.se/press-och-nyheter/nyheter/allmanna-nyheter/2026/besked-om-nya-stora-elanslutningar-pausas-for-att-varna-elforsorjningen
+- **Retrieved:** 2026-12-04
+- **Quote:** "Bakgrunden är den kraftigt ökande efterfrågan från bland annat datacenter." and "Med stora elanvändare avses ... effektuttag på 50 MW eller mer. Det är verksamhetens effektbehov ... som är avgörande, inte vilken bransch" and "behöver fortfarande det samlade behovet ... vara utrett"; 1707: "Siffrorna visar den maximala effekten ... men säger ingenting om hur effekten används".
+- **Grade:** E2
+- **Limitation:** Authority's own notice, one day old on 2026-12-04; legal form open (see C17-A-14).
+- **Status:** observable
+
+### C17-E-05
+- **Claim:** Innst. 140 S (2025-2026): members of the Storting committee from Høyre, SV, Senterpartiet, Rødt and MDG put forward a proposal that the Storting ask the government to investigate, among other things, a national licensing system for data centres, and to come back by the end of 2026. It is a proposal of a group of committee members, not a finding of the committee; adoption was not shown. Corrects the round-1 chapter ("a Storting committee proposed").
+- **Source:** [1733] Stortinget (2026)
+- **URL:** https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Innstillinger/Stortinget/2025-2026/inns-202526-140s/?m=2
+- **Retrieved:** 2026-12-04
+- **Quote:** "Komiteens medlemmer fra Høyre, Sosialistisk Venstreparti, Senterpartiet, Rødt og Miljøpartiet De Grønne fremmer følgende forslag: «Stortinget ber regjeringen utrede ... herunder utrede innføring av et nasjonalt konsesjonssystem, og komme tilbake til Stortinget senest innen utgangen av 2026.»"
+- **Grade:** E2
+- **Limitation:** As C17-B-26: adoption and date of any Storting decision not verified.
+- **Status:** proposed
+
+### C17-E-06
+- **Claim:** The EuroHPC specification estimates the investment "indicatively ... at least EUR 4-5 billion per AIGF"; the set-up period "begins immediately upon the signature of the FWC and SC1" with a maximum of 18 months; the EuroHPC news item says that following selection in early 2027 the gigafactories "are expected to begin operations within 18 months". The two texts count the 18 months from different events (contract signature; selection).
+- **Source:** [1761] EuroHPC JU (2026), tender specifications; [1763] EuroHPC JU (2026), news item 2026-07-30
+- **URL:** https://www.eurohpc-ju.europa.eu/eurohpc-joint-undertaking-launches-ai-gigafactories-call-2026-07-30_en
+- **Retrieved:** 2026-12-04
+- **Quote:** "(indicatively estimated at least EUR 4-5 billion per AIGF)"; "Following their selection in early 2027, the AIGFs are expected to begin operations within 18 months."
+- **Grade:** E2 (specification), E4 (news item)
+- **Limitation:** Corrects C17-C-30 ("at least" belongs to the estimate) and the reading of the 18 months as running only from contract signature.
+- **Status:** announced
+
+### C17-E-07
+- **Claim:** For xAI's Colossus, Fortune's headline says the cluster was built "in just three months from start to finish" and that xAI "had selected its Memphis site only in June" (2024); Data Center Frontier reports that the utility approved "an initial 150 megawatts of grid service", in stages, with interim on-site gas generation, in a repurposed building. The 122-day claim therefore has no stated start in the claim itself, but Fortune implies a start near June 2024; a staged grid connection existed and was supplemented by temporary generation.
+- **Source:** [1779] Fortune (2024); [1780] Data Center Frontier (2026)
+- **URL:** https://fortune.com/2024/09/03/elon-musk-xai-nvidia-colossus/
+- **Retrieved:** 2026-12-04
+- **Quote:** "From start to finish, it was done in 122 days." and "xAI had selected its Memphis site only in June."; DCF: "approved an initial 150 megawatts of grid service" and "interim natural-gas generation".
+- **Grade:** E4 (operator claim), E5 (trade press)
+- **Limitation:** Corrects C17-D-23 and the round-1 statement that the xAI interval contains no grid step. The chapter does not know the final connection date.
+- **Status:** observable (as reported)
+
+### C17-E-08
+- **Claim:** Book's arithmetic on intervals (no new source): (a) Nebius, announcement 2026-03-31 to first capacity "in 2027": 9 months (to 2027-01-01) to 21 months (to 2027-12-31); (b) Stargate Norway, announcement 2025-07-31 to the target date of end of 2026: 17 months; (c) Stargate Abilene, land clearing 2024-05-31 to 618 MW delivered on 2026-09-10: about 27 months (75 per cent of the campus), and 618 MW / 6 buildings = about 103 MW per building; (d) first Abilene building 2024-05-31 to 2025-09-26: 15.9 months, 1.33 years; (e) bygglov ten weeks (0.19 years) extendable by ten (0.38 years), so a shell range of 1.33 to 3.0 years becomes 1.52 to 3.38 years when the bygglov decision time is added; (f) Svk transmission path: notice 1.0 + project 1.5 to 2.5 + construction 2.0 to 4.0 = 4.5 to 7.5 years; with Svk's 25th percentile of 11 months (0.92 years) as the notice the low is 4.42 years; with the 2025 mean of 23 months (1.92 years) 5.42 to 8.42 years; with the 75th percentile of 38 months (3.17 years) and the high values 9.67 years (different starting point, upper illustration only); pre-construction phases 1.0 + 1.5 = 2.5 and 1.0 + 2.5 = 3.5 years; (g) Ellevio regional path: indication 3 to 6 months + investigation start 3 to 6 months + notice 3 to 12 months + construction 1.5 to 4 years = 0.25+0.25+0.25+1.5 = 2.25 to 0.5+0.5+1.0+4.0 = 6.0 years; C17-A-20's rougher sum (about 0.5 + 0.5 to 1 + 1.5 to 4, i.e. 2.5 to 5.5 years) merges the first two phases; (h) generation count: floor(years / 1 year) at an annual cadence; at a two-year cadence of new architectures (Blackwell 2024, Rubin 2026) 4.5 to 7.5 years is 2 to 3.
+- **Source:** derived from C17-D-11, D-12, D-19, D-20, B-04, A-11, B-18, A-20, D-25
+- **URL:** not applicable (arithmetic)
+- **Retrieved:** 2026-12-04
+- **Quote:** not applicable
+- **Grade:** E5 (the book's arithmetic on stated inputs)
+- **Limitation:** Intervals start and end at different events; announcement dates are not decision dates; operational dates for Abilene are Epoch's inference and Oracle's statement.
+- **Status:** derived
+
+### C17-E-09
+- **Claim:** The Register reports that Edinburgh councillors refused planning permission in principle for an AI data-centre campus against officers' recommendation; objectors had raised emissions, backup power systems and alignment with local planning priorities. The council's own reasons are not stated in the article. Corrects C17-D-38.
+- **Source:** [1795] The Register (2026)
+- **URL:** https://www.theregister.com/2026/02/10/edinburgh_green_ai_datacenter/
+- **Retrieved:** 2026-12-04
+- **Quote:** "Opponents were unconvinced, outlining concerns about emissions, backup power systems, and the project's alignment with local planning priorities."
+- **Grade:** E5
+- **Limitation:** Trade press; United Kingdom, outside the comparison countries; one case.
+- **Status:** observable
+
+### C17-E-10
+- **Claim:** COM(2026) 502 (Cloud and AI Development Act, proposal): Article 10 requires Member States to designate at least one data centre acceleration zone; Article 13(2) provides an aggregated baseline permit excluding installation-specific permits; Article 13(5) caps the permit-granting procedure for data centre projects in zones at 12 months from a comprehensive application. The proposal contains no sentence on grid connection being excluded from the 12 months; that reading is an inference and is not used.
+- **Source:** [1767] European Commission (2026)
+- **URL:** https://publications.europa.eu/resource/celex/52026PC0502
+- **Retrieved:** 2026-12-04
+- **Quote:** "The permit-granting procedure for data centre projects deployed in data centre acceleration zones shall not exceed 12 months, from the moment a comprehensive application has been submitted."
+- **Grade:** E2 (proposal text)
+- **Limitation:** A proposal, not law. Corrects C17-C-34 (article numbers confirmed) and its limitation about grid connection.
+- **Status:** proposed
+
+### C17-E-11
+- **Claim:** The government bill of 2026-06-25 (Bundesrat Drucksache 388/26) restates the baseline of EnEfG § 11 (PUE 1.5 by 2027-07-01 and 1.3 by 2030-07-01) and would raise the limits to 1.6 and 1.4, set 1.2 at the latest four years after commissioning, move the 100 per cent renewable cover in § 11(5) to 2030-01-01 (50 per cent from 2024-01-01 retained), and tie certification in § 12(3) to installed information-technology power of 1 MW or more. The current text of §§ 11 and 12 on gesetze-im-internet.de could not be re-read on 2026-12-04 (host unreachable); the baseline is read through the bill.
+- **Source:** [1755] Bundesregierung (2026), Drucksache 388/26
+- **URL:** https://dserver.bundestag.de/brd/2026/0388-26.pdf
+- **Retrieved:** 2026-12-04
+- **Quote:** "Anhebung des PUE-Grenzwertes von 1,5 auf 1,6 bis 1. Juli 2027 beziehungsweise von 1,3 auf 1,4 bis 1. Juli 2030"; "ab dem 1. Januar 2024 zu 50 Prozent ... ab dem 1. Januar 2030 zu 100 Prozent"; "installierten Leistung der Informationstechnik ab 1 Megawatt".
+- **Grade:** E2 (bill)
+- **Limitation:** A bill; passage not verified. Complements C17-C-19 to C17-C-21.
+- **Status:** proposed
+
+### C17-E-12
+- **Claim:** Miljöprövningsförordning (2013:251) 21 kap. 11 §: notification for combustion plants of more than 500 kW and up to 20 MW if the fuel is other than only fossil heating oil or biogenic or fossil fuel gas, and of more than 10 MW up to 20 MW if only those fuels; 16 §: notification for cooling plants using ground, water or sewage above 10 MW, not for water intake. Corrects the simplified C17-B-10.
+- **Source:** [1723] Sveriges riksdag (2026)
+- **URL:** https://data.riksdagen.se/dokument/sfs-2013-251.text
+- **Retrieved:** 2026-12-04
+- **Quote:** "mer än 10 megawatt" (16 §); thresholds of 21 kap. 11 § as summarised above.
+- **Grade:** E2
+- **Limitation:** Paraphrase of the section; the full wording is in the source.
+- **Status:** observable
+
+### C17-E-13
+- **Claim:** The subject of the reasonable-time rule changes with the new statute: Ellagen 4 kap. 5 § says "Ett nätföretag som ska ansluta en anläggning enligt 1 §"; Elmarknadslagen 6 kap. 8 § says "En systemansvarig som ska ansluta en anläggning enligt 1 §"; the term is defined in 1 kap. as "den som bedriver nätverksamhet, med undantag för den som innehar endast nätkoncession för linje och vars ledning eller ledningar används för inmatning eller uttag av endast en kund som ingår i samma koncern som nätkoncessionshavaren". The two-year wording is otherwise the same. Whether the bill explains the change was not checked.
+- **Source:** [1701] and [1702] Sveriges riksdag / Regeringskansliet (2026)
+- **URL:** https://data.riksdagen.se/dokument/sfs-2026-1281.text
+- **Retrieved:** 2026-12-04
+- **Quote:** "8 § En systemansvarig som ska ansluta en anläggning enligt 1 § ska genomföra anslutningen inom skälig tid ... Tiden får vara längre än två år endast om det är nödvändigt med hänsyn till anslutningens omfattning och tekniska utformning eller det finns andra särskilda skäl."
+- **Grade:** E2
+- **Limitation:** Read with `fetch_eu_law sfs get` and the Riksdag text; the bill (proposition) was not retrieved.
+- **Status:** decided (in force 2027-01-01)
+
+### C17-E-14
+- **Claim:** Svk's report to the government says that certain categories of data centres generally have greater ability than activities with hard location constraints to locate where there is grid capacity ("vissa kategorier av datacenter"). Corrects the generalisation to "data centres" in C17-A-18.
+- **Source:** [1710] Svenska kraftnät (2026), report pp. 38-39
+- **URL:** https://www.svk.se/4992b2/siteassets/om-oss/rapporter/2026/rapport_-regeringsuppdrag-om-att-se-over-anslutningsprocessen-till-elsystemet-och-tilltradet-till-elmarknaden-.pdf
+- **Retrieved:** 2026-12-04
+- **Quote:** "Generellt kan dessa kategorier också ha större möjlighet att lokalisera sig till platser där det finns tillgång till kapacitet i elnätet ... än de verksamheter där lokaliseringen är hårt bunden"
+- **Grade:** E4
+- **Limitation:** The operator's assessment, not a measurement.
+- **Status:** observable
