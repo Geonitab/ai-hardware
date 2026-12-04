@@ -1,0 +1,5 @@
+| Name | Purpose | Chapter | Artefact |
+|---|---|---|---|
+| Claim-dating record | Fix the announced, first-shipped and generally-available dates of a hardware claim, who states each, the source, evidence grade, owner, verifier and re-check date, so that purchases, comparisons and risk notes rest on availability | 3 | YAML record in the practical guide "Dating a hardware claim"; fuller version in Appendix A (`appendix_a_03.md`) |
+| Growth-rate and ridge-point script | Reproduce the book's arithmetic on doubling times, compounded factors, ridge points (operations per byte, a multiply-accumulate counted as two operations) and revenue factors from published inputs with their grades | 3 | Python block in "Worked example: growth rates, doubling times and ridge points"; extended version reading a YAML input block in Appendix A |
+| Status-register convention | Keep a chronological, one-product-per-row register of vendor statements, ordered by statement date and by period end for fiscal periods, with one grade rule (E4 status statements, E3 announcements and datasheets, E2 filings) | 3 | The status register table in "A dated timeline of generations, 2012 to 2026" |
