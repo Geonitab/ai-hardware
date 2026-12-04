@@ -121,3 +121,12 @@ Date of research: 2026-12-04. Nothing below is recorded as a claim in `claims_13
 9. **Duplicate bibliography addresses across chapters:** 1359 (same address as 1203, chapter 12) and 1375 (same as 1283). The integrators decide which number survives.
 10. **GPT-SW3 training compute** unknown; the KAW release states only that Berzelius trained it.
 11. **Figure 13.1** places Expert on the scale-up fabric; DeepSeek-V3 spans eight nodes. The caption now says so; a redraw with Expert connected to both fabrics (add the edge `O --> E` in `diagram_13_training_demands.mmd`, 12 boxes unchanged) is requested from the graphic designer.
+
+## Round 2 (2026-12-04, writer)
+
+- Epoch (1327) assigns 22.6% and 12.3% inconsistently between MiniMax and Z.ai on the live page; the chapter gives both without assigning them. Ask Epoch or re-check the page when it is updated.
+- The Epoch 2025 or IEA training-versus-inference split (open issues A.1 and A.2) remains unopened; the sentence saying so is removed from the chapter for length, and the chapter makes no claim that depends on it.
+- Meta's method for keeping Llama 3 effective time above 90% is not stated in the sources read; the chapter says so.
+- The Commission has not stated whether paragraph 129 or the operations performed apply to a mixture of experts; the chapter says only what paragraphs 120, 122, 128 and 129 support.
+- MLPerf: "over Ethernet" for the 128-accelerator MI355X entry is now verified against 1332 (MLCommons v6.1 article) and cited to it.
+- Integration: Appendix A.13.1 to A.13.6 exist only in `research/appendix_a_13.md`; the chapter says so once. `bibliography_13.md` entries 1359 and 1375 share addresses with 1203 and 1283 of other chapters (integrators decide); entry 1320 is removed (uncited).
