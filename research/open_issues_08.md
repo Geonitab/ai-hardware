@@ -1,0 +1,20 @@
+# Open issues, Chapter 8 (as of 2026-12-04)
+
+## Not used as fact (ledger rows flagged or unverified)
+
+- C8A-05 (RNNT word error rate 9.475%, degradation 2.02%) and C8A-06 (0.4% after one week of drift): the ledger says the baseline and whether the figures are absolute or relative must be re-read in the paper. Not used.
+- Intel Hala Point efficiency footnote (multi-layer perceptron, 8-bit weights, sparsity): from an extraction, not a verbatim quote. The chapter says only that the configuration is footnoted and is not a transformer; the fact-check must re-open the Intel page.
+- SynSense Speck latency figure (C8A-45): unit read from extraction; only the 327,000-neuron pipeline is used.
+- Mythic M2 core count, funding and acquisition; EnCharge 40 TOPS/W and PCIe variants; Axelera datasheet peak INT8 and power, EuroHPC DARE grant and CHASSIS or TURANDOT funding; Samsung HBM-PIM; Sparxity rebrand date, the Jülich system and customer claims; Chips JU neuromorphic call; Human Brain Project end date; MLPerf Inference or Tiny entries by analogue, in-memory or neuromorphic vendors; Akida 2 silicon status; NorthPole availability: all unverified, not used.
+- Lightmatter blog figures (65.5 trillion operations per second, 78 W), Tsinghua Taichi, Lightelligence, NVIDIA Quantum-X ship date, Broadcom's own release, Snowcap 2026 status and operating temperature, Vaire 50% figure, Willow author correction (2026-04-28), Quantum Echoes Nature paper, D-Wave claim and rebuttal, QuEra 96 and Microsoft/Atom 24 logical qubits, IBM 2026 milestones: unverified, not used.
+- LRZ article total of "four trillion operations per second or 4 Gop/s" is internally inconsistent; not quoted. The LRZ test report was not located; LRZ is treated as E5.
+- EuroHPC: sites and status of the other four quantum computers; Euro-Q-Exa upgrade to 150 qubits; SOL user availability. Quantum Act legislative status and funding; Quantum Europe Strategy document number; Swedish strategy text, horizon and funding; WACQT achieved qubit count; PIXEurope service status.
+- No source read addresses large language models on quantum hardware, or dequantisation of newer machine-learning work.
+
+## Wording to re-check
+
+- Readiness classes are the book's classification, not the sources'. Mythic ("limited product, vendor-stated, unverified") and Broadcom ("shipping unconfirmed") are the least certain.
+- Grade of the NorthPole row is E4 (the 25 times figure is IBM's blog); the Science abstract is E2 and is cited separately. The AAAS release (source 804) is graded E2 in the ledger although it is a press release; the text attributes it as a release.
+- Citation labels for sources 808, 834, 842 and 844 are as derived by `format_citations`; the bibliography author fields for 842 and 844 yield "Marvell Technology & Inc" and "Lightmatter & Inc", which the integrators may want to correct in the bibliography.
+- Source 815 title not captured in the bibliography fragment.
+- Illustrative statements about Nordvik Region and Hansa Mutual add no fact to `docs/EXAMPLE_ORGANISATIONS.md`.
