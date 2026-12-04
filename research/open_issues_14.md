@@ -2,9 +2,26 @@
 
 Everything below was unverifiable in the research round, was dropped from the chapter, or is stated in the chapter with its limitation. Source numbers are the final numbers of `research/bibliography_14.md` unless marked "not cited".
 
-## Ledger inconsistency
+## Ledger inconsistency (resolved in round 2)
 
-- C14A-27 (Mooncake, source 1406): the ledger gives an average of 8,590 input and 182 output tokens and "ratio about 720". 8,590 / 182 is about 47. The chapter states the two averages only and no ratio. Re-open the paper to settle whether one of the averages or the ratio is wrong.
+- C14A-27 (Mooncake, source 1406): the paper itself prints "average input length of 8,590 tokens and ... average output length of 182 tokens. The average input-output ratio is approximately 720" (arXiv:2407.00079v5, section 4.2). Its own averages give about 47, so the paper is internally inconsistent and the ledger copied it. The chapter states the two averages as printed and no ratio; the ratio must not be used.
+
+## Round 2: sentences removed or softened because they could not be verified
+
+- Speaker title: the on-stage figure of 10,996 tokens per second is in Tom's Hardware (1425), not in NVIDIA's blog (1423). The speaker's title "hardware vice-president" was not in the fetched text and is dropped; the chapter says "an NVIDIA presenter".
+- Where the Gemma 4 31B run was served: NVIDIA's blog says its own data centres, Tom's Hardware a private pre-release endpoint through Google Cloud. The chapter states both. The Artificial Analysis primary page was not found; the figures are graded E4. The hardware behind "the fastest public endpoints" is not identified in either source, and whether the comparison endpoints are the same at both context lengths is not stated.
+- SambaNova SN50 announcement date (2026-02-24): not in the datasheet (1431); removed from the chapter.
+- Qualcomm AI200 (768 GB, 140 kW rack): the AI200 page was not opened; the chapter gives AI250 only and says AI200 was not re-verified.
+- Annex XI energy wording: read in the Official Journal XHTML (C14C-18), not printable with `fetch_eu_law get`; the chapter says so.
+- MLPerf rules: the table is the master branch with no version stated (C14C-37); the rule text on the percentile of samples meeting a latency constraint was not read, so the chapter makes no comparison with Sarathi-Serve's P99 limit.
+- MLPerf per-system results (C14B-32): not opened in this round. The commodity view cites Chapter 15's audited series by pointer and does not restate its numbers.
+- Usami et al. (1433): only the abstract was read. Authors' affiliations (San Francisco State University, Argonne, Berkeley Lab) show no Groq link. No grade is claimed for any number in the paper.
+- WaferLLM (1459): unreviewed preprint, venue and hardware access not found; graded E4; measured on WSE-2, model and precision not recorded.
+- Roofline survey (1412): unreviewed preprint; graded E5 for this use.
+- Lenovo LP2463 (1456): "approaching 30 tokens/s/user" and TTFT 1.9 to 2.0 s apply to the 6960P and 6972P; the 6732P is slower. The page lists TDP values and does not say how energy was derived.
+- Ironwood: Google wrote on 2025-11-06 that it "will be generally available in the coming weeks"; no GA notice was found. Intel Crescent Island sampling (second half of 2026): no confirmation found as of 2026-12-04. Nebius and LPX: NVIDIA's release says Nebius plans to bring it to Token Factory; Nebius's letter of 2026-11-12 says it has adopted it, with no date.
+- Cloud and AI Development Act: the latest Parliament document in the Observatory entry is the draft report PE797.430 of 2026-11-17; national-parliament contributions up to 2026-12-03 are listed after it. No committee vote, plenary or Council event recorded.
+- DORA: the instrument (Regulation (EU) 2022/2554) is not in the bibliography; the chapter attributes the constraint to the canonical profile and to Chapter 22 instead of citing an article.
 
 ## AMD (could not be verified at AMD)
 
@@ -17,7 +34,7 @@ Everything below was unverifiable in the research round, was dropped from the ch
 - Rubin CPX: announced (September 2025, "expected end of 2026"); press reports its removal from the roadmap; NVIDIA has not confirmed either. Whether it shipped: no source found. A reported statement that the idea may return with a later generation was not opened.
 - Groq 3 LPX: "in full production" (2026-08-24); no general-availability date or price; Nebius named as first adopting cloud. Process node (Samsung 4 nm) and ship quarter come from press only and are not used.
 - Vera Rubin NVL72: the NVIDIA page reads "Available Now"; the Nebius letter says first systems were live ahead of customer deployments. Volume deliveries unproven. HBM4 bandwidth: 19.2 TB/s (NVIDIA page, used) against 22 TB/s (Tom's Hardware).
-- Ironwood (TPU7x): general availability announced 2025-11-06; exact date not located. "First TPU designed for inference" seen in search results only.
+- Ironwood (TPU7x): Google wrote on 2025-11-06 that general availability would come "in the coming weeks"; no GA notice found. "First TPU designed for inference" seen in search results only.
 - SambaNova SN50: shipment unconfirmed (press: second half of 2026; a November 2026 order of 10,000 RDUs seen in search snippets only). Memory bandwidth, power and availability not stated by SambaNova (the product page is source not cited; its further specifications are not used).
 - Cerebras: CS-4 shipping date ("this quarter", no date) and CS-4 specification (43.2 PB/s, "up to 30x faster inference", baseline unnamed; O-18) not used. The Cerebras and Trainium disaggregation on Amazon Bedrock is announced, availability not verified. A claimed "1,000 to 2,000 times" memory-bandwidth advantage and a 5 times throughput gain are undefined and not used.
 - Etched, d-Matrix Raptor and Corsair "full production", Qualcomm AI200 and AI250 availability, Intel Crescent Island sampling status (and a 480 GB configuration seen in search results): unverified; Etched and Gaudi 3 rows (C14B-46, C14B-43) are not cited.
@@ -27,7 +44,7 @@ Everything below was unverifiable in the research round, was dropped from the ch
 ## Evidence not found
 
 - Independent (E1) per-phase measurements on TPUs, Trainium and other custom ASICs: none found. The TPU row of the table rests on Google's own PaLM results (E4) and specifications (E3).
-- A head-to-head comparison of chunked prefill against disaggregation: none found (Sarathi-Serve defers it to future work). No source measures a workload where disaggregation loses.
+- An independent comparison of chunked prefill against disaggregation on current engines: none found (Sarathi-Serve defers it to future work; DistServe's author-run baselines include DeepSpeed-MII with chunked prefill, 1.6 to 7.4 times). No source measures a workload where disaggregation loses.
 - Speculative decoding at the large batch sizes of high-throughput serving: no source in the ledger.
 - Artificial Analysis measurement of Gemma 4 31B on Groq 3 LPX: the primary page was not found; the figures come from NVIDIA's technical blog and Tom's Hardware. Artificial Analysis provider-page speeds for Groq and SambaNova were seen in search snippets of moving live pages and are not used.
 - Per-model token totals per task for o1, o3, R1 and others (Epoch, Artificial Analysis): only the Epoch ratio of 10 to 20 times for one model family was recorded. OpenAI o1 and o3 chain-of-thought lengths were not researched in a primary document. The Artificial Analysis methodology page was read for the first 100,000 of 206,537 characters.

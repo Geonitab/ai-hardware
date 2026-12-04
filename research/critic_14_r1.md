@@ -74,3 +74,19 @@ Date: 2026-12-04. Chapter: `docs/14_inference_hardware.md`. Checked against `res
 ## Counts
 
 Substantive: 22. Cosmetic: 7. Total: 29.
+
+## Responses (round 2, 2026-12-04)
+
+All 22 substantive objections were acted on. Where the response differs from what the objection asked, the reason is given.
+
+- **5 (MLPerf per-system results).** Not opened in this round, so no number is invented. The commodity view now cites Chapter 15's audited per-accelerator series by pointer, as its best evidence, and the "no E1" statement is restricted to the SRAM, TPU and custom-ASIC classes. The per-system results of those classes remain an open issue.
+- **3 (E1\*).** Accepted in full: the ledger row is E4 and the grade E1\* is withdrawn. The two sources' differing accounts of where the run was served are now stated.
+- **4 (latency data point).** Accepted. It is kept as a latency-only data point with its conditions and date and is said not to rebut the commodity view. It stays in the section because the commodity position would otherwise not be tested against the one measurement of the SRAM class.
+- **2 (T2 and Proposition 8).** Accepted with one qualification: T2 is called supported only in the narrow sense that ledger terms move with stack, tier and context, and open for the thesis, since the peak-against-ledger test is Chapter 15's. Proposition 8 is moved to T5, named in the opening, and said not to test it.
+- **12 (grades).** The roofline survey is graded E5 for this use and WaferLLM E4 until venue and hardware access are checked. These grades are the writer's judgement: Chapter 2's grade definitions do not say where an unreviewed academic preprint falls.
+- **15 (DORA).** Regulation (EU) 2022/2554 is not in the bibliography and no source was opened for it, so the constraint is attributed to the canonical profile and to Chapter 22, not to an article.
+- **10 (SN50 memory tiers).** The SN50 HBM and DDR5 figures come from a SambaNova page that is not in the bibliography, so they are not used. LPX's 12 TB DDR5 and Corsair's off-chip memory are used, both cited.
+- **21 (opening).** Resolved by restricting the opening, not by deriving energy or cost, which would duplicate Chapter 15.
+- **22 (duplication).** The H200 batch 8 against 32 point and the numbers of the NVIDIA claims are cut; the claim table is Chapter 15's. The 30 times Dynamo figure stays, because it is the one projection tied to a Chapter 14 proposition.
+- **26 (cosmetic, tags).** Applied to the sentences named. Other interpretive sentences sit in sections that end in propositions and are not tagged one by one.
+- **Not disputed:** 1, 6, 7, 8, 9, 11, 13, 14, 16 to 20, 23 to 25, 27 to 29.
