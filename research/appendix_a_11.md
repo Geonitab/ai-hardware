@@ -99,26 +99,26 @@ tests:
   allreduce:
     tool: nccl-tests all_reduce_perf
     command: "mpirun -np <ranks> -N <gpus_per_node> ./build/all_reduce_perf -b 8 -e 16G -f 2 -g 1 -n 20 -w 5 -c 1"
-    note: flags as documented in the NCCL-tests README; take the launcher from the README or the scheduler
+    note_flags: flags as documented in the NCCL-tests README; -N is Open MPI syntax (processes per node), so use the equivalent of srun or another launcher; the sweep starts at 8 bytes on purpose, the chapter version at 1M
     scales_gpus: [8, 64, 256, full]
     record: [algbw_gbs, busbw_gbs, time_us]
     ceiling_before_run: "nics_per_node * nic_gbit_per_s / 8 GB/s per node, stated before the run"
     pass: multi-node busbw >= 0.80 * ceiling at 16G
     stretch: 0.90 * ceiling
     anchor: source 1150, E4, one operator and one vendor stack; 88.6 to 91.8 percent of a 400 GB/s ceiling; Microsoft expected about 330 (82.5 percent) by default
-    note: in-node results can differ from link rates; the formula assumes one NIC per GPU
+    note_ceiling: in-node results can differ from link rates; the formula assumes one NIC per GPU
   alltoall:
-    tool: nccl-tests alltoall_perf    # same flags; confirm the binary name in the build
+    tool: nccl-tests alltoall_perf    # same flags; the name follows src/Makefile (BIN_FILES_LIST alltoall, built as alltoall_perf)
     scales_gpus: [8, 64, 256, full]
     pass: busbw >= 0.80 * supplier demonstrated figure at the same scale  # the book's proposal
     note: no public anchor in the evidence; fix the figure in the contract before the run
   repeat:
     runs: 5
-    pass: (max - min) / median of busbw over the runs <= 0.05
+    pass: (max - min) / median of busbw over the runs <= 0.05   # judgement, no public anchor
   concurrent_jobs:
     jobs: 2
     placement: disjoint nodes, same fabric
-    pass: busbw >= 0.90 * isolated busbw
+    pass: busbw >= 0.90 * isolated busbw   # judgement, no public anchor
   failure_injection:
     cases: [link, nic, switch_port]
     during: running all-reduce job

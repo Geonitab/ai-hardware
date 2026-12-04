@@ -20,10 +20,17 @@ Items the writer left out, could not support from a ledger row, or wants the lea
 11. Dropped for length with their sources: the V100, H100 and other availability dates (Table 10.2 availability column), the low-precision training subsection (DeepSeek, Tseng), the Dettmers and Zettlemoyer 35,000-experiment sentence, the OPT-13B KV example. Sources no longer cited: 1003, 1021, 1024, 1031, 1034, 1037, 1040, 1047, 1050, 1066, 1091. The lead's `renumber_sources` will remove them.
 
 ## Statements the lead should check
-12. **Rubin.** Table 10.2 shows the FP8 : BF16 cell as not comparable (the FP8 row is a training row) and 4-bit : FP8 as 2.0 (both training rows). The 50 and 35 PFLOPS per GPU are cited to the Vera Rubin NVL72 page (1041), which fact-check A did not open; fact-check A found 400 and 270 PFLOPS system figures (ratio 1.48) on the HGX NVL8 page (1027), now C10-F02. Please re-read 1041 for the per-GPU figures.
+12. **Rubin (resolved in round 2: per-GPU 50, 35 and 17.5 are on 1041, ledger C10-G01 and G02; INT8 is on 1027 only).** Table 10.2 shows the FP8 : BF16 cell as not comparable (the FP8 row is a training row) and 4-bit : FP8 as 2.0 (both training rows). The 50 and 35 PFLOPS per GPU are cited to the Vera Rubin NVL72 page (1041), which fact-check A did not open; fact-check A found 400 and 270 PFLOPS system figures (ratio 1.48) on the HGX NVL8 page (1027), now C10-F02. Please re-read 1041 for the per-GPU figures.
 13. **Source 1081 venue**: the arXiv page shows no venue; the Sources entry says so. The bibliography fragment still says MLSys 2023.
 14. **Source 1095**: "CEN/CENELEC JTC 21" removed from the Sources entry and from `bibliography_10.md`; the DIN Media page does not name it.
 15. **Sources 1022 and 1063** (AWQ), 1027 and 1038, 1026 and 1035, 1059 and 1076, 1028 and 1049 are duplicate documents under two numbers; `renumber_sources` should merge them.
 16. **1014 chart values**: the seven benchmarks behind "1 per cent or less" and the 25 and 50 times chart were not inspected by the fact-checker; the text sentences match.
 17. **Labels.** *Expected*: P3109 standardisation in 2027 (author statement); MI455X Helios rack volume deployments in the second half of 2026 (AMD statement; not shown as shipped on 2026-12-04); application dates of 2 December 2027 and 2 August 2028 (decided instrument). *Speculation*: adoption of prEN 18229-2 (a publisher's planned date only). *Observable*: EN 18286:2026 reference published on 14 October 2026.
 18. **Figure.** `docs/images/diagram_10_numerical_formats.png` is not rendered; the lead renders it from the redesigned `.mmd` (8 boxes, labels within 7 words and 45 characters).
+
+## Revision 2
+19. Word count: 6,486 words by the narrow method (body prose; headings, captions, the research-question box and tables excluded) and 7,207 by the wide method (those included; tables and code excluded). The lead should confirm with the repository's counter.
+20. The Qin BF16 weight size (15.0 GiB) was read by the writer from the PDF text, not by a fact-checker (ledger C10-G03).
+21. Profile facts: the Swedish held-out set and the notice duty are now marked "scenario fact of this chapter" in the text; the profile file is still not edited (lead's decision).
+22. Diagram: `.mmd` step C text changed ("Native rate, or bytes only? Datasheet, E3") and the caption notes that the order is by evidence type; the PNG must be re-rendered by the lead.
+23. Sources 1022 and 1063 (AWQ) remain duplicates for `renumber_sources`.

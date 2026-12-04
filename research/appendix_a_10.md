@@ -42,7 +42,7 @@ def table_10_3():
     return rows
 
 
-def table_10_4():
+def context_cases():
     cap, bw = GPUS["H200"]
     rows = []
     for ctx in (8192, 32768, 131072):
@@ -63,13 +63,13 @@ def measured_fraction(measured_tok_s=198, weights_gib=8.5, bandwidth_tbs=3.35):
 if __name__ == "__main__":
     for row in table_10_3():
         print(row)
-    for row in table_10_4():
+    for row in context_cases():
         print(row)
     c, f = measured_fraction()
     print(f"8B FP8 ceiling {c:.0f} tok/s, measured fraction {f:.2f}")
     assert round(ceiling(8, 3.35, 80, **MODEL)["tok_s"], 1) == 47.9
     assert round(ceiling(4.5, 8.0, 180, **MODEL)["tok_s"], 1) == 203.2
-    assert table_10_4()[2] == [131072, 42.9, 42.5, 21.5, 52.5]
+    assert context_cases()[2] == [131072, 42.9, 42.5, 21.5, 52.5]
     assert round(f, 2) == 0.54
 ```
 
@@ -151,7 +151,8 @@ assert round(bound(2.33, 0.05, 250), 3) == 0.033       # template slice, 3.3 poi
 assert round(bound(2.33, 0.05, 400), 3) == 0.026       # Nordvik slice against 0.04
 assert round(bound(2.33, 0.03, 800), 3) == 0.014       # Hansa slice against 0.02
 assert round(bound(2.33, 0.05, 200), 3) == 0.037       # a 200-item slice: 3.7 points
-assert round(min_items(2.33, 0.05, 0.05)) == 109 and round(2 * min_items(2.33, 0.05, 0.05)) == 217
+assert round(min_items(2.33, 0.05, 0.05)) == 109 and round(2 * min_items(2.33, 0.05, 0.05)) == 217   # 108.58 and 217.2
+assert round(min_items(2.33, 0.03, 0.02)) == 407 and round(2 * min_items(2.33, 0.03, 0.02)) == 814   # Hansa
 ```
 
 ## A.10.4 Inputs behind the ratios of Table 10.2
@@ -162,8 +163,8 @@ Peak specifications from the cited vendor pages, as recorded in the ledger (`res
 |---|---|---|
 | A100 | BF16 312, INT8 624, INT4 1,248 (dense) | C10-B04 |
 | H100, H200 | With sparsity: FP8 3,958, BF16 1,979 TFLOPS; dense is half, derived | C10-B07 |
-| HGX B200, B300 | Eight-GPU baseboards, as printed (sparse unless marked; dense is half): B200 FP4 144 sparse and 72 dense, FP8/FP6 72, FP16/BF16 36 PFLOPS; B300 FP4 dense 108, FP8/FP6 72 and FP16/BF16 36 PFLOPS as B200. Ratios: FP8 : BF16 = 72/36 = 2.0 on both; FP4 dense : FP8 dense = 72/36 = 2.0 (B200) and 108/36 = 3.0 (B300) | C10-B11, C10-B15 |
-| Vera Rubin | Per GPU: FP8/FP6 training 17.5, FP16/BF16 4, NVFP4 training 35 (dense) and NVFP4 inference 50 (sparse) PFLOPS; HGX NVL8 system 400 and 270 PFLOPS | C10-B16, C10-F02 |
+| HGX B200, B300 | Eight-GPU baseboards, as printed (sparse unless marked; dense is half): B200 FP4 144 sparse and 72 dense, FP8/FP6 72 sparse and 36 dense (derived), FP16/BF16 36 sparse and 18 dense (derived) PFLOPS; B300 FP4 dense 108, with FP8/FP6 and FP16/BF16 as B200. Ratios: FP8 : BF16 = 72/36 = 36/18 = 2.0 on either convention; FP4 dense : FP8 dense = 72/36 = 2.0 (B200) and 108/36 = 3.0 (B300) | C10-B11, C10-B15 |
+| Vera Rubin | Per GPU (page 1041 and the HGX NVL8 page 1027): FP8/FP6 training 17.5, FP16/BF16 4, NVFP4 training 35 (dense) and NVFP4 inference 50 (sparse) PFLOPS, INT8 250 TOPS (1027 only); HGX NVL8 system 400 and 270 PFLOPS, so 270/8 = 33.75, not 35 | C10-B16, C10-F02, C10-G01, C10-G02 |
 | MI355X | FP8 5.0332, BF16 2.5166, FP4 10.0663 PFLOPS (dense) | C10-B24 |
 | TPU v5p, v6e, Ironwood | v5p 459 and v6e 918 TFLOPS, FP8 row equal to BF16; Ironwood FP8 4,614, BF16 2,307 TFLOPS | C10-B27, C10-B28 |
 | Trainium2 | FP8 1,299, BF16 667, sparse 2,563 TFLOPS | C10-B30 |

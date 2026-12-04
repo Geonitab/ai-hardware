@@ -113,3 +113,5 @@
 
 ## Unused source numbers
 1199 is unassigned.
+
+- Revision 2: the MegaScale ablation (Table 3, Section 6.1 of arXiv 2402.15627 v1) was read and entered as C11-E01 and E02; the statement that no source decomposes MFU is withdrawn. See `research/revision_log_11_r2.md`.

@@ -2,10 +2,10 @@
 
 ## Figures the lead should check first
 1. **Llama 3 Table 5 rows.** The chapter no longer states the 268 total or the 58.7 per cent; it says the printed table is internally inconsistent (148 faulty-GPU interruptions are 35.3 per cent of 419, 30.1 per cent printed) and uses counts. The four unnamed GPU rows (19, 17, 6, 6) are recorded only in `open_issues_11.md` (slice B) and in the fact-check; a re-read of arXiv 2407.21783 v3 would settle which of 148 and 30.1 is the misprint (ledger C11-D07).
-2. **MegaScale ablation.** The critic recalls that MegaScale's paper attributes MFU gains to specific optimisations including network tuning; the ledger holds only the headline 55.2 per cent. The chapter says only that no source transcribed splits the remainder by cause. A re-read of the MegaScale ablation could add a decomposition; if so, proposition 4 should be revisited.
+2. **MegaScale ablation.** RESOLVED in revision 2: read in arXiv 2402.15627 v1 (Section 6.1, Table 3), ledger rows C11-E01 and E02, carried into Table 11.5, the utilisation section and proposition 4.
 3. **0.45 TB/s Rubin scale-out.** The NVL72 page prints 0.45 TB/s per GPU, bidirectional (32.4 TB/s per rack); one ConnectX-9 at 1.6 Tb/s is 0.4 TB/s bidirectional. The chapter says the figure is the page's and is not reconciled.
 4. **GB200 NIC.** The ratio of 18 uses the 400 Gb/s NIC of the DGX page; with an 800 Gb/s adapter it would be 9 (derived). Which a shipped rack uses is not verified.
-5. **Equal-cost assumption for the 1 per cent network share of wall-clock** (C11-D20) is the writer's derivation with a stated assumption; the lead may prefer to cut it.
+5. **Equal-cost assumption for the 1 per cent network share of wall-clock** (C11-D20): CUT in revision 2.
 6. **Chips Act and Chapter 20 territory.** The Chips Act paragraph and source 1193 were cut; Chapter 20 should carry the Annex I and pilot-line finding (integrated photonics in the virtual design platform; silicon photonics among pilot-line functionalities, confirmed by fact-check B in the Publications Office text) if it wants it.
 7. **1167 and GB200.** Whether the audited MLPerf results table names GB200 NVL72 was not read; Table 11.2 grades the row E3 for the specification and E4 for the submitter statements.
 
@@ -22,3 +22,12 @@
 - Identifiers: TKL-NR-1101 and TKL-HM-1101 are kept as the ledger targets of the fabric requirements (the pattern of Chapter 10); the acceptance artefact `fabric-acceptance` has no identifier of its own because the reserved formats include no acceptance record.
 - Uncited bibliography entries removed from `bibliography_11.md`: 1103, 1104, 1107, 1116, 1142, 1143, 1146, 1148, 1149, 1154, 1159, 1182, 1183, 1193.
 - Length: see the lead's count; the writer's count of prose with citations stripped is about 6,500 words, including the figure caption and the italic box lines.
+
+# Revision 2 additions
+- **Bibliography URLs not replaced (could not verify a canonical page through the proxy in this session).** 1141 (NVIDIA ConnectX) keeps its `.md` rendition: the canonical page returns HTTP 200 but its static HTML carries no 800 Gb/s or 1.6 Tb/s text, so the quoted figures could not be confirmed there. 1120 (Intel Gaudi 3 paper) keeps the Presidio mirror: Intel's own copy (cdrdv2-public.intel.com/817486) is V1 Rev. 3 of July 2025, not the cited V1 Rev. 2 of March 2025; the lead may re-cite Rev. 3 after re-reading the networking section. 1144 was changed to the canonical page (the 1.6x sentence verified).
+- **Source 1173 removed** (NVIDIA Silicon Photonics product page): the sentence on CPO availability slips was cut for length; the bibliography fragment, the Sources list and ledger row C11-C39 are marked accordingly.
+- **P802.3dj (1180, 1181) kept** because the 1.0 m twinaxial objective is the only copper reach in metres in the evidence; it is a standards objective, not a vendor reach.
+- **Chapter order and anchors.** `docs/29_references.md` still holds none of the entries 1154 to 1199 in this branch; link targets are checked only by label.
+- **MegaScale section number.** The critic cites Section 6.2 for the ablation; in the arXiv v1 text it is Section 6.1 (Table 3); the restarts and 90 per cent faults are in Section 6.2. The chapter does not cite the section number for the ablation.
+- **Generational test of T0.** The chapter records the NVIDIA scale-up growth (0.9, 1.8, 3 TB/s: 3.3 times) and points to Chapters 4 to 6 for the arithmetic comparison; the lead should confirm that those chapters give the per-chip arithmetic growth in a form that Chapter 26 can set beside it.
+- **Word count.** Prose is 6,499 words by the count in the lead's usual method (citations, tables and code stripped; caption and box included).
