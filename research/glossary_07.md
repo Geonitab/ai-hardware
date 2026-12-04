@@ -4,3 +4,4 @@
 **Operations per byte (decode)** — at batch 1 each weight read supplies two operations, so 4-bit weights give 4 operations per byte; compared with the operations per byte a chip offers, it shows how little of the peak decode can use (Chapter 7).
 **Cascade** — a routing design in which a small model answers what it can and the query goes to a larger model otherwise (Chapter 7).
 **Placement record** — a version-controlled record of where a workload runs and the tests behind the choice (memory fit, duties that fix location, latency, batching) (Chapter 7).
+**Edge (inference at the edge)** — inference on hardware at or near the source of the data and outside a pooled data-centre fleet: a personal device, a fixed site or machine, or (counted as the server side) a regional platform (Chapter 7).
