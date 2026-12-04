@@ -44,3 +44,19 @@ Date: 2026-12-04. Drafted from `research/claims_23.md` and `research/claims_22.m
 6. **Pointers to be checked when the other chapters exist:** Chapter 2 (token ledger definition), Chapter 15 (the record), Chapters 16 and 19 (cooling, WUE), Chapter 18 (energy supply), Chapter 21 (depreciation economics), Chapter 22 (scope and dates of the laws), Chapter 24 (next chapter). Series pointers: *AI Export Control*, Chapters 6 and 8 (verified map).
 7. **Facts to re-open at fact-check:** the CRA dates and Articles 13, 14, 69 and 71 (22D-31, 22D-33, 22D-34); the Ecodesign servers Annex II point 1.2 dates (22C-29); WEEE Art 13 and Art 2(4) (22C-37 to 22C-40); DORA Articles 8, 9, 28, 30 and the ESA list (23D-46 to 23D-54); the attribution of "out of scope" to Intel and AMD (23C-21, 23C-22); MLSys 2026 findings (23C-26); the 2025 filer lives (23D-17 to 23D-22).
 8. **Heading and structure.** The chapter groups the usage-mode table, the practical guide, the worked example and the Nordvik-and-Hansa section under an H2 "From evidence to practice" so that the prescribed `###` headings stay at level three.
+
+## Round 2 (revision after the critic, fact-check and IT-architect reports)
+
+Resolved: ledger row 23A-05 corrected (nine listed rows sum to 389; the six GPU rows sum to 268; the source gives both 58.7 and 64.0 per cent and the chapter prints both); the January 2026 bulletin (X8) is now source 2326, the Commission toolbox (X5) 2346, The Register (X1) 2347, MIT Technology Review (X4) 2369 and the AWS reuse article 2320, each replacing an entry that no chapter cited (Wiz 2024, Caliptra, OCP S.A.F.E., EDPS TechSonar, Weng et al.); 2332 now points at the 2026 folder; WEEE Article 13 corrected in the chapter and in ledger row 22C-40; the Chapter 22 boundary names are used in the metrics block.
+
+Still open:
+
+1. **Intel and AMD scoping.** The chapter attributes the "outside the threat model" statements to what the researchers report on their project pages (WireTap, Battering RAM). No Intel or AMD document and no TEE.fail paper was opened. A reviewer with access should read the three pages once more before print.
+2. **Cloud-sovereignty and EUCS status** are as of 3 November 2025 and 2026 guidance; re-check at print.
+3. **Uncited by this chapter, still in the bibliography:** 2260, 2261 (ESPR Article 79 and the working plan, now left to Chapter 22), 2277 (Cybersäkerhetsförordning), 2293 (NIS 2 simplification procedure), 2337 (BleepingComputer), 2397 (Microsoft water). They fall out at `renumber_sources` unless Chapter 22 or another chapter cites them.
+4. **Sources without a number:** X2 (NVIDIA blog on kill switches), X3 (House committee press release), X6 (ENISA), X7 (NIS 2 on EUR-Lex, cited through 2275). The chapter does not rely on them.
+5. **Depreciation table.** The six-filer table is kept because Chapter 21 as it now stands does not hold it, although the Blueprint assigns the disclosed lives to Chapter 21. If Chapter 21 prints the table, remove it here.
+6. **Export classification source.** 3A090 and 4A090 are described only through *AI Export Control*, Chapter 6; no external United States regulation source is in the bibliography (range full). The EU Annex I statement itself rests on the book's own text search of the consolidated Annex.
+7. **Inference-fleet evidence.** No inference interruption or goodput figure was found. A later round could search operator papers on serving-fleet failures.
+8. **Grades.** The ledger still grades the GPUThor secondary report E2 and the discoverers' write-ups E2 in some rows; the chapter applies the rule stated in Proposition 1 (press reports of a discoverer's claim E4). The ledger rows should be aligned at the next pass.
+9. **Chapter 21 and 24 pointers** and the registration of RDR and DCGM-style identifiers in `docs/EXAMPLE_ORGANISATIONS.md` remain for the integrators.
