@@ -1,0 +1,10 @@
+flowchart TB
+    A[Workload and data class]:::geon-primary --> B{Weights and KV cache fit device?}
+    B -- No --> C[Data centre or cascade]:::geon-accent
+    B -- Yes --> D{Residency or offline duty binds?}
+    D -- Yes --> E[Edge, fleet security duty accepted]:::geon-highlight
+    D -- No --> F{Round trip inside latency budget?}
+    F -- No --> E
+    F -- Yes --> G{Can a server batch the load?}
+    G -- Yes --> C
+    G -- No --> H[Edge or small server: measure]:::geon-pattern

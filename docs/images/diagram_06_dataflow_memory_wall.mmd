@@ -1,0 +1,9 @@
+flowchart TB
+    A[Weights in off-chip HBM]:::geon-muted
+    B[Decode limited by L2 bandwidth]:::geon-accent
+    C[Weights moved into on-chip SRAM]:::geon-primary
+    D[Bandwidth ceiling far above reported speed]:::geon-pattern
+    E[Capacity binds: many chips per model]:::geon-highlight
+    F[Fabric or software may bind next]:::geon-highlight
+    G[Hybrid: SRAM hot path, larger memory behind]:::geon-primary
+    A --> B --> C --> D --> E --> F --> G
