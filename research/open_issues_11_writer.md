@@ -31,3 +31,11 @@
 - **MegaScale section number.** The critic cites Section 6.2 for the ablation; in the arXiv v1 text it is Section 6.1 (Table 3); the restarts and 90 per cent faults are in Section 6.2. The chapter does not cite the section number for the ablation.
 - **Generational test of T0.** The chapter records the NVIDIA scale-up growth (0.9, 1.8, 3 TB/s: 3.3 times) and points to Chapters 4 to 6 for the arithmetic comparison; the lead should confirm that those chapters give the per-chip arithmetic growth in a form that Chapter 26 can set beside it.
 - **Word count.** Prose is 6,499 words by the count in the lead's usual method (citations, tables and code stripped; caption and box included).
+
+# Revision 3 additions
+- **1141 and 1120 URLs** kept as in revision 2 (known): 1141 points to the `.md` rendition because the canonical page's static HTML lacks the quoted text; 1120 is the Presidio mirror of V1 Rev. 2, and the Sources entry now says so. Intel's own copy is Rev. 3; the lead may re-cite after re-reading its networking section.
+- **Other very large Ethernet training clusters (critic N3).** None was searched for or verified in the sources read; the critic recalls NVIDIA's October 2024 statement on xAI Colossus (Spectrum-X) and Oracle and Meta statements. These are not in the bibliography. The chapter now says "one operator in the sources read". A verification pass (vendor statements, E4 at best) would let proposition 6 cite them.
+- **MegaScale section.** The 90 per cent effective training time sentence is in Section 6.3 (checked in the arXiv v1 PDF; the round-3 fact-checks disagreed, 6.2 against 6.3).
+- **Alice Recoque.** The release states installation will start in 2026; no later status was found.
+- **Quantum-X800 row.** The datasheet attaches 'up to 10,368 NICs' to the Q3200-RA sentence; the row for the Q3400 states it as the datasheet's figure for the family (ambiguous wording, fact-check A not verifiable list).
+- **Unverified bibliographic details** (fact-check B): NSDI 24 pages for 1165, JMLR volume for 1162; 1136 'four transport profiles' not read in the specification; 1139 date. 29_references.md integration is pending.
