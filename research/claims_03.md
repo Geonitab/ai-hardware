@@ -371,3 +371,9 @@ Against or qualifying (disconfirming):
 - **Lot 1 and Lot 2 split by project size** (four medium and three large projects) appears only in a law-firm memo, not recorded; AI Factory hardware is now in C3-D44 to C3-D46 and the gigafactory call in C3-D40.
 - **Commission report under Chips Act Article 40(1)** (due 20 September 2026): not opened; the Digital Decade Board's 'review of the Chips Act in autumn 2026' is not reconciled with it. Source 231 gives no MLPerf round dates.
 - **Furber's account of 1990** (Apple, VLSI): not in the paper; the only sources are Arm's own pages.
+
+## Late additions (2026-12-04, after the round 4 fact-check)
+
+| id | claim | source N | URL | retrieved | exact quote | grade | limitation |
+|---|---|---|---|---|---|---|---|
+| C3-B38 | The first TPU paper's abstract gives TOPS per watt about 30 to 80 times higher than the contemporary GPU or CPU; its Section 5 compares whole servers: total performance per watt (host power included) 17 to 34 times Haswell and 14 to 16 times the K80 server, incremental performance per watt (host power subtracted) 41 to 83 times Haswell and 25 to 29 times the K80. | 332 | https://arxiv.org/abs/1704.04760 | 2026-12-04 | "the TPU is on average about 15X - 30X faster than its contemporary GPU or CPU, with TOPS/Watt about 30X - 80X higher" (abstract); the Section 5 ranges are those printed in the paper, as read by the round 4 fact-check | E2 (peer-reviewed paper; builder's own measurement on its own workloads) | Against the GPU neither body calculation reaches 30; the abstract range matches neither calculation for either processor. The chapter quotes the abstract and gives the body ranges. |
