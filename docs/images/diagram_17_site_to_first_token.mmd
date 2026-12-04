@@ -6,6 +6,7 @@ flowchart TB
     P[Permits: 10 weeks to 20 months]:::geon-pattern
     B[Shell: 1.3 to 3 years]:::geon-accent
     E[Energisation]:::geon-primary
+    C[Fit-out and commissioning: no figure]:::geon-muted
     F[First production workload]:::geon-primary
     G[Generations passing: 4 to 7]:::geon-highlight
 
@@ -16,5 +17,6 @@ flowchart TB
     D --> P
     P --> B
     B --> E
-    E --> F
+    E --> C
+    C --> F
     S -.-> G

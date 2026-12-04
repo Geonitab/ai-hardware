@@ -1700,3 +1700,67 @@ Rows below add or correct ledger rows after live re-reading of the sources by th
 - **Grade:** E4
 - **Limitation:** The operator's assessment, not a measurement.
 - **Status:** observable
+
+## E. Round 3 corrections (2026-12-04; from the critic and fact-check of round 2)
+
+Dated corrections to earlier rows. Where a row below names an earlier row, the chapter follows the row below.
+
+### C17-E-15
+- **Claim:** Correction to C17-E-11 (EnEfG caveat withdrawn). The current text of EnEfG §§ 11 and 12 on gesetze-im-internet.de was read by the round-2 fact-check on 2026-12-04. § 11(1): data centres that began operation before 2026-07-01 reach PUE of at most 1.5 from 2027-07-01 and at most 1.3 from 2030-07-01; § 11(2): data centres starting operation from 2026-07-01 reach PUE of at most 1.2 and a share of reused energy of at least 10 per cent (15 per cent from 2027-07-01, 20 per cent from 2028-07-01), within two years of commissioning; § 11(5): the electricity consumption is covered on a balance basis 50 per cent by renewable electricity from 2024-01-01 and 100 per cent from 2027-01-01. § 12(1): an energy or environmental management system by 2025-07-01; § 12(3): validation or certification from 2026-01-01 for a non-redundant rated connection power of 1 MW or more (300 kW for public bodies). The bill (Drucksache 388/26) keys certification to installed IT power of 1 MW and would raise PUE to 1.6 and 1.4 and move the 100 per cent cover to 2030-01-01; the chapter no longer states the bill.
+- **Source:** [1753] and [1754] Bundesrepublik Deutschland (2023), EnEfG §§ 11 and 12 (Gesetze im Internet); [1755] for the bill
+- **URL:** https://www.gesetze-im-internet.de/enefg/__11.html ; https://www.gesetze-im-internet.de/enefg/__12.html
+- **Retrieved:** 2026-12-04 (the writer's own request to the host failed through the proxy; the text is the fact-check copy of the same date, kept in the session scratchpad)
+- **Quote:** "ab dem 1. Juli 2027 eine Energieverbrauchseffektivität von kleiner oder gleich 1,5 und ab dem 1. Juli 2030 eine Energieverbrauchseffektivität von kleiner oder gleich 1,3"; "ab dem 1. Januar 2027 zu 100 Prozent durch Strom aus erneuerbaren Energien"; "nicht redundanten Nennanschlussleistung ab 1 Megawatt ... ab dem 1. Januar 2026 die Pflicht zur Validierung oder Zertifizierung"
+- **Grade:** E2 (statute)
+- **Limitation:** The writer could not re-read the host in round 3 and relies on the fact-check copy; the chapter states only that §§ 11 and 12 set PUE, renewable-cover and certification duties (Chapters 19 and 22).
+- **Status:** in force (current text); the bill is proposed
+
+### C17-E-16
+- **Claim:** Grade and status corrections to C17-D-24 to D-29. Vendor roadmap, shipment and announcement statements (D-24, D-25, D-26, D-28, D-29) are graded E4 and not E3, following the chapter's rule that vendor-reported statements are E4 (WRITING_PLAN 0.1: E3 vendor specification, E4 vendor-reported result); D-27 stays E5. C17-D-29 (Ironwood): the status is announced (general availability "in the coming weeks", 6 November 2025), not shipped, because no page confirming availability was opened.
+- **Source:** [1784], [1782], [1783], [1781], [1785], [1786], [1787], [1788]
+- **URL:** as the rows named
+- **Retrieved:** 2026-12-04
+- **Quote:** not applicable (grade correction); [1788]: "will be generally available in the coming weeks"
+- **Grade:** E4
+- **Limitation:** Chapter 16 Table 16.1 records Vera Rubin NVL72 "first customer 30 Sept 2026" at E3; the two chapters are to be aligned by the integrators.
+- **Status:** corrected
+
+### C17-E-17
+- **Claim:** Correction to C17-A-20 (Ellevio). The summed range of about 2.5 to 5.5 years in the limitation is replaced by the full-range sum used in the chapter: indication 0.25 to 0.5, investigation start 0.25 to 0.5, notice 0.25 to 1.0 (3 to 12 months after the investigation starts), construction 1.5 to 4.0: 2.25 to 6.0 years. The 6.0 is a typical-case high, not a bound ("men kan i vissa fall ta längre tid"). The study (förstudie, agreement within six months of notice) and project design phases carry no stated time ("Tidsåtgången varierar"), so 2.25 is a floor of the stated phases.
+- **Source:** [1717] Ellevio (2026)
+- **URL:** https://www.ellevio.se/elnatsanslutning/stora-kundanslutningar-regionnat/
+- **Retrieved:** 2026-12-04
+- **Quote:** "Nätbyggnationen tar vanligtvis mellan 1,5 och 4 år, men kan i vissa fall ta längre tid beroende på projektets förutsättningar."
+- **Grade:** E4
+- **Limitation:** Book's arithmetic on stated typical times; arithmetic checked by the fact-check (0.25 x 3 + 1.5 = 2.25; 0.5 + 0.5 + 1.0 + 4.0 = 6.0).
+- **Status:** corrected
+
+### C17-E-18
+- **Claim:** Correction to C17-C-22 (Frankfurt operator): the pro rata procedure has applied since 2021 to requests of 10 MW and above, and the threshold was adjusted to 3.5 MW in spring 2025.
+- **Source:** [1756] Katzenmeyer (2025), slide 4
+- **URL:** as C17-C-22
+- **Retrieved:** 2026-12-04
+- **Quote:** "bei allen Stromnetzanfragen ab 10 MW wird das Pro-Rata-Verfahren angewendet ... Anpassung der Leistungsgrenze im Frühjahr 2025 auf 3,5 MW"
+- **Grade:** E4
+- **Limitation:** Operator slides; as in C17-C-22.
+- **Status:** observable
+
+### C17-E-19
+- **Claim:** Correction to C17-D rows on the NVIDIA MGX interface (fact-check R2-2): the shared "key rack components" are those of MGX ETL and MGX NVL racks; Kyber is described only as "the next-generation MGX NVL rack design that will double the NVLink domain per rack to fit 144 GPUs", with no power figure. "All MGX racks are universally designed to operate with 45 degC warm-water inlet temperatures" and "liquid cooled busbars supporting up to 5,000 A".
+- **Source:** [1782] Bhargava et al. (2026)
+- **URL:** https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/
+- **Retrieved:** 2026-12-04
+- **Quote:** "MGX ETL shares the same form factor and physical infrastructure as MGX NVL racks"; "Both racks will share the same key rack components"
+- **Grade:** E4
+- **Limitation:** Vendor statement; covers the MGX family, not Kyber's power.
+- **Status:** announced
+
+### C17-E-20
+- **Claim:** Qualifiers to earlier rows (fact-check R2-5 to R2-10, R2-12, R2-13 and critic item 9c). (a) C17-E-12: permit class B applies from more than 20 MW up to 50 MW (21 kap. 10 §), 50 to 300 MW also B (9 §), class A above 300 MW (8 §); notification (11 §) excludes stationary engines intended only as outage reserve; the chapter now states only that thresholds apply (Chapter 22). (b) C17-E-13: the two-year limit may be exceeded "or there are other special reasons" (4 kap. 5 §; 6 kap. 8 §). (c) C17-D-30 (Schneider): 15 hours against 75.5 hours is for "selected onsite activities"; the conventional figure includes estimated durations and the prefabricated durations were observed at the Compass campus. (d) C17-C (Germany): 12 data centres with 5.6 GW among 54 projects, plus 6 co-location projects that may also be data-centre capacity; 12 is a floor. (e) C17-D-19 (Oracle): Epoch names Clay Magouyrk; Oracle lists two chief executives, so the chapter says "one of Oracle's two chief executives". (f) C17-A-09 and C17-A-11: Svk's threshold for a new station is 100 MW at 220 kV and 300 MW at 400 kV; the "typexempel" is for a "medelstor anslutning" and Svk does not define medium-sized. (g) C17-B-38: "very difficult" in the Energinet release belongs to categories 3 and 4, and is not used in the chapter text. (h) C17-D-23 and the Fortune source [1779]: the article title is "Elon Musk's just fired up Colossus - the world's largest Nvidia GPU supercomputer built in just three months from start to finish" and the author is Christiaan Hetzner; label Hetzner, 2024.
+- **Source:** [1723], [1701], [1702], [1789], [1759], [1777], [1709], [1742], [1779]
+- **URL:** as the rows named
+- **Retrieved:** 2026-12-04
+- **Quote:** "selected onsite activities required 15 hours for the prefabricated pod, compared with 75.5 hours" ([1789]); "mer än 20 megawatt men mindre än 50" ([1723], 21 kap. 10 §)
+- **Grade:** E2 (a, b), E4 (c, e, f, g), E5 (d, h)
+- **Limitation:** Qualifiers only; no new claim is introduced.
+- **Status:** corrected
