@@ -1,74 +1,70 @@
-# Open issues, Chapter 18 (energy supply), after round 2
+# Open issues, Chapter 18 (energy supply), after round 3
 
-As of 2026-12-04. Written with the revised `docs/18_energy_supply.md`. Prose count: about 6,500 words by the strict rule (everything outside tables, code blocks, figure and table captions, the ledger-ID lists of the seven propositions, citations and `## Sources`); 6,730 on a raw whitespace count of everything outside tables, code and Sources.
+As of 2026-12-04. Written with the revised `docs/18_energy_supply.md`. Prose count: about 6,670 words by the strict rule (everything outside tables, code blocks, figure and table captions, the ledger-ID lists of the seven propositions, citations and `## Sources`); 6,880 on a raw whitespace count of everything outside tables, code and Sources.
 
-## 1. Ledger rows not used (50 of 172)
+## 1. Ledger rows not used (51 of 176)
 
-C18-A08, A13, A15, A19, A20, A21, A25, A28, A30; B10, B12 to B15, B21, B22, B30, B34, B45 to B49, B51; C15, C19, C22, C25, C31, C33, C34, C38 to C41; D07, D13, D14, D15, D23, D24, D26, D32, D34, D36, D38, D39, D40, D42.
+C18-A08, A13, A15, A19, A20, A21, A25, A28, A30, A33; B10, B12 to B15, B21, B22, B30, B34, B45 to B49, B51; C15, C19, C22, C25, C31, C33, C34, C38 to C41; D07, D13, D14, D15, D23, D24, D26, D32, D33, D34, D36, D38, D39, D40, D42.
 
-- Superseded or duplicated: A08, A15, A28, A20 (same slide as B04, B05), A21 (trade press, superseded by B01), A13 (press; date conflict now moot), D39 (same as B06), D40 (replaced by B19), D07.
-- Dropped for length or overlap with Chapters 17, 19 and 22: A19, A30, B10, B21, B22, B30, B34, B45 to B49, B51, C15, C25, C31, D34, D42.
-- Dropped because the area-price comparison invited an inference the evidence does not carry (price is for Chapter 21): B12 to B15 (B11 is used for the review date).
-- Dropped because the ledger or the fact-check says to re-open the source first: D13, D14 (PJM event), D15, D26, D32, D36, D38 (the colocation-consent point was not re-located).
-- Dropped because no numbered source exists: C19 (Oklo, source X5), C33, C34 (IEA slides; used only through C35), C38 to C41, D23, D24 (Regulation (EU) 2016/1388 and 2019/943 have no bibliography entry), A25.
-- C18-A11 (EirGrid 32% of demand by 2030) is used in the opposite-position case with its ambiguity stated; the ledger asks for page 59 of the report to be read, which was not done.
+Reasons: superseded or duplicated (A08, A15, A20, A21, A28, D39, D40, D07); dropped for length or overlap with Chapters 17, 19 and 22 (A19, A30, A33, B10, B21, B22, B30, B34, B45 to B49, B51, C15, C25, C31, D33, D34, D42); price and area-price comparisons dropped because they invite an inference the evidence does not carry (B12 to B15); sources to be re-opened before use (D13, D14, D15, D26, D32, D36, D38); no numbered source (C19, C33, C34, C38 to C41, D23, D24, A25, A13). Rows added in round 3: C18-B57 to B60.
 
-## 2. Corrections applied after the fact-check of round 1
+## 2. Corrections applied in round 3
 
-Market-failure quote (C18-B14), TransnetBW report date and "co-location" meaning (B18), Crane chief executive not "rejecting" the PJM analysis (C04), Duane Arnold "late 2028" removed (C09), Hermes flags removed and the 28-month extension dated 22 April 2026 (C14), NERC review of 8 January 2025 for the event of 10 July 2024 (D04), GHG Protocol status note (16 October 2026; ISB views of July 2026) (B42), Berkeley Lab downward revision limited to 2023 and 2024 values and the one-third share made conditional on the NERC data (A29, A32), Statnett peak comparison deleted (A23), the 30 October 2026 date of the court step given as the plaintiffs' posting date (C29), GE Vernova statement as a paraphrase reported on 23 April 2026 (C30), Denmark "projects" (A24), Loviisa "capacity" (C23), Susquehanna constraint as "on this reading" (C11), EnEfG cabinet date attributed to the law-firm note with the 10 July conflict stated (B20, D41), Irish tiers stated as "as summarised by two law firms" and the implementing proposals of March 2026 stated as not examined. Ledger corrections are appended to `claims_18_a.md`, `claims_18_b.md` and `claims_18_c.md`.
+Crusoe's 4.5 GW is a joint venture with Engine No. 1, not placed at Abilene (C18-C37); EnEfG cabinet date 24 June 2026 without the unsupported "10 July" (the Bundesrat statement of 10 July 2026 is the likely origin); the bill's first reading on 24 September 2026 and the hearing on 5 October 2026 added (B59, B60; sources 1895 and 1891), no final vote found by 4 December 2026, and the Bundestag documentation system could not be read (JavaScript page); the Protocol's "to-be-determined date" moved to the September direction of travel (B42); the recital hit for "data centre" in Directive 2023/2413 and the Annex VII cooling exclusion stated (B31); Duane Arnold and restarts "to 2027 and 2029" in the Answer and Summary; Palisades labelled by the rule with the named decision (cessation certifications rescinded 25 August 2025) and the remaining step; Hermes 2 downgraded to *speculation* (permits are for test-reactor facilities); Data4 unlabelled; label dates added to Crane, Palisades and Duane Arnold; Regulation (EU) 2016/1388 (1883) and Directive (EU) 2023/1791 (1890) added with verified articles; bibliography fixes for 1893, 1846, 1849, 1856, 1880 (note on the unreachable official page), 1806 (background-notes URL), 1853.
 
 ## 3. Statements still resting on secondary or unopened primary texts (flagged in the text)
 
-1. CRU decision CRU2025236 (law-firm summaries, 1888 and 1889); the firms differ on the 1 to 10 MVA tier.
-2. FERC order of 16 July 2026 (law-firm memorandum, 1864).
-3. EnEfG bill 21/8027: status after 17 September 2026 not established; cabinet date 24 June (one law-firm note) against 10 July. The chapter says the 1 January 2027 duty is unresolved. The Bundestag documentation system was not consulted.
-4. EirGrid's 32% by 2030 (wording ambiguous, A11) and its 30% by 2032 in the fault-ride-through paper (not used) differ.
-5. Annex VII of Directive 2018/2001 and the absence of other data-centre provisions rest on a full-text search by the researcher; stated as such.
-6. Ember labels "lifecycle" and "provisional" (methodology PDF not re-opened by the fact-check); the Ember load factors are secondary compilations (E5).
-7. The latest-consolidation statement for Directive 2018/2001 was verified with `bookengine run fetch_eu_law latest 32018L2001` (latest listed: 2024-07-16). Directive (EU) 2023/1791 Article 12 and Delegated Regulation (EU) 2024/1364 Article 1 were read with `fetch_eu_law get` (500 kW).
-8. Ledger rows whose quotation was a paraphrase or a summarising read: C18-C30 (marked paraphrase in the text).
+1. CRU decision CRU2025236 (two law-firm summaries; the tier wording of DLA Piper and Matheson is given for the 1 to 10 MVA tier). The decision PDF was not found on the CRU page.
+2. FERC order of 16 July 2026 (Willkie memorandum of 30 July 2026).
+3. EnEfG bill 21/8027: stage after the hearing of 5 October 2026 not found; the 1 January 2027 duty is stated as two scenarios. Official statute page unreachable (1880); text read at lxgesetze.de.
+4. EirGrid's 32% by 2030 (worded as of demand and of growth on the same page).
+5. SFS 2025:587: only sections 1 and 2 as issued were read; `fetch_eu_law sfs get 2026:1079` returned an error, so the statement is limited to the statute as issued.
+6. Ember labels ("lifecycle", "provisional"; methodology PDF) and load factors (secondary compilation, E5).
+7. The "no hourly or additionality rule" statement is limited to Directives 2018/2001 and 2023/2413 and Delegated Regulations 2023/1184 and 2024/1364 as read; the Taxonomy delegated act was not opened. `fetch_eu_law latest 32018L2001` confirmed 2024-07-16 as the latest consolidation Cellar lists.
 
 ## 4. Conflicts between ledger rows
 
 | Item | Values | Treatment |
 |---|---|---|
-| EU data-centre use 2024 | 68 TWh (September 2026) against about 70 TWh (November 2025) against Ember's 96 TWh for "Europe" including the United Kingdom | 68 TWh with the 70 TWh note; 96 TWh not used |
-| Swedish queue | 5,500 MW (November 2025); 6,984 MW (1 September 2026, secondary); 7,000 MW (September 2026, trade press); 8,200 MW (1 November 2026, primary) | Svenska kraftnät figures only; the rise from about 7,000 to 8,200 MW in two months is unexplained |
-| Swedish present data-centre use | 2.5 TWh (table) against 3 TWh (text) | 2.5 TWh with the text value noted |
-| Irish decision date | 12 December 2025 (CRU, confirmed by the fact-check) against 16 December (EirGrid) | 12 December |
-| EirGrid share of demand | 32% by 2030 (A11) against 30% by 2032 (D18, EirGrid and SONI) and 24% in 2024 | 24% for 2024; 32% by 2030 as the sponsor's expectation with its two readings stated |
-| EnEfG cabinet date | 24 June 2026 against 10 July 2026 | Both stated |
-| Crane | 835 MW against 837 MW; 2027 against 2028 (2024) against a reported PJM 2031 | 835 MW, 2027, 2028 as the earlier date, PJM stated |
-| NERC 2024 event | 1,500 MW (NERC) against "60 points and 25 substations" (Willkie, citing NERC) | NERC figure only |
-| Ledgers C and D | C18-C41 (X10) and C18-D28 (1867) are the same Google page | 1867 used |
-| German applications | 211 GW is battery storage alone (Q3 2025); 156 GW is all types (first cycle) | Both stated with their dates; no comparison of shares across the two procedures |
+| EU data-centre use 2024 | 68 TWh against about 70 TWh (November 2025) against Ember's 96 TWh for a wider region | 68 TWh, 70 TWh noted; 96 TWh not used |
+| Swedish queue | 5,500 (Nov 2025); 6,984 (secondary); 7,000 (trade press); 8,200 MW (1 Nov 2026, primary) | Svenska kraftnät figures only |
+| Swedish present use | 2.5 TWh (table) against 3 TWh (text) | 2.5 TWh, text value noted in Table 18.1 |
+| Irish decision date | 12 December 2025 (confirmed) against 16 December (EirGrid) | 12 December |
+| EirGrid share | 32% of demand by 2030 against 32% of growth (same page); 30% by 2032 (fault-ride-through paper, not used); 24% in 2024 | Stated as unsettled |
+| EnEfG cabinet date | 24 June 2026 confirmed by two sources; "10 July" unsupported | 24 June |
+| Crane | 835 MW against 837 MW; 2027 against 2028 (2024) against a reported PJM 2031 | 835 MW, 2027, 2028, PJM stated |
+| Ledger C and D | C18-C41 (X10) and C18-D28 (1867) are the same page | 1867 |
+| German applications | 211 GW is storage alone (Q3 2025); 156 GW is all types (first cycle) | Both stated with dates |
 
-## 5. Bibliography
+## 5. Ledger-ID mismatch with the round 2 fact-check
 
-1. **Numbering.** Overflow sources numbered 1880 to 1899: XB1 = 1880, XB2 = 1881, XB5 = 1882, XB7 = 1884, XB8 = 1885, XB9 = 1886, XB10 = 1887, XB13 = 1888, XB14 = 1889, X2 = 1892, X3 = 1893, X4 = 1894, X9 = 1896, X11 = 1897, X12 = 1898, X14 = 1899. Reverted to their labels in round 2 because the text no longer cites them: XB6 (was 1883), XB15 (was 1890), X1 (was 1891), X8 (was 1895). Numbers 1883, 1890, 1891 and 1895 are therefore unused.
-2. **Duplicates deleted.** The lines for 1811 (same slide deck as 1823) and 1874 (same report as 1820) were deleted from `bibliography_18_a.md` and `bibliography_18_d.md`; ledger rows now cite 1823 and 1820. `integrate_refs.py --check` no longer reports them.
-3. **Entries completed.** 1853 (title and address of SFS 2025:587), 1893, 1814, 1846, 1856, 1858 (headlines and authors), 1849 (dated 22 April 2026), 1851 (9 January 2026); author keys cleaned so that the engine derives clean labels (1804, 1805, 1806, 1817, 1836, 1837, 1842, 1848, 1855, 1859, 1885, 1897; 1884 and 1887 in round 1).
-4. **Duplicates with Chapter 19 fragments** (output of `integrate_refs.py --check`): 1915 = 1831; 1916 = 1801; 1918 = 1803; 1976 = 1880. `renumber_sources` merges them.
-5. **Numbered but uncited in the final text:** 1807, 1813, 1816, 1818, 1824, 1825, 1834, 1835, 1850, 1863, 1875, 1877, 1879.
-6. **Still open:** 1880 (the official statute page returned HTTP 503 twice; the text was read at 1877); 1844 (page date 26 October 2026 not printed in the text read); 1853 (a later amendment, SFS 2026:1079, reported in a search result, not opened).
+The fact-check cites rows by a numbering that differs from the ledgers for B30 to B43. The ledger `claims_18_b.md` is authoritative, and the chapter's tokens use it. Mapping of the fact-check's identifiers to the ledger: B30 to B33 (Recommendation recitals) = B36 to B38; B34 (Delegated Regulation 2024/1364) = B39; B35 (Delegated Regulation 2023/1184) = B32, B33, B35; B36 (Ember intensity) = B44; B37 (GHG Protocol) = B40, B41; B38 (Riepin and Brown) = B54; B39 (Princeton) = B53; B40 (Edinburgh) = B52; B41 (MIT) = B55; B42 (Google) = B50; B43 (Microsoft) = B51. The proposition lists in the chapter were rebuilt from the tokens actually cited.
 
-## 6. Gaps (stated in the chapter)
+## 6. Bibliography
 
-No IEA report page; no measured AI share of European data-centre electricity; no verified waiting time for a European grid connection; no European equipment lead time; no independent measurement of the shiftable share of AI load or of hourly data-centre response in Europe; no regional-grid queue figures; no Energinet primary and no Norwegian national peak; the order-to-power times of the Southaven and Abilene gas plants; the Duke report itself, the Joule, Nature Climate Change and Energy Strategy Reviews articles, Google's methodology document and the assurance status of Google's report; the status after 4 December 2026 of the bill, the Swedish proposals, the FERC filing, the Crane and Palisades approvals and the Talen reconfiguration.
+1. Overflow numbers in use: 1880, 1881, 1882, 1884 to 1889, 1892, 1893, 1894, 1896 to 1899 (as in round 2), plus the new entries 1883 (Regulation 2016/1388), 1890 (Directive 2023/1791), 1891 (Bundestag hib 774/2026), 1895 (Bundestag first reading, 24 September 2026). All 20 numbers in 1880 to 1899 are cited; no free slot remains.
+2. Duplicates deleted in round 2 (1811, 1874). Remaining cross-chapter duplicates with Chapter 19's fragments: 1915 = 1831, 1916 = 1801, 1918 = 1803, 1976 = 1880 (and one inside Chapter 19).
+3. Numbered but uncited in the final text: 1807, 1813, 1816, 1818, 1824, 1825, 1834, 1835, 1850, 1863, 1870, 1875, 1877, 1879.
+4. 1895 has a descriptive title (the page's own title was not captured). 1880 keeps the official address with a note that the text was read at lxgesetze.de.
 
-## 7. Objections not followed in full (with reason)
+## 7. Gaps (stated in the chapter)
 
-1. **Critic 36 (proposition lists not matching every sentence).** The lists were rebuilt from the sentences actually carrying each token; a sentence-by-sentence check is for the next fact-check.
-2. **Critic 42 (collapse Table 18.4 to a paragraph).** Kept as a two-row table because the authoring guide asks for a compact table with the exact mode names.
-3. **Critic 43(a) (list of new role titles for the integrators).** The role titles were replaced by titles already in the profiles (engineering lead, third-party risk manager, architecture board, procurement, legal counsel); the 20 MW hall, the 2 MW share, the 0.70 load factor and the 5 J per token are assumptions and are stated as such in the chapter. `docs/EXAMPLE_ORGANISATIONS.md` is unchanged.
-4. **Critic 37 (cross-reference to *AI Environment*, Chapter 18 for share numbers).** Given as a pointer only; the content of that chapter was not read.
-5. **Critic 20(d), the process disclaimer.** Recast as "a full-text search found"; the search itself was not re-run.
-6. **Critic 1 and 3 request an explicit falsifier for T0.** Given for the present step only; a falsifier for the movement across generations belongs to Chapters 1 and 26.
+No IEA report page; no measured AI share of European data-centre electricity; no verified waiting time for a European grid connection; no European equipment lead time; no independent measurement of the shiftable share of AI load or of hourly data-centre response in Europe; no regional-grid queue figures; no Energinet primary and no Norwegian national peak; no order-to-power times for the Southaven and Abilene gas plants; the Duke report, the Joule, Nature Climate Change and Energy Strategy Reviews articles and Google's methodology document; the status after 4 December 2026 of the bill, the Swedish proposals, the FERC filing, the Crane and Palisades approvals and the Talen reconfiguration.
 
-## 8. For the integrators and other chapter owners
+## 8. Objections not followed in full (with reason)
 
-1. Chapter 19's commits swept my in-progress files into its history. The final chapter text and this file may be uncommitted; I did not commit or push.
-2. Chapter 17 treats the Swedish connection sequence; this chapter gives one sentence and a pointer. Chapter 19 defines the reporting scheme and the Renewable Energy Factor; this chapter points to it. Chapter 22 treats the reporting duty and the GHG Protocol accounting; this chapter keeps only what the supply argument needs.
-3. Chapter 25 must fix Nordvik's electricity area (SE1 to SE4). Identifiers used: SRD-HM-1801 and SRD-NR-1801. Chapter 15's measured joules per token should replace the assumed 5 J (range 2 to 10 J shown).
-4. Chapters 1 and 26: T0 is stated as tested only at its present step and open; T3 as tested only for durations and open. Chapter 26 should use these words or revise them with evidence.
-5. *AI Environment*, Chapter 10 is used only for the rebound as a conclusion of the series, *AI Governance*, Chapter 2 only for the usage modes, and *AI Environment*, Chapter 18 only as a pointer.
+1. **Critic 1 (drop "locally" altogether).** Kept only where an area figure is cited (Dublin, SE3, Rhein-Main); the rationing rules are stated as national.
+2. **Critic 2 (answer the "where" half).** Answered as "no source documents a facility moved, refused or delayed because of rationing"; the question is not otherwise narrowed further.
+3. **Critic 18 (annual matching "at its best").** Stated through the Protocol's second theory of change and attributed to companies and industry groups in the consultation; no further source for annual matching was read.
+4. **Critic 24 (open the Ember methodology).** Not opened; "lifecycle" follows ledger row B44 and B47, which quote the methodology.
+5. **Critic 26 and the profile.** The 20 MW hall, the 2 MW share, the 0.70 case and the 5 J are assumptions marked in the chapter; `docs/EXAMPLE_ORGANISATIONS.md` is unchanged. Role titles are those of the profiles.
+6. **Serial commas.** Applied to the lists a sweep found; the H1 title is fixed by the brief and left as is.
+7. **Critic 28 (name the Idaho project).** Named as the Carbon Free Power Project of UAMPS and NuScale.
+
+## 9. For the integrators and other chapter owners
+
+1. The chapter's `###` headings for the usage modes and Nordvik and Hansa follow the authoring guide; Chapter 19 does the same.
+2. Chapter 17 treats the Swedish connection sequence; this chapter keeps one sentence. Chapter 19 defines the reporting scheme; Chapter 22 the reporting duty and the accounting.
+3. Chapter 25 must fix Nordvik's electricity area; identifiers SRD-HM-1801 and SRD-NR-1801. Chapter 15's measured joules per token should replace the assumed 5 J (range 2 to 10 J).
+4. Chapters 1 and 26: T0 is tested only at its present step and T3 only for durations; both verdicts are "open".
+5. I did not commit or push.

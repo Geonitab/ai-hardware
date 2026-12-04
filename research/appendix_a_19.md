@@ -41,7 +41,7 @@ results_300_gwh_cap_50:
   heat_taken_gwh: 134.6
   share_of_deliverable: 0.747
   heat_pump_electricity_gwh: 29.9
-  connection_added_mw: 4.57       # about 19 % of the 24 MW facility input, at winter peak
+  connection_added_mw: 4.57       # about 19 % of the 24 MW average facility input
   source_heat_taken_gwh: 104.7
   facility_electricity_gwh: 210.2   # held by assumption; a cooling-side saving would lower it
   metrics_pump_outside: {pue: 1.20, erf: 0.50, ere: 0.60}
