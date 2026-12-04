@@ -211,60 +211,62 @@ This section is the book's own reading of the evidence above.
 3. Run the baseline on the incumbent with the buyer's own prompts and data, warm-up excluded, at least three repetitions. Open benchmarks use random inputs and switch prefix caching off ([1227, Chen et al., 2025](29_references.md#source-1227)) ([1228, SemiAnalysis, 2026](29_references.md#source-1228)); the buyer's data restore those effects.
 4. Port to the candidate under a fixed engineer-day budget, recording lines changed, kernels replaced, libraries with no equivalent and patches needed upstream. A workload that exceeds the budget is recorded as not portable at that budget.
 5. Check correctness before speed: run the held-out evaluation set on the candidate within the stated tolerance.
-6. Measure the ledger terms of the variant on both platforms at each workload's latency target, with euro per million tokens from the cost model of Chapter 21.
-7. Rehearse the exit: restore the model and data on a third platform and record the hours until the first correct token is served. List the licence terms of every toolchain component, including clauses on translating or redistributing output, for counsel.
+6. Measure the ledger terms of the variant on both platforms at each workload's latency target (the highest concurrency that meets it), with euro per million tokens from the cost model of Chapter 21.
+7. Rehearse the exit: restore the model and data on a third platform and record the hours until the first output on the held-out set that scores within the quality tolerance is served. List the licence terms of every toolchain component, including clauses on translating or redistributing output, for counsel.
 8. Decide against the thresholds, record the grades, store the report with the AI Decision Record and set the date of the next test.
 
-**Definition of done.** A signed report holds, for each workload, the ledger terms on both platforms at the pinned configuration, the porting record, the correctness result, the exit rehearsal time, the licence list, the pass or fail against each threshold, the evidence grade of each result and the next test date. Another team can rerun it from the manifest alone.
+**Definition of done.** A signed report holds, for each workload, the ledger terms on both platforms at the pinned configuration, the porting record, the correctness result, the exit rehearsal time, the licence list, the pass or fail against each threshold, the evidence grade of each result and the next test date. Another team can rerun the rented variant from this manifest alone.
 
 **Defaults and effort.** Every number in the manifest is a default to adapt to the workload, the contract and the organisation's risk appetite; none comes from a source. The six-month retest interval is informed by one vendor report: on AMD's account, software alone changed throughput by 28 and 38 per cent between two MLPerf rounds under six months apart ([1230, AMD, 2026](29_references.md#source-1230)). The effort is the book's assumption: about one engineer-month for the rented variant, and longer for the owned variant. No source measures the cost of such a test.
 
 ```yaml
-# portability-test.yaml  (illustrative values for Nordvik Region; defaults to adapt)
+# portability-test.yaml  (reduced; illustrative values for Nordvik Region; defaults to adapt)
 as_of: 2026-12-04
-variant: rented                      # rented | owned
+variant: rented                      # rented | owned; the owned-only terms are in Appendix A
 inputs: {hardware_demand_profile: HWD-NR-1201, token_ledger_target: TKL-NR-1201}  # illustrative identifiers
-platforms:
-  incumbent: {name: platform-a, role: baseline}
-  candidate: {name: platform-b, role: portability candidate}
-  exit_target: {name: platform-c, role: exit rehearsal}
-pinned:                              # recorded per platform at run time
+platforms:                           # rented instances, each read at node scope
+  incumbent: {name: platform-a, role: baseline, scope: node}
+  candidate: {name: platform-b, role: portability candidate, scope: node}
+  exit_target: {name: platform-c, role: exit rehearsal, scope: node}
+pinned:                              # software is recorded per platform at run time
   model: open-weight-model-m
+  model_hash: to-be-recorded
   precision: fp8
-  context_tokens: 8192
-  software:
-    engine: {name: to-be-recorded, version: to-be-recorded}
-    framework: {name: to-be-recorded, version: to-be-recorded}
-    kernel_library: {name: to-be-recorded, version: to-be-recorded}
-    collectives: {name: to-be-recorded, version: to-be-recorded}
-    driver: {version: to-be-recorded}
-    os: {version: to-be-recorded}
+  context_tokens: 8192               # input plus output tokens of every workload must fit
+  software:                          # each entry is a name and a version
+    platform-a: {engine: to-be-recorded, framework: to-be-recorded, kernel_library: to-be-recorded, collectives: to-be-recorded, driver: to-be-recorded, os: to-be-recorded}
+    platform-b: {engine: to-be-recorded, framework: to-be-recorded, kernel_library: to-be-recorded, collectives: to-be-recorded, driver: to-be-recorded, os: to-be-recorded}
+    platform-c: {engine: to-be-recorded, framework: to-be-recorded, kernel_library: to-be-recorded, collectives: to-be-recorded, driver: to-be-recorded, os: to-be-recorded}
 workloads:
-  - {id: w2-prefill, class: W2, input_tokens: 8000, output_tokens: 1, latency: {p95_time_to_first_token_ms: 1500}}
-  - {id: w3-decode, class: W3, input_tokens: 1024, output_tokens: 512, latency: {p95_inter_token_ms: 50}}
-  - {id: w4-embed, class: W4, input_tokens: 512, output_tokens: 0, latency: {p95_request_ms: 200}}
-  - {id: w1-finetune-small, class: W1, steps: 200, optional: true}
+  - {id: w2-prefill, class: W2, input_tokens: 8000, output_tokens: 1, concurrency: [1, 8, 32], latency: {p95_time_to_first_token_ms: 1500}}
+  - {id: w3-decode, class: W3, input_tokens: 1024, output_tokens: 512, concurrency: [1, 8, 32, 128], latency: {p95_inter_token_ms: 50}}
+  - {id: w4-embed, class: W4, input_tokens: 512, output_tokens: 0, concurrency: [32, 128], latency: {p95_request_ms: 200}}
+  - {id: w1-finetune-small, class: W1, steps: 200, optional: true}   # porting and correctness only; no throughput threshold
 measure:
+  data: buyer-own
   repetitions: 3
   warm_up_excluded: true
-  data: buyer-own
-  ledger_terms:
+  ledger_terms:                      # only what a tenant can meter
     tokens_per_second_per_user: {required: true}
     tokens_per_second_per_accelerator: {required: true}
-    tokens_per_second_per_rack: {only_where_scope_allows: true}
-    joules_per_token_at_wall: {report_only: true, boundary: node_at_wall, cooling_inside: false}
-    euro_per_million_tokens: {source: cost model of Chapter 21}
-porting: {budget_engineer_days: 10, record: [lines_changed, kernels_replaced, libraries_without_equivalent, upstream_patches]}
-thresholds:                          # candidate against incumbent, at each workload's latency target
-  quality: {metric: held_out_task_score, max_relative_drop: 0.01}
-  throughput: {term: tokens_per_second_per_accelerator, viable: 0.70, equivalent: 0.90}
-  cost: {term: euro_per_million_tokens, ratio: candidate_over_incumbent, max: 1.25}
-exit: {rehearsal_max_hours: 48, rehearsal_metric: hours_to_first_correct_token, retest_interval_months: 6, next_test_date: 2027-06-04}
-evidence: {run_by_buyer_with_stated_method: E1, run_by_vendor: E4}
+    euro_per_million_tokens: {source: cost model of Chapter 21, basis: contract_price_over_measured_tokens, boundary: instance_only, same_basis_on_all_platforms: true}
+porting: {budget_engineer_days: 10, record: [lines_changed, kernels_replaced, libraries_without_equivalent, upstream_patches, translation_tools_used], over_budget_outcome: not-portable-at-this-budget}
+correctness: {evaluation_set: held-out, checked_before_speed: true}
+thresholds:                          # candidate against incumbent
+  quality: {metric: held_out_task_score, direction: higher-is-better, max_relative_drop: 0.01}
+  throughput: {term: tokens_per_second_per_accelerator, direction: higher-is-better, ratio: candidate_over_incumbent, workloads: [W2, W3, W4], at: highest_concurrency_meeting_latency, viable_min: 0.70, equivalent_min: 0.90, equivalent_effect: label_in_report}
+  cost: {term: euro_per_million_tokens, direction: lower-is-better, ratio: candidate_over_incumbent, max: 1.25}
+  latency_target_met: required
+exit: {rehearsal_max_hours: 48, rehearsal_metric: hours_to_first_output_within_quality_tolerance, retest_interval_months: 6, next_test_date: 2027-06-04}
+licence_checklist: {to: legal_counsel, components: [driver, toolkit, kernel_library, collectives, serving_engine, container_images]}
+evidence: {run_by_buyer_with_stated_method: E1, run_by_vendor: E4, measurer: {independent_of_vendors: true}}
 fail_if: [quality_drop_above_max, throughput_below_viable, cost_ratio_above_max, latency_target_not_met, porting_budget_exceeded, exit_rehearsal_over_max_hours]
+report:
+  contents: [ledger_terms_both_platforms, porting_record, correctness, exit_time, licence_list, pass_fail_per_threshold, grades, next_test_date]
+  signed_by: [platform architect, workload owner, independent measurer]
 ```
 
-The identifiers HWD-NR-1201 and TKL-NR-1201 are illustrative, in the book's form for Nordvik Region. The full manifest, with per-workload service levels, the multi-node job and the licence checklist, is in Appendix A.
+The identifiers HWD-NR-1201 and TKL-NR-1201 are illustrative, in the book's form for Nordvik Region. This is the reduced manifest, a strict subset of the full one in Appendix A, which adds the owned-variant terms, the licence questions and the retest triggers.
 
 ### Across the usage modes
 
