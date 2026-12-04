@@ -7,7 +7,7 @@ Three artefacts: the full script behind Table 5.7 of Chapter 5 (what a chip-hour
 ```python
 """Chapter 5 worked example: what a chip-hour list price buys.
 
-Reads the YAML block of the worked example (saved as ch05_chip_hour.yaml), prints Table 5.7 and checks each AWS per-chip price against instance price over chips.
+Reads the YAML block of the worked example (saved as ch05_chip_hour.yaml), prints Table 5.7 and checks each AWS per-chip price against instance price over chips and prints the Inf2 premium against the GPU baseline set (Proposition 7). Trainium3 capacity is 144 GiB = 154.6 GB (hbm_gb in the YAML), which gives 273 sequences.
 Boundary: chip-hour at list price; memory only; no interconnect, utilisation, power or staff.
 The result is a ratio of two vendor numbers and a memory-fit count. It is not a price per token:
 that needs a measured throughput at a stated model and latency.
@@ -45,6 +45,14 @@ def main(path):
              ("Trillium europe-west4", 2.97, 2.70), ("v5e europe-west1", 1.32132, 1.20), ("v5e europe-west4", 1.56, 1.20))
     for name, eu, base in pairs:
         print(f"{name}: list premium {100 * (eu / base - 1):.0f}%")
+    # Proposition 7: Inf2 premium against the GPU baseline set (p4d, g5 and, where priced, p5), in points.
+    # Stockholm, Ireland, Frankfurt; None = not listed in the region. Premiums in per cent, from the same price list.
+    inf2 = (10, 25, 50)
+    baseline = {"p4d": (8, 8, 25), "g5": (6, 12, 25), "p5": (7, None, 25)}
+    for i, region in enumerate(("Stockholm", "Ireland", "Frankfurt")):
+        gaps = {k: inf2[i] - v[i] for k, v in baseline.items() if v[i] is not None}
+        flag = "above threshold" if min(gaps.values()) > 10 else "within threshold"
+        print(f"Inf2 {region}: excess over {gaps} points ({flag}; threshold 10 points)")
 
 if __name__ == "__main__":
     main(sys.argv[1] if len(sys.argv) > 1 else "ch05_chip_hour.yaml")

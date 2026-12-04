@@ -8,11 +8,11 @@ As of 2026-12-04. Ledger IDs are rows of `research/claims_05.md` (05a to 05d) an
 |---|---|---|
 | 1. Energy case; separation from a GPU tensor core not measured | Not testable on the record | 05d-01, 05d-02, 05d-03, 05d-06 to 05d-08; 05a-01, 05a-02; 05e-10, 05f-15 (N7); 04a-34; 05a-20 |
 | 2. Arithmetic faster than bandwidth v5e to Trillium and, on the printed peak, v5p to Ironwood; v4 to v5p the reverse; pods stopped at v5p | Supported; Ironwood step on the printed reading only | 05a-13 to 05a-19, 05a-33; 05e-12; 05f-01 to 05f-05 |
-| 3. List price tracks bandwidth in a block; purchase model dominates; not a token price | Supported for list prices; "not a token price" untested (T2 open) | 05a-29, 05b-18 to 05b-20, 05d-33, 05d-34; 05e-07, 05e-13; 05f-06 to 05f-10 |
+| 3. List price tracks bandwidth in a block; purchase-model factor 1.0 to 2.4, large only for Ironwood and Trainium3; not a token price | Supported for list prices; "not a token price" untested (T2 open) | 05a-29, 05b-18 to 05b-20, 05d-33, 05d-34; 05e-07, 05e-13; 05f-06 to 05f-10; 05g-02, 05g-04 |
 | 4. Financing and volume decision; no primary NRE figure | Supported as to who pays; size not testable | 05b-33 to 05b-39, 05b-41 to 05b-45; 05e-04; 05f-11 |
 | 5. Audited inference evidence thin, v5.0 to v6.1 | Supported; earlier rounds not searched | 05e-01 to 05e-03; 05d-35 to 05d-40; 04c-28; 05a-38, 05a-39; 05f-13 |
 | 6. Segmentation fits; neither threshold shown | Not testable on the record | 05d-10 to 05d-13, 05d-16, 05d-18, 05d-21, 05d-23, 05d-24, 05d-26, 05d-27, 05d-29, 05d-41, 05d-42, 05d-44; 05e-05, 05e-06; 05f-11, 05f-12; 05a-35, 05a-36; 05b-43 |
-| 7. European access as a rented service at GPU-like premiums | Supported, qualified | 05b-04, 05b-05, 05b-24, 05a-29, 05c-23 to 05c-29, 05c-31 to 05c-35; 05e-07; 05f-07, 05f-09, 05f-15 (N3, N8) |
+| 7. European access as a rented service; Inf2 premium above the GPU baseline set in two of three regions, Google within 5 points of the GPU range (round 4) | Supported, qualified | 05b-04, 05b-05, 05b-24, 05a-29, 05c-23 to 05c-29, 05c-31 to 05c-35; 05e-07; 05f-07, 05f-09, 05f-15 (N3, N8); 05g-01 |
 | 8. No European inference result among programmes examined; second sources US-designed | Not found; search limited | 05c-23 to 05c-29, 05c-31 to 05c-35; gaps_05c 19; 05f-13 |
 
 ## Table rows (round 2 numbering)
@@ -86,3 +86,17 @@ As of 2026-12-04. Ledger IDs are rows of `research/claims_05.md` (05a to 05d) an
 | MLPerf 4.1 Trillium entry (reported by Google, not searched) | 05f-13 |
 
 Derived numbers removed from the text in round 3: the 8t and 8i ratios stay (33%, 32%, three times, 20%) in one sentence; the USD 35 billion per gigawatt bound is dropped in favour of the filing's USD 29 billion; the Marvell USD 94 and 55.4 billion market estimate is no longer quoted in the text (still in [549]).
+
+## Round 4 changes (2026-12-04, after critic and fact-check round 3)
+
+| Item | Ledger rows |
+|---|---|
+| Proposition 7 and Table 5.9 row 7: baseline set p4d, g5, p5; Inf2 excess 2 to 4, 13 to 17, 25 points; Google within 5 points of 6% to 25%; Answer in brief, Europe section, Hansa and Summary aligned | 05g-01, 05e-07 |
+| Purchase-model factor 1.0 to 2.4 (1.15, 1.00, 2.22, 2.40); Proposition 3, arithmetic paragraph and Summary | 05g-02, 05f-08 |
+| Qualcomm label: predecessor "in the sources opened"; Cloud AI 100 on AWS DL2q (560); rule requires a predecessor of the same class and scale; Anthropic basis stated | 05g-03, 05g-07 |
+| Huawei row: 950DT 144 GB and 4 TB/s only; 950PR capacity not stated; 950PR speculation, 950DT expected | 05g-05 |
+| Trainium3 144 GiB = 154.6 GB, 273 sequences (two rows, YAML) | 05g-04 |
+| Ironwood printing: 4,614 FP8 on three sources, 2,307 bf16 on the docs page only; two compute dies; v5p FP8 459 emulated; FLOP per byte 313; per-die step 2.51 and 1.33 | 05g-06, 05f-05 |
+| Blackwell Ultra blog table: 192 GB is the Blackwell column | 05f-10 |
+| Minor: "about six times"; "not shown, not testable"; "comparisons only within a block"; 20% threshold explained; propositions 1, 6, 8 note; T5 "shown, risk not measured"; Prop 2 falsifier | n/a |
+| Prose cut to make room (no longer in the text): Broadcom top-five concentration and "greater demands" sentences; NVIDIA margin as the margin a designer can hope to avoid; Meta PCIe defect; NVIDIA tensor-core sentence in the independent-evidence paragraph (05d, 05f-11 rows stay in the ledger) | 05f-11 |

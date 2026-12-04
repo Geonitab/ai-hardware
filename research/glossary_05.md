@@ -16,3 +16,4 @@
 **AI XPV platform** — Broadcom's financing programme, described in its 10-Q for the quarter ended 2 August 2026, under which a financial partner buys XPU racks and leases them to an AI lab, with a Broadcom backstop of the lease obligations (Chapter 5).
 **Printed reading and half reading** — The two readings of a vendor peak whose dense or sparse basis is not stated: the printed figure taken as dense, and half the printed figure taken as the dense peak if the printed one is sparse-equivalent; used for Ironwood's 2,307 TFLOPS bf16 (Chapter 5).
 **Second source** — In Chapter 5, an accelerator that a European buyer can buy or rent from a designer other than the first.
+**GPU baseline set** — In Chapter 5, the AWS GPU families against which a custom family's regional premium is compared: p4d and g5 (the GPU instances of Inf2's era) and, where priced in the region, p5; the test is an excess of more than 10 points over every family in the set (Chapter 5).
