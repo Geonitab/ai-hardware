@@ -1,0 +1,322 @@
+#!/usr/bin/env python3
+"""Chapter 21, full cost-per-token model (Book 17, AI Hardware). Run: python3 -I full_model.py
+
+Money is computed in EUR. Every input is a ledger value (ledger ID in a comment) or a labelled
+ASSUMPTION ("A"). All figures are ILLUSTRATIVE: the model shows structure and sensitivity,
+it is not a price quotation. USD figures in the ledgers are converted at FX, an illustrative
+rate (USD per EUR) that is NOT an ECB reference rate (none is in the ledgers).
+
+Definition of utilisation u (used throughout, not MFU):
+    u = billable output tokens in a period / (anchor tokens per second x paid seconds in the period)
+The anchor is the MLPerf Inference Server-scenario throughput of one system at the stated model,
+precision and TTFT/TPOT limits (a saturated, latency-bounded benchmark figure, 21K-11, 21K-12).
+u therefore folds together idle hours, partial load, headroom kept for latency and any mismatch
+between the customer's workload and the benchmark. It is measured on hours that are paid for.
+"""
+import copy
+import math
+
+# ---------------------------------------------------------------- inputs
+BASE = dict(
+    fx=1.15,          # A: USD per EUR, illustrative, not an ECB rate
+    wacc=0.08,        # A: cost of capital; Epoch's CRFs 0.24 (5 y) and 0.13 (14 y) imply 6.3% and 9.4% [21H-12]
+    life=5,           # A: years over which server capex is recovered (accounting lives 5 to 6 y [21F]; economic life: see appendix)
+    fac_life=14,      # facility life, Epoch [21H-12]
+    pue=1.3,          # A: scenario between Epoch 1.14 [21H-13] and Uptime 1.54, 1.44 for 20 MW+ [21H-24]
+    kwh=0.0728,       # EUR/kWh, Sweden band IF, excl. taxes and levies, 2025-S2 [21H-26]
+    ops=0.10,         # A: uplift for staff, support and software on own hardware (not in the ledgers)
+    fac_capex=11433,  # USD per kW of IT, Epoch 1 GW model [21H-10] (cross-check: Turner & Townsend Stockholm 12.3 USD/W [21H-28])
+    fac_opex=309,     # USD per kW-year, Epoch opex without energy: taxes 143 + maintenance 120 + labour 40 + water 6 [21H-11]
+    fac_override_eur=None,  # EUR per kW-year; if set replaces the two lines above (colocation case)
+    capex_mult=1.0, kw_mult=1.0, tps_mult=1.0, fac_mult=1.0,
+)
+COLO_EUR_KW_YEAR = 145 * 12   # A: CBRE EUR 145/kW as a MONTHLY rent [21H-29]; period not stated by CBRE, a ceiling, power may be excluded
+
+# hardware classes: usd capex per system, kW at load (wall), provisioning factor, GPUs, rent USD per GPU-hour (on-demand, committed/market)
+HW = {
+    # H200: A = H100 server all-in 250k [21H-18] (H200 price not in the ledgers); kW = 8 x 700 W TDP [21K-16] x 1.25 (A, no H200 power log, 21K Not verified)
+    # rent: Nebius on-demand 5.40 [21G-22]; Silicon Data H200 index 3.76 [21G-25]
+    "H200": dict(gpus=8, capex=250e3, kw=7.0, prov=14.3 / 10.437, rent=(5.40, 3.76)),
+    # B200: A = 1.6 x H100 server (all-in per-GPU ratio GB200 NVL72 to H100 is 1.6 to 1.7 [21H-18]; no HGX B200 price in the ledgers)
+    # kW = 10,437 W mean wall power, Lenovo 8x B200 Llama 2 70B Server [21K-14]; provisioning = DGX B200 max 14.3 kW [21K-17] / 10.437
+    # rent: Nebius on-demand 8.50 [21G-22]; Silicon Data B200 index 7.64 [21G-25]
+    "B200": dict(gpus=8, capex=400e3, kw=10.437, prov=14.3 / 10.437, rent=(8.50, 7.64)),
+    # GB200 NVL72: rack all-in 3.9 M USD [21H-18]; rack power ~120 kW [21K-18] (nominal, taken as load and provisioning)
+    # rent: CoreWeave on-demand 13.77 per GPU [21G-18]; Azure ND GB200 v6 3-year reservation 47.59 per hour / 4 GPUs = 11.90 [21G-14]
+    "GB200": dict(gpus=72, capex=3.9e6, kw=120.0, prov=1.0, rent=(13.77, 11.90)),
+}
+# anchors: (label, hw, MLPerf Server tokens/s per system, ledger, precision, TTFT/TPOT limit)
+ANCH = [
+    ("Llama 2 70B  H200 (v5.1)", "H200", 34029.4, "21K-03", "fp8", "2000/200 ms"),
+    ("Llama 2 70B  B200 (v5.1)", "B200", 99123.0, "21K-04", "fp4", "2000/200 ms"),
+    ("Llama 2 70B  B200 (v6.1)", "B200", 102398.0, "21K-05", "fp4", "2000/200 ms"),
+    ("Llama 3.1 405B H200 (v5.1)", "H200", 295.36, "21K-08", "fp8", "6000/175 ms"),
+    ("Llama 3.1 405B B200 (v5.1)", "B200", 1240.42, "21K-08", "fp4", "6000/175 ms"),
+    ("DeepSeek-R1  B200 (v5.1)", "B200", 18592.2, "21K-09", "fp4", "2000/80 ms"),
+    ("DeepSeek-R1  B200 (v6.1)", "B200", 56121.3, "21K-09", "fp4", "2000/80 ms"),
+    ("gpt-oss-120b B200 (v6.1)", "B200", 90204.7, "21K-10", "fp4", "3000/80 ms"),
+    ("DeepSeek-R1  GB200 NVL72 (v6.1)", "GB200", 395940.0, "21K-09", "fp4", "2000/80 ms"),
+]
+HOSTED_USD_PER_M_OUT = {"Together AI": 0.60, "Fireworks AI": 0.60, "DeepInfra": 0.17}  # gpt-oss-120b output [21K-25]
+EPOCH_CRF = {"5y server 0.24": (5, 0.24), "14y facility 0.13": (14, 0.13)}              # [21H-12]
+
+
+def crf(n, r):
+    return r / (1 - (1 + r) ** -n)
+
+
+def fac_eur_kw_year(p):
+    if p["fac_override_eur"] is not None:
+        return p["fac_override_eur"] * p["fac_mult"]
+    return (p["fac_capex"] * crf(p["fac_life"], p["wacc"]) + p["fac_opex"]) / p["fx"] * p["fac_mult"]
+
+
+def server_hour(hw, p):
+    """EUR per system-hour, paid whether the system is used or not, split by component."""
+    h = HW[hw]
+    kw = h["kw"] * p["kw_mult"]
+    cap = h["capex"] * p["capex_mult"] / p["fx"] * crf(p["life"], p["wacc"]) / 8760
+    fac = kw * h["prov"] * fac_eur_kw_year(p) / 8760
+    ene = kw * p["pue"] * p["kwh"]               # at load power in every hour (conservative: idle power is lower)
+    ops = (cap + fac + ene) * p["ops"]
+    return dict(capital=cap, facility=fac, energy=ene, ops=ops, total=cap + fac + ene + ops)
+
+
+def mtok_hour(tps, p):
+    return tps * p["tps_mult"] * 3600 / 1e6      # million output tokens per hour at u = 1
+
+
+def own(a, u, p):
+    return server_hour(a[1], p)["total"] / (u * mtok_hour(a[2], p))
+
+
+def rent_hour(hw, which, p, price_usd=None, eur=False):
+    h = HW[hw]
+    price = h["rent"][which] if price_usd is None else price_usd
+    return h["gpus"] * price / (1.0 if eur else p["fx"])
+
+
+def rent_committed(a, u, p):                      # pays all hours, used or not
+    return rent_hour(a[1], 1, p) / (u * mtok_hour(a[2], p))
+
+
+def rent_ondemand(a, p):                          # pays only hours used (instances released when idle), u-independent
+    return rent_hour(a[1], 0, p) / mtok_hour(a[2], p)
+
+
+def breakeven_u(hw, p, which=0):                  # own cheaper than pay-per-use rent when u > u*
+    return server_hour(hw, p)["total"] / rent_hour(hw, which, p)
+
+
+def fmt(x):
+    return f"{x:.3g}" if x < 10 else f"{x:,.1f}" if x < 1000 else f"{x:,.0f}"
+
+
+def table(head, rows):
+    print("| " + " | ".join(head) + " |")
+    print("|" + "|".join("---" for _ in head) + "|")
+    for r in rows:
+        print("| " + " | ".join(str(c) for c in r) + " |")
+    print()
+
+
+def main():
+    p = BASE
+    fx = p["fx"]
+    print("## 1. Base inputs and derived hourly costs (EUR per system-hour)\n")
+    print("Facility cost: %.0f EUR per kW-year (Epoch-derived, WACC %.0f%%, 14 y); colocation case: %d EUR per kW-year (CBRE as monthly, A)\n"
+          % (fac_eur_kw_year(p), p["wacc"] * 100, COLO_EUR_KW_YEAR))
+    rows = []
+    for hw in HW:
+        s = server_hour(hw, p)
+        g = HW[hw]["gpus"]
+        rows.append([hw, g, f"{HW[hw]['capex']:,.0f}", HW[hw]["kw"], fmt(s["capital"]), fmt(s["facility"]), fmt(s["energy"]),
+                     fmt(s["ops"]), fmt(s["total"]), fmt(s["total"] / g), f"{s['capital'] / s['total']:.0%}", f"{s['facility'] / s['total']:.0%}",
+                     f"{s['energy'] / s['total']:.1%}"])
+    table(["System", "GPUs", "Capex USD (A/21H-18)", "kW load", "Capital", "Facility", "Energy", "Ops uplift", "Total EUR/h", "EUR per GPU-h",
+           "Capital share", "Facility share", "Energy share"], rows)
+    print("Check of the capital recovery factors against Epoch (21H-12):\n")
+    table(["Case", "CRF at WACC 8%", "Epoch CRF", "WACC implied by Epoch CRF"],
+          [[k, f"{crf(n, p['wacc']):.4f}", c, f"{next(r / 1000 for r in range(1, 30000) if crf(n, r / 1000) >= c):.3f}"] for k, (n, c) in EPOCH_CRF.items()])
+
+    print("## 2. Own and rent per anchor at u = 30, 60, 90% (EUR per million output tokens)\n")
+    rows = []
+    for a in ANCH:
+        mt = mtok_hour(a[2], p)
+        rows.append([a[0], a[4], a[5], a[3], f"{a[2]:,.1f}", fmt(mt)] + [fmt(own(a, u, p)) for u in (.3, .6, .9)]
+                    + [fmt(rent_committed(a, u, p)) for u in (.3, .6, .9)] + [fmt(rent_ondemand(a, p))])
+    table(["Anchor", "Prec.", "TTFT/TPOT", "Ledger", "Tokens/s", "M tok/h", "Own 30%", "Own 60%", "Own 90%", "Committed 30%",
+           "Committed 60%", "Committed 90%", "On-demand (any u)"], rows)
+
+    print("## 3. Break-even utilisation u* (own equals pay-per-use rent; own is cheaper above u*)\n")
+    rows = []
+    for hw in HW:
+        s = server_hour(hw, p)["total"]
+        rows.append([hw, fmt(s / HW[hw]["gpus"]), fmt(rent_hour(hw, 0, p) / HW[hw]["gpus"]), f"{s / rent_hour(hw, 0, p):.1%}",
+                     fmt(rent_hour(hw, 1, p) / HW[hw]["gpus"]), f"{s / rent_hour(hw, 1, p):.2f}"])
+    table(["System", "Own EUR per GPU-h", "On-demand EUR per GPU-h", "u* vs on-demand", "Committed EUR per GPU-h", "Own / committed (cost ratio, any u)"], rows)
+    print("Against committed rent the ratio does not depend on u: both pay for every hour, so the ratio is own per GPU-hour / rent per GPU-hour.\n")
+
+    print("Capex multiple of the base server price at which own cost equals rent (base capex is an estimate, 21H-18, hyperscaler volume pricing):\n")
+    rows = []
+    for hw in HW:
+        s0 = server_hour(hw, p)
+        cp = s0["capital"] * (1 + p["ops"])
+        oth = s0["total"] - cp
+        rows.append([hw] + [f"{(u * rent_hour(hw, 0, p) - oth) / cp:.2f}" for u in (.3, .6, .9)] + [f"{(rent_hour(hw, 1, p) - oth) / cp:.2f}"])
+    table(["System", "Own = on-demand at u 30%", "at u 60%", "at u 90%", "Own = committed rent (any u)"], rows)
+
+    print("## 4. Break-even against ledger rental prices (own cost per GPU-hour / rent per GPU-hour)\n")
+    # (label, hw, price per GPU-h, currency, type, ledger)
+    RENTS = [
+        ("Nebius on-demand H200", "H200", 5.40, "USD", "pay per use", "21G-22"),
+        ("Silicon Data H200 index", "H200", 3.76, "USD", "market (contract-adjusted)", "21G-25"),
+        ("OVHcloud h200-1920 (EUR 42.00 / 8)", "H200", 5.25, "EUR", "pay per use", "21G-23"),
+        ("AWS p5en us-east-1 on-demand", "H200", 7.912, "USD", "pay per use", "21G-03"),
+        ("AWS p5en EU (Stockholm) on-demand", "H200", 8.4658, "USD", "pay per use", "21G-05"),
+        ("AWS Capacity Block p5e (8 x H200)", "H200", 6.866, "USD", "fixed period, paid in full", "21G-08"),
+        ("Azure ND H200 v5 Sweden Central on-demand", "H200", 13.784, "USD", "pay per use", "21G-13"),
+        ("Azure ND H200 v5 Sweden Central 1-year reserved", "H200", 60.50 / 8, "USD", "committed", "21G-13"),
+        ("Azure ND H200 v5 Sweden Central 3-year reserved", "H200", 54.90 / 8, "USD", "committed", "21G-13"),
+        ("Google a3-ultragpu-8g 3-year CUD (region presumed)", "H200", 37.208420822 / 8, "USD", "committed", "21G-16"),
+        ("Nebius on-demand B200", "B200", 8.50, "USD", "pay per use", "21G-22"),
+        ("Silicon Data B200 index", "B200", 7.64, "USD", "market (contract-adjusted)", "21G-25"),
+        ("Lambda HGX B200 8-GPU on-demand", "B200", 7.69, "USD", "pay per use", "21G-20"),
+        ("CoreWeave HGX B200 on-demand", "B200", 14.38, "USD", "pay per use", "21G-18"),
+        ("AWS p6-b200 us-east-1 on-demand", "B200", 14.2416, "USD", "pay per use", "21G-04"),
+        ("AWS p6-b200 EU (Stockholm) on-demand", "B200", 17.9053, "USD", "pay per use", "21G-05"),
+        ("AWS Capacity Block p6-b200 (Stockholm)", "B200", 14.208, "USD", "fixed period, paid in full", "21G-08"),
+        ("Google a4-highgpu-8g 3-year CUD (region presumed)", "B200", 7.09, "USD", "committed", "21G-16"),
+        ("CoreWeave GB200 NVL72 on-demand (per GPU)", "GB200", 13.77, "USD", "pay per use", "21G-18"),
+        ("Azure ND GB200 v6 3-year reserved (per GPU)", "GB200", 11.90, "USD", "committed", "21G-14"),
+    ]
+    rows = []
+    for lab, hw, pr, cur, typ, led in RENTS:
+        r_eur = pr if cur == "EUR" else pr / fx
+        own_g = server_hour(hw, p)["total"] / HW[hw]["gpus"]
+        rows.append([lab, hw, f"{pr:.2f} {cur}", f"{r_eur:.2f}", typ, led, fmt(own_g), f"{own_g / r_eur:.2f}"])
+    table(["Rental offer", "Own class", "Price per GPU-h", "EUR per GPU-h", "Form", "Ledger", "Own EUR per GPU-h", "Own / rent = u* (pay per use) or cost ratio (committed)"], rows)
+
+    print("## 5. Sensitivity to utilisation, 10% to 90% (EUR per million output tokens, own / committed rent)\n")
+    us = [.1, .2, .3, .4, .5, .6, .7, .8, .9]
+    rows = []
+    for a in ANCH:
+        rows.append([a[0] + " own"] + [fmt(own(a, u, p)) for u in us])
+        rows.append([a[0] + " committed"] + [fmt(rent_committed(a, u, p)) for u in us])
+    table(["Anchor"] + [f"{int(u * 100)}%" for u in us], rows)
+
+    print("## 6. Sensitivity to life (3 to 6 years) and cost of capital, own, u = 60% (EUR per million output tokens)\n")
+    sel = [ANCH[0], ANCH[1], ANCH[4], ANCH[7]]
+    rows = []
+    for L in (3, 4, 5, 6):
+        for w in (0.04, 0.08, 0.12):
+            q = dict(p, life=L, wacc=w)
+            rows.append([L, f"{w:.0%}"] + [fmt(own(a, .6, q)) for a in sel] + [f"{server_hour('B200', q)['capital'] / server_hour('B200', q)['total']:.0%}"])
+    table(["Life (y)", "WACC"] + [a[0] for a in sel] + ["B200 capital share of total"], rows)
+    print("Life against utilisation, Llama 2 70B B200 (v5.1), own, EUR per million output tokens:\n")
+    rows = []
+    for L in (3, 4, 5, 6):
+        rows.append([L] + [fmt(own(ANCH[1], u, dict(p, life=L))) for u in (.1, .3, .6, .9)])
+    table(["Life (y)", "u 10%", "u 30%", "u 60%", "u 90%"], rows)
+
+    print("## 7. Electricity: Sweden against Germany, band IF, 2025-S2 (21H-26); u = 60%; own, EUR per million output tokens\n")
+    PR = {"SE excl. taxes 0.0728": 0.0728, "SE incl. taxes 0.0917": 0.0917, "DE excl. taxes 0.1283": 0.1283, "DE incl. taxes 0.1869": 0.1869}
+    rows = []
+    for k, v in PR.items():
+        for pue in (1.14, 1.3, 1.54):
+            q = dict(p, kwh=v, pue=pue)
+            s = server_hour("B200", q)
+            rows.append([k, pue, fmt(s["energy"]), f"{s['energy'] / s['total']:.1%}", fmt(own(ANCH[1], .6, q)), fmt(own(ANCH[4], .6, q)),
+                         fmt(own(ANCH[0], .6, q))])
+    table(["Price EUR/kWh", "PUE", "B200 energy EUR/h", "Energy share of own cost", "Llama 2 70B B200", "405B B200", "Llama 2 70B H200"], rows)
+    print("Energy per million output tokens at the wall (kWh, before PUE), u = 100%, measured power over tokens per hour (21K-14, 21K-15 arithmetic):\n")
+    rows = []
+    for lab, kw, tps in (("Llama 2 70B B200 (21K-14)", 10.437, 99203.92), ("Llama 3.1 405B B200 (21K-15)", 9.560, 1249.04)):
+        jt = kw * 1000 / tps
+        kwh = jt * 1e6 / 3.6e6
+        rows.append([lab, f"{jt:.3f}", f"{kwh:.4g} kWh ({kwh * 1000:.4g} Wh)"])
+    table(["Run", "J per output token", "Per million output tokens (server, at wall)"], rows)
+
+    print("## 8. Facility cost basis (own, u = 60%, EUR per million output tokens)\n")
+    rows = []
+    for lab, q in (("Epoch-derived (base)", p), ("Epoch-derived x 0.5", dict(p, fac_mult=0.5)),
+                   ("Colocation: CBRE 145 EUR per kW as monthly (A)", dict(p, fac_override_eur=COLO_EUR_KW_YEAR))):
+        rows.append([lab, fmt(fac_eur_kw_year(q)), fmt(own(ANCH[1], .6, q)), fmt(own(ANCH[0], .6, q)),
+                     f"{server_hour('B200', q)['facility'] / server_hour('B200', q)['total']:.1%}"])
+    table(["Facility basis", "EUR per kW-year", "Llama 2 70B B200", "Llama 2 70B H200", "B200 facility share"], rows)
+
+    print("## 9. Tornado: swing in EUR per million output tokens (own, u = 60% unless the row varies u)\n")
+    VAR = [  # name, (low label, low dict), (high label, high dict)
+        ("Utilisation u (30% / 90%)", ("90%", dict(u=.9)), ("30%", dict(u=.3))),
+        ("Life (years)", ("6", dict(life=6)), ("3", dict(life=3))),
+        ("Cost of capital", ("4%", dict(wacc=.04)), ("12%", dict(wacc=.12))),
+        ("Server capex (A: -25% / +25%)", ("-25%", dict(capex_mult=.75)), ("+25%", dict(capex_mult=1.25))),
+        ("Tokens/s realised vs anchor (A: +20% / -20%)", ("+20%", dict(tps_mult=1.2)), ("-20%", dict(tps_mult=.8))),
+        ("Facility cost (x0.5 / colocation CBRE A)", ("x0.5", dict(fac_mult=.5)), ("colo", dict(fac_override_eur=COLO_EUR_KW_YEAR))),
+        ("Ops uplift (0% / 20%)", ("0%", dict(ops=0)), ("20%", dict(ops=.2))),
+        ("Electricity price (SE excl. / DE incl.)", ("SE excl.", dict(kwh=.0728)), ("DE incl.", dict(kwh=.1869))),
+        ("PUE (1.14 / 1.54)", ("1.14", dict(pue=1.14)), ("1.54", dict(pue=1.54))),
+        ("FX USD per EUR (1.05 / 1.25)", ("1.25", dict(fx=1.25)), ("1.05", dict(fx=1.05))),
+    ]
+    for a in (ANCH[1], ANCH[0]):
+        base = own(a, .6, p)
+        rows = []
+        for name, (ll, ld), (hl, hd) in VAR:
+            def ev(d):
+                d = dict(d)
+                u = d.pop("u", .6)
+                return own(a, u, dict(p, **d))
+            lo, hi = ev(ld), ev(hd)
+            rows.append((hi - lo, [name, f"{ll}: {fmt(lo)}", f"{hl}: {fmt(hi)}", fmt(hi - lo), f"{(hi - lo) / base:.0%}"]))
+        rows.sort(key=lambda r: -r[0])
+        print(f"{a[0]}, base {fmt(base)} EUR per million tokens (u = 60%)\n")
+        table(["Rank", "Input", "Low case", "High case", "Swing EUR/Mtok", "Swing / base"], [[i + 1] + r[1] for i, r in enumerate(rows)])
+    print("Elasticity of own cost per token with respect to each input (percentage change of cost for +1% of the input, central difference), Llama 2 70B B200, u = 60%:\n")
+    a = ANCH[1]
+    rows = []
+    for key in ("capex_mult", "tps_mult", "wacc", "kwh", "pue", "fac_mult", "ops", "fx"):
+        up, dn = own(a, .6, dict(p, **{key: p[key] * 1.01})), own(a, .6, dict(p, **{key: p[key] * 0.99}))
+        rows.append(((up - dn) / own(a, .6, p) / 0.02, key))
+    uu = (own(a, .606, p) - own(a, .594, p)) / own(a, .6, p) / 0.02
+    lf = (own(a, .6, dict(p, life=5.05)) - own(a, .6, dict(p, life=4.95))) / own(a, .6, p) / (0.1 / 5)
+    rows += [(uu, "u"), (lf, "life")]
+    rows.sort(key=lambda r: -abs(r[0]))
+    table(["Input", "Elasticity"], [[k, f"{e:+.2f}"] for e, k in rows])
+
+    print("## 10. Price is not cost: gpt-oss-120b (MoE) on B200, own cost against hosted list price (USD per million OUTPUT tokens)\n")
+    a = ANCH[7]
+    rows = []
+    for u in (.3, .6, .9):
+        rows.append([f"{u:.0%}", fmt(own(a, u, p) * fx), fmt(rent_committed(a, u, p) * fx), fmt(rent_ondemand(a, p) * fx)])
+    table(["u", "Own USD/Mtok", "Committed rent USD/Mtok", "On-demand rent USD/Mtok"], rows)
+    print("Hosted list output prices (21K-25): " + "; ".join(f"{k} USD {v:.2f}" for k, v in HOSTED_USD_PER_M_OUT.items()) + ". "
+          "Input tokens are priced separately (USD 0.037 to 0.15 per million); the modelled cost is per output token and includes the prefill work of the benchmark mix.\n")
+    print("Utilisation at which own cost per output token equals each hosted output price (B200, gpt-oss-120b):\n")
+    rows = []
+    for k, v in HOSTED_USD_PER_M_OUT.items():
+        ustar = server_hour("B200", p)["total"] / (mtok_hour(a[2], p) * v / fx)
+        rows.append([k, f"{v:.2f}", f"{ustar:.1%}"])
+    table(["Hosted price list", "USD per M output", "u at which own = price"], rows)
+    print("Reasoning tokens are billed as output tokens (21K-26, 21K-27). If a request emits r reasoning tokens per visible answer token, the cost of one visible token is (1 + r) times the cost per output token (ILLUSTRATIVE r):\n")
+    a = ANCH[6]
+    rows = [[r, f"{1 + r}x", fmt(own(a, .6, p) * (1 + r)), fmt(own(a, .6, p) * (1 + r) * fx)] for r in (0, 2, 5, 10)]
+    table(["r (A)", "Multiplier", "DeepSeek-R1 B200 v6.1 own u=60% EUR per M visible tokens", "USD"], rows)
+
+    print("## 11. Software maturity and hardware anchors (own, u = 60%, EUR per million output tokens)\n")
+    rows = []
+    for a in ANCH:
+        rows.append([a[0], a[4], f"{a[2]:,.1f}", f"{a[2] / HW[a[1]]['gpus']:,.1f}", fmt(own(a, .6, p)), fmt(own(a, 1.0, p))])
+    table(["Anchor", "Prec.", "Tokens/s per system", "Tokens/s per GPU (derived)", "Own u=60%", "Own u=100%"], rows)
+    print("DeepSeek-R1 B200, v5.1 to v6.1: throughput x%.2f, cost per token x%.2f (same hardware, 21K-09).\n"
+          % (56121.3 / 18592.2, own(ANCH[6], .6, p) / own(ANCH[5], .6, p)))
+    print("Cross-check against an external modelled point (not an input): InferenceX v2 gives about USD 0.56 per million output tokens for DeepSeek R1 FP4 on B200 at 50 tokens/s/user (21K-22, E1/E5). "
+          "Model, own, DeepSeek-R1 B200 v6.1 at u = 100%%: EUR %s = USD %s per million output tokens; MLPerf Server TPOT limit is 80 ms (12.5 tokens/s/user), so the interactivity differs and the figures are not like for like.\n"
+          % (fmt(own(ANCH[6], 1.0, p)), fmt(own(ANCH[6], 1.0, p) * fx)))
+    print("Cross-check of own cost per GPU-hour against SemiAnalysis USD 1.42 per GPU-hour excluding rental margin (21H-19; GPU, life and inputs not stated, so not an input): "
+          "model B200 EUR %s = USD %s, H200 EUR %s = USD %s per GPU-hour.\n"
+          % (fmt(server_hour("B200", p)["total"] / 8), fmt(server_hour("B200", p)["total"] / 8 * fx),
+             fmt(server_hour("H200", p)["total"] / 8), fmt(server_hour("H200", p)["total"] / 8 * fx)))
+
+
+if __name__ == "__main__":
+    main()
