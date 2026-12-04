@@ -1,7 +1,7 @@
 flowchart TB
     E[Serving and training engine]:::geon-accent --> F[Framework]:::geon-accent
-    F --> B1[API coverage wide, ends here]:::geon-highlight
+    F --> B1[Coverage stops measuring support]:::geon-highlight
     B1 --> C[Compiler and intermediate representation]:::geon-accent
-    C --> K[Kernels and collective libraries]:::geon-primary
+    C --> K[Kernels and libraries]:::geon-primary
     K --> B2[Efficiency parity not established]:::geon-highlight
     B2 --> S[Rack-scale system and facility envelope]:::geon-primary
