@@ -33,7 +33,7 @@ network:
     - {name: summer,   days: 92,  hours: 2208, demand_share: 0.12}   # June to August
   profile_basis: "assumption; no source gives a monthly profile (open issue)"
 prices:
-  heat_eur_per_mwh: [14.3, 24, 50]   # 24 derived from source 1921 (EUR 190,000 per MW at an assumed 8,000 h); 14.3 and 50 are the Espoo buy-in range, source 1945
+  heat_eur_per_mwh: [14.3, 24, 29, 50]   # 24: source 1921 EUR 190,000 per MW at an assumed 8,000 h; 29: same payment at the example's 6,541 equivalent hours; 14.3 and 50: Espoo buy-in range, source 1945
   electricity_eur_per_mwh: [50, 161]   # 2019 and 2022 values of the Finnish model, source 1945
 results_300_gwh_cap_50:
   heat_delivered_mw: 20.57
@@ -48,9 +48,12 @@ results_300_gwh_cap_50:
   metrics_pump_inside:  {pue: 1.37, erf: 0.56, ere: 0.60}
   revenue_meur: 3.23
   margin_meur: {at_50: 1.73, at_161: -1.58}
-  breakeven_electricity_eur_per_mwh: 108   # at heat price 24 only; 64 at 14.3, 225 at 50
+  breakeven_electricity_eur_per_mwh: 108   # at heat price 24; 131 at 29; 64 at 14.3; 225 at 50
+  equivalent_hours: 6541
+  margin_meur_heat_29: {at_50: 2.41, at_161: -0.91}
   capex_meur: 23.5
-  simple_payback_years_at_50: 13.5
+  simple_payback_years_at_50: {heat_24: 13.5, heat_29: 9.7}
+  overhead_gwh_at_pue_1_2: 35.0     # 4 MW non-IT; pump electricity is 85 % of it
 sensitivities:
   summer_share_8_pct_heat_taken_gwh: 128.6
   summer_share_16_pct_heat_taken_gwh: 140.6
@@ -122,6 +125,8 @@ print("break-even electricity", HEAT_EUR * COP, "EUR/MWh; capex", round(CAPEX_PE
 print("pump electricity MW", round(q_mw / COP, 2), "share of facility input", round(q_mw / COP / fac_mw, 3))
 for shares in ((0.64, 0.28, 0.08), (0.56, 0.28, 0.16)):
     print("shares", shares, "taken", round(heat_taken_shares(300, 0.5, shares), 1), "GWh")
-for price in (14.3, 24.0, 50.0):
-    print(f"heat price {price}: break-even {price * COP:.1f}, margin at 50 {(t * price - w * 50) / 1e3:.2f} MEUR")
+hours = t / q_mw * 1e3
+print("equivalent hours", round(hours), "price at 190,000 per MW:", round(190000 / hours, 1), "overhead GWh", round((fac_mw - IT) * HOURS / 1e3, 1), "pump share of overhead", round(w / ((fac_mw - IT) * HOURS / 1e3), 2))
+for price in (14.3, 24.0, 29.0, 50.0):
+    print(f"heat price {price}: break-even {price * COP:.1f}, margin at 50 {(t * price - w * 50) / 1e3:.2f}, at 161 {(t * price - w * 161) / 1e3:.2f} MEUR, payback at 50 {CAPEX_PER_MW * q_mw / ((t * price - w * 50) / 1e3):.1f} y")
 ```
