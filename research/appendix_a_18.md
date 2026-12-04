@@ -25,7 +25,7 @@ assumptions:
     reference: 0.44                   # Ember, 44% of nominal rating, Europe 2024 (C18-A27); fleet average, a reference and not a prediction
     high: 0.70                      # assumption, steady inference estate
     ceiling: 1.0                    # the rating
-  intensity_g_per_kwh:              # Ember 2025, lifecycle, generation-based (C18-B44)
+  intensity_g_per_kwh:              # Ember 2025, lifecycle (C18-B44)
     sweden: 35.6
     germany: 334.1
   joules_per_token_at_meter: 5      # assumption, no anchor; one generated token of an unstated model, precision, context and latency
