@@ -1,0 +1,11 @@
+flowchart TB
+    N1[Accelerator die and HBM]:::geon-primary --> N2[Server node at the wall]:::geon-primary
+    N2 --> N3[Fleet with idle machines]:::geon-accent
+    N3 --> N4[Facility with cooling and PUE]:::geon-accent
+    N4 --> N5[Grid meter]:::geon-muted
+    M1[ML.ENERGY, AA-AgentPerf: accelerator]:::geon-highlight -.-> N1
+    M2[Google 0.10 Wh: active accelerators]:::geon-highlight -.-> N1
+    M3[MLPerf Power: AC at the wall]:::geon-highlight -.-> N2
+    M4[Google 0.24 Wh: full stack]:::geon-highlight -.-> N4
+    M5[InferenceMAX: TDP basis, per MW]:::geon-pattern -.-> N4
+    M6[No per-token figure read]:::geon-muted -.-> N5

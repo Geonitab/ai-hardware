@@ -1,0 +1,115 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "description": "List price per million output tokens of named hosted models by announcement date, USD, OpenAI, Anthropic and Google, provider announcement and pricing pages (sources 1564, 1565, 1574, 1566, 1567, 1568, 1569, 1570, 1571, 1573, 1575), retrieved 2026.",
+ "landscape": {
+  "figure": "chart_hosted_model_output_price",
+  "source": "Provider announcement and pricing pages read 2026-12-04, rows with a verified announcement date and a cited source (see data/hosted_model_prices/SOURCE.md)",
+  "retrieved": "2026-12-04",
+  "licence": "Derived figures are the book's own; upstream terms were not verified (see data SOURCE.md)",
+  "vendor_survey": true
+ },
+ "data": {
+  "url": "data/hosted_model_prices/tidy.csv"
+ },
+ "width": 820,
+ "height": 440,
+ "layer": [
+  {
+   "mark": {
+    "type": "point",
+    "filled": true,
+    "size": 90
+   },
+   "encoding": {
+    "x": {
+     "field": "date_announced",
+     "type": "temporal",
+     "title": "Announcement date",
+     "axis": {
+      "format": "%b %Y",
+      "tickCount": 10
+     }
+    },
+    "y": {
+     "field": "output_usd_per_mtok",
+     "type": "quantitative",
+     "title": "List price per million output tokens, USD (price, not cost)",
+     "scale": {
+      "type": "log",
+      "domain": [
+       0.2,
+       300
+      ],
+      "nice": false
+     },
+     "axis": {
+      "format": "~g",
+      "grid": false
+     }
+    },
+    "color": {
+     "field": "provider",
+     "type": "nominal",
+     "scale": {
+      "domain": [
+       "OpenAI",
+       "Anthropic",
+       "Google"
+      ],
+      "range": [
+       "#1B3A7A",
+       "#C88000",
+       "#40A090"
+      ]
+     },
+     "title": "Provider"
+    }
+   }
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum.model != 'Claude 3 Sonnet'"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "dx": 8,
+    "dy": -8,
+    "fontSize": 11
+   },
+   "encoding": {
+    "x": {
+     "field": "date_announced",
+     "type": "temporal"
+    },
+    "y": {
+     "field": "output_usd_per_mtok",
+     "type": "quantitative"
+    },
+    "text": {
+     "field": "model",
+     "type": "nominal"
+    },
+    "color": {
+     "field": "provider",
+     "type": "nominal",
+     "scale": {
+      "domain": [
+       "OpenAI",
+       "Anthropic",
+       "Google"
+      ],
+      "range": [
+       "#1B3A7A",
+       "#C88000",
+       "#40A090"
+      ]
+     },
+     "title": "Provider"
+    }
+   }
+  }
+ ]
+}

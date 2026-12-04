@@ -1,0 +1,278 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "description": "Google reported tokens per month (sources 1584 to 1587) beside modelled data-centre electricity (IEA 1592; LBNL 1594, 1595), two panels with different axes, retrieved 2026.",
+ "landscape": {
+  "figure": "chart_rebound_tokens_electricity",
+  "source": "Google (1584, 1585, 1586, 1587); IEA (1592); LBNL (1594, 1595)",
+  "retrieved": "2026-12-04",
+  "licence": "Derived figures are the book's own; upstream terms were not verified (see data SOURCE.md)",
+  "vendor_survey": true
+ },
+ "data": {
+  "url": "data/rebound_panels/tidy.csv"
+ },
+ "hconcat": [
+  {
+   "width": 380,
+   "height": 320,
+   "transform": [
+    {
+     "filter": "datum.panel == 'tokens'"
+    },
+    {
+     "calculate": "datum.value >= 1e15 ? format(datum.value/1e15,'.3~g') + ' quadrillion' : format(datum.value/1e12,'.3~g') + ' trillion'",
+     "as": "lab"
+    }
+   ],
+   "layer": [
+    {
+     "mark": {
+      "type": "line",
+      "strokeWidth": 2.5,
+      "point": {
+       "filled": true,
+       "size": 70
+      },
+      "color": "#1B3A7A"
+     },
+     "encoding": {
+      "x": {
+       "field": "date",
+       "type": "temporal",
+       "title": "Date reported",
+       "axis": {
+        "format": "%b %Y",
+        "tickCount": 5
+       }
+      },
+      "y": {
+       "field": "value",
+       "type": "quantitative",
+       "title": "Tokens per month (Google, vendor-reported, lower bounds), log axis",
+       "scale": {
+        "type": "log",
+        "domain": [
+         3000000000000.0,
+         1e+16
+        ]
+       },
+       "axis": {
+        "values": [
+         10000000000000.0,
+         100000000000000.0,
+         1000000000000000.0,
+         1e+16
+        ],
+        "labelExpr": "datum.value >= 1e15 ? format(datum.value/1e15,'~g') + ' quadrillion' : format(datum.value/1e12,'~g') + ' trillion'",
+        "grid": false
+       }
+      }
+     }
+    },
+    {
+     "transform": [
+      {
+       "filter": "datum.value > 1e13"
+      }
+     ],
+     "mark": {
+      "type": "text",
+      "align": "right",
+      "dx": -8,
+      "dy": -10,
+      "fontSize": 11,
+      "color": "#182033"
+     },
+     "encoding": {
+      "x": {
+       "field": "date",
+       "type": "temporal"
+      },
+      "y": {
+       "field": "value",
+       "type": "quantitative"
+      },
+      "text": {
+       "field": "lab",
+       "type": "nominal"
+      }
+     }
+    },
+    {
+     "transform": [
+      {
+       "filter": "datum.value < 1e13"
+      }
+     ],
+     "mark": {
+      "type": "text",
+      "align": "left",
+      "dx": 8,
+      "dy": 14,
+      "fontSize": 11,
+      "color": "#182033"
+     },
+     "encoding": {
+      "x": {
+       "field": "date",
+       "type": "temporal"
+      },
+      "y": {
+       "field": "value",
+       "type": "quantitative"
+      },
+      "text": {
+       "field": "lab",
+       "type": "nominal"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "width": 380,
+   "height": 320,
+   "transform": [
+    {
+     "filter": "datum.panel == 'electricity'"
+    },
+    {
+     "calculate": "(datum.series == 'US data centres (LBNL)' ? 'US ' : 'World ') + datum.value",
+     "as": "lab"
+    }
+   ],
+   "layer": [
+    {
+     "mark": {
+      "type": "point",
+      "filled": true,
+      "size": 120,
+      "strokeWidth": 2.5
+     },
+     "encoding": {
+      "x": {
+       "field": "date",
+       "type": "temporal",
+       "title": "Year",
+       "axis": {
+        "format": "%Y",
+        "tickCount": 7
+       }
+      },
+      "y": {
+       "field": "value",
+       "type": "quantitative",
+       "title": "Data-centre electricity, TWh a year (model estimates; 2030 = scenarios)",
+       "scale": {
+        "domain": [
+         0,
+         1000
+        ]
+       }
+      },
+      "stroke": {
+       "field": "series",
+       "type": "nominal",
+       "scale": {
+        "domain": [
+         "US data centres (LBNL)",
+         "World data centres (IEA)"
+        ],
+        "range": [
+         "#C88000",
+         "#B2367D"
+        ]
+       },
+       "legend": {
+        "title": "Series",
+        "orient": "bottom"
+       }
+      },
+      "fill": {
+       "condition": {
+        "test": "datum.kind == 'estimate'",
+        "field": "series",
+        "type": "nominal",
+        "scale": {
+         "domain": [
+          "US data centres (LBNL)",
+          "World data centres (IEA)"
+         ],
+         "range": [
+          "#C88000",
+          "#B2367D"
+         ]
+        },
+        "legend": null
+       },
+       "value": "#F8FAFF"
+      }
+     }
+    },
+    {
+     "transform": [
+      {
+       "filter": "datum.value != 176"
+      }
+     ],
+     "mark": {
+      "type": "text",
+      "align": "left",
+      "dx": 8,
+      "dy": -9,
+      "fontSize": 11,
+      "color": "#182033"
+     },
+     "encoding": {
+      "x": {
+       "field": "date",
+       "type": "temporal"
+      },
+      "y": {
+       "field": "value",
+       "type": "quantitative"
+      },
+      "text": {
+       "field": "lab",
+       "type": "nominal"
+      }
+     }
+    },
+    {
+     "transform": [
+      {
+       "filter": "datum.value == 176"
+      }
+     ],
+     "mark": {
+      "type": "text",
+      "align": "right",
+      "dx": -10,
+      "dy": -6,
+      "fontSize": 11,
+      "color": "#182033"
+     },
+     "encoding": {
+      "x": {
+       "field": "date",
+       "type": "temporal"
+      },
+      "y": {
+       "field": "value",
+       "type": "quantitative"
+      },
+      "text": {
+       "field": "lab",
+       "type": "nominal"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "resolve": {
+  "scale": {
+   "color": "independent"
+  }
+ }
+}

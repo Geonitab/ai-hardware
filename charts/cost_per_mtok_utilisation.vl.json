@@ -1,0 +1,92 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "description": "Derived cost per million output tokens against utilisation, H100 and B200, MLPerf Llama 2 70B Server throughput (sources 1533, 1534), AWS Stockholm and Nebius list prices (sources 1552, 1553); the book's model, retrieved 2026.",
+ "landscape": {
+  "figure": "chart_cost_per_mtok_utilisation",
+  "source": "Derived by charts/cost_model_15.py from MLCommons v5.0 and v5.1 (1533, 1534), AWS (1552), Nebius (1553), ECB rate (1554)",
+  "retrieved": "2026-12-04",
+  "licence": "Derived figures are the book's own; upstream terms were not verified (see data SOURCE.md)",
+  "vendor_survey": false
+ },
+ "data": {
+  "url": "data/cost_per_mtok/tidy.csv"
+ },
+ "width": 780,
+ "height": 420,
+ "mark": {
+  "type": "line",
+  "strokeWidth": 2.5,
+  "point": {
+   "filled": true,
+   "size": 50
+  }
+ },
+ "encoding": {
+  "x": {
+   "field": "utilisation",
+   "type": "quantitative",
+   "title": "Utilisation (share of the audited Server rate served)",
+   "axis": {
+    "format": "%",
+    "tickCount": 10
+   },
+   "scale": {
+    "domain": [
+     0,
+     1.02
+    ]
+   }
+  },
+  "y": {
+   "field": "eur_per_mtok",
+   "type": "quantitative",
+   "title": "EUR per million output tokens (derived)",
+   "scale": {
+    "type": "log",
+    "domain": [
+     0.1,
+     12
+    ]
+   },
+   "axis": {
+    "format": "~g"
+   }
+  },
+  "color": {
+   "field": "accelerator",
+   "type": "nominal",
+   "scale": {
+    "domain": [
+     "H100 SXM, FP8",
+     "B200 SXM, FP4"
+    ],
+    "range": [
+     "#C88000",
+     "#1B3A7A"
+    ]
+   },
+   "title": "Accelerator"
+  },
+  "strokeDash": {
+   "field": "price_basis",
+   "type": "nominal",
+   "scale": {
+    "domain": [
+     "AWS Stockholm on-demand",
+     "Nebius on-demand"
+    ],
+    "range": [
+     [
+      1,
+      0
+     ],
+     [
+      6,
+      4
+     ]
+    ]
+   },
+   "title": "List-price basis"
+  }
+ }
+}

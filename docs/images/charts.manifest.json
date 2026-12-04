@@ -1,0 +1,74 @@
+{
+  "charts": {
+    "cost_per_mtok_utilisation": {
+      "data": "data/cost_per_mtok/tidy.csv",
+      "data_files": {
+        "data/cost_per_mtok/tidy.csv": "688016aba58b1b3485151bd9f80e912215c45a6116b545cb1de8de2d6f7ead89"
+      },
+      "data_sha256": "688016aba58b1b3485151bd9f80e912215c45a6116b545cb1de8de2d6f7ead89",
+      "png": "docs/images/chart_cost_per_mtok_utilisation.png",
+      "png_sha256": "ab49093d1e237f787f3d9eb6ef273ddb0efc159ede3698c54fcf8adf51dedd20",
+      "spec": "charts/cost_per_mtok_utilisation.vl.json",
+      "spec_sha256": "111988b72866559d3ec726c17a5bcc324f24b691925ef12726d258c841ddb15d",
+      "svg": "docs/images/chart_cost_per_mtok_utilisation.svg",
+      "svg_sha256": "59ba201860669d666bd000b1f1474392effb961ef936ea1b375832b51dca45ba",
+      "theme": "/root/venv/lib/python3.13/site-packages/bookengine/data/figures/chart_theme.json",
+      "theme_sha256": "292851013e8ea659c649185aad986c9901034eabd4ec68149f5d347949e7d26f"
+    },
+    "hosted_model_output_price": {
+      "data": "data/hosted_model_prices/tidy.csv",
+      "data_files": {
+        "data/hosted_model_prices/tidy.csv": "15db3d3e80703b65852a95a9280e6d0c94e73558744f3fc8e9954f88ec5c2c06"
+      },
+      "data_sha256": "15db3d3e80703b65852a95a9280e6d0c94e73558744f3fc8e9954f88ec5c2c06",
+      "png": "docs/images/chart_hosted_model_output_price.png",
+      "png_sha256": "f622065dc520e1b772479b8a8281a25f4142eea3085432a1a1066c238c35ef45",
+      "spec": "charts/hosted_model_output_price.vl.json",
+      "spec_sha256": "24ebdf4ad2f4998b24578b931df043f1e73a1f7a92bfb7d174dda6c485baba21",
+      "svg": "docs/images/chart_hosted_model_output_price.svg",
+      "svg_sha256": "009350db802f804c0d5677b0c11d57c279a88bb3b2ca31a45efe499f21f45ee2",
+      "theme": "/root/venv/lib/python3.13/site-packages/bookengine/data/figures/chart_theme.json",
+      "theme_sha256": "292851013e8ea659c649185aad986c9901034eabd4ec68149f5d347949e7d26f"
+    },
+    "llama2_70b_per_accelerator": {
+      "data": "data/llama2_70b_series/tidy.csv",
+      "data_files": {
+        "data/llama2_70b_series/tidy.csv": "c368bd2c811dfd83f92cb087e5d094c97e17b9b160336133a201b62b72f405d2"
+      },
+      "data_sha256": "c368bd2c811dfd83f92cb087e5d094c97e17b9b160336133a201b62b72f405d2",
+      "png": "docs/images/chart_llama2_70b_per_accelerator.png",
+      "png_sha256": "09a7a4495180c9ba1374bd9c31eca91d5bd8403456209b319a91a0d56e2244a7",
+      "spec": "charts/llama2_70b_per_accelerator.vl.json",
+      "spec_sha256": "451e959ff9f40f1083bde2efa6956cc89c2e5d3147ec961378073621be4dfaf1",
+      "svg": "docs/images/chart_llama2_70b_per_accelerator.svg",
+      "svg_sha256": "f93678f8101631a6a4a8439d496e390cdcfcfaf88e6681553ed28dd57f191644",
+      "theme": "/root/venv/lib/python3.13/site-packages/bookengine/data/figures/chart_theme.json",
+      "theme_sha256": "292851013e8ea659c649185aad986c9901034eabd4ec68149f5d347949e7d26f"
+    },
+    "rebound_tokens_electricity": {
+      "data": "data/rebound_panels/tidy.csv",
+      "data_files": {
+        "data/rebound_panels/tidy.csv": "c16d83f0a969777f750f4cb471510c2fb1690d944b7874120a7d89cfdf07e7a7"
+      },
+      "data_sha256": "c16d83f0a969777f750f4cb471510c2fb1690d944b7874120a7d89cfdf07e7a7",
+      "png": "docs/images/chart_rebound_tokens_electricity.png",
+      "png_sha256": "af37d11451726b86299edc5d0d8d1ae10788466231c4934e9a34279813b88088",
+      "spec": "charts/rebound_tokens_electricity.vl.json",
+      "spec_sha256": "9bc1f9efae8d4f884dc16cd2bca22391d479ea4e3907a0ca51b96c3c8c438fe4",
+      "svg": "docs/images/chart_rebound_tokens_electricity.svg",
+      "svg_sha256": "adc1acbfe3da23d50721b68e3f8a1adef2fa86277c345ccd8447ac978accda89",
+      "theme": "/root/venv/lib/python3.13/site-packages/bookengine/data/figures/chart_theme.json",
+      "theme_sha256": "292851013e8ea659c649185aad986c9901034eabd4ec68149f5d347949e7d26f"
+    }
+  },
+  "description": "Hashes of every chart's inputs (spec, theme, data) and outputs (PNG, SVG). Written by scripts/check_charts.py --manifest; verified by the check. A changed input with an unchanged output means a stale render.",
+  "fonts": {
+    "figures": "Inter"
+  },
+  "png_scale": 2,
+  "tools": {
+    "vega": "6.2.0",
+    "vega_lite": "5.8,5.14,5.15,5.16,5.17,5.20,5.21,6.1,6.4",
+    "vl_convert_python": "1.9.0.post1"
+  }
+}
