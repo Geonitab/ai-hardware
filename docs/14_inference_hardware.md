@@ -46,6 +46,8 @@ Bytes per token = 2 (K and V) × layers × key-value heads × head dimension × 
 | Llama 3 70B | 80 | 8 | 128 | 327,680 (320 KiB) | 41.9 GB |
 | Llama 3 405B | 126 | 8 | 128 | 516,096 (504 KiB) | 66.1 GB |
 
+*Table 14.1: KV-cache bytes per token and per 128,000-token sequence for three Llama 3 models (derived, E5).*
+
 The table is per sequence: 32 concurrent sequences of 8,192 tokens on the 70B model hold 32 × 8,192 × 327,680 = 85.9 GB. The arithmetic ignores paging overhead, 8-bit KV caches (which halve it) and framework buffers.
 
 ### Worked example: decode at batch 1 against batch N (illustrative arithmetic)
@@ -60,6 +62,8 @@ Inputs. Memory: one H200 with 141 GB at 4.8 TB/s ([1419, NVIDIA, 2026](29_refere
 | B = 16, 8,192 tokens | 70 + 42.9 = 112.9 GB | 23.5 ms | 42.5 tokens/s | 680 tokens/s |
 | B = 26, 8,192 tokens (capacity limit) | 70 + 69.8 = 139.8 GB | 29.1 ms | 34.3 tokens/s | 893 tokens/s |
 | B = 1, 128,000 tokens | 70 + 41.9 = 111.9 GB | 23.3 ms | 42.9 tokens/s | 43 tokens/s |
+
+*Table 14.2: Decode step time and token rates for Llama 3 70B at 8-bit weights on one H200 (illustrative arithmetic, E5).*
 
 Batching from 1 to 16 raises the aggregate rate 10.3 times and lowers the per-user rate by 36 per cent. The capacity limit is (141 − 70) / 2.68 = 26 sequences before any buffer is counted. At 128,000 tokens one sequence fills the memory that remains, batching is unavailable and the aggregate falls to 43 tokens per second. Per-user and per-accelerator rates move in opposite directions. The result is a bound for one accelerator, graded E5, that omits attention compute, communication, kernel overheads and speculation. Compute check: Chapter 15 records 1,979 TFLOPS dense FP8 for the H200 (E3, peak; the NVIDIA page prints 3,958 with sparsity and the book takes half as dense ([1419, NVIDIA, 2026](29_references.md#source-1419))), about 412 FLOP per byte at 4.8 TB/s. At 8-bit weights each sequence adds 2 FLOP per weight byte per step, so compute time reaches memory time near a batch of 200, above the capacity limit of 26. On the peak specification, batches of 1 to 26 stay memory-bound (E5); the achieved crossover has to be measured.
 
@@ -78,6 +82,8 @@ Six techniques recur. Continuous batching, introduced in Orca as iteration-level
 | Speculative decoding | 2 to 3 times on T5-XXL, identical outputs | Batch size 1, one TPU v4; the authors tie the gain to spare compute while memory bandwidth is the bottleneck ([1407, Leviathan et al., 2023](29_references.md#source-1407)) | E2 |
 | Speculative sampling | 2 to 2.5 times on Chinchilla 70B | Batch size 1, 16 TPU v4, a purpose-trained 4B draft; preprint by the model's operator ([1408, Chen et al., 2023](29_references.md#source-1408)) | E4 |
 | Multi-token prediction as drafter | 1.8 times tokens per second, acceptance 85 to 90 per cent | DeepSeek-V3, vendor-run, conditions not stated ([1414, DeepSeek-AI, 2025](29_references.md#source-1414)) | E4 |
+
+*Table 14.3: Reported effects of serving techniques, with baseline, conditions and evidence grade. The factors are not additive or comparable across rows.*
 
 The ratios cannot be added or compared across rows. The reported factors range over more than an order of magnitude, from 1.8 to 36.9 times, because models, hardware generations, workloads and baselines differ, and the vLLM figure is against the vLLM authors' own version of a system whose code is not public. Each depends on a condition that the hardware sets: memory for paging, a tight tail-latency limit for chunked prefill, shared prefixes for prefix caching and spare compute for speculation. Sarathi-Serve's gains come partly from baselines violating the tail-latency limit earlier, and chunking itself costs up to about 25 per cent of prefill runtime at the smallest chunk of 512 tokens on Yi-34B ([1403, Agrawal et al., 2024](29_references.md#source-1403)). No source in the ledger measures speculative decoding at the large batch sizes of high-throughput serving.
 
@@ -111,7 +117,9 @@ The table matches W2 and W3 to the architecture classes of Part II as of 4 Decem
 | Wafer-scale on WSE-2 (the generation before CS-3) | Not reported separately. | WaferLLM, an unreviewed preprint, reports 10 to 20 times faster full-model inference than A100 clusters running SGLang and vLLM (E4 until its venue and hardware access are checked) ([1459, He et al., 2025](29_references.md#source-1459)). | Measured on WSE-2 against A100 clusters two generations older; the ledger records no model or precision. Not a CS-3 result. |
 | CPU (and NPU) | Xeon 6 (6960P and 6972P), Llama 3 8B in BF16 on vLLM: TTFT under 200 ms at 1 to 8 users, 1.9 to 2.0 s at 128 users; the 6732P took about 4.8 s at 128 users (E4, system vendor Lenovo; 8B only; the page lists TDP values and does not state how energy was derived) ([1456, Page, 2026](29_references.md#source-1456)). | Approaching 30 tokens/s per user at 1 to 8 users on the two larger parts, and toward single digits on the 6732P (E4, same test). No ledger evidence for NPU serving in the data centre (Chapter 7). | Shipping. A small-model case only; no TPOT or measured power in the source. |
 | Capacity-first inference cards (Intel Crescent Island, Qualcomm AI200 and AI250) | No per-phase evidence in the ledger. | Crescent Island: 160 GB LPDDR5X (E3), bandwidth not published ([1432, Intel, 2025](29_references.md#source-1432)). AI250: 768 GB per card (E3) and "133 TB/s", an effective, normalised vendor figure (E4); the AI200 page was not re-verified ([1454, Qualcomm, 2026](29_references.md#source-1454)). | Announced. Intel wrote in October 2025 that it expected customer sampling in the second half of 2026 (*expected*, a vendor statement); no confirmation was found as of 2026-12-04. The Qualcomm pages show "Active" with no ship date. |
-| Announced only (Nvidia Rubin CPX) | 128 GB GDDR7, up to 30 PFLOPS NVFP4 peak, aimed at million-token context (E3) ([1415, NVIDIA, 2025](29_references.md#source-1415)). | Not a decode part. | NVIDIA wrote in September 2025 that it was expected at the end of 2026. It was absent from the keynote slides of March 2026, and Tom's Hardware reports that it appears to have left the roadmap in favour of Groq 3 LPX; NVIDIA has not confirmed this (E5) ([1424, Tom's Hardware, 2026](29_references.md#source-1424)). No shipment found. Treated here as announced and probably withdrawn. |
+| Announced only (NVIDIA Rubin CPX) | 128 GB GDDR7, up to 30 PFLOPS NVFP4 peak, aimed at million-token context (E3) ([1415, NVIDIA, 2025](29_references.md#source-1415)). | Not a decode part. | NVIDIA wrote in September 2025 that it was expected at the end of 2026. It was absent from the keynote slides of March 2026, and Tom's Hardware reports that it appears to have left the roadmap in favour of Groq 3 LPX; NVIDIA has not confirmed this (E5) ([1424, Tom's Hardware, 2026](29_references.md#source-1424)). No shipment found. Treated here as announced and probably withdrawn. |
+
+*Table 14.4: Architecture classes matched to W2 Prefill and W3 Decode, with evidence grades and product status as of 2026-12-04.*
 
 Four readings follow. First, the phase asymmetry, prefill to compute and decode to memory bandwidth, is E2 on GPU and TPU systems. That the SRAM, wafer-scale and capacity-first classes match the phases rests on E3 and E4 and one abstract-level result. No E1 per-phase measurement was found for the SRAM, TPU or custom-ASIC classes. For GPUs the audited series exists, and Chapter 15 holds it; it is the best evidence of the commodity view below.
 
@@ -146,6 +154,8 @@ The benchmark that audits inference results sets latency limits per model and sc
 | Llama3.1-405B | 6,000 ms / 175 ms (server) | 4,500 ms / 80 ms |
 | DeepSeek-R1 | 2,000 ms / 80 ms (server) | 1,500 ms / 15 ms |
 | GPT-OSS-120B | 3,000 ms / 80 ms (server) | 2,000 ms / 20 ms |
+
+*Table 14.5: MLPerf Inference datacenter latency limits per benchmark model, with the looser and the tighter (Interactive) limit.*
 
 *Source: MLPerf Inference rules, datacenter latency constraints, master branch as read on 2026-12-04, no rules version stated (E2). These are benchmark rules for specific models, not requirements of any public service.*
 
@@ -253,6 +263,8 @@ The table is the book's reading of where each mode presses on serving hardware, 
 | Mode 3 Agentic work tools | Many sequential calls per task with growing context and reasoning output | Decode volume and cache reuse; cost per task, not per token |
 | Mode 4 Built AI applications | Predictable traffic, a tier set by the owner | A fixed estate becomes sizeable; the tier fixes the hardware class |
 | Mode 5 Autonomous production agents | Many concurrent long-lived sessions, mixed tiers | Completion and deadline tiers for most steps; capacity and utilisation dominate |
+
+*Table 14.6: Usage modes and the typical pressure each puts on serving hardware (the book's reading).*
 
 ### Nordvik Region and Hansa Mutual
 
