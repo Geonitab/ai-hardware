@@ -1,0 +1,21 @@
+# Fact-check A, Chapter 10, round 3 (sources 1001 to 1045, 1080, 1081)
+
+Method: 2026-12-04, live pages and PDFs opened in this session: 1001, 1002 (IEEE pages), 1004, 1005 (v1.1 PDF), 1007 (OFP8 PDF), 1008, 1009, 1011, 1012, 1013, 1014, 1016, 1017, 1018, 1019, 1020, 1026, 1027, 1029, 1030, 1032, 1036, 1041, 1042, 1080, 1081. Arithmetic recomputed in Python (16/4.5 = 3.56, 8/4.5 = 1.78, 4.25/4 and 4.5/4 = 6.25 and 12.5 per cent, 62.5 to 112.5 pJ / 0.32 = 195 to 352, 0.210/0.070 = 3.0, 989/312 = 3.17, 1,979/312 = 6.34, 270/8 = 33.75): all reproduce.
+
+## Round 2 mismatches: all seven corrected in text and ledger
+A1 INT8 on the Rubin row now cites 1027 (INT8 250 TOPS on the HGX NVL8 per-GPU block; the NVL72 page has no INT8 row); C10-B04 corrected. A2 ledger rows C10-G01 and G02 hold the 1041 per-GPU 50, 35, 17.5 (live page: 50 sparse, 35 dense, 17.5, 4, 2; footnotes 2 and 3). A3 C10-F02 marked superseded in part. A4 C10-A10 names 1013. A5 "8-bit fixed-point multiply" with 18.5 times (live 1019). A6 H200 "preliminary" in row and caption (live 1036: "Preliminary specifications. May be subject to change."). A7 B200 row reads "FP4" (live 1027 label "FP4 Tensor Core").
+
+Re-opened and matching: A100 312/624, INT8 624/1,248, INT4 1,248/2,496; H100 and H200 1,979 BF16, 3,958 FP8 and INT8, "with sparsity", no INT4; H200 141 GB, 4.8 TB/s; HGX B200 FP4 144|72, FP8/FP6 72, BF16 36 (sparse, dense is half); B300 FP4 144|108, INT8 3 POPS, FP64 10 TFLOPS; Rubin NVL8 400 and 270 PFLOPS; Trainium3 315 MXFP8/MXFP4, 79 BF16, 315 sparse FP16/BF16/TF32, 4x per MX matmul; OFP8 1.1 dated 29 January 2026, effective 22 June 2026, 448 and 57,344; MX 1.1 of 9 October 2026, E8M0 renamed UE8M0; P3109 active PAR, draft; IEEE 754-2019 active; Lemieux and Overton: both authors are working-group members, "expected to be standardized in 2027"; 1042 "has shipped", quarter ended 25 October 2026; Jouppi Table 2 (INT8 0.070, BF16 0.210, FP16 0.340, FP32 1.310, add INT8 0.007, BF16 0.110, HBM2 250-450, GDDR6 350-480, DDR 1,300, SRAM 7.5 to 14) and the 45 nm column (0.2, 3.1, 1.1, 3.7); Dally 77 per cent HMMA, 87 per cent IMMA; van Baalen "at least 50% less efficient"; NVIDIA blog 3.5x and 1.8x, 1 per cent or less on DeepSeek-R1-0528, 25x and 50x; NVFP4 paper (16 per cent of linear layers in BF16, 2x FP4:FP8 on GB200, 3x on GB300, FP6 2x as FP8, below 1 per cent loss gap in stable phase, coding the exception); Pope "2048+ tokens with batch size 512+"; Micikevicius quote.
+
+## Mismatches
+1. **P3 lead sentence and Table 10.4, row NVIDIA (1014): direction convention.** The blog says "energy efficiency gains per token" (up to 25x and 50x over an H100 baseline; Figure 7 is GPT-MoE 1.8T). The chapter says "25 times ... and 50 times energy per token", which reads as an energy ratio with no direction. Write "energy-efficiency gain per token".
+2. **Line on 18.5 times (1019): "at 45 nm".** Sze et al. give 18.5x for an 8-bit fixed-point against a 32-bit floating-point multiply and cite Horowitz [79] but print no node near it. The 45 nm is Horowitz's (Figure 1.1.9, 45nm 0.9V). Attribute the node to 1016.
+3. **Table 10.2 text, Trainium3 (1030): "so that 4-bit saves storage and bandwidth but not arithmetic".** 1030 says only that MXFP4 is converted to MXFP8 before the Tensor Engine computes; the saving is the book's inference and is not labelled. 1029 describes MX matmul with dequantisation in one instruction at 4x BF16 for either MXFP8 or MXFP4, so the two sources are worded differently; the chapter should mark the inference.
+4. **Quality section (1013): "a single run of one 12B model".** The headline run is 12B on 10T tokens, but the paper also trains an 8B hybrid model (Appendix A.2, Table 4) and runs ablations; say "the headline run is one 12B model".
+
+## Unverified
+- 1032 and "TF32" in Table 10.2, A100 row: the datasheet row extracts as "Peak FP32 Tensor Core 156 TF | 312 TF*"; TF32 is not named in the text layer (it is on 1012). Probably a label rendering issue; cite 1012 for the name or confirm on the image.
+- 1081 venue "MLSys 2023": arXiv v1 page and PDF show no venue; the Sources entry says so, the venue itself has no source in the record.
+- 1014 Figure 6 and 7 chart values (images); only the text sentences were confirmed.
+
+MISMATCHES: 4; UNVERIFIED: 3

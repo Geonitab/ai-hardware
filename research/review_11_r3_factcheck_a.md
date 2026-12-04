@@ -1,0 +1,31 @@
+# Fact-check, Chapter 11, sources 1101-1153 (round 3, reviewer A)
+
+Method: live sources re-opened 2026-12-04 (curl plus text extraction; PDFs via pdftotext; Broadcom pages via a page-extraction tool). Round-2 findings 1 to 9 were checked in text and ledger. Re-opened: all sentences changed in round 2 that cite 1101-1153 (Table 11.1/11.2 rows, MI300X/MI355X, Helios wording, HPN estimate, Quantum-X800, MegaScale ablation and 90 per cent sentence, Llama 3 Table 5 text, Tomahawk Ultra/6) and 30+ other citations (1101, 1102, 1105, 1106, 1108-1115, 1117-1124, 1127-1135, 1137-1141, 1144, 1145, 1150, 1151, 1153).
+
+Round-2 corrections confirmed in text and ledger: fcA 1 (E07, text), 2 (text; see M2 for ledger), 3, 4 (D04), 5 (B15, B22, B24, A41, A53, B08 marked SUPERSEDED; B13-B22 and B35 at E4), 6, 7 (E06), 8. Item 9 only partly (M5).
+
+Recomputed with Python and correct: factors 1.750/1.998; algbw 275.1/177.3; t 0.058/0.090 s and 0.509/0.790 s; ratio 1.552; 0.695 s phase; 20.46 ms, 0.2 ms, 5.64 microseconds; 88.55-91.85 per cent (91.8 as printed) and 82.5/90.0 per cent; 42/419 = 10.0, 49/419 = 11.7, 148/419 = 35.3; 20/132 = 15.2; ratios 6.7, 6.0, 7.0, 18, 9, 3.3x (3/0.9); 7 x 153, 144, 128; 525 GB/s; 144 x 72 = 10,368; k = 64 gives 65,536; 57 to 62 per cent unrealised; MegaScale Table 3 steps sum to 17.6 (5.6+6.2+1.7+1.1+3.0; TP+PP+DP 2.2+2.5+1.5 = 6.2).
+
+Confirmed against source (no finding): NVLink 3 TB/s bidirectional and "Preliminary" only on 1102; 0.45 TB/s with "Bi-directional" footnote and "Available Now" on 1105; 1.8 TB/s (1101); DGX GB200 400 Gb/s ConnectX-7 (1124); NVLink Fusion 3.6 TB/s and 1,152 (1106); UALink FAQ (copper, few metres, 1-2 years, complementary) and 115 members; Panjiu AL144 (144/288, copper in rack, optics across, "next steps"); TPU7x 9,216 and 6 x 200 GB/s; TPU v4 6 links at 50 GB/s, 4,096, since 2020, incremental racks; AWS 2 TB/s, 144 chips; Register 72/576 and Broadcom quote; Tomahawk Ultra (15 July 2025, 250 ns, sub-400 ns with SUE, "shipping now", Intel 64 Gaudi 3 per rack); Tomahawk 6 (12 March 2026, 128K XPU by LightCounting analyst); Broadcom 1125 "you need alternatives"; Gaudi 3 21 x 200 GbE and 3 x 200 GbE; MI455X 36 x 400 Gbit/s, 3.6 TB/s, 600 GB/s, "UALink / UALoE"; MI300X "full connectivity between eight GPUs in a ring", 128 GB/s bidirectional per pair; MI355X 7 x 144 and 153 GB/s; Azure Tables 1 and 2, 330/360 expectations, 8 x 50 GB/s; NCCL-tests formula; Llama 3 (466/47/419, 90 per cent, MFU 43/41/38, lower batch per DP group, 1:7, Minipack2, equivalent performance, Table 5 values and inconsistency); MegaScale 55.2/41.2/59.1 and Table 3; DeepSeek 160/50 GB/s, 4 nodes, 20 of 132 SMs, near-zero; HPN 14.9, 59.3, 448 GPUs, 0.057, 0.051, 1-2 crashes, 2-tier dual-plane; Meta E-ECMP 40 per cent, MMR 1.2 at 1,000 flows, TE 5-10 per cent; Megatron 52 per cent and 163 TFLOP/s; Dragonfly 20 and 52 per cent, one global channel; Al-Fares 50 per cent; SuperPOD eight NDR400 links and rail-optimised; ESUN 9 February 2026 (Meta, Microsoft authors); UEC 1.0 on 11 June 2025; EANTC "not comprehensive"; Spectrum-X 1.6x; ConnectX-8 800 Gb/s and ConnectX-9 1.6 Tb/s; Quantum-X800 144 x 800 Gb/s and 10,368 NICs.
+
+## Findings
+
+M1. **MegaScale 90 per cent effective training time; text (Section "Availability") and ledger D10 and C25.** The chapter says "its Section 4 states an effective training time above 90 per cent for its recovery procedure, and the paper does not tie that figure to the run". In arXiv 2402.15627 v1 the sentence is in Section 6.2 (production run, more than 10,000 GPUs, several weeks), in the same paragraph as "over 100 times" restarts and "over 90% of ... faults are automatically identified": "the system can catch up ... within 15 minutes from the latest checkpoints, maintaining over 90% effective training time rate", with the definition (iterations x iteration time / total time). It is stated for the production run, not for Section 4. Correction: cite Section 6.2 and drop "does not tie that figure to the run"; the figure is the authors' own, E4, not independently measured.
+
+M2. **Ledger C11-A29 (MI300X, 1113) not marked superseded.** It still reads "point-to-point full mesh within 8 GPUs, no switch". The datasheet says "full connectivity between eight GPUs in a ring". C11-E07 corrects it but A29 contradicts E07 on its face (round-2 fcA 2 asked for ledger alignment; A29 was left out of the SUPERSEDED set). Correction: mark A29 SUPERSEDED by E07.
+
+M3. **Line 202, HPN "no switch-related single-node failure"; 1128, ledger B23.** The paper says "we have not encountered any ToR-related single-node failure" (and Section 9.3 "no single-point failure"). "Switch-related" widens ToR-related to all switches, and the ledger (B23) says ToR-related. Correction: "no ToR-related single-node failure".
+
+M4. **Table 11.2, Vera Rubin NVL72 row, "3 TB/s bidirectional".** The row cites 1105 (and 1169). On 1105 the NVLink bandwidth row (3 TB/s) carries no direction; footnote 4 ("Bi-directional bandwidth") attaches to Networking Bandwidth only. "3 TB/s bidirectional" is stated on 1102. Correction: add 1102 to the row, as Table 11.1 does.
+
+M5. **Bibliography, fcA 9 not fully corrected.** 1141 still links to the `.md` rendition and 1120 to a reseller mirror (presidio.com). Disclosed in open_issues_11_writer.md, but the round-2 finding is still open in the bibliography. Source 1141 page content matches the chapter's figures (checked on the .md).
+
+## Not verifiable
+
+- 1136: the specification (2.2 million characters) was not read for "four transport profiles"; 1137 (release notes) confirms only the Unified Local profile and the version, not "four". The 12 October 2026 date rests on the 1136 title/file path.
+- 1139: page gives no date; "2026" rests on title.
+- 1121, 1125, 1147: live HTML is client-rendered; confirmed through a page-extraction tool summary, not raw text. The "102.4 Tb/s class" appears only in the headline of 1147, not in the body.
+- 1127: ACM copy not opened; Meta's copy of the paper was read (assumed identical).
+- Table 11.6 Quantum-X800 row: the datasheet's "up to 10,368 NICs" sentence names the Q3200-RA as the high-radix switch supporting the two-level fat tree; the chapter attaches it to the Q3400 row (same family, ambiguous source wording).
+
+MISMATCHES: 5; UNVERIFIED: 5
