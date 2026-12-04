@@ -781,7 +781,7 @@ Method note. "Opened" means the page or file was read in this session; for PDFs 
 - **Status:** in force
 
 ### C16-B-35
-- **Claim:** LBNL (December 2024) estimates that US data centres directly consumed about 66 billion litres of water in 2023 (21.2 billion in 2014), 84 % of it by hyperscale and colocation facilities and 12 % by internal data centres, with hyperscale consumption in 2028 expected between 60 and 124 billion litres; the indirect water footprint from electricity use is "nearly 800 billion liters" (4.52 L/kWh on 178 TWh).
+- **Claim:** LBNL (December 2024) estimates that US data centres directly consumed about 66 billion litres of water in 2023 (21.2 billion in 2014), 84 % of it by hyperscale and colocation facilities and 12 % by internal data centres, with hyperscale consumption in 2028 expected between 60 and 124 billion litres; the indirect water footprint from electricity use is "nearly 800 billion liters" (4.52 L/kWh on 176 TWh; see C16-E-07).
 - **Source:** [1635] Shehabi et al. (2024), 2024 United States Data Center Energy Usage Report, LBNL-2001637
 - **URL:** https://eta-publications.lbl.gov/sites/default/files/2024-12/us_data_center_energy_usage_report_lbnl-2001637.pdf
 - **Retrieved:** 2026-12-04
@@ -1076,13 +1076,13 @@ Method note. Quotes marked [PDF] were copied from text I extracted from the docu
 - **Status:** shipped (GB200 power smoothing); energy storage = observable in GB300 (C16-C-19)
 
 ### C16-C-19
-- **Claim:** NVIDIA reports that the GB300 NVL72 power shelf with energy storage reduces the peak power demand seen by the grid by 30 percent when training a Megatron LLM (measured on an instrumented rack against a GB200 shelf without storage), using 65 joules per GPU of electrolytic-capacitor storage, a ramp-up power cap and a ramp-down "burner"; features are "available with GB300 NVL72" and "coming to GB200 NVL72".
+- **Claim:** NVIDIA reports that the GB300 NVL72 power shelf with energy storage reduces the peak power demand seen by the grid by 30 percent when training a Megatron LLM (measured on one instrumented power shelf in a GB200 rack, with and without the new energy-storage shelf, on one Megatron training run), using 65 joules per GPU of electrolytic-capacitor storage, a ramp-up power cap and a ramp-down "burner"; features are "available with GB300 NVL72" and "coming to GB200 NVL72".
 - **Source:** [1653] Dimitrov et al. (2025), NVIDIA Technical Blog, 28 July 2025
 - **URL:** https://developer.nvidia.com/blog/how-new-gb300-nvl72-features-provide-steady-power-for-ai/
 - **Retrieved:** 2026-12-04
 - **Quote:** "the peak power demand seen by the grid is reduced by 30% when training the Megatron LLM" [fetch]
 - **Grade:** E4
-- **Limitation:** Vendor measurement, one workload, "up to 30%" in the headline; the storage smooths the shape seen by the grid, it does not return energy to the utility. The boundary is the rack power-shelf input. Burner energy is a loss (compare C16-C-18).
+- **Limitation:** Vendor measurement, one instrumented rack (a GB200 rack fitted with the new shelf), one workload; "up to 30%" is the blog's marketing line, the measured figure is 30; the storage smooths the shape seen by the grid, it does not return energy to the utility. The boundary is the rack power-shelf input. Burner energy is a loss (compare C16-C-18).
 - **Status:** shipped (GB300 NVL72, per NVIDIA); GB200 retrofit expected
 
 ### C16-C-20
@@ -1707,7 +1707,7 @@ Duplicate source numbers were merged: 1682 into 1601, 1637 into 1602, 1665 into 
 ### C16-E-05
 - **Claim:** PNNL-39191 (April 2026, NASPI) reports that in October 2024 ERCOT observed real-power oscillations associated with ramping behaviour from a large cryptocurrency-mining data-centre load: a phasor measurement unit reporting at 30 frames per second showed about 7.5 Hz and 25 MW peak-to-peak, while a digital fault recorder at the same point showed the actual oscillation at about 23 Hz and 50 MW peak-to-peak; the low reporting rate caused aliasing and attenuation.
 - **Source:** [1629] Chatterjee et al. (2026), PNNL-39191, Measurement Adequacy for Monitoring Data Center Oscillations
-- **URL:** https://www.naspi.org/documents/measurement-adequacy-monitoring-data-center-oscillations (linked from https://www.energy.gov/oe/articles/monitoring-oscillations-large-data-centers); the PDF text was read from the copy fetched by the fact-checker (the NASPI page returned "Request Rejected" to curl in this round)
+- **URL:** https://www.naspi.org/documents/measurement-adequacy-monitoring-data-center-oscillations (linked from https://www.energy.gov/oe/articles/monitoring-oscillations-large-data-centers); PDF https://www.naspi.org/sites/default/files/reference_documents/Measurement%20Adequacy%20for%20Monitoring%20Data%20Center%20Oscillations.pdf (the NASPI page opened in round 3, release date 2026-04-01)
 - **Retrieved:** 2026-12-04
 - **Quote:** "In October 2024, the Electric Reliability Council of Texas (ERCOT) observed real power oscillations associated with ramping behavior from a large crypto-mining data center load"; "the actual oscillation had a frequency of approximately 23 Hz and a peak-to-peak magnitude of 50 MW"
 - **Grade:** E5 (national-laboratory technical report, not peer reviewed; the ERCOT event is cited from another source)
@@ -1729,3 +1729,12 @@ Duplicate source numbers were merged: 1682 into 1601, 1637 into 1602, 1665 into 
 - Uptime 2024 DLC barriers (n=86, up to three answers): cost 41, reliability 38, limited choice of equipment or vendors 30, maintenance 29, coolant leaks 27, supply chain 23 per cent.
 - A Dominion Energy and RPI preprint (Mishra et al.) reports 14.7 to 14.8 Hz oscillations emerging from a data centre in Dominion's grid, attributed to an unplanned exogenous excitation and a controller interaction. It was read (fact-check round 2) but no verified URL is held, so it is not cited.
 - Source numbers 1621, 1629 and 1646 were free after the round 1 mergers and are reused for the three rows above; earlier ledger text that mentions "1621 into 1619" and "1629 and 1650 into 1618" refers to the old merged numbers.
+
+### C16-E-07
+- **Claim:** The final peer-reviewed version of the LBNL report (escholarship, 20 December 2024, DOI 10.71468/P1WC7Q; authors incl. Nuoa Lei and Md Abu Bakar Siddik) gives: average site WUE "just over 0.36 L/kWh through 2023", rising "slightly, reaching between 0.45 and 0.48 L/kWh" after 2023, "reflecting increasing WUEs in the hyperscale and colocation data centers, along with the increased water consumption of liquid-cooled systems"; direct consumption 66 billion litres in 2023, 84 per cent hyperscale and colocation; about 176 TWh consumed in 2023; PUE 1.4 in 2023; indirect water "nearly 800 billion liters", a national average of 4.52 L/kWh "energy consumption by a data center" (United States only). The report's own totals give 66 bn L / 176 TWh = 0.375 L per kWh of total electricity, and with PUE 1.4 (126 TWh IT energy) 0.52 L per kWh of IT energy. Break-even extra electricity as share of IT energy = site WUE / 4.52: 0.36 gives 8 per cent, 0.52 gives 11.5 per cent (the book's arithmetic).
+- **Source:** [1635] Shehabi et al. (2024)
+- **URL:** https://escholarship.org/uc/item/32d6m0d1 (PDF https://escholarship.org/content/qt32d6m0d1/qt32d6m0d1.pdf)
+- **Retrieved:** 2026-12-04 (read by the fact-checker, round 3)
+- **Grade:** E5 in the chapter (modelled estimate)
+- **Limitation:** Fleet average over air-cooled, dry-cooled and evaporative sites; a site with documented evaporative use has a larger saving and a proportionally larger break-even. The 4.52 is per kWh of data-centre electricity, United States grid mix; a Union supplier's figure may differ by a large factor. The earlier "truncated text" caveat is withdrawn: the final text is complete.
+- **Status:** published
