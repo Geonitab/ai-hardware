@@ -1,0 +1,81 @@
+{
+  "total_units": 31,
+  "parts": [
+    {
+      "id": "part_i",
+      "title": "The question",
+      "chapters": [
+        {"identifier": "1", "file": "docs/01_introduction.md", "title": "Introduction: the question and the thesis"},
+        {"identifier": "2", "file": "docs/02_foundations.md", "title": "Foundations: what AI computes, and how to measure it"}
+      ]
+    },
+    {
+      "id": "part_ii",
+      "title": "Silicon: the architectures",
+      "chapters": [
+        {"identifier": "3", "file": "docs/03_from_cpu_to_accelerator.md", "title": "From CPU to accelerator: how AI hardware came about"},
+        {"identifier": "4", "file": "docs/04_gpus.md", "title": "GPUs: the general-purpose parallel engine"},
+        {"identifier": "5", "file": "docs/05_tpus_and_custom_asics.md", "title": "TPUs and custom ASICs: systolic arrays at hyperscale"},
+        {"identifier": "6", "file": "docs/06_dataflow_wafer_scale_and_fpgas.md", "title": "Dataflow, wafer-scale and reconfigurable chips"},
+        {"identifier": "7", "file": "docs/07_cpus_npus_and_the_edge.md", "title": "CPUs, NPUs and the edge"},
+        {"identifier": "8", "file": "docs/08_beyond_digital_silicon.md", "title": "Beyond digital silicon: in-memory, analogue, photonic, neuromorphic and quantum"}
+      ]
+    },
+    {
+      "id": "part_iii",
+      "title": "Memory, numbers and networks",
+      "chapters": [
+        {"identifier": "9", "file": "docs/09_memory.md", "title": "Memory: bandwidth, capacity and the memory wall"},
+        {"identifier": "10", "file": "docs/10_numerical_formats.md", "title": "Numerical formats, quantisation and sparsity"},
+        {"identifier": "11", "file": "docs/11_interconnect.md", "title": "Interconnect: scale-up, scale-out and the fabric"},
+        {"identifier": "12", "file": "docs/12_systems_and_software.md", "title": "Systems and software: servers, racks, compilers and lock-in"}
+      ]
+    },
+    {
+      "id": "part_iv",
+      "title": "Tokens",
+      "chapters": [
+        {"identifier": "13", "file": "docs/13_training_hardware.md", "title": "Training hardware: what building a model demands"},
+        {"identifier": "14", "file": "docs/14_inference_hardware.md", "title": "Inference hardware: prefill, decode and serving"},
+        {"identifier": "15", "file": "docs/15_generations_of_tokens.md", "title": "Generations of tokens: throughput, energy and cost per token"}
+      ]
+    },
+    {
+      "id": "part_v",
+      "title": "Infrastructure",
+      "chapters": [
+        {"identifier": "16", "file": "docs/16_power_and_cooling.md", "title": "Power and cooling: from air to liquid"},
+        {"identifier": "17", "file": "docs/17_establishing_a_data_centre.md", "title": "Establishing a data centre: site, grid, permits and time"},
+        {"identifier": "18", "file": "docs/18_energy_supply.md", "title": "Energy supply: grid, contracts, generation and flexibility"},
+        {"identifier": "19", "file": "docs/19_heat_reuse_and_efficiency.md", "title": "Heat reuse and efficiency: PUE, ERE and district heating"},
+        {"identifier": "20", "file": "docs/20_supply_chain_and_geopolitics.md", "title": "Supply chain and geopolitics: foundries, packaging, memory and controls"}
+      ]
+    },
+    {
+      "id": "part_vi",
+      "title": "Decisions",
+      "chapters": [
+        {"identifier": "21", "file": "docs/21_economics.md", "title": "Economics: total cost, utilisation and cost per token"},
+        {"identifier": "22", "file": "docs/22_law_regulation_and_reporting.md", "title": "Law, regulation and reporting in Europe"},
+        {"identifier": "23", "file": "docs/23_operating_securing_and_retiring.md", "title": "Operating, securing and retiring AI hardware"},
+        {"identifier": "24", "file": "docs/24_choosing_hardware.md", "title": "Choosing hardware: from workload to architecture"},
+        {"identifier": "25", "file": "docs/25_practice_nordvik_and_hansa.md", "title": "Practice: Nordvik Region and Hansa Mutual choose and build compute"}
+      ]
+    },
+    {
+      "id": "part_vii",
+      "title": "Conclusions",
+      "chapters": [
+        {"identifier": "26", "file": "docs/26_conclusions.md", "title": "Conclusions: what follows for European organisations"}
+      ]
+    }
+  ],
+  "appendices": [
+    {"identifier": "glossary", "file": "docs/27_glossary.md", "title": "Glossary"},
+    {"identifier": "appendix_a", "file": "docs/28_appendix_a_code_examples.md", "title": "Appendix A: Code examples"},
+    {"identifier": "appendix_b", "file": "docs/appendix_templates_and_tools.md", "title": "Appendix B: Templates and tools"},
+    {"identifier": "references", "file": "docs/29_references.md", "title": "References and Sources"},
+    {"identifier": "about", "file": "docs/30_about_the_author.md", "title": "About the author"}
+  ],
+  "supplements": []
+}

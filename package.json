@@ -1,0 +1,13 @@
+{
+  "name": "ai_hardware-book",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Pinned Node.js toolchain for the AI Hardware publishing workflow.",
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "verify:mermaid": "npx mmdc -V"
+  },
+  "devDependencies": {
+    "@mermaid-js/mermaid-cli": "10.9.1"
+  }
+}
