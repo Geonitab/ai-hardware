@@ -1,6 +1,6 @@
 # Open issues, Chapter 21 (fix round D, 2026-12-05)
 
-Prose word count of `docs/21_economics.md`: about 6,870 (headings, captions and the Answer in brief included; tables, code, citations and Sources excluded), under the 7,000 ceiling.
+Prose word count of `docs/21_economics.md`: about 6,950 by the counting rule of the fix round (headings, captions' neighbours and the Answer in brief included; tables, code, captions, citations and Sources excluded), under the 7,000 ceiling. The second fix round (critic 21) cut about 800 words of earlier prose to make room.
 
 ## What the fix round did not close
 
@@ -10,10 +10,18 @@ Prose word count of `docs/21_economics.md`: about 6,870 (headings, captions and 
 4. **Nscale** (USD 3.22 billion work order terminated, Loughton): the filing text was again not reached (21L-17). The chapter labels it as reported from secondary coverage.
 5. **TFEU Article 107**: not re-read (the Treaty is not in the tool; eur-lex serves a script loader). The wording is hedged. The Article number of the AI-gigafactory 17% rule inside Regulation (EU) 2021/1173 was not recorded.
 6. **US GAAP and impairment** (ASC 360, ASC 250, IAS 36, ASC 360-10) not opened; the chapter says so.
-7. **Direction of the break-even** (critic 1 of round 1): the chapter follows the model (a* of 25% is an upper bound in u terms, 17 to 20% with headroom 0.7 to 0.8, on the basis most favourable to rent). The model and the round 1 critic disagree on direction; unresolved without an independent re-derivation.
+7. **Direction of the break-even: resolved by re-derivation, verdict open.** The model and the critic disagreed because the pay-per-use column of Table 21.3 divides rent by saturation (b = 1) while u* = b x a* uses b = 0.75. Both bases are now in Table 21.3 and the Hansa case (claims 21L-19): at b = 1 rent is cheaper by EUR 37,000 to 53,000 a year (u 22.6% below a* 26.2% to 27.7%); at b = 0.75 owning is cheaper by EUR 40,600 or 25,300 (u* 19.7% to 20.8% below 22.6%); the bases meet at b = 0.86 or 0.82. No source measures b, so the Hansa verdict is open. Chapter 25 states its result on b = 1 (cross_fix_D_21.md item 8).
 8. **EuroHPC access** terms for a regional authority remain unsettled (the access-modes page is undated).
 9. **Meta's total exposure** (USD 68.4 billion in one reading of the 10-Q, 59,969 million in another) is not used; only the USD 41.5 billion residual-value guarantees are stated.
-10. **Thesis verdicts**: T2, T3 and T5 are now worded "supported for X, open as stated" or "consistent"; the integrators' choice of wording for T3 (D3) is applied by paraphrase and must be checked against Chapters 1 and 26.
+10. **Thesis verdicts** now use the binding T3 wording verbatim and read: T2 consistent for the narrow claim that an entry needs u, not tested against a peak-operations ranking, open as stated; T3 consistent for the outlasting clause only, cadence and late binding not tested, open as stated; T5 consistent for term and region, open as stated; T0 not tested. The 1.8 token-work factor is traced (21L-20) and sits in the limits.
+
+## Second round (critic 21, 2026-12-05)
+
+11. **Rival units and counter-positions are stated, with three open GAPs:** a cost model that prices delay (power binds), systems ranked both ways on one workload (peak operations), and one service priced under sovereign and ordinary terms by the same provider.
+12. **Single-issuer limit of Proposition 5.** Debt and concentration rest on CoreWeave's 10-Q; no second issuer's filing was read for them. Nscale is E5 and not relied on. The SEC petition and the Fortune estimate were removed from the text for length (sources 1292, 1293 no longer cited here).
+13. **Measured utilisation.** Only two of the four utilisation readings are measured as differing (driver utilisation and SM activity, 2.4 times, in two training clusters); no fleet has all four measured. The u range of Table 21.4 (1% to 90%) is assumed.
+14. **Not re-verified this round:** AWS p5en on-demand USD 7.912 (ledger 21G-03, price list not re-opened), the filings listed in item 2, Nscale, TFEU Article 107. Azure ND H200 v5 was re-read from the Azure Retail Prices API.
+15. **Sub-agent critic round on the revised text** was not run (no sub-agent tool in this session); the coordinator should run it.
 
 ## Changed in this round (summary)
 

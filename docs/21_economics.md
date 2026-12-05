@@ -415,3 +415,4 @@ T5 is consistent for term and region and open as stated: on-demand rent was 1.11
 72. **EuroHPC Joint Undertaking (2026).** *AI Factories Access Modes.* European High Performance Computing Joint Undertaking. ([733, EuroHPC JU, 2026](29_references.md#source-733))
 73. **European Union (2016).** *Consolidated version of the Treaty on the Functioning of the European Union, Article 107.* Official Journal of the European Union, C 202, 7.6.2016, p. 91. ([1176, European Union, 2016](29_references.md#source-1176))
 74. **European Central Bank (2026).** *Euro foreign exchange reference rates, USD and SEK, observations of 2026-12-04 (dataset EXR, daily).* ECB Data Portal. ([1289, ECB, 2026](29_references.md#source-1289))
+75. **NVIDIA (2025).** *GTC 2025 - Announcements and Live Updates (keynote summary).* NVIDIA Blog. ([965, NVIDIA, 2025](29_references.md#source-965))

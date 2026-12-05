@@ -21,3 +21,6 @@ Chapter 18 now says Article 12 of Directive (EU) 2023/1791 uses "power demand of
 ## Chapters 1, 24 and 26 (T3)
 
 Chapter 18 now uses the T3 wording of the brief and the verdict "consistent for the reported United States lead times, not tested here for European connection and equipment durations, and open for T3 as stated"; T0 "open: consistent in named grid areas, not tested for prevented capacity". `docs/BOOK_BLUEPRINT.md:16` still says "Chips are replaced in quarters" (coordinator-owned).
+
+## Item 12 (coordinator-owned)
+`docs/BOOK_BLUEPRINT.md:16` and Chapters 1 and 26 keep the old T0/T3 wording. Chapter 18 now gives one verdict per thesis: T0 open (consistent in named grid areas, not tested for prevented capacity); T3 open (consistent for United States lead times, not tested for European durations or for the comparison with chips). Chapter 17 line 52 should also not compute a share on 25,000 MW without saying page 913 calls it the peak hour and the 22,500 MW of the slide is not the sum of area peaks.

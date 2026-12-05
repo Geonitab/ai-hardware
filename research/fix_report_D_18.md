@@ -22,3 +22,6 @@ The critic, fact-check and editor sub-agent rounds: this agent had no tool to st
 
 ## Cross-fixes needed (see `research/cross_fix_D_18.md`)
 Chapter 17 lines 52 ("a table of a different date" is wrong; both pages reviewed 2026-11-10), 52 (label "highest withdrawal"), 115 (label Norway); Chapter 19 (one term for Articles 12, 26 and the Delegated Regulation); Chapter 25 line 109 (no change needed, optional clause); `docs/BOOK_BLUEPRINT.md:16` (T3 wording).
+
+## Critic round (2026-12-05)
+Objections 1 to 19 addressed in the chapter; see `research/open_issues_18.md` section 1b and claims C18-G01 to G05. Re-read: Energinet 938 and 939, Svk 913 and the slide 990 (22,500 MW is not the sum of its area peaks, 23,800 MW). Not verified: what Energinet applied between 3 June and 13 November beyond 938; Svk definitions of the two peaks; powered-shell lead times (gap stated). No new bibliography entries.
