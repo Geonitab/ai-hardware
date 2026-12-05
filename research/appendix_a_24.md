@@ -10,8 +10,8 @@ record: AIDR-NNNN                 # assigned from the organisation's reserved ra
 status: proposed                  # proposed | accepted | superseded | withdrawn
 as_of: 2026-12-04
 title: Serving platform for a live assistant
-depth: 2                          # 1 reversible in a quarter, 2 a term or a purchase, 3 a site or grid request; set by the deepest option (O3)
-deciders: [platform architect, workload owner, procurement lead, finance, counsel]
+depth: 3                          # 1 reversible in a quarter, 2 a term or a purchase, 3 a site, grid request or multi-year commitment; set by O2
+deciders: [platform architect, workload owner, procurement lead, finance, counsel, independent reviewer]
 inputs: {demand_profile: HWD-XX-NNSS, ledger_target: TKL-XX-NNSS, usage_modes: [Mode 1]}
 options:
   - {id: O1, class: merchant GPU, sourcing: rented pay-per-use}
@@ -24,10 +24,11 @@ screens:                          # S1 to S3 pass | fail; S4, S5 open until step
 scoring:
   weights: {ledger_cost: 0.30, latency_fit: 0.25, portability: 0.20, delivery: 0.15, obligations: 0.10}
   weights_fixed_before_scoring: true
+  residual_basis: {latency_fit: above S2 threshold, portability: above S5 thresholds, delivery: above S3, obligations: above S6 conditions}
   scores: {O1: [3, 4, 4, 5, 4], O2: [2, 3, 2, 4, 4], O3: [5, 4, 3, 2, 3]}
   rank_first_share: {O1: 0.82, O3: 0.18, O2: 0.00}   # uniform prior; 0.69, 0.31, 0.00 near base; A=O1, B=O2, C=O3
 decision: {option: O1, status: provisional, rationale: "first on base weights; S4 and S5 open; rank not robust against O3"}
-dissent: [{by: finance, view: "O3 is first once utilisation passes the break-even; trigger 2"}]
+dissent: [{by: finance, view: "O3 is already cheaper on the 25 per cent list; O1 holds on delivery and portability; trigger 2"}]
 assumptions:
   - {id: A1, text: "billable utilisation 0.225, occupancy 0.30, headroom 0.75", grade: E5, owner: workload owner}
   - {id: A2, text: "accounting life 5 years", grade: E5, owner: finance}
