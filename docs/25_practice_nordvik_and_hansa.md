@@ -172,6 +172,9 @@ exit:
 review:
   triggers: [output_tokens_per_month_above_4.3e9, all_in_price_above_2.2_times_list, provider_change, prop_2026_27_20_decision]
   next_date: 2027-06-30
+companion_records:
+  AIDR-1702: "candidate site held as a dormant option; information requests only; gates G1 to G3 of SRD-NR-2501"
+  AIDR-1703: "W1 on rented GPU-hours; simulation on the national or EuroHPC allocation, eligibility confirmed by the allocation owner"
 ```
 
 ## Hansa Mutual
@@ -219,14 +222,14 @@ The estate serves reasoning-heavy agents at moderate concurrency, which is **W3 
 
 **Sizing (Proposition 4).** Chapter 21 assumed two servers and found owning dearer than pay-per-use rent. Two servers do 3,539.7 billion tokens a year, u = 22.6%, and cost EUR 271,593 a year at the German price excluding taxes and EUR 286,916 including them, EUR 0.0679 and 0.0717 a claim, against EUR 0.0585 for rent, EUR 234,137 a year; the model's break-even is u* = 26.2% and 27.7% ([2145, Eurostat, 2026](29_references.md#source-2145); [2130, Nebius, 2026](29_references.md#source-2130)). The method asks what the second server is for. One server does 1,769.8 billion tokens a year, more than the 800 billion demanded, so the second is availability. A second server is a price of EUR 135,796 to 143,458 a year, EUR 0.034 to 0.036 a claim; a route into the commercial cloud inside the Union, which the profile already has, gives the same availability for the tokens it carries, and is also the second route that the exit conditions of Chapter 6 and DORA's exit plan require. With one owned server and 8% of tokens through the cloud route (assumption: 5% peak overflow, 3% failover) the cost is EUR 154,527 to 162,189 a year, EUR 0.0386 to 0.0405 a claim, 34% to 31% below rent and 43% below two owned servers; own utilisation is 41.6%. Committed rent for the one server's hours would be EUR 465,575 a year (USD 7.64 per GPU-hour, an index, [2119, Silicon Data, 2026](29_references.md#source-2119); E5), EUR 0.116 a claim.
 
-Table 25.3 shows the options. The one-server design stays below rent until 39% to 42% of the tokens go through the cloud; it holds while own-served tokens stay above 464 to 490 billion a year, so the total demand must stay above 63% to 67% of the assumed 800 billion at 8% overflow. The dollar rate of 1.0801 raises every row by 6% to 7% and leaves the order unchanged (hybrid 0.0409 against rent 0.0623, German price excluding taxes). The anchor is a floor: Chapter 21's finding that realised rates can be a small fraction of it applies, and at a realised rate below 55% of the anchor one server no longer carries 92% of the demand within the 0.75 headroom, so the second server returns and Table 25.3 must be recomputed with a count of servers.
+Table 25.3 shows the options. The one-server design stays below rent until 39% to 42% of the tokens go through the cloud; it holds while own-served tokens stay above 464 to 490 billion a year, so the total demand must stay above 63% to 67% of the assumed 800 billion at 8% overflow. The dollar rate of 1.0801 raises the rows by about 5% to 6.5% and leaves the order unchanged (hybrid 0.0409 against rent 0.0623, German price excluding taxes). The anchor is a floor: Chapter 21's finding that realised rates can be a small fraction of it applies, and at a realised rate below 55% of the anchor one server no longer carries 92% of the demand within the 0.75 headroom, so the second server returns and Table 25.3 must be recomputed with a count of servers.
 
 **Table 25.3: Hansa's options at 4 million claims a year (EUR a year and per claim; German price excluding taxes, then including; illustrative)**
 
 | Option | EUR per year | EUR per claim | Own utilisation | Residency and exit | Grade of inputs |
 |---|---|---|---|---|---|
 | A. Pay-per-use rent | 234,137 | 0.0585 | not applicable | Residency and exit by contract, no committed capacity | E3 list |
-| B. Two owned servers (Chapter 21) | 271,593 to 286,916 | 0.0679 to 0.0717 | 22.6% | Own capacity, second server idle half of the time | E1 anchor, E5 cost |
+| B. Two owned servers (Chapter 21) | 271,593 to 286,916 | 0.0679 to 0.0717 | 22.6% | Own capacity; the second server carries no load the first could not | E1 anchor, E5 cost |
 | C. One owned server and cloud route (8%) | 154,527 to 162,189 | 0.0386 to 0.0405 | 41.6% | Own capacity; second route exists by design | as B, plus assumption of 8% |
 | D. One owned server, committed rent for the same hours | 465,575 | 0.1164 | 45.2% | Capacity guaranteed; idle hours borne by Hansa | E5 index |
 
@@ -279,7 +282,7 @@ Chapter 22 holds the full registers. Table 25.4 lists only what these decisions 
 |---|---|---|---|
 | AIDR-1701 | Lag (2016:1145) 19 a kap. 2 §: direct award below SEK 700,000 for a value that includes the whole contract period; the limit does not cover Annex 2 services, where a threshold applies ([2172, Sveriges riksdag, 2016](29_references.md#source-2172)); sub-central threshold EUR 216,000 for 2026 and 2027 ([9028, European Commission, 2025](29_references.md#source-9028)) | Procurement; legal counsel | At award; see Table 25.5 |
 | AIDR-1701 | Cybersäkerhetslag (2025:1506) 2 kap. 3 §: supply-chain measure in the contract, on the profile's reading ([2276, Sveriges riksdag, 2025](29_references.md#source-2276)) | Security officer | At award |
-| AIDR-1702 / SRD-NR-2501 | Lag (2025:570) 3 § at 500 kW; EED Art 26(7)(d) above 1 MW; Fjärrvärmelag 37 §; proposed 4 a § in Lag (2014:268) | Head of the technical department | Only if G1 passes; Prop. 2026/27:20 *expected* 1 April 2027 if adopted |
+| AIDR-1702 (companion of AIDR-1701) / SRD-NR-2501 | Lag (2025:570) 3 § at 500 kW; EED Art 26(7)(d) above 1 MW; Fjärrvärmelag 37 §; proposed 4 a § in Lag (2014:268) | Head of the technical department | Only if G1 passes; Prop. 2026/27:20 *expected* 1 April 2027 if adopted |
 | AIDR-1751 | DORA Art 28(3) register entries for the provider and the cloud route; Art 28(8) tested exit plan ([2398, European Union, 2022](29_references.md#source-2398)) | Third-party risk manager | Before contract signature |
 | AIDR-1751 | EnEfG § 11: the operator's PUE and reuse data passed to Hansa by contract ([2242, Bundesrepublik Deutschland, 2023](29_references.md#source-2242)); German text not opened here | Procurement | Operator's duties from 1 July 2027 on Chapter 19's reading |
 | AIDR-1751 | CRA Arts 13(8), 14, 69(3): end of support and a software bill of materials for a server placed on the market from 11 December 2027 ([2280, European Union, 2024](29_references.md#source-2280)) | Procurement | *Expected* date; purchase timing |
@@ -399,35 +402,35 @@ Chapter 26 judges T0 to T5 against the evidence of the whole book.
 
 ## Sources
 
-3. **European Central Bank (2026).** *Euro foreign exchange reference rates, USD and SEK, 2026-12-04.* ECB Data Portal. ([2501, European Central Bank, 2026](29_references.md#source-2501))
-4. **MLCommons (2026).** *MLPerf Inference v6.1 results.* ([2180, MLCommons, 2026](29_references.md#source-2180))
-5. **MLCommons (2025).** *MLPerf Inference v5.1 results.* ([2181, MLCommons, 2025](29_references.md#source-2181))
-6. **Patel, D. and Nishball, D. (2025).** *H100 vs GB200 NVL72 Training Benchmarks.* ([2151, Patel & Nishball, 2025](29_references.md#source-2151))
-7. **Michael, A. and Cottier, B. (2026).** *Servers account for 60% of the total cost of ownership of a one-gigawatt AI data center.* ([2150, Michael & Cottier, 2026](29_references.md#source-2150))
-8. **NVIDIA (2026).** *NVIDIA DGX B200.* ([2190, NVIDIA, 2026](29_references.md#source-2190))
-9. **Eurostat (2026).** *Electricity prices for non-household consumers, nrg_pc_205.* ([2145, Eurostat, 2026](29_references.md#source-2145))
-10. **Nebius (2026).** *AI Cloud pricing.* ([2130, Nebius, 2026](29_references.md#source-2130))
-11. **Together AI (2026).** *Together AI pricing.* ([2192, Together AI, 2026](29_references.md#source-2192))
-12. **Silicon Data (2026).** *Neocloud GPU rental index.* ([2119, Silicon Data, 2026](29_references.md#source-2119))
-13. **European Commission (2025).** *Cloud Sovereignty Framework, Version 1.2.1.* ([2173, European Commission, 2025](29_references.md#source-2173))
-14. **European Commission (2026).** *Commission advances cloud sovereignty through strategic procurement.* ([2174, European Commission, 2026](29_references.md#source-2174))
-15. **Sveriges riksdag / Regeringskansliet (2026).** *Lag (2025:570) om offentliggörande av information om datacenters energiprestanda.* ([1961, Sveriges riksdag / Regeringskansliet, 2026](29_references.md#source-1961))
-16. **Sveriges riksdag / Regeringskansliet (2026).** *Ellag (1997:857).* ([1701, Sveriges riksdag / Regeringskansliet, 2026](29_references.md#source-1701))
-17. **Sveriges riksdag / Regeringskansliet (2026).** *Elmarknadslag (2026:1281).* ([1702, Sveriges riksdag / Regeringskansliet, 2026](29_references.md#source-1702))
-18. **Svenska kraftnät (2026).** *Ansök effekt per elområde.* ([1822, Svenska kraftnät, 2026](29_references.md#source-1822))
-19. **Danish Energy Agency (2026).** *Technology Data for Industrial Process Heat.* ([1947, Danish Energy Agency, 2026](29_references.md#source-1947))
-20. **Sveriges riksdag / Regeringskansliet (2026).** *Fjärrvärmelag (2008:263).* ([1960, Sveriges riksdag / Regeringskansliet, 2026](29_references.md#source-1960))
-21. **Regeringen (2026).** *Prop. 2026/27:20.* ([1962, Regeringen, 2026](29_references.md#source-1962))
-22. **EuroHPC Joint Undertaking (2026).** *AI Factories Access Modes.* ([2139, EuroHPC Joint Undertaking, 2026](29_references.md#source-2139))
-23. **European Union (2023).** *Directive (EU) 2023/1791 (recast), Article 26.* ([2225, European Union, 2023](29_references.md#source-2225))
-24. **NVIDIA (n.d.).** *DGX GB Rack Scale Systems User Guide.* ([1603, NVIDIA, n.d.](29_references.md#source-1603))
-25. **NVIDIA (2026).** *NVIDIA Vera Rubin Datasheet.* ([1610, NVIDIA, 2026](29_references.md#source-1610))
-26. **NVIDIA (2026).** *NVIDIA Kicks Off the Next Generation of AI With Rubin.* ([1211, NVIDIA, 2026](29_references.md#source-1211))
-27. **European Union (2022).** *Regulation (EU) 2022/2554 (DORA).* ([1290, European Union, 2022](29_references.md#source-1290))
-28. **Sveriges riksdag (2016).** *Lag (2016:1145) om offentlig upphandling.* ([2172, Sveriges riksdag, 2016](29_references.md#source-2172))
-29. **European Commission (2025).** *Delegated Regulation (EU) 2025/2152, thresholds.* ([9028, European Commission, 2025](29_references.md#source-9028))
-30. **Sveriges riksdag (2025).** *Cybersäkerhetslag (2025:1506).* ([2276, Sveriges riksdag, 2025](29_references.md#source-2276))
-31. **European Union (2022).** *Regulation (EU) 2022/2554 (DORA), consolidated.* ([2398, European Union, 2022](29_references.md#source-2398))
-32. **Bundesrepublik Deutschland (2023).** *Energieeffizienzgesetz, § 11 und § 12.* ([2242, Bundesrepublik Deutschland, 2023](29_references.md#source-2242))
-33. **European Union (2024).** *Regulation (EU) 2024/2847 (Cyber Resilience Act).* ([2280, European Union, 2024](29_references.md#source-2280))
-34. **European Union (2024).** *Regulation (EU) 2024/1689 (AI Act).* ([2201, European Union, 2024](29_references.md#source-2201))
+1. **European Central Bank (2026).** *Euro foreign exchange reference rates, USD and SEK, 2026-12-04.* ECB Data Portal. ([2501, European Central Bank, 2026](29_references.md#source-2501))
+2. **MLCommons (2026).** *MLPerf Inference v6.1 results.* ([2180, MLCommons, 2026](29_references.md#source-2180))
+3. **MLCommons (2025).** *MLPerf Inference v5.1 results.* ([2181, MLCommons, 2025](29_references.md#source-2181))
+4. **Patel, D. and Nishball, D. (2025).** *H100 vs GB200 NVL72 Training Benchmarks.* ([2151, Patel & Nishball, 2025](29_references.md#source-2151))
+5. **Michael, A. and Cottier, B. (2026).** *Servers account for 60% of the total cost of ownership of a one-gigawatt AI data center.* ([2150, Michael & Cottier, 2026](29_references.md#source-2150))
+6. **NVIDIA (2026).** *NVIDIA DGX B200.* ([2190, NVIDIA, 2026](29_references.md#source-2190))
+7. **Eurostat (2026).** *Electricity prices for non-household consumers, nrg_pc_205.* ([2145, Eurostat, 2026](29_references.md#source-2145))
+8. **Nebius (2026).** *AI Cloud pricing.* ([2130, Nebius, 2026](29_references.md#source-2130))
+9. **Together AI (2026).** *Together AI pricing.* ([2192, Together AI, 2026](29_references.md#source-2192))
+10. **Silicon Data (2026).** *Neocloud GPU rental index.* ([2119, Silicon Data, 2026](29_references.md#source-2119))
+11. **European Commission (2025).** *Cloud Sovereignty Framework, Version 1.2.1.* ([2173, European Commission, 2025](29_references.md#source-2173))
+12. **European Commission (2026).** *Commission advances cloud sovereignty through strategic procurement.* ([2174, European Commission, 2026](29_references.md#source-2174))
+13. **Sveriges riksdag / Regeringskansliet (2026).** *Lag (2025:570) om offentliggörande av information om datacenters energiprestanda.* ([1961, Sveriges riksdag / Regeringskansliet, 2026](29_references.md#source-1961))
+14. **Sveriges riksdag / Regeringskansliet (2026).** *Ellag (1997:857).* ([1701, Sveriges riksdag / Regeringskansliet, 2026](29_references.md#source-1701))
+15. **Sveriges riksdag / Regeringskansliet (2026).** *Elmarknadslag (2026:1281).* ([1702, Sveriges riksdag / Regeringskansliet, 2026](29_references.md#source-1702))
+16. **Svenska kraftnät (2026).** *Ansök effekt per elområde.* ([1822, Svenska kraftnät, 2026](29_references.md#source-1822))
+17. **Danish Energy Agency (2026).** *Technology Data for Industrial Process Heat.* ([1947, Danish Energy Agency, 2026](29_references.md#source-1947))
+18. **Sveriges riksdag / Regeringskansliet (2026).** *Fjärrvärmelag (2008:263).* ([1960, Sveriges riksdag / Regeringskansliet, 2026](29_references.md#source-1960))
+19. **Regeringen (2026).** *Prop. 2026/27:20.* ([1962, Regeringen, 2026](29_references.md#source-1962))
+20. **EuroHPC Joint Undertaking (2026).** *AI Factories Access Modes.* ([2139, EuroHPC Joint Undertaking, 2026](29_references.md#source-2139))
+21. **European Union (2023).** *Directive (EU) 2023/1791 (recast), Article 26.* ([2225, European Union, 2023](29_references.md#source-2225))
+22. **NVIDIA (n.d.).** *DGX GB Rack Scale Systems User Guide.* ([1603, NVIDIA, n.d.](29_references.md#source-1603))
+23. **NVIDIA (2026).** *NVIDIA Vera Rubin Datasheet.* ([1610, NVIDIA, 2026](29_references.md#source-1610))
+24. **NVIDIA (2026).** *NVIDIA Kicks Off the Next Generation of AI With Rubin.* ([1211, NVIDIA, 2026](29_references.md#source-1211))
+25. **European Union (2022).** *Regulation (EU) 2022/2554 (DORA).* ([1290, European Union, 2022](29_references.md#source-1290))
+26. **Sveriges riksdag (2016).** *Lag (2016:1145) om offentlig upphandling.* ([2172, Sveriges riksdag, 2016](29_references.md#source-2172))
+27. **European Commission (2025).** *Delegated Regulation (EU) 2025/2152, thresholds.* ([9028, European Commission, 2025](29_references.md#source-9028))
+28. **Sveriges riksdag (2025).** *Cybersäkerhetslag (2025:1506).* ([2276, Sveriges riksdag, 2025](29_references.md#source-2276))
+29. **European Union (2022).** *Regulation (EU) 2022/2554 (DORA), consolidated.* ([2398, European Union, 2022](29_references.md#source-2398))
+30. **Bundesrepublik Deutschland (2023).** *Energieeffizienzgesetz, § 11 und § 12.* ([2242, Bundesrepublik Deutschland, 2023](29_references.md#source-2242))
+31. **European Union (2024).** *Regulation (EU) 2024/2847 (Cyber Resilience Act).* ([2280, European Union, 2024](29_references.md#source-2280))
+32. **European Union (2024).** *Regulation (EU) 2024/1689 (AI Act).* ([2201, European Union, 2024](29_references.md#source-2201))
