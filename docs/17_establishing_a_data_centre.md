@@ -423,3 +423,5 @@ For the **binding constraint**, the sources support a narrow reading. Statnett h
 78. **The Register (2026).** *Edinburgh councillors pull the plug on 'green' AI datacenter (10 February 2026).* The Register. ([974, The Register, 2026](29_references.md#source-974))
 79. **Sveriges riksdag / Regeringskansliet (2026).** *Lag (2026:1283) om elektriska ledningar, issued 2026-06-18, in force 2027-01-01.* Svensk författningssamling. ([975, Sveriges riksdag / Regeringskansliet, 2026](29_references.md#source-975))
 80. **Epoch AI (2026).** *OpenAI Stargate: where the US sites stand (17 April 2026, update note 23 April 2026).* Epoch AI. ([976, Epoch AI, 2026](29_references.md#source-976))
+81. **Pitts, S. (2026).** *From Training to Production, NVIDIA and CoreWeave Close the Loop on Agentic AI* (30 September 2026). NVIDIA Blog. ([905, Pitts, 2026](29_references.md#source-905))
+82. **Regeringen (2026).** *Energieffektivitet i företag och i fjärrvärme- och fjärrkylesektorn.* Proposition 2026/27:20, 19 November 2026. Regeringskansliet. ([1085, Regeringen, 2026](29_references.md#source-1085))
