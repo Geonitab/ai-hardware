@@ -18,13 +18,13 @@ No source read measures the AI share of European data-centre electricity, so "da
 
 ## Seven propositions
 
-1. **The denominator decides the statement:** in 2022 national shares ran from 0.4% to 18%, and Ireland has since reached 23%. (Ledger: C18-A01, A05 to A07, A09, A14, A16 to A18, A22, A29, A31, A33; D18)
+1. **The denominator sets the statement:** in 2022 national shares ran from 0.4% to 18%, and Ireland has since reached 23%. (Ledger: C18-A01, A05 to A07, A09, A14, A16 to A18, A22, A29, A31, A33; D18)
 2. **A queue is applications and a rating is not energy; both show rationing, neither a time to power.** (C18-A12, A23, A24, A27; B01 to B05, B17, B18)
 3. **Allocation rules are changing:** from order of arrival to readiness, and from neutral access to conditions on supply. (C18-B08, B09, B16, B23 to B26)
 4. **A contract settles a claim, not a delivery;** EU law requires neither hourly nor additional supply of data centres. (C18-B19, B20, B27 to B29, B31 to B33, B35 to B44, B50, B52 to B56; D41)
 5. **Supply beyond the grid is dated by its sponsors;** signed, built, operating and announced must be kept apart. (C18-C01 to C14, C16 to C18, C20, C21, C23, C24, C26 to C30, C32, C35 to C37)
 6. **Flexibility is shown on test clusters and contracted on undisclosed terms;** the two investigated load-loss events concern ride-through. (C18-B06; D01 to D06, D08 to D12, D16, D17, D19 to D22, D25, D27 to D31, D33, D35, D37)
-7. **A connection is a ceiling on joules; the ledger decides how many tokens it carries.** The book's own arithmetic, in the worked example. (Derived from C18-A16, A27; B01, B05, B39, B44)
+7. **A connection is a ceiling on joules; the ledger determines how many tokens it carries.** The book's own arithmetic, in the worked example. (Derived from C18-A16, A27; B01, B05, B39, B44)
 
 ## The denominator: national and local shares
 
@@ -228,7 +228,7 @@ review: {interval_days: 90, triggers: [rule_change, queue_status_change, contrac
 
 These are the book's working conclusions, not findings of the sources.
 
-Power is the first design input and the chip the last. A plan starts with the operator, the rule and the date of energisation, because in rationed areas those decide whether and when capacity exists; the reported durations are of years, while vendors release a new generation about once a year (*expected*) and buyers keep accelerators for about five to six years, so the site and the power are decided before the chip (T3, in the wording of Chapter 17). It keeps the physical path, the contract and the claim apart and records the basis of the claim, because the standard is unsettled and annual matching is weakly linked to system emissions. It enters ride-through behaviour as a condition of connection, as regulators are moving to do, apart from flexibility, which counts as zero until measured. And it records the connection as a ceiling of joules; if demand fills it, a gain in joules per token is first a gain in capacity and only then a saving in energy.
+Power is the first design input and the chip the last. A plan starts with the operator, the rule and the date of energisation, because in rationed areas those determine whether and when capacity exists; the reported durations are of years, while vendors release a new generation about once a year (*expected*) and buyers keep accelerators for about five to six years, so the site and the power are decided before the chip (T3, in the wording of Chapter 17). It keeps the physical path, the contract and the claim apart and records the basis of the claim, because the standard is unsettled and annual matching is weakly linked to system emissions. It enters ride-through behaviour as a condition of connection, as regulators are moving to do, apart from flexibility, which counts as zero until measured. And it records the connection as a ceiling of joules; if demand fills it, a gain in joules per token is first a gain in capacity and only then a saving in energy.
 
 ## Across the usage modes
 
