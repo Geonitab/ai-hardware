@@ -1,0 +1,12 @@
+flowchart TB
+    D[1 Demand profile W1 to W5]:::geon-primary --> T[2 Ledger targets]:::geon-primary
+    T --> F[3 Fit screens S1 to S6]:::geon-accent
+    F --> S[4 Sourcing form]:::geon-primary
+    S --> P[Site and power envelope]:::geon-primary
+    P --> X[5 Portability and exit]:::geon-accent
+    X --> R[AI Decision Record]:::geon-highlight
+    R --> V[6 Review point]:::geon-primary
+    G[Generation turns]:::geon-outline --> V
+    V -->|trigger fires| T
+    P -.-> C[Chip bound last]:::geon-muted
+    C -.-> R
