@@ -28,3 +28,12 @@ Vocabulary (Chapter 1, "The verdicts"): supported, consistent, open, not tested.
 | T5 effect on a European buyer | open | 03:351, 04:356, 09:290, 12:292, 22:307, 23:395, 24:312, 25:415; consistent in 08:292, 13:351; untested in 20:245 | Chapters 5 and 21 may restate (V6) |
 
 No observation of Table 1.1 is recorded as met (the earlier "met against the buyer's accounting life" no longer applies once the accounting life is part of the T3 claim).
+
+## Final pass (2026-12-05)
+Branches read: fix/A tree (Chapters 2 to 5; origin/fix/A 8411606), origin/fix/B 3e01285 (Chapters 6 to 11), origin/fix/C 9c23526 (Chapters 12, 13, 14, 16), origin/fix/E 91576f3 (Chapters 22 to 25), and the base 940e9d8 for Chapters 15, 17 to 21 (fix/D not yet pushed).
+- T2: Chapters 4, 5, 7, 24 and 25 now say "consistent, not tested here"; Chapters 10 and 14 "open until Chapter 15"; only Chapters 15 and 21 say supported. Verdict kept as supported, with limits, resting on Chapter 15's one-pair test and Chapter 21; Table 26.1 "Rests on" updated. Cell to recheck when fix/D lands: if Chapter 15 or 21 weakens, T2 becomes consistent.
+- T0(a) toward L2: Chapter 4's "where the facility binds" clause is gone; Chapter 3 says consistent; verdict unchanged.
+- T0(b) L4/L5 at leading deployments: Chapters 16 and 18 consistent, 17, 20, 22 open; verdict unchanged (open).
+- T3: Chapter 22 now says open (no longer split); Chapters 13 and 23 open; Chapter 16 supports grid-scale equipment only. Chapters 17 and 24 still say "weakened for the building and against the accounting life"; Chapter 26 now says why that does not conflict with the reworded claim. Verdict unchanged.
+- T5: Chapter 5 now "supported for financing and volume, open as stated"; verdict unchanged (exposure and term supported, effect open).
+- Meta citation (Chapter 21:198, source 141 is Alphabet's 10-K): not fixed in the base. The Meta 10-Q (source 143) does not state the 25 to 30 and 5 to 5.5 year lives in the part read, so the figures are unverified; Chapter 26 no longer repeats them and says "decades" and "about five to six years" (Chapters 17 and 21). The T3 accounting-fact row is the cell most at risk: if Chapter 21 cannot source the building life it becomes consistent.

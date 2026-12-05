@@ -6,3 +6,7 @@
 - docs/04_gpus.md summary (T0): "the unit moved to the rack, where the facility binds" states a finding that Chapters 16, 17 and 18 do not establish (V1); Chapter 26 judges the L4/L5 limit at leading deployments open.
 - docs/17_establishing_a_data_centre.md:7 and 342, docs/24_choosing_hardware.md, docs/18_energy_supply.md:228: T3 now has the wording in FIX_BRIEF D3; "weakened for the building and against buyer replacement" no longer matches the thesis wording and may be rephrased as "the accounting life of about five to six years is a comparator inside the claim".
 - Captions without 'Source:'/'Illustrative' (test_figures): 07_cpus_npus_and_the_edge.md:11, 09_memory.md:9, 19_heat_reuse_and_efficiency.md:9; 30_about_the_author.md:14 has no figure caption.
+
+## For the owner of Chapter 16 (from Chapter 4 verification, 2026-12-05)
+- File: docs/16_power_and_cooling.md, passages saying the Vera Rubin power profiles (MaxLPS, MaxQ, MaxP) are "undefined".
+- Evidence: the NVIDIA power-shelf datasheet cited as source 840 (227/187/156 kW) describes MaxLPS briefly. Check whether "profiles undefined" still holds and reword to what the datasheet says.
