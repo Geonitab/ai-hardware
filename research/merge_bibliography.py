@@ -31,7 +31,8 @@ def main() -> int:
     text = REFS.read_text(encoding="utf-8")
     have = {int(m.group(1)) for m in re.finditer(r"\{#source-(\d+)\}", text)}
     entries = {}
-    for frag in sorted((ROOT / "research").glob("bibliography_*.md")):
+    pattern = next((a.split("=",1)[1] for a in sys.argv if a.startswith("--glob=")), "bibliography_*.md")
+    for frag in sorted((ROOT / "research").glob(pattern)):
         for line in frag.read_text(encoding="utf-8").splitlines():
             m = ENTRY.match(line)
             if m and int(m.group(1)) == int(m.group(2)) and int(m.group(1)) not in have:

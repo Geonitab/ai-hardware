@@ -9,8 +9,8 @@ as_of: 2026-12-04
 variant: rented                          # rented | owned
 owner_role: platform architect
 inputs:
-  hardware_demand_profile: HWD-NR-1201   # illustrative identifier
-  token_ledger_target: TKL-NR-1201       # illustrative identifier
+  hardware_demand_profile: HWD-NR-2501   # illustrative identifier
+  token_ledger_target: TKL-NR-2501       # illustrative identifier
 platforms:
   incumbent:   {name: platform-a, role: baseline,              scope: instance}
   candidate:   {name: platform-b, role: portability candidate, scope: instance}

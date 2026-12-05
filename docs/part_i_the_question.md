@@ -8,7 +8,7 @@ A European organisation that wants AI capacity has to choose hardware, a place t
 
 After Part I the reader has three things. The first is the question and the six parts of the thesis (T0 to T5), each with the observation that would show it wrong, and the five layers, **L1 Silicon**, **L2 Memory**, **L3 Interconnect**, **L4 Facility** and **L5 Energy**, in which the book reports its evidence. The second is the method: the arithmetic of what AI computes, the roofline, the **binding constraint**, the workload classes **W1 Train** to **W5 Perceive at the edge**, the **token ledger** and the evidence grades **E1** to **E5**. The third is a reading rule: absence of a disconfirming observation in a thin record is not a test that a claim has passed, and the book says which of its checks are of which kind.
 
-The part advances the thesis by making it testable and by setting the standard of proof. It does not test any part of the thesis itself, except that Chapter 2 shows, in two worked cases, that a peak figure and a figure bounded by bytes differ by a large factor for decode, which is the first evidence for T2. Chapter 26 returns to the observations stated here and judges them.
+The part advances the thesis by making it testable and by setting the standard of proof. It does not test any part of the thesis itself, except that Chapter 2 shows, in two worked cases, that a peak figure and a figure bounded by bytes differ by a large factor for decode, which bears on T2 but does not decide it, since whether the bound predicts measured throughput better than the peak is left to Chapters 4, 14 and 15. Chapter 26 returns to the observations stated here and judges them in four words: supported, consistent, open and not tested.
 
 **Chapters in this part:**
 

@@ -1700,3 +1700,83 @@ Rows below add or correct ledger rows after live re-reading of the sources by th
 - **Grade:** E4
 - **Limitation:** The operator's assessment, not a measurement.
 - **Status:** observable
+
+## Part F: fix/D re-verification rows (2026-12-05)
+
+### C17-F-01
+- **Claim:** Svk's "närmare 30 procent av Sveriges nuvarande högsta effektuttag på omkring 25 000 MW" (7,150 MW allocated); a different quantity from the peak hour of February 2025, 22,500 MW (Chapter 18).
+- **Source:** [910] news item 2026-12-03; [913] "Som en jämförelse visas topplasttimmen i Sverige cirka 25 000 MW" (undated). Re-opened 2026-12-05.
+- **Grade:** E2. **Status:** corrected label (F3).
+
+### C17-F-02
+- **Claim:** National table (per 1 November 2026): data centres 8,200 MW, total 26,700 MW, "Siffrorna är avrundade till närmsta 50-tal". Area page (reviewed 2026-11-10): SE1 500, SE2 1,650, SE3 6,000 MW, SE4 none; no rounding rule stated; sum 8,150 MW. Svk gives no reason for the 50 MW difference. The reserved-capacity page shows 26,650 MW applied-for in a graph description.
+- **Source:** [911], [912], [913]. **Grade:** E2. **Status:** unexplained (F4).
+
+### C17-F-03
+- **Claim:** Svk principles: new station only for a combined need of 100 MW (220 kV) or 300 MW (400 kV); preliminary notice "normalt inom tolv månader från det att undersökningen påbörjats" (7.1.6); project, procurement and contract "normalt 1,5-2,5 år" for a station only, "normalt 4-5 år" if lines are also built; "normalt 2-4 år" to build a station "och motsvarande tid för en stamnätsledning" (7.2.3). "Typexempel ... along an existing corridor" not in the text layer.
+- **Source:** [915]. **Grade:** E4. **Status:** verified; corridor wording dropped (F5).
+
+### C17-F-04
+- **Claim:** Svk annual report 2025: time from approved application to preliminary notice 2025: mean 23, median 20, 25th percentile 11, 75th percentile 38 months; line-project template about 8.5 years in 2025 against 14.5 in 2021 (about 40 per cent), about 2.5 years external.
+- **Source:** [931] Table 3 and section 3.1.2. **Grade:** E4. **Status:** verified.
+
+### C17-F-05
+- **Claim:** Svk 2026-12-03: no preliminary notices, notices of connection or material changes to offered agreements for loads of 50 MW or more until 2027-06-30; about 2,750 MW directly and about 6,900 MW possibly affected; signed agreements, reserved capacity and queue positions unaffected; background "den kraftigt ökande efterfrågan från bland annat datacenter"; "verksamhetens effektbehov ... inte vilken bransch".
+- **Source:** [910]. **Grade:** E4. **Status:** verified (D5).
+
+### C17-F-06
+- **Claim:** Energinet: pause on new transmission agreements introduced 2026-03-02, "Efter den 3. juni, hvor den midlertidige pause ... slutter" (release 2026-05-27, "5-10 år" for very large connections); 2026-11-13 allocation resumed, model adopted by "et bredt flertal i Folketinget" in October, room for 17 GW more consumption against 12 GW, batteries and very large consumers "meget svært"; 2026-11-30 no capacity in categories 3 and 4, new data centres cannot sign agreements now, about 2 GW connected or contracted, no connection until the grid is expanded or other solutions are found.
+- **Source:** [938], [939], [941]. **Grade:** E4. **Status:** verified (D5); Folketing text not read.
+
+### C17-F-07
+- **Claim:** Directive (EU) 2023/1791 Article 26(6): "total rated energy input exceeding 1 MW" duty to utilise waste heat unless not technically or economically feasible per paragraph 7; 26(7)(d): installation-level cost-benefit analysis (Annex XI) for a newly planned or substantially refurbished data centre above 1 MW; 26(8)(c): exemption for data centres whose waste heat is or will be used. Prop. 2026/27:20 uses "installerad effekt" above 1 MW, "Mätpunkten vid elleveransgränsen"; entry into force proposed 2027-04-01.
+- **Source:** [972] via `fetch_eu_law get 32023L1791 --article 26`; [1085] PDF text. **Grade:** E2 (Directive); bill E2, undecided. **Status:** verified (D7, D8).
+
+### C17-F-08
+- **Claim:** NVIDIA release 2026-05-31: "Production shipments of Vera Rubin are set to begin starting this fall", does not say it has shipped; NVIDIA blog 2026-09-30: CoreWeave "received its first Vera Rubin NVL72 production racks", Cognition "first customer running production workloads". Google 2025-11-06: Ironwood "will be generally available in the coming weeks". AMD 2026-07-23: annual cadence "through 2030", Helios "now in production". NVIDIA GTC 2025: "annual rhythm"; Rubin Ultra 2H 2027.
+- **Source:** [484], [905], [223], [968], [965]. **Grade:** E4. **Status:** verified (D1).
+
+### C17-F-09
+- **Claim:** CoreWeave 10-K: computing equipment life changed from five to six years from 2023-01-01; data-centre leases five to fifteen years; equipment leases two years; 393 MW lease over sixteen years; over 850 MW active and about 3.1 GW contracted at 2025-12-31; weighted-average committed contract about five years. 10-Q Q3 2026: "delays that we announced in November 2025 with respect to the delivery of certain data centers to be provided by a third-party data center provider"; delayed-site amortisation date in DDTL 4.0.
+- **Source:** [956], [957]. **Grade:** E4. **Status:** verified.
+
+### C17-F-10
+- **Claim:** Epoch Abilene: land clearing 2024-05-31; Building 1 fully operational around 2025-09-26; Oracle CEO 2026-09-10 "6 of the 8 campus buildings, representing 618 megawatts and 75% ... delivered to the customer"; 824 MW is Epoch's estimate as of 2026-11-01; April 2026 update: 200 MW operating.
+- **Source:** [961], [976]. **Grade:** E5, E4. **Status:** verified.
+
+### C17-F-11
+- **Claim:** Ellevio above 5 MW: indication "normalt 3-6 månader"; investigation starts "normalt inom 3-6 månader efter tecknat nätutredningsavtal"; notice "normalt inom 3-12 månader"; construction "vanligtvis mellan 1,5 och 4 år". Ei: concession cases "9-20 månader" (2024 statistics), all cases; 17 to 10 months 2020 to 2025.
+- **Source:** [923], [929], [930]. **Grade:** E4. **Status:** verified.
+
+### C17-F-12
+- **Claim:** ACM decision paragraphs 98 to 100: data centres not in the priority framework (first criterion not met, a data centre can be in another European country, alternatives in the EU), joint request route with a party in the framework; in force 2026-01-01. CRU/2025236: data centres of 10 MVA or more need onsite or proximate dispatchable generation whose de-rated capacity at least meets MIC; moratorium rejected. EirGrid May 2026: connections from the mid-2030s in constrained areas; oscillating AI demand "could also pose a risk".
+- **Source:** [944], [942], [943]. **Grade:** E2, E4. **Status:** verified.
+
+### C17-F-13
+- **Claim:** pv magazine 2026-12-01: four TSOs, first readiness cycle from 2026-04-01, 346 requests (156 GW), 54 awards: 35 large batteries (12.4 GW), 12 data centres (5.6 GW). Statnett 2026-11-09: 800 MW connected, 4,200 reserved, 9,100 queued, 18,000 further, maximum consumption in Norway "litt over 25 000 MW", lifted "senest 1. august 2027". Stortinget Innst. 140 S: Høyre, SV, Sp, R and MDG propose an investigation incl. a licensing system; outcome not shown.
+- **Source:** [950], [932], [934]. **Grade:** E5, E4. **Status:** verified.
+
+## Part G (fix/D, second round, 2026-12-05)
+
+### C17-G-01
+- **Claim:** Svk slide of 2025-11-25: "Topplast i Sverige, Feb 2025, 22 500 MW"; Svk page on allocated capacity: "topplasttimmen cirka 25 000 MW" (undated); news item 2026-12-03: "högsta effektuttag" about 25,000 MW. Svk uses both terms; "different quantities" is the book's reading; the 2,500 MW gap is not reconciled.
+- **Source:** [990] (text layer of the PDF re-read), [913], [910]. **Grade:** E4. **Status:** verified (quote); reading marked as the book's.
+### C17-G-02
+- **Claim:** EED (EU) 2023/1791 Art. 26(8)(c): Member States may exempt from paragraph 7 (the analysis) data centres whose waste heat "is or will be used" in a district heating network or directly; 26(6) duty carries the feasibility proviso (assessment of paragraph 7).
+- **Source:** [972], read with `fetch_eu_law get 32023L1791 --article 26`. **Grade:** E2. **Status:** verified.
+### C17-G-03
+- **Claim:** EuroHPC tender specifications: minimum IT load 120 MW (Lot 1) and 150 MW (Lot 2) in Phase 2; 85 to 90 per cent of grid capacity to IT; 48 to 72 hours without the grid; set-up period at most 18 months from signature of the framework contract and first specific contract.
+- **Source:** [951], re-read from the PDF. **Grade:** E4. **Status:** verified.
+### C17-G-04
+- **Claim:** KEFM one-pager: the category covers data centres "som typisk ikke er geografisk" bound; Katzenmeyer slides: pro rata for all grid requests from 10 MW since 2021 (Frankfurt).
+- **Source:** [940], [948], re-read. **Grade:** E4. **Status:** verified.
+### C17-G-05
+- **Claim:** Google Ironwood page (6 November 2025) still reads "will be generally available in the coming weeks"; no update note; availability not confirmed. Row kept as announced and not counted as a delivered generation (replaces C17-D-29's "shipped").
+- **Source:** [223]. **Grade:** E4. **Status:** announced.
+### C17-G-06
+- **Claim:** Filed server lives (Chapter 21, Table 21.6): Alphabet 6, Microsoft 2 to 6, Oracle 6, Meta 5 to 5.5; Meta buildings 25 to 30 years. Taken from Chapter 21's table and the existing entries; the Meta passage was not re-opened here.
+- **Source:** [141], [1145], [1148], [3301]. **Grade:** E2. **Status:** verified through Chapter 21; Meta unverified here.
+### Closed ledger rows
+- C17-A-20: Ellevio sum is 2.25 to 6.0 years (0.25+0.25+0.25+1.5 to 0.5+0.5+1.0+4.0); the 2.5 to 5.5 of the row is superseded.
+- C17-D-24 to D-26: the chapter grades vendor statements E4 (the row says E3); the chapter's grade stands as the book's convention for vendor-reported statements (Chapter 2).
+- C17-D-29: see C17-G-05. C17-D-31: reconciled by C17-E-02.

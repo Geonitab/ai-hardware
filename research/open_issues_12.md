@@ -98,3 +98,12 @@ Date 2026-12-04. Numbers 1226 to 1259 used; 1260 free.
 - Resolved by fact-check round 1: the dagger quotations were re-compared with raw text and found verbatim (apart from trademark symbols and non-breaking hyphens); UXL membership read from the home page logos; Kubernetes v1.37.3 confirmed as the latest release on 2026-12-04.
 - Still open: MLCommons result tables for v6.0 and v6.1 (HTTP 403 in this environment); the UXL members page (HTTP 403); the state of the PyTorch/XLA repository after 15 November 2026 (github.com blocked); OEM rack power for GB200 NVL72 (datasheets not opened); the scheduling literature (not searched); AMD and Intel counterparts of the NVIDIA GPU Operator and ComputeDomain components; Swedish LOU 2016:1145 against its text.
 - Integration note for Chapter 13: `integrate_refs.py` reports that bibliography_13.md sources 1359 (same address as 1203) and 1375 (same address as 1283) duplicate Chapter 12 entries; use the Chapter 12 numbers or drop the duplicates before merging.
+
+## Consolidation round (fix/C, 2026-12-05)
+- Item 2 (part A, Vera Rubin rack power) and item 4 (GB300 rack power) are closed by pointing to Chapter 16 (GB300 NVL72 135 kW designed; Vera Rubin NVL72 156/187/227 kW MaxLPS/MaxQ/MaxP). Chapter 12 states no rack TDP of its own.
+- Shelf capacity re-read in the NVIDIA Vera Rubin SuperPOD PDF (source 626, retrieved 2026-12-05): four shelves of up to 110 kW, three required for full rack power, "allowing for N+N redundancy in the data center on every rack". 440 kW is installed capacity; 330 kW is the three needed. The guide's own N+N wording is kept as NVIDIA's; arithmetically three of four is N+1 at shelf level.
+- TKL-NR-1201 and HWD-NR-1201 dropped; the manifest cites HWD-NR-2501 and TKL-NR-2501 (Chapter 25).
+- Still open: MLCommons tables (403), OEM rack datasheets, 8-GPU node share, TPU 8 and Trn2 GA, Swedish LOU text, NVL144 naming. None bears on a conclusion.
+
+## Round 2 (critic and editor C)
+- Open: author's-note placement of the Anthropic drafting disclosure; Table 12.1 to 12.5 captions carry a generic Source sentence; PyTorch/XLA archival date and Vera Rubin shipment not re-checked at source.

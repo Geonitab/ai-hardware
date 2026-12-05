@@ -1,14 +1,14 @@
-flowchart LR
-    G[Generation: existing or new]:::geon-accent
-    C[Contract and guarantees of origin]:::geon-pattern
-    T[Transmission grid: queue and allocation]:::geon-primary
-    R[Regional grid and substation]:::geon-primary
-    X[Transformers: delivery lead time]:::geon-highlight
-    M[Meter: token ledger boundary]:::geon-highlight
-    L[Facility: cooling and IT load]:::geon-muted
-    B[On-site gas: turbine order, permit]:::geon-accent
-    F[Ride-through and ramp terms]:::geon-pattern
-    A[Accounting claim: annual or hourly]:::geon-outline
+flowchart TB
+    G[Generation:<br/>existing or new]:::geon-accent
+    T[Transmission grid:<br/>queue and rule]:::geon-primary
+    R[Regional grid<br/>and substation]:::geon-primary
+    X[Transformers:<br/>lead time of years]:::geon-highlight
+    M[Meter: token<br/>ledger boundary]:::geon-highlight
+    L[Facility: cooling<br/>and IT load]:::geon-muted
+    B[On-site gas:<br/>turbine order, permit]:::geon-accent
+    C[Contract and<br/>guarantee of origin]:::geon-pattern
+    A[Accounting claim:<br/>annual or hourly]:::geon-outline
+    F[Ride-through<br/>and ramp terms]:::geon-pattern
 
     G --> T
     T --> R

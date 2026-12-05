@@ -8,7 +8,7 @@ This is the long version of the record in the practical guide of Chapter 22. The
 record: DCDR-NR-22-01
 as_of: 2026-12-04
 reporting_year: 2027                 # assumption: first full year of operation
-status: planned                      # planned | operating
+status: design_case                      # planned | operating
 owner_role: Head of the technical department
 reviewer_role: Legal counsel
 site:
@@ -62,7 +62,7 @@ corporate_links:
   esrs_scope2_location_and_market: null
   esrs_e3_4_water: {withdrawal_m3: null, discharge_m3: null, consumption_m3: null}
 token_ledger:                        # voluntary: no instrument requires it
-  # boundary mapping (the book's reading): it_at_ups = E_IT; wall = E_DC at the input; meter = a named facility meter,
+  # boundary mapping (the book's reading): it_at_ups = E_IT; facility_at_input = E_DC at the input; facility_at_meter = a named facility meter,
   # with the share of the building it serves stated (Chapter 23)
   energy_allocation:
     method: null                     # sub_metering | apportionment | dedicated_site
@@ -75,7 +75,7 @@ token_ledger:                        # voluntary: no instrument requires it
       latency_target_ms: null
       tokens_served: null
       tokens_per_s: {per_user: null, per_accelerator: null, per_rack: null}
-      joules_per_token: {it_at_ups: null, wall: null, meter: null}   # energy at the boundary x 3.6e9 J per MWh / tokens
+      joules_per_token: {it_at_ups: null, facility_at_input: null, facility_at_meter: null}   # energy at the boundary x 3.6e9 J per MWh / tokens
       euro_per_million_tokens: null  # Chapter 21 model
   evidence_grade: null               # E1 to E5, for the weakest input
 review:

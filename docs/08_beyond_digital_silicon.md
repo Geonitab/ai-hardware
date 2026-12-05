@@ -114,11 +114,11 @@ Both are at the research class. Snowcap Compute launched on 2025-06-23 with USD 
 
 *Illustrative. Inputs from sources are marked with their number; assumptions are marked A.*
 
-This example asks what IBM's 12.4 TOPS/W implies for the weight matrices of a decoder-only model in a W3 Decode ledger. The inputs are 12.4 TOPS/W, chip-sustained, 8-bit inputs, the best of five chips, with a system estimate of 6.7 (801); 35 million devices per chip (801); 2.9 devices per weight on average for the speech model, 3.1 with weight expansion, 2 on the best chip (801). The assumptions are A1, 70 billion weights, all mappable; A2, two operations per weight per token (conventions vary; the paper's was not checked); A3, 3.1 devices per weight; A4, 80 layers, width 8,192, context 8,192 tokens, for the attention count; A5, 9 million weights per chip, derived as the 45 million weights of the speech model over its five chips (the paper states no per-chip capacity, and chip 5 holds only about 1.8 million).
+This example asks what IBM's 12.4 TOPS/W implies for the weight matrices of a decoder-only model in a W3 Decode ledger. The inputs are 12.4 TOPS/W, chip-sustained, 8-bit inputs, the best of five chips, with a system estimate of 6.7 (421); 35 million devices per chip (421); 2.9 devices per weight on average for the speech model, 3.1 with weight expansion, 2 on the best chip (421). The assumptions are A1, 70 billion weights, all mappable; A2, two operations per weight per token (conventions vary; the paper's was not checked); A3, 3.1 devices per weight; A4, 80 layers, width 8,192, context 8,192 tokens, for the attention count; A5, 9 million weights per chip, derived as the 45 million weights of the speech model over its five chips (the paper states no per-chip capacity, and chip 5 holds only about 1.8 million).
 
 ```python
-eff, eff_sys = 12.4e12, 6.7e12      # operations per joule: best chip, system estimate (801)
-dev_per_chip = 35e6                 # 801
+eff, eff_sys = 12.4e12, 6.7e12      # operations per joule: best chip, system estimate (421)
+dev_per_chip = 35e6                 # 421
 weights, ops_per_weight = 70e9, 2   # A1, A2
 for dpw in (3.1, 2.0):              # A3; the best chip uses 2
     print(round(weights * dpw / dev_per_chip))     # 6200, then 4000 chips
@@ -219,49 +219,49 @@ entries:   # best_result_grade: best grade of a figure in Tables 8.1 and 8.2; sp
     layer: L3
     readiness: limited_product   # vendor statements move an entry one class
     best_result_grade: E4
-    sources: [837, 838, 839, 841, 842, 844]
+    sources: [452, 453, 454, 455, 456, 458]
     promote_when: field data on power and failure rate from a second operator
   - id: W-02
     approach: digital in-memory and in-DRAM inference
     layer: L2
     readiness: limited_product
     best_result_grade: E4
-    sources: [816, 817, 818, 819, 826]
+    sources: [436, 318, 437, 438, 444, 439]
     promote_when: E1 energy per token at equal accuracy on a decoder model
   - id: W-03
     approach: photonic co-processor
     layer: L1
     readiness: limited_product
-    best_result_grade: E2   # laboratory results (830, 832); the offered product is E5
-    sources: [830, 831, 832, 833, 834, 836]
+    best_result_grade: E2   # laboratory results (445, 447); the offered product is E5
+    sources: [445, 446, 447, 448, 449, 451]
     promote_when: E1 node-level result including conversion and host
   - id: W-04
     approach: analogue in-memory
     layer: L2
     readiness: demonstrator
     best_result_grade: E2
-    sources: [801, 814]
+    sources: [421, 434]
     promote_when: transformer attention mapped without digital fallback
   - id: W-05
     approach: neuromorphic
     layer: L1
     readiness: demonstrator
     best_result_grade: E4   # NorthPole efficiency, Innatera; Hala Point specification is E3
-    sources: [802, 805, 811]
+    sources: [422, 425, 431]
     promote_when: matched transformer-class task at E1
   - id: W-06
     approach: superconducting and reversible logic
     layer: L1
     readiness: research
     best_result_grade: E5
-    sources: [845, 846]
+    sources: [459, 460]
     promote_when: published chip energy with cooling inside the boundary
   - id: W-07
     approach: quantum for AI
     layer: none
     readiness: research
     best_result_grade: E2
-    sources: [847, 849, 852, 857]
+    sources: [461, 463, 466, 471]
     promote_when: end-to-end resource estimate for a named task
 remove_when: no new evidence for 24 months
 ```
@@ -287,7 +287,7 @@ The rows are the chapter's reading of the record, not findings of the sources.
 
 Nordvik Region has no data centre of its own and reaches compute through a regional shared-services platform and a public cloud contract, so it buys none of these technologies directly. Its architecture board keeps the watch list HWD-NR-0801, reviewed twice a year, and its procurement function cites no entry in a purchase case below limited product or without an E1 or E2 result. If a hospital-imaging supplier (W5 Perceive at the edge) offered a device built on an in-memory part, the promotion rule would require an E1 or E2 result at the device boundary and the supplier's source terms. Quantum hardware evaluation for the Analytics and Optimisation Unit belongs with the national or EuroHPC allocation it already uses, not with production procurement.
 
-Hansa Mutual runs cloud inside the Union, colocation in Germany and a research cluster; its watch list HWD-HM-0801 is owned by group procurement with the third-party risk manager. A research request for photonic or quantum hardware as a remote service passes through the DORA third-party risk process (its profile reads Article 2(1)(n) as bringing it in scope) and, where the compute sits outside the Union or serves entities there, through the export-control review of its profile, for which *AI Export Control* (Chapter 8) is the reference.
+Hansa Mutual runs cloud inside the Union, colocation in Germany and a research cluster; its watch list HWD-HM-0801 is owned by group procurement with the third-party risk manager. A research request for photonic or quantum hardware as a remote service passes through the DORA third-party risk process (its profile reads Article 2(1)(n) as bringing it in scope, unless Article 2(3) removes it) and, where the compute sits outside the Union or serves entities there, through the export-control review of its profile, for which *AI Export Control* (Chapter 8) is the reference.
 
 ## Summary
 

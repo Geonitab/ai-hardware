@@ -81,3 +81,14 @@ Everything below was unverifiable in the research round, was dropped from the ch
 - Usami et al. (1433): the "GPUs excel in prefill" verb is no longer used; the chapter states the single-A100, batch-1 GroqRack measurement. The GroqRack prefill gap is an implementation property (token-by-token prompt processing) and is not evidence about the architecture.
 - Epoch AI chart (absolute averages): not inspected; the chapter no longer says the averages appear "only in a chart". MLPerf v6.1 `summary.json` and `summary.xlsx` not opened.
 - Latency tier changing which architecture fits remains a hypothesis (Proposition 7); no comparison of architectures under two tiers was found.
+
+## Consolidation round (2026-12-05)
+
+- F7/L3 applied: the profile HWD-NR-1401 is marked an illustrative record superseded for the worked case by TKL-NR-2501 (Chapter 25); usage_mode is now Mode 1 Conversational assistants. Its TPOT (100 ms) and output p95 (800) differ from TKL-NR-2501 (12.5 tokens/s = 80 ms; output 400) and were left as illustrative.
+- F6 applied (clause on the two ratio sets).
+- D1 wording applied to the Vera Rubin NVL72 row; the 17 November 2026 statement was not verified and is not added.
+- MLPerf Table 14.5 re-read against inference_rules.adoc (master, fetched 2026-12-05): all ten limits match. "Nearly 1.5x" disaggregation figure re-read in NVIDIA's MLPerf v5.1 blog: matches.
+- Still open: Artificial Analysis primary page for the Gemma 4 figures; Tom's Hardware and NVIDIA LPX figures not re-fetched this round; Rubin CPX status; per-phase measurements on TPU/ASIC.
+
+## Round 2 (2026-12-05)
+Open: T-553/23 appeal status; Qualcomm AI200 power and ship status (pages need JavaScript); sector rules on latency (DORA and others) not searched; no cross-architecture phase measurement beyond Usami et al.

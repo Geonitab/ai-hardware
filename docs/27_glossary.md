@@ -2,6 +2,10 @@
 
 The terms the book uses, in alphabetical order. Each term is defined in the chapter named at the end of its entry and is used in the same sense everywhere. Where the book takes a term from an earlier volume of the series or from an instrument, the entry says so.
 
+## How to read an entry
+
+An entry gives the term in bold, a definition of one or two sentences and the chapter that defines it. Abbreviations in brackets are aliases of the term.
+
 ## Entries
 
 **Accounting life** — the useful life a filer assumes for depreciation of servers and network equipment; a management estimate and not a measured service life (Chapter 23).

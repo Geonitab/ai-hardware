@@ -121,3 +121,10 @@ Date of research: 2026-12-04. Nothing below is recorded as a claim in `claims_13
 9. **Duplicate bibliography addresses across chapters:** 1359 (same address as 1203, chapter 12) and 1375 (same as 1283). The integrators decide which number survives.
 10. **GPT-SW3 training compute** unknown; the KAW release states only that Berzelius trained it.
 11. **Figure 13.1** places Expert on the scale-up fabric; DeepSeek-V3 spans eight nodes. The caption now says so; a redraw with Expert connected to both fabrics (add the edge `O --> E` in `diagram_13_training_demands.mmd`, 12 boxes unchanged) is requested from the graphic designer.
+
+## Consolidation round (fix/C, 2026-12-05)
+
+Remaining: (1) The 17 November 2026 statement that Vera Rubin NVL72 shipped could not be verified (search finds NVIDIA's full-production release and a trade report of August 2026); the chapter says "NVIDIA states that Vera Rubin NVL72 has shipped; no delivery count is public" without a date. (2) MLPerf dashboard rows were not re-opened in this round (verified in round 1). (3) Young and Daly primary papers still unread (Kokolis cites them as refs 23 and 63). (4) IEA and Epoch 2025 inference splits still unopened. (5) Hansa's 512 H100-class cluster is now in the profile (EXAMPLE_ORGANISATIONS.md); the sentence "the profile gives no size" at the Hansa paragraph should read "the profile gives 512 H100-class accelerators as an assumption" (integrator I3; not edited, see fix_notes).
+
+## Round 2
+Open: residual of the 342 vs 380 to 430 TFLOP/s gap (unverified); start of Sweden AI Factory installation (EuroHPC statement says 2026; unchecked); GPT-3 and fleet shares predate LLM serving; DGX H100 10.2 kW not re-fetched.

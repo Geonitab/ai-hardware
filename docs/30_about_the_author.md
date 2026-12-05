@@ -13,6 +13,8 @@ Elsewhere in the book, "the author" means Gunnar Nordqvist in that role: the per
 
 ![Portrait of Gunnar Nordqvist](images/gunnar_nordqvist.jpg){ width=30% }
 
+*Figure 30.1: Portrait of Gunnar Nordqvist. Source: supplied by the author; illustrative of the author's role, not of the subject of the book.*
+
 **Gunnar Nordqvist** is a self-employed certified Chief Architect and IT Architect consultant in the Kvadrat network, a Swedish consultancy network of independent specialists ([10, Kvadrat, n.d.](29_references.md#source-10)). As an IT generalist with a deep interest in technology, Gunnar has worked across diverse roles throughout his career, including IT architect, technical project manager, and systems technician.
 
 ### Professional background

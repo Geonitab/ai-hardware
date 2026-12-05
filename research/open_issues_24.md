@@ -1,35 +1,28 @@
-# Open issues, Chapter 24 (as of 2026-12-05)
+# Open issues, Chapter 24 (as of 2026-12-05, after fix/E)
 
-## Not verified or not done in this session
+## Not verified or not done
 
-1. **Checks not run.** `bookengine` could not be installed (pip failed to clone Geonitab/book-engine), so `bookengine test`, `audit_references`, `format_citations`, `check_mermaid_diagrams`, `validate_diagram_readability`, `check_doc_numbering` and `fetch_eu_law` were not run. Substituted: own checks of citation labels against the bibliography fragments, YAML and Python execution, Mermaid rendering with `mmdc` (diagram renders), a regex check for em-dashes and a prose word count. The integrators must run the standard checks and `format_citations --fix`.
-2. **Law partly re-verified.** Reviewer agents opened Data Act Article 25, DORA Article 28(8), Directive 2014/24/EU Articles 42, 67 and 68, CRA Articles 69 and 71 and the Svenska kraftnät notice from primary pages; none contradicts the chapter. Directive (EU) 2023/1791 Article 12 and Regulation (EU) 2024/2847 Article 13 and Annex I are restated from Chapters 22 and 23 and were not re-opened. `fetch_eu_law` was not run. The Swedish procurement act is not verified (Chapter 12 and Chapter 20 say the same).
-3. **Session reports.** The brief asks to read every session report (`research/session_report_*.md`). None exists on the integration branch; the chapters, ledgers and open-issues files were used instead.
-4. **Method untested.** No source compares outcomes of buyers with and without a decision method, and none measures a buyer's loss from the mistakes of Table 24.3 (claim 24-30). No external search for decision-method outcome studies was made.
-5. **Review rounds.** See the session report for the number of critic and fact-check rounds completed.
+1. **Law.** Verified against the instrument text with `fetch_eu_law get` on 2026-12-05: Data Act Article 25 (2)(a), (d), (4) and (5); DORA Article 28(8); CRA Articles 13 (8) and (19), 69(2), 69(3) and 71(2); Directive 2014/24/EU Articles 42(4), 67(5) and 68(2); Directive (EU) 2023/1791 Article 12(1). Not verified: CRA Annex I Part II (software bill of materials; the annex is not served by `fetch_eu_law get`, restated from Chapters 22 and 23); the Swedish procurement act (as in Chapters 12 and 20). Whether Data Act Article 25 reaches bare-metal rental or colocation is not examined in the book.
+2. **Vera Rubin.** The chapter uses "NVIDIA states that it has shipped; no delivery count is public" (D1) as Chapter 16 has it ("in production, no delivery count"); no independent delivery count was searched for.
+3. **Method untested.** No source compares outcomes of buyers with and without a decision method; no search of the decision-analysis literature was made.
+4. **Length.** Prose is about 7,110 words by the count of `research/_work24` conventions plus headings excluded (ceiling 7,000 on the reviewers' method, about 6,970); no margin.
+5. **Sources 3450 and 3451** (Meta and Amazon 10-K for 2025) are in `research/bibliography_fix_E_24.md` and are not yet in `docs/29_references.md`; `format_citations --check` reports them until the integrator appends them. The earlier citation of 141 (Alphabet) for these two statements was wrong.
+6. **Review rounds.** Critic, editor and fact-check reviews (`research/review_E24_*.md`) were applied on 2026-12-05; no further round was run. Applied: verdicts in Chapter 1's five words (T1 supported in part, T2 supported with limits, T3 open, T5 supported in part); S3 and S6 moved to per-option after step 4 and the return loop drawn in Figure 24.1; W1 stated as outside the T1 statement; the 25 times count labelled single-accelerator with an eight-accelerator line; the T2 pair called an illustration; the scoring scores called placeholders; the data-centre operator's counter-position added; accounting lives two to six (Table 21.6); TKL ids as Chapter 25 lists them; Table 24.1 TPU fit graded E4; Table 24.3 retitled and corrected (14 providers, xAI wording, TPU clause cited to [214] and [234], columns aligned); Table 24.4 numbered; future-date labels; Pope 2022; nested parentheses; prose cut to about 6,900 by the plain count.
+7. **Not re-verified at the primary source** (marked in the text): MI355X 0.70 and the 0.32 to 0.85 range (v6.1 files not retrievable), the 2.66 and 1.07 price-list ratios (price lists not re-fetched), Pope et al. phase asymmetry, analogue chip network size, *AI Governance* Chapters 2 and 10.
+8. **Editor items not applied:** the Sources list keeps the series format (author, year, title, label) without publisher and URL, as in other chapters; the label `CoreWeave & Inc` is kept because `format_citations --check` requires it (the bibliography entry reads "CoreWeave, Inc."); the CFO was also interim CEO at the call (not added).
+9. **Open from the critic:** the Mode and depth defaults of Table 24.4 are assumptions; Table 24.3 documents ambiguities, not buyer losses.
 
-## Inconsistencies in earlier chapters that Chapter 24 had to work around (not fixed; owners are other sessions)
+## Inconsistencies in other chapters (owners: other sessions; see `research/cross_fix_E_24.md`)
 
-1. **Nordvik ledger targets.** Nine chapters open a TKL-NR record for the same assistant (0201, 0501, 0601, 0701, 0901, 1001, 1101, 1201, 1501); latency values differ (Chapter 2: TTFT 2,000 ms, TPOT 80 ms; Chapter 12: 1,500 ms and 50 ms); TKL-NR-1201 is cited by Chapter 12 and defined nowhere. Chapter 25 must consolidate.
-2. **Nordvik "no data centre" against a candidate site.** Chapters 12, 16, 20 and 23 say Nordvik has no data centre; Chapter 16 (SRD-NR-1601) and Chapter 22 (DCDR-NR-22-01, 1,200 kW installed IT) assume a build option; Chapter 20 says it buys capacity in 2027. Chapter 24 treats the site as an option, not an assumption.
-3. **Chip cadence.** Chapter 18 (line 228) says chips are replaced in quarters; Chapter 17 (lines 143, 286) says the ledger holds no source for quarters. Chapter 24 follows Chapter 17.
-4. **Cost-model inputs.** Chapters 15 and 21 use different exchange rate, life, server price and electricity bands; their euro figures are not comparable. Chapter 24 reuses neither as a price.
-5. **Rack power.** Chapter 12 states no rack power for GB300 and Vera Rubin NVL72; Chapter 16 gives 135 kW and 156, 187 and 227 kW (E3). Chapter 24 uses Chapter 16's classes only.
-6. **Chapter 14 ratio range.** The Interactive-to-Offline ratio is 0.32 to 0.71 at line 164 and 0.32 to 0.85 at line 172. Chapter 24 uses the three cells (0.57 to 0.70) only.
-7. **Svk national peak** is 25,000 MW in Chapter 17 and 22,500 MW in Chapter 18; the Irish queue rule is summarised differently in the two. Not used here.
-8. **"Wall"** means the AC input of the system under test in Chapter 2 and the facility supply input in Chapters 22 and 23. Chapter 24 uses "wall" and "meter" only by pointing to Chapter 2.
-9. **AIDR.** No AIDR schema appears in Chapters 2 to 23 (only "the AIDR-1700 range" in Chapter 12). Chapter 24 defines the hardware record; Chapter 25 uses the ranges.
-10. **Appendix A** is a stub (`docs/28_appendix_a_code_examples.md`) although Chapters 7, 8, 12, 22 and 23 point to it. Long versions of Chapter 24's artefacts are in `research/appendix_a_24.md`.
-11. **Chapter 21 "five utilisation numbers"** names four; the fifth is not separate. Chapter 24 uses billable utilisation u as Chapter 21 defines it.
+1. Source 141 cited for Meta and Amazon in Chapters 15, 21 and 23.
+2. Chapter 18 line 228 "replaced in quarters".
+3. Chapter 21 gives no reason for 1.15 USD per EUR and five years.
+4. Nordvik site: Chapters 12, 16, 20 and 23 say no data centre; Chapters 16 and 22 assume a candidate hall. Chapter 24 treats the site as an option evaluated, not assumed.
+5. Chapter 14's ratio ranges (0.32 to 0.71 against 0.32 to 0.85) describe different sets; Chapter 24 states both with the sets.
+6. Svenska kraftnät national peak differs between Chapters 17 and 18 (not used here).
+7. "Wall" differs between Chapter 2 and Chapters 19, 22 and 23 (Chapter 24 points to Chapter 2).
+8. Appendix A (`docs/28_appendix_a_code_examples.md`) is a stub; the long artefacts are in `research/appendix_a_24.md`.
 
 ## Glossary words requested
 
-AI Decision Record (hardware), fit screen, envelope class, late binding, rank robustness, review trigger (see `research/glossary_24.md`).
-
-## Duplicates for the integrators
-
-Sources 1460 and 1536 (MLPerf Inference v6.1 repository), 1461 and 1533 (v5.0) and 2171 and 1275 (Directive 2014/24/EU) are the same documents under two numbers in the fragments. Chapter 24 cites 1460, 1461 and 2171; `renumber_sources` should merge them. Sources above 16 exist only in `research/bibliography_*.md` until `integrate_refs.py` is run, so the `29_references.md#source-N` links resolve only after the merge.
-
-## Chapter 21 items used with their stated limits
-
-The 1.07 low end of the on-demand to committed range and the a* values were flagged by a digest as not derivable from Chapter 21's tables; Chapter 24 uses them as Chapter 21 states them (claims 24-40).
+AI Decision Record (hardware), fit screen, envelope class, late binding, rank robustness, review trigger (`research/glossary_24.md`).

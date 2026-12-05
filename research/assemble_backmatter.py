@@ -27,7 +27,7 @@ def glossary():
     entries = [seen[k] for k in sorted(seen)]
     head = ("# Glossary {#glossary .unnumbered}\n\nThe terms the book uses, in alphabetical order. Each term is defined in the "
             "chapter named at the end of its entry and is used in the same sense everywhere. Where the book takes a term from "
-            "an earlier volume of the series or from an instrument, the entry says so.\n\n## Entries\n\n")
+            "an earlier volume of the series or from an instrument, the entry says so.\n\n## How to read an entry\n\nAn entry gives the term in bold, a definition of one or two sentences and the chapter that defines it. Abbreviations in brackets are aliases of the term.\n\n## Entries\n\n")
     (D / "27_glossary.md").write_text(head + "\n\n".join(entries) + "\n", encoding="utf-8")
     return len(entries)
 
