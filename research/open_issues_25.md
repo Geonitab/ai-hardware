@@ -1,0 +1,12 @@
+# Open issues, Chapter 25
+
+1. Volumes: the profiles give no demand, so Nordvik's 2.0 billion output tokens a month and Hansa's 4 million claims at 200,000 output tokens are assumptions of Chapter 21 carried here.
+2. Hosted price: one provider's list (Together AI); hosting location not checked; no EU-hosted price retrieved. The decision for Nordvik rests on a factor of 2.2 (all-in) to 10.3 (output-only), not on the price.
+3. Inconsistency between Chapters 2 and 21 (Hansa): Chapter 2's cloud agent target uses 7,500 output tokens a claim and EUR 0.20 a claim; Chapter 21's estate case uses 200,000 and a cost per claim. Chapter 25 treats them as two workloads. Chapter 21's Nordvik budget (EUR 1,500 a month) covered output tokens only; Chapter 25 sets EUR 5,000 all-in. Integrators should align.
+4. Chapter 17 (3 MW and 6 MW stages) and Chapter 22 (1.2 MW IT, 1.8 MW input) disagree on the site; Chapter 25 uses 1.2 MW as the first phase and 3 MW as the grid reservation. Chapter 22's Appendix A example is consistent with this.
+5. Delegated Regulation 2025/2152: the mapping of Art 4(c) to sub-central authorities was not re-opened in the consolidated Directive; the chapter says "sub-central threshold" only.
+6. Svk data date inferred from file names; the MLPerf rules were read on master, not the v6.1 tag; 12.5 tokens/s is derived from the 80 ms limit.
+7. Whether tokens-as-a-service is an Annex 2 service under Lag (2016:1145) is for counsel.
+8. No cost per kilometre for the 2 km heat pipe in the record; payback excludes it.
+9. Facts added to the profiles (for the integrators): Nordvik site in SE3, first phase 1.2 MW IT, 3 MW reservation, municipal network 120 GWh a year at 70 °C, 2 km; Hansa research cluster 512 H100-class accelerators; Hansa cloud route 8% of estate tokens. All marked illustrative in the chapter.
+10. bookengine could not be installed in this session (the pip install of the engine from GitHub failed), so bookengine tests, audit_references and format_citations were not run; YAML and Python blocks, citations against the bibliography and the diagram were checked by script.
