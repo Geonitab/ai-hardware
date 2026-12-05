@@ -28,3 +28,6 @@ See `research/open_issues_25.md`: the MLPerf rules were read on master; the Svk 
 
 ## Glossary words
 Dormant site option; Cloud second route; Demand ladder (`research/glossary_25.md`).
+
+## Outcome of round 3
+The round 3 critic reported nine objections (verdict wording, Proposition 5, the screening nature of gate G1, the heat verdict at the EUR 29 price, rate invariance, a number range, labels, citing Directive 2014/24/EU, and the Chapter 21 contradiction). All were applied to the chapter except two: (a) verifying the legal provisions with `fetch_eu_law` (the tool was unavailable; the statements remain labelled as read in Chapters 19 and 22 and are listed in `open_issues_25.md`), and (b) correcting Chapter 21 and Chapter 6, which belongs to the integrators. No fourth round was run, so the stop rule (a critic list with no substantive objection) is not met: the edits of round 3 have not been re-reviewed. The integrators should treat the chapter as complete in content and unverified in law, and run the engine checks listed above.
