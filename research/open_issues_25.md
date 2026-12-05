@@ -15,3 +15,4 @@
 13. CRA provisions and dates (Annex I Part II; application dates) are carried from Chapter 22 and were not re-verified, because bookengine and fetch_eu_law were unavailable.
 14. The cost of holding a grid reservation or land option is not in the record; the chapter lists it as the missing number.
 15. Pump life for the heat model is not in the record.
+16. Chapter 21's sentence that the hosted option costs about EUR 12,500 a year (output tokens only) is superseded by Chapter 25's EUR 59,478 all-in; Chapter 21 should be corrected by the integrators.
