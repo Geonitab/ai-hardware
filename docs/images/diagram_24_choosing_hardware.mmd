@@ -5,6 +5,7 @@ flowchart TB
     S --> P[Site and power envelope]:::geon-primary
     P --> X[5 Portability and exit]:::geon-accent
     X --> R[AI Decision Record]:::geon-highlight
+    X -->|option fails| F
     R --> V[6 Review point]:::geon-primary
     G[Generation turns]:::geon-outline --> V
     V -->|trigger fires| T
