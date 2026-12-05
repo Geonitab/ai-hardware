@@ -1,0 +1,1 @@
+<!-- Bibliography fragment, Chapter 1 (reserved range 101 to 199). No new source: Chapter 1 cites only sources that already exist (the books of the series, 1 to 16, and 1602, 1603, 1610, 1704, 1709 and 1784 of the fragments for Chapters 16 and 17), by their existing numbers, as the brief requires. -->
