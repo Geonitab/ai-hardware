@@ -1,34 +1,20 @@
-# Open issues, Chapter 21 (Round 1 revision, 2026-12-04)
+# Open issues, Chapter 21 (fix round D, 2026-12-05)
 
-Prose word count of `docs/21_economics.md`: about 5,910 (headings, captions and the Answer in brief included; tables, code, citations and Sources excluded).
+Prose word count of `docs/21_economics.md`: about 6,870 (headings, captions and the Answer in brief included; tables, code, citations and Sources excluded), under the 7,000 ceiling.
 
-## Objections not fully resolved
+## What the fix round did not close
 
-1. **Critic 1 (direction of the break-even).** Followed RESULTS.md, not the critic: the 41% and 31% are not used. The chapter gives a* of about 25% as an upper bound in u terms, 17 to 20% with headroom b = 0.7 to 0.8, and says the basis is the most favourable to rent. The critic and the model disagree on direction; the critic should confirm.
-2. **Critic 4 (rounding of Table 21.3).** Kept at the script's three figures so that the table equals the printed output; the table title says the third figure is arithmetic, not precision.
-3. **Critic 16 (T5).** Priced only for term and region; second source, portable software, second site and hyperscaler egress were not retrieved. T5 is stated as open for lock-in and sourcing.
-4. **Critic 17 (T2).** No comparison of a peak-operations ranking with a cost-per-token ranking is in the record; stated as untested. Verdict "supported with limits".
-5. **Critic 20 (DORA).** No verified ledger row for DORA Articles 28 to 30 (claims_21I line 160 is a role note, not a verified row). The DORA duty was deleted from Proposition 5 and the Hansa example. Needs a `fetch_eu_law` check and a bibliography entry if wanted back.
-6. **Critic 12 (accounting regimes).** US GAAP treatment (ASC 360, ASC 250) and impairment testing (IAS 36, ASC 360-10) were not opened. The chapter says so. Nebius's US GAAP label comes from the first draft and is not re-verified.
-7. **Critic 9 (Nordvik threshold).** That the Directive's award rules do not apply below the Article 4 threshold is inferred from the threshold function (ledger 21I-39); the "equal to or greater than" wording of Article 4 and the valuation rule (Article 5) were not read. The kronor equivalent of EUR 216,000 and the below-threshold regime between SEK 700,000 and the threshold are not in the record.
-8. **Critic 8 (Hansa).** The DeepSeek-R1 anchor is kept (the model tables use it) with the statement that it is a benchmark workload; the series' treatment of model origin was not checked and is not cited.
-9. **Critic 29 (Figure 21.1).** Alt text and caption are the exact text instructed; `images/diagram_21_economics.mmd` and `.png` are outside my files and may still show the round 1 layout (on-demand rent path, L5 Energy visible). Lead to check.
-10. **Critic 34.** Which EuroHPC access page applies to a regional authority remains unsettled; the chapter says so. The access-modes page is undated.
+1. **Sub-agent rounds.** The `critic`, `researcher` and `editor` sub-agent types were not available to this agent (no Agent or Task tool in the session). The three rounds were replaced by one self-review against the rubric and by the direct re-opening of primary sources listed in `research/claims_21L.md`. A critic, fact-check and editor round on the revised chapter is still to be run by the coordinator.
+2. **Filings not re-opened in this round.** Oracle (FY2025, FY2026), Microsoft FY2026, CoreWeave FY2025 and Q3 2026 10-Q, NVIDIA 10-Q, Meta Q3 2026 10-Q and the whole of Table 21.5 and Proposition 5 rest on the round 1 fact-check (`research/factcheck_21_R1_F.md`, `_G.md`, `_I.md`, 2026-12-04). Re-opened and agreeing: Alphabet FY2025 and FY2023, Microsoft FY2023, Meta FY2025, Amazon FY2025, Nebius 20-F Note 1 (21L-01 to 21L-06). The sec.gov main documents are truncated in the fetch tool; R pages were used.
+3. **Nebius USD 167.6 million** (ledger 21F-36): not found in Note 1 or in the readable part of the 20-F; not used. The row says the amount was not verified.
+4. **Nscale** (USD 3.22 billion work order terminated, Loughton): the filing text was again not reached (21L-17). The chapter labels it as reported from secondary coverage.
+5. **TFEU Article 107**: not re-read (the Treaty is not in the tool; eur-lex serves a script loader). The wording is hedged. The Article number of the AI-gigafactory 17% rule inside Regulation (EU) 2021/1173 was not recorded.
+6. **US GAAP and impairment** (ASC 360, ASC 250, IAS 36, ASC 360-10) not opened; the chapter says so.
+7. **Direction of the break-even** (critic 1 of round 1): the chapter follows the model (a* of 25% is an upper bound in u terms, 17 to 20% with headroom 0.7 to 0.8, on the basis most favourable to rent). The model and the round 1 critic disagree on direction; unresolved without an independent re-derivation.
+8. **EuroHPC access** terms for a regional authority remain unsettled (the access-modes page is undated).
+9. **Meta's total exposure** (USD 68.4 billion in one reading of the 10-Q, 59,969 million in another) is not used; only the USD 41.5 billion residual-value guarantees are stated.
+10. **Thesis verdicts**: T2, T3 and T5 are now worded "supported for X, open as stated" or "consistent"; the integrators' choice of wording for T3 (D3) is applied by paraphrase and must be checked against Chapters 1 and 26.
 
-## Fact-check items labelled or removed
+## Changed in this round (summary)
 
-- Nebius USD 167.6 million: deleted; the table says the effect is expected and the amount was not verified (Item 5 of the 20-F not opened).
-- Microsoft's 24% of OpenAI (primary page truncated): deleted. Lease commitments of Oracle, Microsoft, Meta, Alphabet and Amazon: deleted with their sources.
-- Nscale (primary filing not read): labelled "reported from secondary coverage"; the USD 44.6 billion statement was dropped.
-- Driver "GPU utilisation" definition: attributed to the author's reading.
-- Meta: only the maximum residual-value guarantees of USD 41.5 billion are stated. The total maximum exposure is USD 68,404 million in one reading of the 10-Q and the exposure table sums to 59,969 million in another; unresolved, not used.
-- Bases in Table 21.6 (Alphabet 11.9 billion, Microsoft 11.0 billion, Oracle 3.9 billion, Meta 13.36 billion, CoreWeave 101 million) are taken from the fact-check recomputation, not re-read.
-- GB200 NVL72 USD 2.26 follows fact-check HK; RESULTS.md still prints 2.25.
-
-## Bibliography and numbering fixes needed
-
-- Dropped from the text (remove at renumbering): 2154, 2155, 2157, 2159, 2161, 2164, 2165, 2166, 2178, 2179, 2193, 2196, 9003, 9022, 9024, 9025, 9026, and 16 (AI Solver, no longer cited). 2116 and 9018 were never cited.
-- Added: 2184 and 2185 (SemiAnalysis InferenceMAX, InferenceX v2); bibliography text exists in bibliography_21K.md.
-- 9020: author is Gillis, R. (petition 4-910, posted by the SEC); label becomes "Gillis, 2026". 9019: author Roytburg, E.; label "Roytburg, 2025". 2115: authors Nishball et al. (label "Nishball et al., 2026"). 2171: align label ("European Union") and author ("European Parliament and Council").
-- 2121: title names eu-north-1 but URL is only us-east-1; add the eu-north-1 URL. 2123: give the reproducible filter URL per SKU. 2145: add the query string. 2180 and 2181: add file and IDs (5.1-0069, 5.1-0075, 5.1-0061) for reproducibility. 2182: master head, accessed 2026-12-04. 2108 and 2162 are one document (kept 2108); 2133, 2135, 2137 are duplicates of 2119, 2115, 2111. 9017: add publisher FactSet CallStreet. 9022 (if kept elsewhere): COM(2026) 590 appears on the Commission page, not in IP/26/1817.
-- `bookengine test` fails the citation-format tests for this chapter because of the grade placed inside the citation brackets (`; E5`), as in the first draft, and because 9xxx numbers are not yet in the bibliography.
+Citations of Amazon, Meta and Nebius filings corrected (3380 to 3382); Oracle's wording made exact; "five" quantities of utilisation counted as four; ratio "1.07" corrected to 1.11; TKL-NR-2101 marked superseded by TKL-NR-2501 (Mode 1); TKL-HM-2101 replaced by a pointer to TKL-HM-2501; F8, F9, D1, V3, V4, V6 text added; procurement text re-read against Articles 4, 5, 42, 67, 68 and the Swedish Act; funding text re-read against Regulations 2024/1732 and 2026/150; the code comments and Table 21.2 source numbers updated to the merged numbering.
