@@ -1,13 +1,433 @@
 # Practice: Nordvik Region and Hansa Mutual choose and build compute {#practice}
 
-> **Chapter status: outline.** Replace this note with prose following `docs/CHAPTER_AUTHORING_GUIDE.md` and `research/WRITING_PLAN.md` when the chapter is written.
+This chapter runs the decision method of Chapter 24 twice, on the two fictional organisations of the series, with the figures of Chapters 15 to 22. It concerns all five layers, **L1 Silicon** to **L5 Energy**, because a decision about sourcing, site and power touches each of them; the workload classes **W1 Train**, **W2 Prefill**, **W3 Decode** and **W4 Retrieve and embed** (**W5 Perceive at the edge** stays with a supplier's device); the **token ledger** as the unit of every target; the evidence grades **E1** to **E5** on every input; and the **binding constraint**, which in both cases turns out not to be a physical layer. It applies T2 (the token ledger is the unit), T3 (buildings are slower than chips), T4 (heat is an asset only where there is a sink) and the priced part of T5 (dependency is an architectural risk). A worked case on assumed inputs shows that a method can be used and which inputs decide; it does not show that a thesis is true. Everything is illustrative, the organisations are fictional, and figures are as of 4 December 2026.
 
-TODO: opening paragraph.
+*Research question: Does the six-step method of Chapter 24, run on two organisations whose profiles differ, give each a decision that a board can sign, and which input would reverse each decision?*
+
+*Answer in brief: Yes, and the decisions differ for a reason that can be measured, billable utilisation. Nordvik's assumed demand fills 0.84% of one 8-GPU server, so it buys hosted tokens, holds its candidate site as a dormant option (a hall of 1.2 MW would serve about 3,000 to 5,900 times its demand) and finds that a heat sink with a margin of about EUR 85,000 a year on EUR 1.4 million of capital does not change that. Hansa's assumed demand fills 45% of one server: one owned server with a second route in the commercial cloud costs EUR 0.039 to 0.041 per claim, against EUR 0.0585 for pay-per-use rent and EUR 0.068 to 0.072 for two owned servers. Each decision carries thresholds, an exit test and a review point, and the numbers that would reverse it are few. T2 is supported, T3 is supported for Nordvik and open for Hansa, and T4 is supported in its weak form.*
+
+![Flow diagram of the six steps of the decision method, with utilisation entering step 4 and the two outcomes: hosted tokens and a dormant site option for Nordvik Region, one owned server with a cloud second route for Hansa Mutual.](images/diagram_25_practice.png)
+
+*Figure 25.1: The six steps of Chapter 24 and where billable utilisation separates the two cases.*
+
+## What the chapter does not claim
+
+The profiles give no demand volume, so every volume is an assumption, and the chapter says so each time. It recommends nothing to a real organisation. The hosted price used is a list price of one provider, a reference and not an eligible supplier: its hosting location, which matters for health and social-care records, was not checked (Chapter 21). It does not price **W1 Train** on Hansa's research cluster, because the model of Chapter 21 does not cover it. It does not use the scoring model of Chapter 24: both decisions are settled by a threshold on a ledger number, which avoids the weights that a score needs. Legal statements are organisational implications, not advice, and German statutes are read only as Chapters 19 and 22 read them.
+
+## How the case is built
+
+Every cost below is produced by the model of Chapter 21 with that chapter's inputs, so the two chapters agree to the euro; Table 25.1 lists what this chapter adds. The arithmetic is in the script of the practical guide and in Appendix A.
+
+**Table 25.1: Inputs of the case and their status (as of 4 December 2026)**
+
+| Input | Value | Grade or status | Source | Limitation |
+|---|---|---|---|---|
+| Throughput anchors, 8x B200, MLPerf Inference v6.1 Server | gpt-oss-120b 90,204.7 tokens/s; DeepSeek-R1 56,121.3 tokens/s (CoreWeave) | E1 | [2180, MLCommons, 2026](29_references.md#source-2180) | Per system; 12.5 tokens/s per user is derived from a 80 ms limit; reasoning tokens count as output |
+| Server cost model, life, rate, PUE, uplift | Chapter 21, Table 21.2: USD 400,000 per server, 5 years, 8%, PUE 1.3, uplift 10% | E5 and assumptions | [2151, Patel & Nishball, 2025](29_references.md#source-2151); [2150, Michael & Cottier, 2026](29_references.md#source-2150) | Hyperscaler-volume estimate, not a quotation |
+| Server power | 10.437 kW at load; 14.3 kW provisioned | E1 derived; E3 | [2181, MLCommons, 2025](29_references.md#source-2181); [2190, NVIDIA, 2026](29_references.md#source-2190) | Load from a different submitter than the throughput |
+| Electricity, band IF, 2025-S2 | Sweden EUR 0.0728 excluding taxes; Germany EUR 0.1283 excluding and EUR 0.1869 including taxes | E2 | [2145, Eurostat, 2026](29_references.md#source-2145) | Published for 8 to 17 MW consumers; the nearest indication for one server |
+| Dollar rate | 1.15 USD per EUR in the model; 1.0801 (ECB, 4 December 2026) as sensitivity | Assumption; E2 | [2501, European Central Bank, 2026](29_references.md#source-2501) | The model's rate is not an ECB rate |
+| Rent | Nebius on-demand USD 8.50 (B200) and 4.50 (H100) per GPU-hour, excluding taxes | E3 | [2130, Nebius, 2026](29_references.md#source-2130) | A list, not a transaction price |
+| Hosted tokens | gpt-oss-120b USD 0.60 per million output and USD 0.15 per million input tokens | E3 | [2192, Together AI, 2026](29_references.md#source-2192) | One provider; location not checked |
+| Nordvik demand | 2.0 billion output tokens a month; 15 input tokens per output token | Assumption | Chapter 21; Chapter 2 | Not in the profile |
+| Hansa demand | 4 million claims a year, 200,000 output tokens a claim, 8% of tokens through the cloud route | Assumption | Chapter 21; this chapter | Not in the profile |
+| Nordvik site | 1.2 MW IT, PUE 1.5, 1.8 MW rated input, 3 MW grid reservation, electricity area SE3, network 120 GWh a year at 70 °C, 2 km away | Assumption | Chapters 17, 19 and 22; this chapter | New facts, flagged in the session report |
+| Heat model | Capture 80%, return 40 °C, supply 70 °C, COP 4.5, EUR 1.14 million per MW of heat, heat EUR 24 and 29 per MWh, cap 50% | Assumption and E5 | Chapter 19; [1947, Danish Energy Agency, 2026](29_references.md#source-1947) | The return temperature is unverified |
+| Research cluster | 512 H100-class accelerators | Assumption | Chapters 13 and 22 | Not in the profile |
+
+## Seven propositions
+
+1. **Utilisation separates the two decisions.** Nordvik's billable utilisation is 0.84% of one server and Hansa's 45%; the ratio, 54, is larger than any price or preference in the case. A change of the assumed volumes that gave Nordvik more than 1.8% (all-in) or Hansa less than 26% would reverse the respective decision.
+2. **Demand sets the first threshold for a site, by orders of magnitude.** A 1.2 MW hall carries about 83 servers; at 30% and 60% utilisation that is 2,951 and 5,903 times Nordvik's demand. A measured demand within a factor of ten of the hall would refute it.
+3. **A heat sink at the right price does not change the sourcing decision.** At the assumed network the margin is about EUR 85,000 a year on EUR 1.4 million of capital. A margin above the capital recovery of the pump would refute it.
+4. **The number of owned servers moves Hansa's cost per claim more than the choice between owning and renting.** One server and a cloud route cost 57% of two servers. A measured rate below 55% of the anchor would refute it.
+5. **Portability and exit are what control costs, and they are testable.** Each decision carries an exit test with a threshold, a time limit and a date.
+6. **Obligations attach to decisions as dated triggers.** Contract length, not the technology, decides Nordvik's procurement route.
+7. **Both decisions age.** The numbers that would reverse each are listed in Table 25.6, and each decision has a review date set by a generation or a rule.
+
+## Nordvik Region
+
+Nordvik is a regional authority of about 6,000 employees and about 450,000 residents in Sweden, with no data centre, a regional shared-services platform, a public cloud contract and a candidate site near a district-heating network. The decision-makers by role are the Regional director of administration (sponsor), the Executive officer (approves), the Architecture board, the Head of the technical department (site), legal counsel, procurement, the data protection officer and the Security officer.
+
+### Step 1: demand
+
+The profile names five kinds of work. The citizen-facing assistant is **W2 Prefill** and **W3 Decode** at interactive latency in **Mode 1 Conversational assistants**; the document and case-handling assistants are the same classes in **Mode 2 Embedded workplace assistants**; retrieval is **W4 Retrieve and embed**; hospital imaging is **W5 Perceive at the edge** at the modality; fine-tuning is small **W1 Train**. The simulation of the Analytics and Optimisation Unit sits outside W1 to W5 and the token ledger. For volume the case takes Chapter 21's assumption of 2.0 billion output tokens a month on a 120B-class open-weight model and, from Chapter 2's assistant, 15 input tokens for each output token, 30 billion a month. Fine-tuning is 1,000 H100-hours a year (Chapter 22's assumption), 8.4 × 10^19 FLOP for a 7-billion-parameter run of 2 billion tokens (Chapter 13), far below any compute threshold of Chapter 22.
+
+### Step 2: token-ledger targets
+
+TKL-NR-2501 below replaces the placeholders of TKL-NR-0201, which fixed prices before any price was retrieved. It keeps Chapter 2's time to first token of 2,000 ms and 12.5 tokens per second per user. The ceiling is EUR 5,000 a month all-in, EUR 2.50 per million output tokens with input inside it. Chapter 21's budget of EUR 1,500 covered output tokens only; the retrieved list prices give EUR 1,043 for output and EUR 3,913 for input (30,000 million tokens at USD 0.15 per million, converted at 1.15), EUR 4,957 a month or EUR 59,478 a year. Joules per token are *not observable*: the boundary is a service, and the profile's residency rule is a constraint, not a target.
+
+```yaml
+# HWD-NR-2501 and TKL-NR-2501 (illustrative). Demand is assumed; targets are not results.
+record: [HWD-NR-2501, TKL-NR-2501]
+organisation: Nordvik Region
+status: illustrative
+as_of: 2026-12-04
+demand:
+  - {class: [W2, W3], mode: "Mode 1 Conversational assistants", use: citizen-facing assistant, latency: interactive}
+  - {class: [W2, W3], mode: "Mode 2 Embedded workplace assistants", use: case-handling assistants, latency: interactive}
+  - {class: W4, mode: "Mode 4 Built AI applications", use: retrieval over records, latency: batch, first_test: cpu}
+  - {class: W5, use: imaging at the modality, route: supplier device, decided_here: false}
+  - {class: W1, scale: small, gpu_hours_per_year: 1000, route: rented GPU hours}
+  - {class: outside_W1_to_W5, use: simulation and model development, route: national or EuroHPC allocation}
+volume:
+  output_tokens_per_month: 2000000000     # assumption (Chapter 21)
+  input_tokens_per_month: 30000000000     # 15 input per output token (assumption, Chapter 2)
+  model: "120B-class open-weight, stated by the supplier"
+ledger_target:
+  ttft_ms_p95: 2000
+  tokens_per_s_per_user_min: 12.5
+  context_tokens_p95: {input: 6000, output: 400}
+  euro_per_month_ceiling_all_in: 5000     # EUR 4,957 at the retrieved list prices
+  euro_per_million_output_tokens_all_in: 2.50
+  joules_per_token: not_observable        # service boundary; supplier statement requested
+  residency: "assessment under OSL 10 kap. 2 a § recorded before award"
+  required_evidence: "E1, or an own test on held-out Swedish case text (Chapter 10)"
+review_when: [output_tokens_above_4_3e9_a_month, provider_or_model_change, six_months]
+```
+
+### Step 3: architecture class by fit
+
+Nordvik buys a service, so the class is the supplier's choice and Nordvik's lever is the requirement. Table 25.2 records the fit and where the evidence sits.
+
+**Table 25.2: Architecture class by workload, Nordvik Region (the book's reading)**
+
+| Work | Class and placement | Why | Chapter |
+|---|---|---|---|
+| W2, W3 assistants | Merchant GPU behind a hosted service; custom silicon or SRAM-class designs only as a property of an offer that states silicon, region and price | Chip is a property of the service; the offer states SKU, memory, precision and basis | 4, 5, 6, 14 |
+| W4 retrieval | CPU-first measurement at stated recall, then a GPU run for comparison | Evidence supports a measurement, not a choice | 7 |
+| W5 imaging | Supplier's device; Nordvik asks for the stated hardware and support period | Edge placement is not decided by the region | 7 |
+| W1 small | Rented GPU-hours on demand, 1,000 a year | Below any allocation or threshold | 13, 22 |
+| Simulation | National or EuroHPC allocation, where FP64 matters | Outside the token ledger | 4, 13 |
+
+### Step 4: sourcing first, then site and power
+
+**Sourcing (Proposition 1).** One 8x B200 server at the gpt-oss-120b anchor produces 90,204.7 tokens/s, 237.1 billion output tokens a month, so Nordvik's u is 2.0 / 237.1 = 0.84% ([2180, MLCommons, 2026](29_references.md#source-2180); E1). Owning costs EUR 14.67 an hour in the model, EUR 10,712 a month or EUR 128,540 a year, EUR 5.36 per million output tokens at that u. The hosted list is USD 0.60 per million output tokens, EUR 0.52 ([2192, Together AI, 2026](29_references.md#source-2192); E3). Owning breaks even with the output-only list at u = 8.7%, 20.5 billion tokens a month, 10.3 times the demand. With input tokens at the list price the hosted cost is EUR 2.48 per million output tokens, and break-even falls to u = 1.8%, still 2.2 times the demand; the anchor counts output tokens only, so this understates the owner's need for prefill capacity and favours owning. At a dollar rate of 1.0801 the output-only break-even is 8.6%: the conclusion is unchanged. Nordvik buys per token.
+
+What control would cost is now a number. Owning one server for residency or exit control, and not for price, costs EUR 128,540 a year against EUR 59,478 hosted all-in, EUR 69,000 a year more (EUR 116,000 against output tokens alone). The profile's residency rule for health and social-care records is a constraint on the hosted offer, assessed under OSL 10 kap. 2 a § as Chapter 14 sets out, and not, on these numbers, a reason to own. The Cloud Sovereignty Framework publishes no price for a sovereignty level ([2173, European Commission, 2025](29_references.md#source-2173); [2174, European Commission, 2026](29_references.md#source-2174)), so the premium of a sovereign offer is a question for the tender.
+
+**The site (Proposition 2).** The profile gives Nordvik a candidate site; the method asks whether demand justifies it only after sourcing, and it does not. At 14.3 kW provisioned for a server ([2190, NVIDIA, 2026](29_references.md#source-2190); E3) an installed IT power of 500 kW, where reporting under Lag (2025:570) 3 § begins ([1961, Sveriges riksdag / Regeringskansliet, 2026](29_references.md#source-1961)), holds 34 servers, which at 30% utilisation produce 2.4 trillion tokens a month, 1,209 times Nordvik's demand. A hall of 1.2 MW IT holds 83 servers and serves 2,951 times the demand at 30% and 5,903 times at 60%. A tenfold rise in Nordvik's own demand puts it on one server on the regional platform, which needs no building; it would need a demand of the order of a thousand times today's to need a hall. Only a pooled regional demand of other public bodies could do that, and none is in the profile. Lead times make the point: the connection of a regional grid above 5 MW is 2.25 to 6.0 years in the model of Chapter 17 against a chip cadence of about 12 months (*expected*, vendor statements, E4), so waiting costs generations, but a connection reserved without a load costs more than the information needed to decide later. The decision is to hold the site as an option and to ask, not to apply: the grid company's time plan under Ellagen 4 kap. 8 and 8 a §§ until 2026-12-31 and Elmarknadslagen 6 kap. 12 and 13 §§ after ([1701, Sveriges riksdag / Regeringskansliet, 2026](29_references.md#source-1701); [1702, Sveriges riksdag / Regeringskansliet, 2026](29_references.md#source-1702)), and the municipality's position on the detaljplan. The candidate site lies in electricity area SE3 (assumption), where 6,000 MW of data-centre load, about 73% of Svenska kraftnät's transmission queue for data centres, was applied for on the page's date ([1822, Svenska kraftnät, 2026](29_references.md#source-1822); E2). Nordvik's regional connection at 3 MW is below the 5 MW at which the regional company's published process begins, so no published time covers it (Chapter 17).
+
+**Heat (Proposition 3).** The assessment follows Chapter 19 for the hall that would exist only if the trigger fired. The district-heating network is a municipal company's, 2 km from the site, with 120 GWh of annual demand and an annual-average supply temperature of 70 °C (all illustrative). With 1.2 MW of IT load running flat, 80% of it captured by liquid at a 40 °C return, a heat pump lifting to 70 °C at a COP of 4.5 delivers 0.96 × 4.5 / 3.5 = 1.234 MW using 0.274 MW of electricity. The network can absorb all of it in every season (the summer cap of half the average demand is 3.26 MW), so 10.8 GWh a year is taken, 9% of the network, with 2.4 GWh of pump electricity. At the Stockholm-derived EUR 24 per MWh and electricity at EUR 72.8 per MWh (Sweden, excluding taxes, [2145, Eurostat, 2026](29_references.md#source-2145)) revenue is EUR 259,000 against EUR 175,000 of electricity, a margin of EUR 85,000 a year. The pump costs EUR 1.14 million per MW of heat, EUR 1.41 million, excluding the 2 km pipe and exchangers for which the record holds no cost: undiscounted payback is 16.6 years. A ten-year agreement (the term of 37 b to 37 d §§ of the Fjärrvärmelag, as Chapter 19 reads it) needs EUR 29.2 per MWh to pay back, which is Chapter 19's second reading and not its first; at the stress electricity price of EUR 161 the margin is negative. Break-even electricity is EUR 108 per MWh at EUR 24 heat. The pump adds 0.274 MW, 15% of the 1.8 MW rated input, to the connection that may already be the binding layer. The negotiated route of 37 § applies on Chapter 19's reading, and the proposed duty in Prop. 2026/27:20 (in force 1 April 2027 only if adopted as proposed, *expected*) would add a cost-benefit analysis above 1 MW ([1960, Sveriges riksdag / Regeringskansliet, 2026](29_references.md#source-1960); [1962, Regeringen, 2026](29_references.md#source-1962)). A pump life and a chip refresh of about five years are not the same clock: the heat contract would have to outlast two generations of racks, whose return temperature may change by more than 5 K. The sink exists, the arithmetic is positive at a favourable electricity price and marginal at the base one, and none of it can carry a hall that demand does not carry. SRD-NR-2501 records this.
+
+```yaml
+# SRD-NR-2501 (illustrative): the candidate site as a dormant option, with its heat assessment.
+record: SRD-NR-2501
+status: illustrative
+readiness: draft
+reviewed: 2026-12-04
+site: {electricity_area: SE3, municipality: not stated in the book, grid_company: not stated in the book}
+load:                                     # assumptions
+  first_phase: {it_mw: 1.2, pue: 1.5, rated_input_mw: 1.8}
+  grid_reservation_mw: 3                  # Chapter 17, stage 1; below the 5 MW of the regional process
+gates:
+  G1_demand: "pooled demand at or above 500 kW installed IT (34 servers at 14.3 kW)"
+  G2_form: "owned or colocated form chosen by AIDR; sourcing precedes site"
+  G3_information: "grid time plan and municipal detaljplan position received"
+now:
+  actions: [request_time_plan, ask_municipality_position]
+  not_done: [connection_application, land_option, chip_order]
+heat_assessment:
+  network: {operator: municipal company, distance_km: 2, supply_c: 70, demand_gwh: 120}   # illustrative
+  facility: {capture_share: 0.80, return_c: 40, cop: 4.5}
+  results: {delivered_mw: 1.234, pump_mw: 0.274, heat_taken_gwh: 10.81, pump_gwh: 2.40, share_of_network: 0.09}
+  prices_eur_per_mwh: {heat: [24, 29], electricity: [50, 72.8, 161]}
+  margin_meur: {at_24_and_72_8: 0.085, at_29_and_72_8: 0.139, at_24_and_161: -0.127}
+  pump_capex_meur: 1.41                    # excludes the 2 km pipe and exchangers (no cost in the record)
+  payback_years: {at_24: 16.6, at_29: 10.1}
+  reporting: {pump_boundary_stated: true, lag_2025_570_at_kw: 500, eed_26_7_d_above_mw: 1}
+review: {every_months: 3, owner: Head of the technical department}
+```
+
+### Step 5: portability and exit
+
+The rented variant of Chapter 12's portability test runs before award, on three platforms: the incumbent, a candidate and a third for the exit rehearsal. Chapter 12's defaults carry over: a porting budget of 10 engineer-days, a quality drop of at most 1% relative on held-out Swedish text, throughput of at least 0.70 of the incumbent, cost at most 1.25 times, an exit rehearsal within 48 hours, a retest every six months. These are defaults, not findings. The run by Nordvik's own staff with the method stated counts as E1; a supplier's run is E4. The decision to leave is cheap because the pinned model is open-weight (assumption of Chapter 12).
+
+### Step 6: review point
+
+The decision is reopened at any of: monthly output tokens above 4.3 billion (the all-in break-even of Table 25.6; 20.5 billion on output tokens alone); a hosted all-in price more than about 2.2 times the retrieved list; a provider or model change; a failed six-monthly retest; the adoption or rejection of Prop. 2026/27:20; or each December, when a new generation is expected on a 12-month cadence (*expected*). The heaviest work stays on its allocation: above 50,000 GPU-hours a request is Large Scale with peer review (Chapter 13), and Nordvik's 1,000 hours are 2% of it; eligibility of a regional authority is for the programme to confirm ([2139, EuroHPC Joint Undertaking, 2026](29_references.md#source-2139)).
+
+```yaml
+# AIDR-1701 (illustrative). Builds on AIDR-1700 (Chapter 5): no direct purchase of custom-silicon capacity.
+id: AIDR-1701
+organisation: Nordvik Region
+status: proposed
+decided_by: Executive officer, on advice of the Architecture board
+sponsor: Regional director of administration
+inputs: [HWD-NR-2501, TKL-NR-2501, SRD-NR-2501]
+question: "How is the demand for assistants and retrieval sourced in 2027?"
+options:                                  # EUR per year, Chapter 21 model and list prices
+  - {id: A, form: hosted per-token service, cost: 59478, note: "input and output at the retrieved list; location unchecked"}
+  - {id: B, form: one owned server on the regional platform, cost: 128540, utilisation: 0.0084}
+  - {id: C, form: dedicated hall at the candidate site, cost: not_priced, demand_fit: "1/2951 at u = 0.3"}
+decision: "A for W2, W3 and W4 in 2027; W1 on rented GPU-hours; simulation on the allocation; C held as a dormant option (SRD-NR-2501)."
+constraints:
+  residency: "assessment under OSL 10 kap. 2 a § before award; supplier states region and sub-processors"
+  procurement: "contract term and value set the route (Table 25.5)"
+  evidence: "own test on Swedish held-out text; supplier states silicon, region, price at stated latency"
+exit:
+  test: portability-test rented variant, three platforms
+  thresholds: {quality_drop_max: 0.01, throughput_min: 0.70, cost_ratio_max: 1.25, rehearsal_hours_max: 48}
+  retest_months: 6
+review:
+  triggers: [output_tokens_per_month_above_4.3e9, all_in_price_above_2.2_times_list, provider_change, prop_2026_27_20_decision]
+  next_date: 2027-06-30
+```
+
+## Hansa Mutual
+
+Hansa is a mutual insurer of about 9,500 employees in seven countries headquartered in Hamburg, with commercial cloud inside the Union, colocation space in Germany for a fixed-size inference estate, and a research cluster. Its constraints are DORA third-party risk, the AI Act obligations of Chapter 22 and cost per claim handled. The decision-makers are the Group executive committee delegate (approves), the Chief claims officer (owner of cost per claim), the Head of model validation, the Third-party risk manager, the Head of security, legal counsel and group procurement.
+
+### Step 1: demand
+
+The profile places the agents and assistants of claims and underwriting in the cloud (**W2 Prefill** and **W3 Decode** at volume) and regulated workloads on the estate; Chapter 2's cloud target of EUR 0.20 per claim at 7,500 output tokens covers the first. This chapter's case is the estate, taken from Chapter 21: 4 million agent-handled claims a year at 200,000 output tokens a claim, reasoning and tool-loop steps included, 800 billion output tokens a year, in **Mode 4 Built AI applications** (Chapter 15). The DeepSeek-R1 anchor is a benchmark workload and not a model recommendation. The research cluster (**W1 Train** and catastrophe-model work outside the ledger) is taken at 512 H100-class accelerators, the assumption of Chapters 13 and 22, which settles the "cluster size" that Chapter 11 left to this chapter. Compute used by entities outside the Union stays in its separate arrangement under export-control review and is not decided here.
+
+### Step 2: token-ledger targets
+
+```yaml
+# HWD-HM-2501 and TKL-HM-2501 (illustrative). Demand is assumed; targets are not results.
+record: [HWD-HM-2501, TKL-HM-2501]
+organisation: Hansa Mutual
+status: illustrative
+as_of: 2026-12-04
+estate:
+  site: colocation, Germany
+  class: [W2, W3]
+  mode: "Mode 4 Built AI applications"
+  claims_per_year: 4000000
+  output_tokens_per_claim: 200000          # reasoning and tool loops included (Chapter 21)
+  output_tokens_per_year: 800000000000
+  share_through_cloud_route: 0.08          # assumption: 5% overflow, 3% failover; same regulatory terms
+research_cluster: {class: W1, accelerators: 512, generation: H100-class, priced: false}
+outside_union_compute: {decided_here: false, route: separate arrangement under export-control review}
+ledger_target:
+  anchor: {system: 8x B200, benchmark: MLPerf Inference v6.1 Server, tokens_per_s: 56121.3, grade: E1}
+  precision: "as submitted; a move from FP8 to NVFP4 only after the precision test TKL-HM-1001"
+  ttft_ms_p95: 5000
+  tokens_per_s_per_user_min: 6.67          # assumption of Chapter 2 (150 ms); anchor limit is 12.5
+  euro_per_claim_ceiling: 0.0585           # not above pay-per-use rent at list (assumption: no premium for control)
+  joules_per_token_wall: 0.186             # derived: 10.437 kW / 56,121.3 tokens/s, server boundary, E5
+  required_evidence: "E1 anchor and an own test on German claims text (Chapter 10)"
+review_when: [claims_volume_below_0.63_of_assumption, measured_rate_below_0.55_of_anchor, supplier_changes_format]
+```
+
+### Step 3: architecture class by fit
+
+The estate serves reasoning-heavy agents at moderate concurrency, which is **W3 Decode** at a relaxed tier (Chapter 14). A merchant-GPU 8-accelerator server fits it and keeps the estate within a portable software stack (Chapter 12); AIDR-1750 of Chapter 5 already records that decision and asks that a custom-silicon cloud service for the agent workload pass the portability test. Wafer-scale and SRAM-rack designs would need two to four wafers or one to two racks of 256 chips per replica and about 100 kW, and are candidates only for a latency tier bought as a service inside the Union (Chapter 6). The research cluster is a GPU cluster by the demands of **W1 Train** (Chapters 11 and 13).
+
+### Step 4: sourcing first, then site and power
+
+**Sizing (Proposition 4).** Chapter 21 assumed two servers and found owning dearer than pay-per-use rent. Two servers do 3,539.7 billion tokens a year, u = 22.6%, and cost EUR 271,593 a year at the German price excluding taxes and EUR 286,916 including them, EUR 0.0679 and 0.0717 a claim, against EUR 0.0585 for rent, EUR 234,137 a year; the model's break-even is u* = 26.2% and 27.7% ([2145, Eurostat, 2026](29_references.md#source-2145); [2130, Nebius, 2026](29_references.md#source-2130)). The method asks what the second server is for. One server does 1,769.8 billion tokens a year, more than the 800 billion demanded, so the second is availability. A second server is a price of EUR 135,796 to 143,458 a year, EUR 0.034 to 0.036 a claim; a route into the commercial cloud inside the Union, which the profile already has, gives the same availability for the tokens it carries, and is also the second route that the exit conditions of Chapter 6 and DORA's exit plan require. With one owned server and 8% of tokens through the cloud route (assumption: 5% peak overflow, 3% failover) the cost is EUR 154,527 to 162,189 a year, EUR 0.0386 to 0.0405 a claim, 34% to 31% below rent and 43% below two owned servers; own utilisation is 41.6%. Committed rent for the one server's hours would be EUR 465,575 a year (USD 7.64 per GPU-hour, an index, [2119, Silicon Data, 2026](29_references.md#source-2119); E5), EUR 0.116 a claim.
+
+Table 25.3 shows the options. The one-server design stays below rent until 39% to 42% of the tokens go through the cloud; it holds while own-served tokens stay above 464 to 490 billion a year, so the total demand must stay above 63% to 67% of the assumed 800 billion at 8% overflow. The dollar rate of 1.0801 raises every row by 6% to 7% and leaves the order unchanged (hybrid 0.0409 against rent 0.0623, German price excluding taxes). The anchor is a floor: Chapter 21's finding that realised rates can be a small fraction of it applies, and at a realised rate below 55% of the anchor one server no longer carries 92% of the demand within the 0.75 headroom, so the second server returns and Table 25.3 must be recomputed with a count of servers.
+
+**Table 25.3: Hansa's options at 4 million claims a year (EUR a year and per claim; German price excluding taxes, then including; illustrative)**
+
+| Option | EUR per year | EUR per claim | Own utilisation | Residency and exit | Grade of inputs |
+|---|---|---|---|---|---|
+| A. Pay-per-use rent | 234,137 | 0.0585 | not applicable | Residency and exit by contract, no committed capacity | E3 list |
+| B. Two owned servers (Chapter 21) | 271,593 to 286,916 | 0.0679 to 0.0717 | 22.6% | Own capacity, second server idle half of the time | E1 anchor, E5 cost |
+| C. One owned server and cloud route (8%) | 154,527 to 162,189 | 0.0386 to 0.0405 | 41.6% | Own capacity; second route exists by design | as B, plus assumption of 8% |
+| D. One owned server, committed rent for the same hours | 465,575 | 0.1164 | 45.2% | Capacity guaranteed; idle hours borne by Hansa | E5 index |
+
+**Site and power.** The estate is 14.3 kW provisioned (28.6 kW for the second server's option), air-cooled DGX B200 class, one rack in a colocation hall ([2190, NVIDIA, 2026](29_references.md#source-2190); E3). At this size none of **L4 Facility** and **L5 Energy** binds: the 227 kW envelope that Chapter 17 recorded for SRD-HM-1701 is a design maximum of a rack-scale generation and is 16 times the whole estate. What binds is the contract. SRD-HM-2501 therefore asks the provider for the four things of SRD-HM-1701 (energisation date, allocation procedure, position on §§ 11 and 12 EnEfG, term against the binding date of the chip) and for the data of SRD-HM-1601: rack class and cooling mode, upgrade path, facility-water supply and the data it reports under Article 12 of Directive (EU) 2023/1791 ([2225, European Union, 2023](29_references.md#source-2225)). The refresh path is the minimum unit: a GB200 NVL72 rack is about 120 kW and a Vera Rubin NVL72 227 kW at its maximum, 8.4 and 15.9 times a server (derived; [1603, NVIDIA, n.d.](29_references.md#source-1603); [1610, NVIDIA, 2026](29_references.md#source-1610); E3). NVIDIA names an eight-GPU HGX Rubin NVL8 system alongside the rack, with availability *expected* on its announcement ([1211, NVIDIA, 2026](29_references.md#source-1211); E4), so the estate has a server-scale successor on the record; if none shipped, the estate's minimum unit would exceed its need many times over and the exit condition below would apply.
+
+### Step 5: portability and exit
+
+The owned variant of Chapter 12's test runs on the estate, on the cloud route as the candidate and on a third platform as the exit rehearsal, with joules per token at the wall and the largest job the contract covers. The thresholds are Chapter 12's defaults; the exit rehearsal of at most 48 hours is evidence for the exit plan that DORA Article 28(8) requires for a critical or important function, where the estate supports one ([1290, European Union, 2022](29_references.md#source-1290)). The exit conditions are the book's own: no workload depends on one hosted provider without a second route; the estate leaves the colocation if its operator cannot state PUE and reuse data under § 11 EnEfG or the successor is offered only as a rack; the supplier gives notice of any change of format, engine or kernel (Chapter 10).
+
+### Step 6: review point
+
+First review on 2027-06-30 and then every six months, with the portability retest; also at any of: claims volume or tokens per claim falling below 63% of the assumption (rent wins), a measured rate below 55% of the anchor (second server), a rent list falling by more than a third, a change of colocation operator, the CRA date of 11 December 2027 for servers placed on the market from then (Chapter 22), and the expiry of the 5-year life of the model.
+
+```yaml
+# AIDR-1751 (illustrative). Builds on AIDR-1750 (Chapter 5): regulated estate on merchant GPUs.
+id: AIDR-1751
+organisation: Hansa Mutual
+status: proposed
+decided_by: Group executive committee delegate
+consulted: [Head of model validation, Third-party risk manager, Head of security, Chief claims officer, legal counsel, group procurement]
+inputs: [HWD-HM-2501, TKL-HM-2501, SRD-HM-2501]
+question: "How is the regulated inference estate sized and sourced for 2027?"
+options:
+  - {id: A, form: pay-per-use rent, cost: 234137, per_claim: 0.0585}
+  - {id: B, form: two owned servers, cost: [271593, 286916], per_claim: [0.0679, 0.0717]}
+  - {id: C, form: one owned server and cloud route inside the Union, cost: [154527, 162189], per_claim: [0.0386, 0.0405]}
+decision: "C. Reserve space and power for a second server (28.6 kW) as an option; do not buy it in 2027."
+conditions:
+  precision: "no move from FP8 to NVFP4 before TKL-HM-1001 passes"
+  contract: "colocation provider states energisation date, PUE and reuse data, upgrade path"
+  dora: "provider and cloud route in the register of information (Art 28(3)); exit plan tested (Art 28(8))"
+exit:
+  test: portability-test owned variant, three platforms
+  thresholds: {quality_drop_max: 0.01, throughput_min: 0.70, cost_ratio_max: 1.25, rehearsal_hours_max: 48}
+  leave_if: [operator_cannot_state_pue_and_reuse, successor_offered_only_as_rack, supplier_changes_format_without_notice]
+review:
+  next_date: 2027-06-30
+  triggers: [claims_volume_below_0.63, measured_rate_below_0.55_of_anchor, rent_list_down_one_third, operator_change]
+companion_records:
+  AIDR-1752: "research cluster, 512 H100-class: no expansion in 2027; compute estimate before each run (Chapter 22); fabric acceptance before any change (Chapter 11)"
+```
+
+## Obligations the decisions carry (Proposition 6)
+
+Chapter 22 holds the full registers. Table 25.4 lists only what these decisions add, with an owner and a date.
+
+**Table 25.4: Obligations that attach to the decisions (the book's reading, not legal advice)**
+
+| Decision | Instrument and provision | Owner (role) | Trigger and label |
+|---|---|---|---|
+| AIDR-1701 | Lag (2016:1145) 19 a kap. 2 §: direct award below SEK 700,000 for a value that includes the whole contract period; the limit does not cover Annex 2 services, where a threshold applies ([2172, Sveriges riksdag, 2016](29_references.md#source-2172)); sub-central threshold EUR 216,000 for 2026 and 2027 ([9028, European Commission, 2025](29_references.md#source-9028)) | Procurement; legal counsel | At award; see Table 25.5 |
+| AIDR-1701 | Cybersäkerhetslag (2025:1506) 2 kap. 3 §: supply-chain measure in the contract, on the profile's reading ([2276, Sveriges riksdag, 2025](29_references.md#source-2276)) | Security officer | At award |
+| AIDR-1702 / SRD-NR-2501 | Lag (2025:570) 3 § at 500 kW; EED Art 26(7)(d) above 1 MW; Fjärrvärmelag 37 §; proposed 4 a § in Lag (2014:268) | Head of the technical department | Only if G1 passes; Prop. 2026/27:20 *expected* 1 April 2027 if adopted |
+| AIDR-1751 | DORA Art 28(3) register entries for the provider and the cloud route; Art 28(8) tested exit plan ([2398, European Union, 2022](29_references.md#source-2398)) | Third-party risk manager | Before contract signature |
+| AIDR-1751 | EnEfG § 11: the operator's PUE and reuse data passed to Hansa by contract ([2242, Bundesrepublik Deutschland, 2023](29_references.md#source-2242)); German text not opened here | Procurement | Operator's duties from 1 July 2027 on Chapter 19's reading |
+| AIDR-1751 | CRA Arts 13(8), 14, 69(3): end of support and a software bill of materials for a server placed on the market from 11 December 2027 ([2280, European Union, 2024](29_references.md#source-2280)) | Procurement | *Expected* date; purchase timing |
+| AIDR-1752 | AI Act Arts 51 to 53: 512 accelerators for 90 days is about 2.0 × 10^24 FLOP, a fifth of 10^25 ([2201, European Union, 2024](29_references.md#source-2201)) | Head of Group Quantitative Research | Re-estimate before each run |
+
+**Table 25.5: Nordvik's contract term sets the procurement route (EUR 59,478 a year; SEK at the ECB rate of 11.236 on 4 December 2026)**
+
+| Term | Contract value, EUR | In SEK | Route on the book's reading |
+|---|---|---|---|
+| 1 year | 59,478 | 668,300 | Below SEK 700,000: direct award possible, if not an Annex 2 service |
+| 2 years | 118,957 | 1,336,600 | Above SEK 700,000, below EUR 216,000: Swedish below-threshold rules |
+| 4 years | 237,913 | 2,673,200 | Above EUR 216,000: the Directive's award rules, Articles 42 and 67 to 68 |
+
+The kronor threshold equals EUR 62,300 at the ECB rate ([2501, European Central Bank, 2026](29_references.md#source-2501)). The point of Table 25.5 is that the technology is the same in all three rows and the route is not: Nordvik fixes the term before it fixes the procedure, and counsel confirms the valuation rule.
+
+## What would reverse each decision (Proposition 7)
+
+**Table 25.6: The numbers that flip each decision (illustrative; each from the model of this chapter)**
+
+| Decision | Input | Base | Flips at | Direction |
+|---|---|---|---|---|
+| Nordvik hosts | Monthly output tokens | 2.0 billion | 4.3 billion (input at the list); 20.5 billion (output-only list) | Own one server on the platform |
+| Nordvik hosts | Hosted all-in price | EUR 2.48 per million output | 2.2 times higher | Own one server |
+| Nordvik holds the site | Pooled demand | 1 | 34 servers' worth (500 kW) | Open G1 |
+| Hansa one server | Claim volume or tokens per claim | 800 billion tokens | below 504 to 533 billion | Rent |
+| Hansa one server | Tokens through the cloud route | 8% | above 39% to 42% | Rent |
+| Hansa one server | Realised rate | 1.0 of anchor | below 0.55 | Second server |
+| Heat | Electricity price | EUR 72.8 | above EUR 108 at EUR 24 heat | No margin |
+
+## The counter-positions
+
+**The case is arithmetic on assumptions and proves nothing.** At its best the objection says that every volume is invented and that a different volume gives a different answer. The chapter concedes the first and shows the second: Table 25.6 gives, for each decision, the volume or price at which it reverses, and the distance to it (10.3 times for Nordvik, 37% for Hansa) is the finding, because it says how wrong the assumption can be. What the case cannot show is that the organisations' real volumes are near the assumed ones.
+
+**A region should own compute for sovereignty, whatever it costs.** At its best the objection says that a list price omits the value of control, and that the Commission itself scores sovereignty in its tenders (Chapter 21). The case prices control at EUR 69,000 to 116,000 a year for one owned server, 2.2 to 10.3 times the hosted bill, and shows that residency, the stated constraint, is met by the terms of the offer and the OSL assessment. If the board wants physical control, the cost is a number it can accept; the decision record then says it is a policy and not an economy.
+
+**Hansa should rent everything: the model says rent is cheaper at u = 22.6%.** That holds for the Chapter 21 design with a second, mostly idle server. It does not hold for one server at 45% utilisation with a cloud route, which is what a hybrid already is; and pay-per-use rent buys no committed capacity or exit control (Chapter 21).
+
+## What this means
+
+These are the author's conclusions. The method works as a procedure: each step produced a record, and each record was settled by a ledger number and a threshold. T2 is supported: the unit that mattered was euro per million output tokens at stated u, and the choice of chip never entered, because for both organisations the class was fixed by fit and the sourcing by utilisation. T3 is supported for Nordvik, where a connection time of 2.25 to 6.0 years against a chip cadence of 12 months makes waiting cost generations, and where the demand ladder shows that the building question arises only at a scale three orders of magnitude away; for Hansa T3 is open, because a 14.3 kW estate is not constrained by the building and the test would be the refresh. T4 is supported in its weak form: a sink at 2 km and 70 °C yields a positive but thin margin and cannot carry a site. T5 is supported for term and for exit: the second route is what Hansa's design buys. The binding constraint of both organisations is a contract term and a utilisation figure, not a layer.
+
+### Practical guide: assembling a decision file
+
+**Purpose.** To produce, for one sourcing decision, the six records that let a board sign and a successor reverse the decision.
+
+**Roles.** The sponsor owns the file; the capacity owner holds the demand and u; the finance partner the cost model; procurement the contract term; legal counsel the register; the third-party risk manager or Security officer the exit.
+
+**Steps.** (1) Write HWD with volumes marked as assumptions. (2) Write TKL with ceilings, boundary and required grade. (3) Fill the architecture table. (4) Run the script below with your own volumes; if u is below the break-even, stop at sourcing and write the site as an option with gates. (5) Run the portability test and record the thresholds. (6) Write the AIDR with the reversing numbers and the review date. (7) Add the obligations delta to the register of Chapter 22.
+
+**Definition of done.** Every YAML parses; every figure is cited or marked as an assumption; the AIDR lists the numbers at which it reverses; the dates exist.
+
+```python
+# Chapter 25 model, reduced. Inputs as Chapter 21; A = assumption of this chapter.
+FX, WACC, LIFE, PUE, OPS, H = 1.15, 0.08, 5, 1.3, 0.10, 8760
+crf = lambda n: WACC / (1 - (1 + WACC) ** -n)
+FAC = 11433 * crf(14) + 309            # USD per kW-year [2150]
+KW_LOAD, KW_PROV, CAPEX = 10.437, 14.3, 400e3   # [2181], [2190], USD (E5)
+GPTOSS, R1 = 90204.7, 56121.3          # MLPerf v6.1 Server, 8x B200, tokens/s [2180]
+
+def own_hour(kwh):                     # EUR per server-hour, paid whether used or not
+    cap = CAPEX / FX * crf(LIFE) / H
+    fac = KW_PROV * FAC / FX / H
+    return (cap + fac + KW_LOAD * PUE * kwh) * (1 + OPS)
+
+cap_m = GPTOSS * 3600 * 730            # Nordvik: tokens per server-month
+u = 2.0e9 / cap_m
+host_out, host_in = 0.60 / FX, 0.15 / FX           # EUR per million tokens [2192]
+hosted_m = host_out * 2000 + host_in * 30000       # EUR per month, 2,000 and 30,000 million tokens
+u_star = own_hour(0.0728) / (GPTOSS * 3.6e-3) / (hosted_m / 2000)
+print(f"NR u={u:.2%} hosted {hosted_m:,.0f}/month u*={u_star:.2%} ({u_star/u:.1f}x)")
+for kw in (500, 1200):
+    n = int(kw // KW_PROV)
+    print(f"NR {kw} kW: {n} servers, {n*0.3*cap_m/2.0e9:,.0f}x demand at u=30%")
+
+claims, tpc, s = 4e6, 2e5, 0.08        # Hansa (A)
+rent_h = 8 * 8.50 / FX                 # [2130]
+rent_claim = rent_h / (R1 * 3.6e-3) * tpc / 1e6
+for kwh in (0.1283, 0.1869):           # [2145]
+    one = own_hour(kwh) * H
+    hyb = one + s * rent_claim * claims
+    print(f"HM {kwh}: 1 server {one:,.0f}; 2 servers {2*one:,.0f}; 1 + cloud {hyb:,.0f} "
+          f"({hyb/claims:.4f}/claim) rent {rent_claim*claims:,.0f} ({rent_claim:.4f})")
+```
+
+### Across the usage modes
+
+| Mode | In these cases | Hardware consequence |
+|---|---|---|
+| **Mode 0 Ambient AI** | Features of office suites; neither profile sizes them | None here; a licence matter |
+| **Mode 1 Conversational assistants** | Nordvik's citizen-facing assistant | Interactive W2 and W3; hosted tokens |
+| **Mode 2 Embedded workplace assistants** | Nordvik's case-handling assistants | Same hosted service; residency assessment |
+| **Mode 3 Agentic work tools** | Underwriting assistants of Hansa (cloud) | Cloud route; not decided here |
+| **Mode 4 Built AI applications** | Hansa's claims estate; Nordvik's retrieval | One owned server; CPU-first retrieval test |
+| **Mode 5 Autonomous production agents** | Not placed by either profile | Would raise availability needs and favour the second server |
+
+### Nordvik Region and Hansa Mutual
+
+*Illustrative. The chapter extends the profiles with the facts below, which the session report passes to the integrators: Nordvik's candidate site lies in electricity area SE3, with a first phase of 1.2 MW IT and a 3 MW reservation, beside a municipal network of 120 GWh a year at 70 °C, 2 km away; Hansa's research cluster is 512 H100-class accelerators; Hansa routes 8% of the estate's tokens through the cloud.*
+
+| Step | Nordvik Region | Hansa Mutual |
+|---|---|---|
+| 1 Demand | 2.0 billion output tokens a month, W2, W3, W4 | 800 billion output tokens a year, W2, W3 |
+| 2 Targets | EUR 5,000 a month all-in; 12.5 tokens/s per user | EUR 0.0585 a claim ceiling; 5 s first token |
+| 3 Class | Supplier's merchant GPU | Merchant GPU server |
+| 4 Sourcing, site | Hosted; site dormant; heat margin EUR 85,000 a year | One owned server plus cloud route; 14.3 kW |
+| 5 Exit | Rented variant, 48 hours | Owned variant, 48 hours |
+| 6 Review | 4.3 billion tokens a month; 2027-06-30 | 63% of volume; 2027-06-30 |
+| Binding constraint | Utilisation | The contract |
 
 ## Summary
 
-TODO.
+This chapter concerned **L1 Silicon** to **L5 Energy**, **W1 Train** to **W4 Retrieve and embed**, the **token ledger**, the evidence grades **E1** to **E5** and the **binding constraint**. Run on two organisations, the method of Chapter 24 gave opposite sourcing decisions for a measurable reason: Nordvik's assumed demand fills 0.84% of one server and Hansa's 45%. Nordvik buys hosted tokens at about EUR 59,000 a year all-in, holds its site as an option, and would be paying EUR 69,000 to 116,000 a year more to own one server for control. Hansa keeps one owned server with a cloud second route at EUR 0.039 to 0.041 a claim.
+
+The site and heat results tested T3 and T4. A hall of 1.2 MW would serve about 3,000 to 5,900 times Nordvik's demand, so the site question arises only for pooled demand, and a heat sink with a margin of EUR 85,000 a year on EUR 1.4 million of capital cannot change that. T2 is supported, T3 supported for Nordvik and open for Hansa, T4 supported in its weak form, T5 supported for term and exit. Everything rests on assumed volumes, E5 prices and one provider's list; Table 25.6 gives the numbers that would reverse each decision.
+
+Chapter 26 judges T0 to T5 against the evidence of the whole book.
 
 ## Sources
 
-TODO.
+3. **European Central Bank (2026).** *Euro foreign exchange reference rates, USD and SEK, 2026-12-04.* ECB Data Portal. ([2501, European Central Bank, 2026](29_references.md#source-2501))
+4. **MLCommons (2026).** *MLPerf Inference v6.1 results.* ([2180, MLCommons, 2026](29_references.md#source-2180))
+5. **MLCommons (2025).** *MLPerf Inference v5.1 results.* ([2181, MLCommons, 2025](29_references.md#source-2181))
+6. **Patel, D. and Nishball, D. (2025).** *H100 vs GB200 NVL72 Training Benchmarks.* ([2151, Patel & Nishball, 2025](29_references.md#source-2151))
+7. **Michael, A. and Cottier, B. (2026).** *Servers account for 60% of the total cost of ownership of a one-gigawatt AI data center.* ([2150, Michael & Cottier, 2026](29_references.md#source-2150))
+8. **NVIDIA (2026).** *NVIDIA DGX B200.* ([2190, NVIDIA, 2026](29_references.md#source-2190))
+9. **Eurostat (2026).** *Electricity prices for non-household consumers, nrg_pc_205.* ([2145, Eurostat, 2026](29_references.md#source-2145))
+10. **Nebius (2026).** *AI Cloud pricing.* ([2130, Nebius, 2026](29_references.md#source-2130))
+11. **Together AI (2026).** *Together AI pricing.* ([2192, Together AI, 2026](29_references.md#source-2192))
+12. **Silicon Data (2026).** *Neocloud GPU rental index.* ([2119, Silicon Data, 2026](29_references.md#source-2119))
+13. **European Commission (2025).** *Cloud Sovereignty Framework, Version 1.2.1.* ([2173, European Commission, 2025](29_references.md#source-2173))
+14. **European Commission (2026).** *Commission advances cloud sovereignty through strategic procurement.* ([2174, European Commission, 2026](29_references.md#source-2174))
+15. **Sveriges riksdag / Regeringskansliet (2026).** *Lag (2025:570) om offentliggörande av information om datacenters energiprestanda.* ([1961, Sveriges riksdag / Regeringskansliet, 2026](29_references.md#source-1961))
+16. **Sveriges riksdag / Regeringskansliet (2026).** *Ellag (1997:857).* ([1701, Sveriges riksdag / Regeringskansliet, 2026](29_references.md#source-1701))
+17. **Sveriges riksdag / Regeringskansliet (2026).** *Elmarknadslag (2026:1281).* ([1702, Sveriges riksdag / Regeringskansliet, 2026](29_references.md#source-1702))
+18. **Svenska kraftnät (2026).** *Ansök effekt per elområde.* ([1822, Svenska kraftnät, 2026](29_references.md#source-1822))
+19. **Danish Energy Agency (2026).** *Technology Data for Industrial Process Heat.* ([1947, Danish Energy Agency, 2026](29_references.md#source-1947))
+20. **Sveriges riksdag / Regeringskansliet (2026).** *Fjärrvärmelag (2008:263).* ([1960, Sveriges riksdag / Regeringskansliet, 2026](29_references.md#source-1960))
+21. **Regeringen (2026).** *Prop. 2026/27:20.* ([1962, Regeringen, 2026](29_references.md#source-1962))
+22. **EuroHPC Joint Undertaking (2026).** *AI Factories Access Modes.* ([2139, EuroHPC Joint Undertaking, 2026](29_references.md#source-2139))
+23. **European Union (2023).** *Directive (EU) 2023/1791 (recast), Article 26.* ([2225, European Union, 2023](29_references.md#source-2225))
+24. **NVIDIA (n.d.).** *DGX GB Rack Scale Systems User Guide.* ([1603, NVIDIA, n.d.](29_references.md#source-1603))
+25. **NVIDIA (2026).** *NVIDIA Vera Rubin Datasheet.* ([1610, NVIDIA, 2026](29_references.md#source-1610))
+26. **NVIDIA (2026).** *NVIDIA Kicks Off the Next Generation of AI With Rubin.* ([1211, NVIDIA, 2026](29_references.md#source-1211))
+27. **European Union (2022).** *Regulation (EU) 2022/2554 (DORA).* ([1290, European Union, 2022](29_references.md#source-1290))
+28. **Sveriges riksdag (2016).** *Lag (2016:1145) om offentlig upphandling.* ([2172, Sveriges riksdag, 2016](29_references.md#source-2172))
+29. **European Commission (2025).** *Delegated Regulation (EU) 2025/2152, thresholds.* ([9028, European Commission, 2025](29_references.md#source-9028))
+30. **Sveriges riksdag (2025).** *Cybersäkerhetslag (2025:1506).* ([2276, Sveriges riksdag, 2025](29_references.md#source-2276))
+31. **European Union (2022).** *Regulation (EU) 2022/2554 (DORA), consolidated.* ([2398, European Union, 2022](29_references.md#source-2398))
+32. **Bundesrepublik Deutschland (2023).** *Energieeffizienzgesetz, § 11 und § 12.* ([2242, Bundesrepublik Deutschland, 2023](29_references.md#source-2242))
+33. **European Union (2024).** *Regulation (EU) 2024/2847 (Cyber Resilience Act).* ([2280, European Union, 2024](29_references.md#source-2280))
+34. **European Union (2024).** *Regulation (EU) 2024/1689 (AI Act).* ([2201, European Union, 2024](29_references.md#source-2201))
