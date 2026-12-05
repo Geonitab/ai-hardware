@@ -10,3 +10,8 @@
 8. No cost per kilometre for the 2 km heat pipe in the record; payback excludes it.
 9. Facts added to the profiles (for the integrators): Nordvik site in SE3, first phase 1.2 MW IT, 3 MW reservation, municipal network 120 GWh a year at 70 °C, 2 km; Hansa research cluster 512 H100-class accelerators; Hansa cloud route 8% of estate tokens. All marked illustrative in the chapter.
 10. bookengine could not be installed in this session (the pip install of the engine from GitHub failed), so bookengine tests, audit_references and format_citations were not run; YAML and Python blocks, citations against the bibliography and the diagram were checked by script.
+11. Svk figures: 8,150 MW (SE1 to SE3 sum on the page reviewed 10 Nov 2026) against Chapter 17's 8,200 MW on 2026-11-01; not reconciled.
+12. Site PUE 1.5 (Chapter 22) against the model's PUE 1.3 for the server cost: two different boundaries (hall design against cost model); not reconciled.
+13. CRA provisions and dates (Annex I Part II; application dates) are carried from Chapter 22 and were not re-verified, because bookengine and fetch_eu_law were unavailable.
+14. The cost of holding a grid reservation or land option is not in the record; the chapter lists it as the missing number.
+15. Pump life for the heat model is not in the record.
