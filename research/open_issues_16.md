@@ -31,3 +31,9 @@
 18. Artefact type CALC-16-01 is not a record type in `docs/EXAMPLE_ORGANISATIONS.md` ("Programmes and identifiers"); register it there or rename. SRD-NR-1601 uses `record:` and `status: illustrative`; Chapter 17's SRD-NR-1701 uses `id:` and `status: draft`; align across chapters.
 19. Sources the chapter no longer cites (1634, 1672, 1675, 1686 and most of 1601 to 1699 that were never cited) are removed by `renumber_sources --apply`. The fact-checker's optional N2 (author of source 1692 as Elmeleegy) was not applied.
 20. Prose is about 6,950 words (headings, captions, tables, code and citations excluded; the ceiling is 7,000). If the editor must cut, the candidates are the Proposition 7 case paragraph and the Proposition 5 legal paragraph (Chapter 22 owns the reporting duties).
+
+## Consolidation round (2026-12-05)
+- Shelf redundancy: the DGX VR user guide (841) names no scheme; the SuperPOD document (626) says four shelves, three required, N+N redundancy in the data centre. Chapter says both; 440 kW nameplate, 330 kW three needed, 227 kW MaxP.
+- MaxLPS blog (3280, 24 Aug 2026) gives 136 to 101 kW provisioned (text says Vera Rubin, figure says GB300); not reconciled with the datasheet's 156 kW. Open.
+- Annex VII of Directive 2023/1791 and Annexes I and II of 2024/1364 and Annex IV of 2024/573 are not served by fetch_eu_law; not re-read this round.
+- Still open: items 1 to 17 above. Prose now 6,994 words by prose2.
