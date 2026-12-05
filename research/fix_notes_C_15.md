@@ -36,3 +36,21 @@ No term changed. "Utilisation" in this chapter is the share of the MLPerf Server
 
 ## Counts
 Prose (prose2): 7,581. Start 7,319. Table 15.2 to 15.11, code and captions excluded.
+
+## Round 2 (critic items 11 to 20, editor rows, cross-chapter)
+Applied (docs/15_generations_of_tokens.md; line numbers approximate):
+- 11/T2 (abstract, T2 test paragraph, summary): FP8 ranking labelled a straw comparison; FP4 peak gives the sign and overstates the fall (47 and 58 against 24 and 41 per cent); verdict reworded to "supported in size and channel dependence, not in direction"; equal-utilisation and FP4-against-FP8 caveats stated.
+- 12 (abstract, Proposition 5, channel paragraph, summary): the span is stated (24 and 41 at the two list prices, 16 against the Silicon Data index H100, 77 per cent dearer against the three-year reserved H100; data span 41 lower to 77 higher). Critic's "25 per cent on Capacity Block" not reproduced: the B200 has no Capacity Block row, so only the 16 per cent (Nebius B200 against index H100, book arithmetic) is given.
+- 13 (T3, owner's-case paragraph): accounting life no longer cited as evidence about buildings; 1.9 per year not used there; cadence labelled observable (NVIDIA first-sale years 2022, 2024, 2025, 2026; AMD and Google slower) and expected forward; building half deferred to Chapter 16.
+- 14 and 19 (Proposition 6, counter-position): reworded to "hardware throughput cannot account for more than about 1.9 a year, including the one-off precision step, of a decline of 10 or more a year; the remainder is not apportioned"; "hardware-attributable" dropped.
+- 15 (Proposition 7): direction supported for tokens, open for work done; disconfirming observation stated as not found because the series is unaudited.
+- 16 (Proposition 4): direction graded E5 (two points), watts and tokens E1.
+- 17 (observation four, Proposition 1, summary): scoped to Llama 2 70B; model dependence of rack effect added.
+- 18: Hansa record marked superseded by TKL-HM-2501 (Chapter 25) and tied to Chapter 14's TKL-HM-1401 as the same estate; Nordvik record already superseded by TKL-NR-2501.
+- 20 (Europe): two sentences on regional price (Stockholm 26 per cent above N. Virginia for the B200 instance) and residency, with sovereignty left to Chapters 14 and 21.
+- Editor: "decides" replaced by "changes" (line 140); Figure 15.4 caption ending reworded; Source clauses added to Tables 15.1, 15.5, 15.6, 15.8, 15.9, 15.10, 15.11 (15.2 and 15.4 already sourced).
+- GB200 NVL72 year: kept 2025; the cited release (26 Feb 2025) reports Blackwell sales in its first quarter (quarter ended 26 January 2025) and does not name the rack; limitation added to the table row.
+Verified: Cloud TPU release notes fetched 5 Dec 2026: "TPU7x is generally available (GA)" dated 31 March 2026; Preview 24 November 2025. Chapter 15 is right.
+Rejected: critic item 11's demand to lower the verdict to "not in direction" only, kept as "size and channel dependence" (same content, T2 is about the unit); the 25 per cent figure (above).
+Cross-fixes: Chapter 14 line 115 ("no general-availability notice was found") should read: generally available 31 March 2026 per Cloud TPU release notes (https://cloud.google.com/tpu/docs/release-notes); also its 6 November 2025 blog says "coming weeks". Chapter 16 lines 7, 35, 291 "GB200 NVL72 shipped 2024": cited sources (149, 842, 900) do not establish 2024 shipment; NVIDIA's first-quarter Blackwell sales statement dates to the quarter ended January 2025, so use 2025 or give a 2024 source; the cadence evidence is NVIDIA only. Chapter 14 TKL-HM-1401 and Chapter 15 TKL-HM-1501 are placeholders superseded by TKL-HM-2501.
+Prose (prose2): 7,599. Checks passed: check_charts, format_citations --check, audit_references, validate_figure_captions (no findings for file 15). No new sources.
