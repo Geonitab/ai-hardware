@@ -1,0 +1,7 @@
+# Open issues, Chapter 7 (consolidation, 2026-12-05)
+
+- Not re-opened this round (carried from open_issues_07): Official Journal status of EN 18031 after 2025-01-30; CRA Articles 14(4)(c) and 14(5) to 14(8); MDR Annex VIII class rules and MDCG 2025-6; AI Act Article 2(13) delegated acts and Machinery Annex III delegated acts (none found adopted); vehicle type-approval route; series production of DRIVE Thor; EyeQ6 High, Snapdragon X2 Elite and Panther Lake retail dates.
+- Not re-verified against the primary page this round: Intel 6980P and AMX figures, AMD EPYC 9996 claim, Hailo-10H, Axelera, Renesas, Apple/Gemini model figures, Phi Silica, MLPerf Tiny v1.4 numbers, Gartner/IDC/Counterpoint other than the figures listed in the report, DGX B200 and NVL72 pages, Corneo 7 ms figure, Corning index, NIST constant, Diagnostic Imaging sizes.
+- Grade of the preprints (Chung, Meng, Li, Cai, Cheng, Guegain) changed from E2 to E4 to follow Chapter 2's rule (no peer-reviewed version confirmed); if the integrator decides that independent preprints with a stated method are E1/E2, revert in Table 7.2 text, the Grade paragraphs and the Summary.
+- Guegain and Coignion: abstract says 88 to 90 per cent embodied, body text 84 to 87 per cent on the phones; the chapter uses the body text.
+- No cost per token, no independent CPU decode, no CPU retrieval measurement, no published MLPerf Client/Mobile tables, no IEA edge-share statement (unchanged).
