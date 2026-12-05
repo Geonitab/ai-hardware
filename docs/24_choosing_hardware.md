@@ -100,7 +100,7 @@ Table 24.2 sets what each form leaves with the buyer (the book's reading).
 |---|---|---|---|
 | Hosted model API | Model, tier, contract | Latency, region, exit, price per million tokens | None found in the ledgers; the ledger and the contract are the test (Chapter 12, conceded for Modes 1 to 3) |
 | Rented instances, on demand | Accelerator type, serving engine, region, test | Price per hour, region and availability, with no commitment | Dearest per hour; see the ratios above (Chapter 21) |
-| Committed or reserved capacity | Term, accelerator generation, exit rehearsal | Take-or-pay over about five years at one neocloud ([1142, CoreWeave, 2026](29_references.md#source-1142)); a successor generation will arrive before the end (*expected*, Chapter 21) | Committed rent costs 2.8 to 3.6 times modelled own cost (Chapter 21) |
+| Committed or reserved capacity | Term, accelerator generation, exit rehearsal | Take-or-pay over about five years at one neocloud ([1142, CoreWeave & Inc, 2026](29_references.md#source-1142)); a successor generation will arrive before the end (*expected*, Chapter 21) | Committed rent costs 2.8 to 3.6 times modelled own cost (Chapter 21) |
 | Colocation with own hardware | Hardware, rack class, upgrade path, who reports energy | Rack class and cooling at delivery, provider's reporting of the data under Article 12 of Directive (EU) 2023/1791 (data centres of at least 500 kW installed IT) | Chapter 16 (rack classes), Chapter 22 (reporting) |
 | Own facility | Everything above, plus site, grid, permits, heat sink | Grid agreement, permits, heat contract | Transmission path typically 4.5 to 7.5 years, operator-stated, where a new station is needed; shell with permit 1.5 to 3.4 years (Chapter 17, E4 and E5) |
 
@@ -344,7 +344,7 @@ The verdicts are those of the earlier chapters, in the five words of Chapter 1; 
 18. **Epoch AI (2026).** *OpenAI Stargate Abilene (Frontier Data Centers directory, updated 1 November 2026).* ([961, Epoch AI, 2026](29_references.md#source-961))
 19. **Fortune (2024).** *Elon Musk's xAI brings Colossus 100k H100 cluster online (3 September 2024).* ([963, Fortune, 2024](29_references.md#source-963))
 20. **NVIDIA Corporation (2026).** *Q3 2027 Earnings Call, final transcript, 17 November 2026.* ([1107, NVIDIA Corporation, 2026](29_references.md#source-1107))
-21. **CoreWeave, Inc. (2026).** *Form 10-K for the fiscal year ended December 31, 2025.* ([1142, CoreWeave, 2026](29_references.md#source-1142))
+21. **CoreWeave, Inc. (2026).** *Form 10-K for the fiscal year ended December 31, 2025.* ([1142, CoreWeave & Inc, 2026](29_references.md#source-1142))
 22. **Amazon Web Services (2026).** *AWS Price List Bulk API, Amazon EC2 offer file, regions us-east-1 and eu-north-1 (publicationDate 2026-12-03T19:01:39Z).* ([1155, AWS, 2026](29_references.md#source-1155))
 23. **Microsoft (2026).** *Azure Retail Prices REST API (prices.azure.com), queries on armSkuName Standard_ND96isr_H100_v5, Standard_ND96isr_H200_v5, Standard_ND96is_MI300X_v5 and Standard_ND128isr_NDR_GB200_v6, currency USD.* ([1156, Microsoft, 2026](29_references.md#source-1156))
 24. **Hu, Q. et al. (Shanghai AI Laboratory) (2024).** *Characterization of Large Language Model Development in the Datacenter.* ([1171, Hu et al., 2024](29_references.md#source-1171))
