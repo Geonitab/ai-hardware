@@ -1,62 +1,12 @@
-# Open issues, Chapter 23
+# Open issues, Chapter 23 (state at 2026-12-05, after fix/E)
 
-Date: 2026-12-04. Drafted from `research/claims_23.md` and `research/claims_22.md` only.
-
-## Ledger rows found inconsistent or needing a decision
-
-1. **23A-05 (Llama 3 Table 5).** The row says the counts sum to 419. The nine categories listed in the row sum to 389 (148+72+54+35+32+19+17+6+6), so at least 30 interruptions sit in categories the row does not list. The chapter names only the four largest categories and the GPU-related total (268 = 148+72+19+17+6+6, 64.0 per cent of 419, derived). The printed percentage column is inconsistent with the counts, as the row says; the chapter uses counts and says so.
-2. **23A-11, 23A-12, 23A-13 (Meta RSC).** The job-level figures and the cluster failure rates are on different bases: 7.9 hours for 1,024 GPUs (128 nodes) implies about 24 failures per 1,000 node-days, and 47.7 days for one node about 21, while the fitted projections (1.8 hours for 2,048 nodes; 0.23 hours for 16,384 nodes) imply about 6.5, and the cluster rates in 23A-13 are 2.5 to 17.5. The chapter does not convert between them and states that the bases differ. A reviewer should read the paper's model definition before any conversion is added.
-3. **23C-16.** The abstract says below 7 per cent and the body below 9 per cent; the chapter gives both.
-4. **23B-16 and the driver table.** The count of 5 CVEs for the January 2026 bulletin comes from source X8, which has no number in the range. The table cites 2330, 2331 and 2332 for "5, 15 and 114"; 2332 lists the bulletins and does not give counts. X8 needs a number or the "5" should be cited from it once numbered.
-5. **23A-44.** The review does not name Virginia in the passages read; the chapter says only "Eastern Interconnection".
-6. **Citation of the ledger's E-grades.** 23C-16 and 23C-19 are graded E1 in the ledger although they are preprints and not independent replications; the chapter says so in the text and uses E1 only as the ledger does for the Zhu et al. study.
-
-## Left out of the text, and why
-
-- **Sources without a number in the range (overflow X1 to X8).** Not cited because the form `([N, Author, Year](29_references.md#source-N))` needs a number: X1 and X2 (NVIDIA location verification and "no kill switch"), X3 and X4 (Chip Security Act, committee press release and the MIT Technology Review account of 12 November 2026), X5 (EU ICT Supply Chain Toolbox, 13 February 2026; the text states only that no Article 22 assessment of accelerators was found in this research), X6 (ENISA, securing machine learning algorithms), X7 (NIS 2, cited as 2275 instead), X8 (see above). Integrators may assign numbers if the supply-chain paragraph is to carry location verification.
-- **23B-45** (smuggling cases, justice.gov not opened) and any allegation without a primary source.
-- **23B-28 GPUThor** is used only as a labelled secondary report; the paper was not read.
-- **23B-31** (Binarly's claims on an earlier fix) and the CVSS differences between Supermicro and the press.
-- **23C-15** (AWS Nitro Enclaves, not in the bibliography), **23C-20** (NVIDIA's 98 per cent Blackwell claim, unopened), **23C-25** (Intel and Google TDX reviews, source 2362 not cited), **23C-36** (AMD GPU confidential computing, search summaries only: stated as an open question), **23C-40** (Apple Private Cloud Compute, not in the bibliography).
-- **23A-43** (Alibaba MLaaS trace, source 2320 not cited), **23A-46** secondary details of the NERC alert (deadline, registry threshold).
-- **23D-30** (a further delegated act on Annex I reported as adopted on 14 September 2026, act not opened): the chapter says only that Annex I is replaced by delegated act at intervals and that a further update is expected. **23D-38 and 23D-39** (A100 life-cycle study and BLOOM, not in the bibliography). **23D-55 to 23D-57** (AWS reuse article, CoreWeave A100 contract reported in secondary press, a reported shareholder letter), **23D-25** "over 100,000 GPU-years" (search summary).
-- **23D-20** Amazon's dollar effect and the attribution to AI and machine learning: returned by a page reader and flagged in the ledger for a re-check, so only the change from six to five years is in the text.
-- **EDPS TechSonar (2369).** The text no longer cites it: the ledger flags the key sentence on side channels and sophisticated physical attacks as coming from a search snippet.
-
-## Gaps stated in the text
-
-- **AMD.** No AMD advisory was opened (the bulletin pages returned HTTP 503). The text states the gap and says nothing about AMD patch cadence. AMD confidential computing is stated as an open question (23C-36, U1).
-- **Time-slicing and SR-IOV vGPU** documentation was not opened (23C U6): the ladder does not rank them.
-- **NVIDIA local attestation** without NVIDIA's reference and revocation services (23C-09, U3): stated as not confirmed.
-- **Google Cloud GA status** of confidential GPU virtual machines (23C-14, U2): stated as unverified.
-- **No statement of volatility** for a data-centre accelerator, and no vendor document listing persistent state on a GPU baseboard, NIC or DPU. That NICs and DPUs hold persistent state is the book's inference and is labelled so.
-- **ISO/IEC 30134-2** category definitions and the status of a newer edition (23A-49).
-- **No fleet-independent GPU failure rate** and **no joules per token at the wall** under a published method for an operating fleet (23A-50): the researcher's finding from one pass, stated as such.
-- **No inference-specific SDC rate.**
-
-## Items for the integrators and the lead
-
-1. **Working tree.** `docs/29_references.md` is modified in the working tree (the bibliography fragments of Chapters 22 and 23 are merged; `integrate_refs.py` reported "added 0 entries", so the merge was already there when I started). I did not restore it with `git checkout -- docs/29_references.md`, because it carries the other writer's work too. `docs/22_law_regulation_and_reporting.md` is modified by the Chapter 22 writer; `format_citations --fix` rewrote citation labels in it on my first run (labels only, derived from the bibliography). Check that file before committing.
-2. **Sources in the bibliography that the chapter does not cite:** 2320, 2326, 2341, 2346, 2347, 2362, 2369 (and 2292). They fall out at `renumber_sources` unless another chapter cites them.
-3. **Chapter length.** Prose is 6,878 words excluding citation labels, tables and code (7,404 with the labels counted as words); the engine's `analyze_chapter_lengths` counts everything including tables, code and the 105-entry Sources list and reports 12,545 words, which is its own 2x-mean check against stub chapters and not the brief's ceiling.
-4. **Diagram.** `docs/images/diagram_23_operating_lifecycle.mmd` and `.png` are not made (graphic designer). Content wanted: a left-to-right flow of at most 12 boxes, labels of at most 7 words: Procure (vendor statements: support end date, bill of materials, volatility) , Accept (screen devices), Operate (metrics definition, goodput), Patch (evidence, management planes), Isolate (rung by tenant trust), Attest (decision rule), Refresh (retirement review), Sanitise (per component), Export check, Retire (registers, WEEE). The two test names T3 and T5 can appear as notes. The test `test_completeness` warns about the missing file.
-5. **Profile extension.** The worked example adds a scenario to `docs/EXAMPLE_ORGANISATIONS.md` for Hansa Mutual (retirement of one tranche of the colocation estate in 2027, with record ids `RDR-HM-2301` and `TKL-HM-2301` in the chapter's own illustrative format) and a shared GPU service for Nordvik Region. Both are marked illustrative in the chapter; the profile needs the same sentence in the same change. No AIDR number was used, to avoid collision with other chapters.
-6. **Pointers to be checked when the other chapters exist:** Chapter 2 (token ledger definition), Chapter 15 (the record), Chapters 16 and 19 (cooling, WUE), Chapter 18 (energy supply), Chapter 21 (depreciation economics), Chapter 22 (scope and dates of the laws), Chapter 24 (next chapter). Series pointers: *AI Export Control*, Chapters 6 and 8 (verified map).
-7. **Facts to re-open at fact-check:** the CRA dates and Articles 13, 14, 69 and 71 (22D-31, 22D-33, 22D-34); the Ecodesign servers Annex II point 1.2 dates (22C-29); WEEE Art 13 and Art 2(4) (22C-37 to 22C-40); DORA Articles 8, 9, 28, 30 and the ESA list (23D-46 to 23D-54); the attribution of "out of scope" to Intel and AMD (23C-21, 23C-22); MLSys 2026 findings (23C-26); the 2025 filer lives (23D-17 to 23D-22).
-8. **Heading and structure.** The chapter groups the usage-mode table, the practical guide, the worked example and the Nordvik-and-Hansa section under an H2 "From evidence to practice" so that the prescribed `###` headings stay at level three.
-
-## Round 2 (revision after the critic, fact-check and IT-architect reports)
-
-Resolved: ledger row 23A-05 corrected (nine listed rows sum to 389; the six GPU rows sum to 268; the source gives both 58.7 and 64.0 per cent and the chapter prints both); the January 2026 bulletin (X8) is now source 2326, the Commission toolbox (X5) 2346, The Register (X1) 2347, MIT Technology Review (X4) 2369 and the AWS reuse article 2320, each replacing an entry that no chapter cited (Wiz 2024, Caliptra, OCP S.A.F.E., EDPS TechSonar, Weng et al.); 2332 now points at the 2026 folder; WEEE Article 13 corrected in the chapter and in ledger row 22C-40; the Chapter 22 boundary names are used in the metrics block.
+Resolved in fix/E: law re-verified (fix_report_E_23.md); T3 reworded (one datum, stays open); confidential-computing verdict and the four-rule decision rule (no circular conditions); boundary names (gpu, system_at_wall, it_at_ups, facility_at_input, facility_at_meter); Hansa NIS 2 and DORA scope paragraph; no reserve figure for inference estates; grades harmonised (preprints E4, Kokolis projections E5); DORA CTPP list read (19, neither CoreWeave nor NVIDIA); Intel announcement read; MLSys listing confirmed; WEEE wording; TDX 2023 count removed.
 
 Still open:
-
-1. **Intel and AMD scoping.** The chapter attributes the "outside the threat model" statements to what the researchers report on their project pages (WireTap, Battering RAM). No Intel or AMD document and no TEE.fail paper was opened. A reviewer with access should read the three pages once more before print.
-2. **Cloud-sovereignty and EUCS status** are as of 3 November 2025 and 2026 guidance; re-check at print.
-3. **Uncited by this chapter, still in the bibliography:** 2260, 2261 (ESPR Article 79 and the working plan, now left to Chapter 22), 2277 (Cybersäkerhetsförordning), 2293 (NIS 2 simplification procedure), 2337 (BleepingComputer), 2397 (Microsoft water). They fall out at `renumber_sources` unless Chapter 22 or another chapter cites them.
-4. **Sources without a number:** X2 (NVIDIA blog on kill switches), X3 (House committee press release), X6 (ENISA), X7 (NIS 2 on EUR-Lex, cited through 2275). The chapter does not rely on them.
-5. Depreciation table removed (Chapter 21 owns it).
-6. **Export classification source.** 3A090 and 4A090 are described only through *AI Export Control*, Chapter 6; no external United States regulation source is in the bibliography (range full). The EU Annex I statement itself rests on the book's own text search of the consolidated Annex.
-7. **Inference-fleet evidence.** No inference interruption or goodput figure was found. A later round could search operator papers on serving-fleet failures.
-8. **Grades.** The ledger still grades the GPUThor secondary report E2 and the discoverers' write-ups E2 in some rows; the chapter applies the rule stated in Proposition 1 (press reports of a discoverer's claim E4). The ledger rows should be aligned at the next pass.
-9. **Chapter 21 and 24 pointers** and the registration of RDR and DCGM-style identifiers in `docs/EXAMPLE_ORGANISATIONS.md` remain for the integrators.
+1. Not re-verified (fact-check list): Delta NCSA row, Acme, MegaScale, OPT-175B, ByteDance OSDI figures, Google and Meta CPU SDC, NVIDIA bulletin CVE counts and scores, Supermicro scores, LeftoverLocals, GPU.zip, GPUThor, project-page claims of WireTap, Battering RAM and TEE.fail, NRAS logging, RAND, BIS, MIG, MPS and AMD partition documents, Azure and Google CC status, studies 1251 and 1252, OpenTelemetry metric names, MLPerf Power numbers, NIS 2 toolbox, DORA Art 8 and 28 as quoted, CRA Annexes III and IV via Regulation 2025/2392, Ecodesign dates, NIST 800-88r2 details, vendor erase pages, Microsoft and Google circularity figures, Titan, Schneider et al., ENTSO-E and the NERC alert.
+2. Unverifiable: AMD bulletin and AMD's position on TEE.fail (press only); Uptime 47 per cent (page returned 403); Li et al. 5.4 million litres (body not opened).
+3. Sources 2260, 2261, 2277, 2293, 2337, 2397 and others noted earlier may fall out at renumbering (old numbers; check against the merged bibliography).
+4. Length: about 7,0 to 7,1 thousand words by the critic's counting method, just above the 7,000 ceiling; further cuts possible in Propositions 5 and 6.
+5. Cross-fixes needed from others: research/cross_fix_E_23.md items 1 to 8 (Chapter 22 keys, Chapter 25 reserve sentence, bibliography labels, Appendix A).
+6. Inference-fleet evidence: none found; a later round could search serving-fleet failure papers.
+7. Export classification: Annex I entries are described through Chapter 20 and Regulation 2026/2288; the consolidated text was not read.
