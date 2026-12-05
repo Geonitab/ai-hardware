@@ -10,3 +10,12 @@
 ## For the owner of Chapter 16 (from Chapter 4 verification, 2026-12-05)
 - File: docs/16_power_and_cooling.md, passages saying the Vera Rubin power profiles (MaxLPS, MaxQ, MaxP) are "undefined".
 - Evidence: the NVIDIA power-shelf datasheet cited as source 840 (227/187/156 kW) describes MaxLPS briefly. Check whether "profiles undefined" still holds and reword to what the datasheet says.
+
+## Failing tests in files not owned by session A (2026-12-05)
+- docs/07_cpus_npus_and_the_edge.md:11, 09_memory.md:9, 19_heat_reuse_and_efficiency.md:9: Figure captions lack "Source:" or "Illustrative" (test_figures.py::test_captions_name_a_source). Add one.
+- docs/30_about_the_author.md:14: the author photo has no "*Figure N.N: ...*" caption within three lines.
+- test_book_filter.py::test_latex_has_captions_lists_and_index also failed on the base branch before any change; not investigated (likely the LaTeX toolchain in this container).
+- Chapter 21:198 cites source 141 (Alphabet 10-K) for Meta's 25 to 30 year building life and 5 to 5.5 year server life; the Meta 10-Q (source 143) did not state them in the part read. Chapter 26's T3 accounting-life row drops to "consistent" if this cannot be sourced.
+- Chapter 17:286 says "4.4 to 7.5"; everything else says 4.5 (integration note F5).
+- Glossary (docs/27_glossary.md) needs the four verdict words supported, consistent, open, not tested.
+- Chapters 7, 11 and 17: align evidence grades with Chapter 2's new rule (filings E2, preprints E4 until peer review).
