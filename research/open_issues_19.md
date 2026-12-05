@@ -1,6 +1,6 @@
 # Open issues, Chapter 19 (heat reuse and efficiency)
 
-State after the fix round D, 2026-12-05. Prose count 6,919 words (ceiling 7,000; rule: fenced code, tables, figure line, citations, comments and Sources removed).
+State after the fix round D, 2026-12-05. Prose count 6,986 words (second round) (ceiling 7,000; rule: fenced code, tables, figure line, citations, comments and Sources removed).
 
 ## 1. Unresolved status (stated as such in the chapter)
 
@@ -9,19 +9,22 @@ State after the fix round D, 2026-12-05. Prose count 6,919 words (ceiling 7,000;
 3. **German bill Drucksache 21/8027**: not enacted as far as shown; first reading and hearing not checked.
 4. **Finnish act** (data-centre electricity tax class, 1 July 2026): Statute Book number not obtained.
 5. **Commission proposal on minimum performance standards**: planned Q2 2027, consultation to 2026-12-14 (verified on the Commission page).
-6. **Commission recommendation of 2 September 2024 on Article 26**: seen only as described in Prop. 2026/27:20; its number and text were not opened. The chapter gives only the date.
+6. **Commission recommendation of 2 September 2024 on Article 26**: seen only as described in Prop. 2026/27:20; two web searches and the Commission's data-centre page (2026-12-05) found no copy, so its number and text are unverified. The chapter says the capacity reading is second-hand.
 
 ## 2. What the fix round verified directly (see claims_19_e.md)
 
 EED Articles 12, 26 and Annex VII and XI; Delegated Regulation 2024/1364 Articles 1 to 4 and Annexes II and III; Lag 2025:570 and Fjarrvarmelag sections by the SFS tool; Prop. 2026/27:20 text (threshold, 4 a section, entry into force); Danish Order 1167/2025 (PDF); EnEfG section 11 (gesetze-im-internet); COM(2026) 500; the first technical report; Stockholm case study and Exergi page; Hyvonen et al. Table 7; DEA catalogue values; Ei R2025:05; Energiforetagen figures; Telia and Fortum pages.
 
-## 3. Not verified in the fix round
+## 3. Not verified
 
-- No sub-agent tool was available to this agent, so the critic, fact-check and editor rounds were replaced by the writer's own re-reading against the primary sources; an independent review is still due.
-- Case-table rows not re-opened: Helen (1062, 1064, 1092), Hamina (1070), Odense (1065, 1066, 1075, 1096), Hattersheim, Westville, Tallaght, Val d'Europe, Rjukan, Kajaani, Mantsala; BET study (1080); DENEFF survey (1071); Lenovo and NVIDIA temperatures; ISO and CENELEC catalogue entries; Uptime. These keep the earlier ledger grading (claims_19_a to d).
-- Return temperature of direct-to-chip systems: still none verified (worked example assumes 40 C).
-- Whether any Member State published the Article 26(12) data; EnEfG section 16; the Danish ministerial answer of 2022.
-- Delegated Regulation 2024/1364 "in force as of 2026-12-04": no amendment found; the Commission page lists only the 2026-09-21 proposal of the rating scheme.
+- No sub-agent tool was available; the second round answered the critic's 18 objections by direct re-reading. An independent review of the revised T4 section is still due.
+- Re-opened in round 2 and matching (claims_19_e C19-E21 to E28): Helen (1062, 1064, 1092), Hamina (1070), Odense (1065, 1066, 1075, 1096), Hattersheim (PDF text), Westville, Tallaght, Val d'Europe, Rjukan, Kajaani (Caverion page), Mantsala, B E T study, DENEFF survey (Clean Energy Wire), Ingenioren headline. Corrected: Helsinki temperatures and Telia's 60 % (a capability, not a measured share).
+- Still not re-opened: Kajaani agreements 1094 and 1095 (only the Caverion page was read), Lenovo and NVIDIA temperatures, ISO and CENELEC catalogue entries, Uptime, the Stockholm Bahnhof design page, Odense DKK 400 million beyond the Altinget quote (advocacy source). The Ingenioren article and the B E T study's variant shares remain unread beyond headline and the cited conclusions.
+- Stockholm (the only delivered Swedish figure, E4): Exergi's figures are relayed by an EU case study; no metered data, and no source checks that the delivered heat displaced plant output. This is why plant heat is graded "consistent", not "supported".
+- Return temperature of direct-to-chip systems: none verified (worked example assumes 40 C).
+- Whether any Member State published the Article 26(12) data; EnEfG section 16; the Danish ministerial answer of 2022 beyond its headline.
+- The 1.8 MW rated input of Nordvik's first phase is IT load times PUE, an assumed reading under every definition; Chapter 25 states no rating.
+- Primary-energy and emission balance (f_heat against f_elec / COP): no plant mix or marginal electricity source in the ledger; open.
 
 ## 4. Judgement calls kept
 
