@@ -15,3 +15,12 @@ Script kept outside the repository (scratchpad: model25.py, check25.py, heat25.p
 EnEfG § 11 German text; Delegated Regulation 2025/2152 itself; Prop. 2026/27:20 final wording; sub-agent critic rounds were not run in this session.
 ## Cross-fixes
 See research/cross_fix_E_25.md. No new sources (range 3475 to 3499 unused); ECB source stays dated 2026-12-04.
+
+## Round 2 (review items applied, 2026-12-05)
+- Hansa: tokens a claim tested (one server beats rent above about 126,000 to 133,000 output tokens a claim; at 7,500 rent is EUR 8,780 a year); estate placement stated against the profile; like-for-like rent basis (rent / 0.75 = EUR 0.0780 a claim) added to Table 25.3 and every threshold of Table 25.6 on both bases; two servers beat rent on the headroom basis (counter-position revised).
+- Propositions 3 to 7 restated to follow their refutation conditions; Proposition 5 given arithmetic (10 engineer-days against EUR 69,000, EUR 6,900 a day); Proposition 6 with Directive Art 5(1), 5(3), 5(14); Proposition 7 backed by new triggers in all three review blocks and the SRD.
+- Nordvik ceiling: described once as a comparator, independent EUR 1,500 test added (hosted 3.3 times, owned 7.1); 2.16 against 2.2 times stated as identical by construction; sovereignty counter strengthened (jurisdiction, GDPR Chapter V, premium); network-operator counter added; heat at 60% and 30% load; Chapter 23 reliance corrected; T3 causal clause removed; T4 by part; T2 narrowed.
+- Fact-check: "ceiling on the rate and so a floor on cost"; time plan and information duties (4 kap. 8 and 8 a, 6 kap. 12 and 13); SE3 74%; Vera Rubin as Chapter 16 states; Prop. 2026/27:20 dates; Silicon Data index read 5 December; Python ids replaced by 353, 786, 45, 1177, 798, 1166; unverified items dated.
+- Editor: DORA cited once (1287), Sources entries 6, 22, 32 aligned, 761 added, expansions, serial commas, 'decide' wording, headings (Proposition 6 moved to Table 25.5), Table 25.7 caption, Sources renumbered.
+- Length by the critic's method (no tables, code, citation links, Sources): 6,996 words (orig 6,567; the earlier 7,300 counted links).
+- Checks: format_citations (no Chapter 25 lines), fetch_eu_law check (ok), audit_references (no Chapter 25 problem; 6 missing anchors are other chapters), check_mermaid_diagrams ok, validate_diagram_readability (no diagram_25 line), YAML and Python block run. bookengine test not run (lead runs it).

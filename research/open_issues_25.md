@@ -15,4 +15,9 @@
 13. The cost of holding a grid reservation or land option is not in the record.
 14. The 5% overflow and 3% failover shares behind the 8% cloud route have no source.
 15. Fix/D (Chapter 21) was not on the remote when this was written; see fix_report_E_25.md for the re-check to be run once it exists.
-16. Prose length is about 7,300 words before Sources (ceiling 7,000, tables, code and sources excluded): further deletion would drop evidence rows or counter-positions.
+16. Prose length is 6,996 words by the critic's method (tables, code, citations, Sources excluded; scratchpad script wc.py), under the ceiling of 7,000.
+17. After review round 1 (2026-12-05): Hansa's decision is stated as fragile in its workload (one server beats rent only above about 126,000 to 133,000 output tokens a claim; 200,000 is an E5 assumption; Chapter 2's cloud agent is 7,500) and Table 25.6 gives both rent bases (without and with 0.75 headroom). The like-for-like basis is shown, not chosen.
+18. Not verified, 2026-12-05: EnEfG § 11 German text; in-force dates of Elmarknadslagen (2026:1281) and Ellagen repeal; Riksdag status of Prop. 2026/27:20 beyond 5 December; the Cloud Sovereignty Framework "no price" statement; Chapter 22's reading that internal use is not placing on the market; GDPR Chapter V read only to Article 44.
+19. Proposition 5 rests on a day rate not in the record (EUR 6,900 threshold); the 3% failover and 5% overflow shares have no inference-fleet source.
+20. Heat margin at 30% and 60% load scales linearly with the pump; a network-financed pump is a counter-position, not priced.
+21. Bibliography labels (Michael & Cottier, Patel & Nishball, 725, DORA 687 and 1287) belong to the reference owner (cross_fix_E_25.md).
