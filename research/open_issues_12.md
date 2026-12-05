@@ -104,3 +104,6 @@ Date 2026-12-04. Numbers 1226 to 1259 used; 1260 free.
 - Shelf capacity re-read in the NVIDIA Vera Rubin SuperPOD PDF (source 626, retrieved 2026-12-05): four shelves of up to 110 kW, three required for full rack power, "allowing for N+N redundancy in the data center on every rack". 440 kW is installed capacity; 330 kW is the three needed. The guide's own N+N wording is kept as NVIDIA's; arithmetically three of four is N+1 at shelf level.
 - TKL-NR-1201 and HWD-NR-1201 dropped; the manifest cites HWD-NR-2501 and TKL-NR-2501 (Chapter 25).
 - Still open: MLCommons tables (403), OEM rack datasheets, 8-GPU node share, TPU 8 and Trn2 GA, Swedish LOU text, NVL144 naming. None bears on a conclusion.
+
+## Round 2 (critic and editor C)
+- Open: author's-note placement of the Anthropic drafting disclosure; Table 12.1 to 12.5 captions carry a generic Source sentence; PyTorch/XLA archival date and Vera Rubin shipment not re-checked at source.
