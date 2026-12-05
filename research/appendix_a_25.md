@@ -33,3 +33,7 @@ print(Q, W, taken, taken / COP, capex, capex / (taken * 24 / 1000 - taken / COP 
 ```
 
 Output (excerpt): hosted all-in 4,957 per month at 1.15 (u* 1.82%, 2.2x) and 5,277 at 1.0801 (u* 1.82%); 12 months EUR 59,478 (SEK 668,298), 24 months EUR 118,957, 48 months EUR 237,913; Q 1.234 MW, W 0.274 MW, 10.81 GWh taken, capex EUR 1.41 million, payback 16.6 years.
+
+### Round 2 sensitivities (Hansa, German price excluding taxes unless stated)
+
+Hybrid base EUR 154,527; rent EUR 234,137; server price break-even 1.83 times (1.75 including taxes); rent-list factor 0.630 (0.666); reserved committed share 17.1% (15.5%) of EUR 465,575; facility charge doubled EUR 177,723; three-year life EUR 207,166; cost of capital 12% EUR 169,465. At a realised rate of 0.55: rent EUR 425,704 (EUR 0.1064 a claim), one server and cloud EUR 169,853, two servers and cloud EUR 305,649 (EUR 0.0764). At 0.15: four servers, EUR 543,186 owned, hybrid EUR 668,059 (EUR 0.167), rent EUR 0.390 a claim. Gross break-even utilisation 28.5% (30.1%) against a* 26.2% (27.7%) on own-served tokens.
