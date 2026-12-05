@@ -1,0 +1,10 @@
+flowchart LR
+    S[Workload stable, high volume?]:::geon-primary
+    S -- No --> M[Merchant GPU or rented service]:::geon-accent
+    S -- Yes --> C[Own software and compiler capacity?]:::geon-primary
+    C -- No --> R[Rent as a cloud service]:::geon-accent
+    C -- Yes --> F[Design partner and financing in place?]:::geon-primary
+    F -- No --> R
+    F -- Yes --> P[Custom accelerator programme]:::geon-accent
+    P -.- N1[Volume risk and NRE sit with the buyer]:::geon-muted
+    R -.- N2[Priced per chip-hour, not per token]:::geon-muted

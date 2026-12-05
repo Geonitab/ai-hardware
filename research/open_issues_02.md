@@ -29,3 +29,10 @@ Items that could not be verified or decided for `docs/02_foundations.md`. None i
 - MI300X capacity unit: ROCm prints 192 GiB, the datasheet unit is not confirmed; the chapter gives the sensitivity (24 sequences, about 622 tokens/s).
 - ISO/IEC 30134-2 (source 272 removed from the bibliography) is named without a citation and was not consulted.
 - Decode bounds assume HBM fully usable and no fabric time; the TPOT target of 50 ms is the book's assumption.
+
+## Consolidation (fix/A)
+- F7: TKL-NR-0201 kept as an illustrative record, superseded for the worked case by TKL-NR-2501 (Chapter 25); usage mode Mode 1 Conversational assistants added to the record.
+- F8: the text now says TKL-HM-0201 (cloud claims agents, 7,500 output tokens a claim) is not the estate workload of Chapter 21 (200,000 output tokens a claim); euro per claim is not comparable between them.
+- F13: MFU range attributed to the PaLM table and the Llama 3 report; Chapter 13's higher values (38 to 56 per cent) pointed to.
+- L1: wall, facility meter and grid meter boundaries stated as nested. L2: filings E2, preprints E4 until peer review, in the grade table. L4: sentence that each chapter defines its sense of utilisation.
+- Length: prose (excluding tables, code and sources) trimmed from about 8,080 plus additions to about 8,100 by my count; the ceiling of 8,000 is missed by roughly 100 words, because the definitions kept intact are most of the chapter. Not re-verified in this round: the primary sources listed above (no web re-opening done; law is not cited in this chapter).
