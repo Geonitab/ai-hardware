@@ -8,8 +8,6 @@ The merchant GPU of Chapter 4 is one answer to the question of how to build **L1
 
 ![Decision path for custom silicon: stable workload, volume, software capacity, financing, or renting the result as a service](images/diagram_05_custom_silicon_decision.png)
 
-<!-- Diagram description for the graphic-designer: a left-to-right decision flow of at most 12 boxes. Start: "Workload stable and high volume?" If no: "Merchant GPU or rented service". If yes: "Own software and compiler capacity?" If no: "Rent as a cloud service". If yes: "Design partner and financing in place?" If no: "Rent as a cloud service". If yes: "Custom accelerator programme". A side note on the programme box: "Volume risk and NRE sit with the buyer". A second side note on the rented-service box: "Priced per chip-hour, not per token". GEON classes: graphite for decisions, copper for the two outcomes, muted for the notes. Labels at most 7 words and 45 characters. -->
-
 *Figure 5.1: The decision that custom silicon puts to a buyer. A European public authority or insurer normally sits on the "rent as a cloud service" branches. Illustrative: the book's own arrangement of sources cited in the text.*
 
 ## The propositions this chapter tests

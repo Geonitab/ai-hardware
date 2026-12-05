@@ -1,20 +1,17 @@
 flowchart TB
     E["Evidence of<br/>Chapters 2 to 25"]:::geon-muted
-    V["Verdict by claim"]:::geon-primary
-    S["Supported with limits<br/>T2"]:::geon-accent
-    P1["Supported in part<br/>T0a, T0b, T0c"]:::geon-accent
-    P2["Supported in part<br/>T1, T4, T5"]:::geon-accent
-    O["Open<br/>T0d, T3"]:::geon-highlight
+    V["Verdict by claim<br/>four words"]:::geon-primary
+    S["Supported<br/>T0 move, T2, T5 exposure"]:::geon-accent
+    C["Consistent or not tested<br/>T4 demand, T3 order"]:::geon-accent
+    O["Open<br/>T1 ranking, T3, T5 effect"]:::geon-highlight
     R["What would settle it:<br/>independent measurement"]:::geon-pattern
     J["Author's judgement,<br/>labelled projections"]:::geon-pattern
     A["What a reader<br/>can do on Monday"]:::geon-primary
     E --> V
     V --> S
-    V --> P1
-    V --> P2
+    V --> C
     V --> O
-    P1 --> R
-    P2 --> R
+    C --> R
     O --> R
     S --> J
     R --> J

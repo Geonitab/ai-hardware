@@ -98,3 +98,12 @@ Retrieval date 2026-12-04.
 13. **Hennessy and Patterson volume and issue.** The ACM and CACM pages returned HTTP 403; the text was read from a PDF copy at Oregon State University (web.engr.oregonstate.edu/~mjb/cs475/GoldenAgeOfArchitecture.pdf) which carries DOI 10.1145/3282307; February 2019 issue taken from the CACM URL path (magazines/2019/2/...). Volume 62 number 2 not confirmed on the page.
 14. **Horowitz 2014 access.** The IEEE record was not opened (paywall); the text was read from a PDF copy hosted at gwern.net (2014-horowitz-2.pdf). The per-operation energy table is a figure (Figure 1.1.9, 45 nm) and was not extracted as numbers; only the text statements are recorded. Verify the numbers against the figure before quoting.
 15. **TPU 8t / 8i.** Google's eighth-generation blog (https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/eighth-generation-tpu-agentic-era/, Vahdat) was opened: "Both chips will be generally available later this year" and "80% better performance-per-dollar" (TPU 8i, compared with the previous generation, basis unstated) and "up to two times better performance-per-watt over ... Ironwood". It is not in the bibliography range (no free number). No GA confirmation as of 2026-12-04 was found; the Alphabet transcript ([579]) speaks of 8t and 8i in the present tense, Broadcom's transcript says production shipments of 8i began. Treat as announced/expected unless a GA notice is found.
+
+## Consolidation (fix/A)
+
+- D1: the Vera Rubin sentence now reads "states that it has shipped ...; no delivery count is public".
+- V3: T2 is stated as "consistent with this evidence and not tested here", pointing to Chapter 15 (proposition 3, summary).
+- V6: T5 reads "supported for financing and volume, open for T5 as stated".
+- I1/I5: AIDR-1700, AIDR-1750, TKL-NR-0501 and HWD-HM-0501 are marked illustrative chapter-local identifiers; TKL-NR-0501 is described with unset values because the record gives none.
+- Figure 5.1 diagram created (diagram_05_custom_silicon_decision.mmd/png); passes validate_diagram_readability.
+- Prose trimmed to about 7,000 words (citations, tables and code excluded). Not re-fetched in this pass: primary pages behind vendor figures (Alphabet, Broadcom, Amazon, Microsoft Q3 calls, InferenceX); the legal items (BIS instruments) were not re-verified against text. Open: no primary NRE figure; no audited TPU/Trainium/Maia/MTIA inference result.
