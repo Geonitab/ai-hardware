@@ -28,3 +28,19 @@ All 27 critic, 25 IT-architect and 5+7 factcheck items were confirmed addressed 
 - Chapter 2 owner: F13 note could name its set (PaLM table, Llama 3).
 
 ## Glossary: none changed. Final prose2: 6,981 words (ceiling 7,000). Checks: format_citations --check 0 problems; audit_references no chapter 13 findings; diagram unchanged.
+
+## Round 2 (2026-12-05; critic 13-24, editor rows for file 13)
+Applied (docs/13_training_hardware.md):
+- Critic 13: research question narrowed; European question moved to a second sentence (heading kept). Critic 14: opening now says the chapter bears on T0 and T1 (T1 is tested in Chapters 4 to 8, 12, 14 per Chapter 1) and reports on T3, whose premises Chapters 16 and 17 test; *expected* given its basis (vendor cadence).
+- Critic 15: 38% to 56% split into completed runs (38% to about 47%) and vendor-run benchmarks (up to 56%) in Answer, proposition 2, MFU paragraph, Summary.
+- Critic 16: the critic is half right. 380 x 0.9 = 342 explains the low end only; 430 x 0.9 = 387 does not reach 342. Text now says so, notes the hour definition, and marks the residual unverified.
+- Critic 17: T0 verdict reworded: the chapter supplies no test of T0; PaLM (46%) to Llama 3 (38% to 43%) pattern stated and refused as a trend (formula, precision, denominator, hardware). Status stays open.
+- Critic 18: (a) correct, the DGX H100 10.2 kW maximum covers host CPUs, memory, NICs and fans (NVIDIA DGX guide, as cited; not re-fetched today): text corrected, bias now the NVLink switch trays only and direction unknown. (b) "like-for-like" removed. (c) Partly: 1.72 to 2.25 is at the 90 kW cap, an inference-workload figure, a different input; the Summary now says 1.3 to 1.6, and 1.7 to 2.3 with the cap, a bracket of boundary choices.
+- Critic 19: ratios labelled with numerator and denominator rows (arithmetic confirmed: 2.80, 3.68, 4.61).
+- Critic 20: shares stated as measured (Google training 40%, Meta 20%), predating LLM serving; non-developer clause marked as the book's reasoning, resting on HWD-NR-1301. Proposition 6, Answer, Summary, practical conclusion item 6 left consistent (item 6 unchanged text: already says plan decides).
+- Critic 21: 5-minute restart, M of 3.1 h, exponential failures carried into proposition 3 and recommendation 3; Meta above 90% at undisclosed cost.
+- Critic 22, 23: step 2 notes the literal text favours total parameters and the provider keeps its reasoning; step 3 labelled the book's check. Critic 24: HWD-NR-1301 called a training-run plan, HWD-NR-2501 named for demand, allocation claim made a question, Hansa wording "assumes ... added by Chapters 13, 22 and 25".
+- Editor: table header "Preferred placement"; Tables 13.1 to 13.11 captions added (13.5 absorbs the "Source for all rows" sentence); Figure 13.1 caption ends "Illustrative. Source: ..."; 13:235 and 13:252 labelled *expected* (start of the Sweden installation not verified on 5 December 2026); "decides" to "determines" (compliance lead).
+Rejected / not changed: critic 25 (research/appendix_a_12.md) is outside my files. Editor 8 and 10 (acceptable passive and planning question). Table caption sources are summary-level; rows carry the citations.
+Trims for length (no argument dropped): answer sentence on JUPITER, root-cause misprint aside, Kokolis 1.7x remark, non-EuroHPC list, GPT-3 cross-check detail, others.
+Final prose2: 6,985. format_citations --check: only 16_power_and_cooling.md (source 3280), not mine; audit_references: nothing for 13; validate_figure_captions passes.
