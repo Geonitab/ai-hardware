@@ -1,4 +1,12 @@
-# Open issues for Chapter 17 (state after fix/D, 2026-12-05)
+# Open issues for Chapter 17 (state after fix/D, second round, 2026-12-05)
+
+## Second round (critic objections 1 to 24)
+- Closed in the text: time to energisation against time to service defined and Proposition 1 retitled (9); no verified build faster than a year, xAI and the announcements explained (1); Table 17.7 comparator by layer, one verdict per cell, vocabulary defined once (2, a); T3 sentence verbatim, inference marked, counting convention (3, b); T0(b) named with its Chapter 1 falsifier, candidate falsifiers open, "open as stated" defined (4); selection effects (5); pause reading moved to inference with the alternative (6); Svk's two peak terms, [990] cited, 50 MW gap "consistent with rounding, not stated" (7, 8); lines case 7.0 to 10.0 in the Answer and the sums (10); Nebius and Norway "overlap or fall below" (11); modular counter in its best form, T3 scoped to sites that wait for the grid, Swedish bypass permit class B (12); buyer life as one operator plus Chapter 21 filings, buildings from Meta and STACK (13); labels moved (14); grades E4 on the claim, E5 on the report (16); EED 26(8)(c) corrected, transposition status in the SRD (17); Nordvik: stage 1 below 5 MW has no published time, envelope null, indication null, 2027 point reworded (18); roman status words, Vera Rubin basis (19); Ironwood not counted (20); Chapter 1 cited for the falsifier, Chapter 20 point marked inference (21); plain terms (22); tests named for the Proposition 3 and 7 counters (23); MaxP, PUE, MGX pointers and the workforce clause (24).
+- Re-opened this round: Svk [990] slide, EED Article 26, EuroHPC tender specifications, KEFM, Katzenmeyer, Google Ironwood page.
+- Still unverified: COM(2026) 502 Articles 10 and 13 (Cellar returned no text, marked in the chapter); ingenieur.de, Netbeheer Nederland, the Fingrid pages, Svk 2025/5008, Ei Ställningstagande, the Meta 10-K passage (taken from Chapter 21); the second-reader round for E5 rows. Source 3301 duplicates Chapter 21's 3381 and is not yet in 29_references.md (format_citations --check reports it until merged).
+- Prose is about 7,000 words by the chapter agent's count (7,012 with headings, excluding tables, code, captions, citations, Sources).
+
+## Earlier round (first fix/D pass)
 
 ## Resolved in fix/D
 - F3: the Svk "about 25,000 MW" is labelled "highest withdrawal (högsta effektuttag)" (Svk news item 2026-12-03, "närmare 30 procent"; the page on allocated capacity says "topplasttimmen cirka 25 000 MW", undated); the 22,500 MW peak hour of February 2025 is named as a different quantity (Chapter 18), and the shares are not compared. Norway's "just over 25,000 MW" is labelled Norwegian (Statnett, 2026-11-09).

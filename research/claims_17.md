@@ -1755,3 +1755,28 @@ Rows below add or correct ledger rows after live re-reading of the sources by th
 ### C17-F-13
 - **Claim:** pv magazine 2026-12-01: four TSOs, first readiness cycle from 2026-04-01, 346 requests (156 GW), 54 awards: 35 large batteries (12.4 GW), 12 data centres (5.6 GW). Statnett 2026-11-09: 800 MW connected, 4,200 reserved, 9,100 queued, 18,000 further, maximum consumption in Norway "litt over 25 000 MW", lifted "senest 1. august 2027". Stortinget Innst. 140 S: Høyre, SV, Sp, R and MDG propose an investigation incl. a licensing system; outcome not shown.
 - **Source:** [950], [932], [934]. **Grade:** E5, E4. **Status:** verified.
+
+## Part G (fix/D, second round, 2026-12-05)
+
+### C17-G-01
+- **Claim:** Svk slide of 2025-11-25: "Topplast i Sverige, Feb 2025, 22 500 MW"; Svk page on allocated capacity: "topplasttimmen cirka 25 000 MW" (undated); news item 2026-12-03: "högsta effektuttag" about 25,000 MW. Svk uses both terms; "different quantities" is the book's reading; the 2,500 MW gap is not reconciled.
+- **Source:** [990] (text layer of the PDF re-read), [913], [910]. **Grade:** E4. **Status:** verified (quote); reading marked as the book's.
+### C17-G-02
+- **Claim:** EED (EU) 2023/1791 Art. 26(8)(c): Member States may exempt from paragraph 7 (the analysis) data centres whose waste heat "is or will be used" in a district heating network or directly; 26(6) duty carries the feasibility proviso (assessment of paragraph 7).
+- **Source:** [972], read with `fetch_eu_law get 32023L1791 --article 26`. **Grade:** E2. **Status:** verified.
+### C17-G-03
+- **Claim:** EuroHPC tender specifications: minimum IT load 120 MW (Lot 1) and 150 MW (Lot 2) in Phase 2; 85 to 90 per cent of grid capacity to IT; 48 to 72 hours without the grid; set-up period at most 18 months from signature of the framework contract and first specific contract.
+- **Source:** [951], re-read from the PDF. **Grade:** E4. **Status:** verified.
+### C17-G-04
+- **Claim:** KEFM one-pager: the category covers data centres "som typisk ikke er geografisk" bound; Katzenmeyer slides: pro rata for all grid requests from 10 MW since 2021 (Frankfurt).
+- **Source:** [940], [948], re-read. **Grade:** E4. **Status:** verified.
+### C17-G-05
+- **Claim:** Google Ironwood page (6 November 2025) still reads "will be generally available in the coming weeks"; no update note; availability not confirmed. Row kept as announced and not counted as a delivered generation (replaces C17-D-29's "shipped").
+- **Source:** [223]. **Grade:** E4. **Status:** announced.
+### C17-G-06
+- **Claim:** Filed server lives (Chapter 21, Table 21.6): Alphabet 6, Microsoft 2 to 6, Oracle 6, Meta 5 to 5.5; Meta buildings 25 to 30 years. Taken from Chapter 21's table and the existing entries; the Meta passage was not re-opened here.
+- **Source:** [141], [1145], [1148], [3301]. **Grade:** E2. **Status:** verified through Chapter 21; Meta unverified here.
+### Closed ledger rows
+- C17-A-20: Ellevio sum is 2.25 to 6.0 years (0.25+0.25+0.25+1.5 to 0.5+0.5+1.0+4.0); the 2.5 to 5.5 of the row is superseded.
+- C17-D-24 to D-26: the chapter grades vendor statements E4 (the row says E3); the chapter's grade stands as the book's convention for vendor-reported statements (Chapter 2).
+- C17-D-29: see C17-G-05. C17-D-31: reconciled by C17-E-02.
