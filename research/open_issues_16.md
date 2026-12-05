@@ -37,3 +37,10 @@
 - MaxLPS blog (3280, 24 Aug 2026) gives 136 to 101 kW provisioned (text says Vera Rubin, figure says GB300); not reconciled with the datasheet's 156 kW. Open.
 - Annex VII of Directive 2023/1791 and Annexes I and II of 2024/1364 and Annex IV of 2024/573 are not served by fetch_eu_law; not re-read this round.
 - Still open: items 1 to 17 above. Prose now 6,994 words by prose2.
+
+## Round 2
+- Annexes of Directive (EU) 2023/1791 and Delegated Regulation (EU) 2024/1364 still unverified; Annex IV 7(d) of 2024/573 not re-opened.
+- Phase count and permitted draw of the 100 A whips; N+N vs N+1 not settled by a source.
+- Hall time to power and hall life: no source; European data-hall transformer lead time absent.
+- GB200 NVL72 year (2024 shipped per NVIDIA vs 2025 in Chapter 15) not independently sourced.
+- Source 3280 awaits integration into docs/29_references.md.
