@@ -1,0 +1,6 @@
+# Fix report E, Chapter 22
+
+Changed: T3 reworded to the brief's text in the introduction and its verdicts (answer in brief, Proposition 5, summary) now say "consistent as a clock of rules, open for permitting"; D4 (2027 reporting year a design case, YAML status design_case, Nordvik paragraph); D6 labels on future dates (Art 111(3), 2028 review, CSRD dates, CRA 11 Dec 2027, EnEfG dates, consultation); D7/D8 one threshold wording (total rated energy input exceeding 1 MW) with Art 26(6)/(7)(d) stated separately; I2 record type stated as chapter-local; AI Act Art 51(3) and CRA Art 13(8) corrected; EnEfG sections 11 to 13 now from the official portal (new source 3401), 300 kW attribution corrected, amendment draft marked unverified; Prop. 2026/27:20 and :21 status re-checked 2026-12-05 (sources 3402, 3403). Law verification list: open_issues_22.md item 42.
+Not verified: items in open_issues_22.md item 43; no sub-agent review rounds; Appendix A (research/appendix_a_22.md) not updated for status design_case.
+Checks: format_citations reports only sources 3401 to 3403 missing until the lead merges research/bibliography_fix_E_22.md; fetch_eu_law check and check_mermaid_diagrams pass; diagram unchanged.
+Cross-fixes: research/cross_fix_E_22.md.

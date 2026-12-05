@@ -55,7 +55,7 @@ Still open:
 2. **Cloud-sovereignty and EUCS status** are as of 3 November 2025 and 2026 guidance; re-check at print.
 3. **Uncited by this chapter, still in the bibliography:** 2260, 2261 (ESPR Article 79 and the working plan, now left to Chapter 22), 2277 (Cybersäkerhetsförordning), 2293 (NIS 2 simplification procedure), 2337 (BleepingComputer), 2397 (Microsoft water). They fall out at `renumber_sources` unless Chapter 22 or another chapter cites them.
 4. **Sources without a number:** X2 (NVIDIA blog on kill switches), X3 (House committee press release), X6 (ENISA), X7 (NIS 2 on EUR-Lex, cited through 2275). The chapter does not rely on them.
-5. **Depreciation table.** The six-filer table is kept because Chapter 21 as it now stands does not hold it, although the Blueprint assigns the disclosed lives to Chapter 21. If Chapter 21 prints the table, remove it here.
+5. Depreciation table removed (Chapter 21 owns it).
 6. **Export classification source.** 3A090 and 4A090 are described only through *AI Export Control*, Chapter 6; no external United States regulation source is in the bibliography (range full). The EU Annex I statement itself rests on the book's own text search of the consolidated Annex.
 7. **Inference-fleet evidence.** No inference interruption or goodput figure was found. A later round could search operator papers on serving-fleet failures.
 8. **Grades.** The ledger still grades the GPUThor secondary report E2 and the discoverers' write-ups E2 in some rows; the chapter applies the rule stated in Proposition 1 (press reports of a discoverer's claim E4). The ledger rows should be aligned at the next pass.

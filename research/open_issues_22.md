@@ -1,6 +1,6 @@
 # Open issues, Chapter 22
 
-Status of the draft: 2026-12-04. Items are grouped by what was done with them in `docs/22_law_regulation_and_reporting.md`.
+Status: updated 2026-12-05 (fix/E). Items 12, 16 and 36 below are superseded by the block at the end. Items are grouped by what was done with them in `docs/22_law_regulation_and_reporting.md`.
 
 ## Corrected against the ledger
 
@@ -55,3 +55,12 @@ Status of the draft: 2026-12-04. Items are grouped by what was done with them in
 37. Reduced energy tax on data-hall electricity after 1 July 2023: the chapter no longer states it; re-check before print.
 38. The dense FP8 peak of the H100 (1,979 teraFLOPS) is the book's halving of the page's sparse figure; a datasheet that prints the dense value would replace the assumption.
 39. Ownership of the obligation registers: Chapter 25's brief says it holds an obligation register for Chapter 22; Chapter 22 keeps the two registers as the worked example and Chapter 25 should either reuse or drop its own. Likewise Chapter 19 and Chapter 22 both touch Article 26: Chapter 22 reads the duty, Chapter 19 the engineering; Chapter 23 keeps CRA controls, Chapter 22 the scope and Article 14, 69(3) facts.
+
+## State after fix/E (2026-12-05)
+
+40. **Prop. 2026/27:20 and :21 (items 16, 34).** Riksdag case pages read 2026-12-05 (sources 3402, 3403): both at committee stage (NU5 and civilutskottet), motion period to 9 December 2026, no committee proposal, no chamber decision; next NU5 step 2027-01-21. Re-check before print.
+41. **EnEfG §§ 11 to 13 (items 12, 36).** Official federal text read through `fetch_eu_law national de get enefg` (source 3401, version of 2 May 2024). PUE 1.5 from 2027 and 1.3 from 2030 for existing sites, 1.2 and 10/15/20 % reused energy for new sites are now E2. The 300 kW reporting threshold the Commission report names is not in § 13; § 12(3) holds a 300 kW validation threshold for public bodies. A government amendment draft (cabinet 2026-06-24, first reading September 2026; reported PUE 1.6 and 1.4) was seen only in search summaries and is stated as unverified. Open: the current consolidated text.
+42. **Verified against the instrument text this round:** EED Arts 12, 26(6), 26(7)(d), 26(8)(c), 33(3), 34(6), 36(1); AI Act Arts 2(1)(a), 3(3), 3(67), 51 to 55, 97, 101, 111(3), 113 and Annex XI; Delegated Regulation 2024/1364 Arts 1, 3 and its measurement points; CRA Arts 3, 13(8), 13(19), 14, 69, 71 and Annex III entries; NIS 2 Arts 2, 6, 21; Directive 2026/470 Arts 3 and 5; Accounting Directive Arts 19a, 40a; Regulation 2019/424 Annex II 2.1, 2.2 and Art 8; ESPR Art 79(1); WEEE Art 2(4); Recommendation 2024/2395 section 3.4; lag (2025:570) 3, 4, 7 §§; cybersäkerhetslag 1:1, 1:7, 2:5, 2:6, 2:8; ellagen 4:1, 4:2, 4:8, 4:8 a. Corrected: CRA 13(8) five-year minimum is qualified by expected use; AI Act 51(3) is "shall adopt ... when necessary".
+43. **Not re-verified here:** Taxonomy 8.1, ESRS E1-7 and E3-4, Implementing Regulation 2024/2690 Annex 5.1.2(d), Recommendation date, Cloud and AI Development Act Art 13 and Art 30, the Council progress report, COM(2026) 500 figures, miljöbalken, miljöprövningsförordningen and plan- och bygglagen section numbers (not in the local SFS cache), the ENISA SRP page. They rest on the ledger.
+44. **D4, I2.** The 2027 reporting year is a design case (status `design_case`); DCDR-NR-22-01 is kept as a chapter-local record type; the profile should list it (cross_fix_E_22.md).
+45. **Sub-agent review rounds** (critic, fact-check, editor) were not run in this session.

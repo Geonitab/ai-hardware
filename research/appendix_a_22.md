@@ -8,7 +8,7 @@ This is the long version of the record in the practical guide of Chapter 22. The
 record: DCDR-NR-22-01
 as_of: 2026-12-04
 reporting_year: 2027                 # assumption: first full year of operation
-status: planned                      # planned | operating
+status: design_case                      # planned | operating
 owner_role: Head of the technical department
 reviewer_role: Legal counsel
 site:
