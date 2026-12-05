@@ -4,3 +4,5 @@ Changed: T3 reworded to the brief's text in the introduction and its verdicts (a
 Not verified: items in open_issues_22.md item 43; no sub-agent review rounds; Appendix A (research/appendix_a_22.md) not updated for status design_case.
 Checks: format_citations reports only sources 3401 to 3403 missing until the lead merges research/bibliography_fix_E_22.md; fetch_eu_law check and check_mermaid_diagrams pass; diagram unchanged.
 Cross-fixes: research/cross_fix_E_22.md.
+
+Round 2: Taxonomy 8.1, ESRS, Implementing Regulation 2024/2690 and the Swedish environmental, planning and grid sections verified (open_issues_22.md item 43); two wording errors fixed (taxonomy 'requires nothing', Scope 2 under E1-8); remaining unopened sources named in the chapter text; about 150 words of repetition trimmed. audit_references: the missing anchors it reports are 3401 to 3403 and Chapter 24's 3450 and 3451 until merged. validate_diagram_readability flags no Chapter 22 diagram. Sub-agent review rounds not run (no sub-agent tool).
