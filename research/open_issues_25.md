@@ -16,3 +16,7 @@
 14. The cost of holding a grid reservation or land option is not in the record; the chapter lists it as the missing number.
 15. Pump life for the heat model is not in the record.
 16. Chapter 21's sentence that the hosted option costs about EUR 12,500 a year (output tokens only) is superseded by Chapter 25's EUR 59,478 all-in; Chapter 21 should be corrected by the integrators.
+17. EED Art 26(6) (Chapter 17) against Art 26(7)(d) (Chapters 19, 22, 25) for the 1 MW cost-benefit analysis: align across chapters.
+18. Chapter 24 was an outline stub when this chapter was written; references to its six steps follow WRITING_PLAN 2.1 and must be rechecked against the written chapter.
+19. Chapter 21 still carries EUR 12,500 a year, EUR 1,500 a month, a tenfold trigger and the 25% break-even in its Summary; Chapter 6's TKL-NR-0601 keeps 20 tokens/s.
+20. Eurostat "excluding taxes" price basis for network charges was not checked against the dataset metadata; the heat margin therefore names taxes and pipe costs, not grid charges, as omissions.
