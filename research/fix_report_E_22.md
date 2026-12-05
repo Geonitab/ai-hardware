@@ -6,3 +6,5 @@ Checks: format_citations reports only sources 3401 to 3403 missing until the lea
 Cross-fixes: research/cross_fix_E_22.md.
 
 Round 2: Taxonomy 8.1, ESRS, Implementing Regulation 2024/2690 and the Swedish environmental, planning and grid sections verified (open_issues_22.md item 43); two wording errors fixed (taxonomy 'requires nothing', Scope 2 under E1-8); remaining unopened sources named in the chapter text; about 150 words of repetition trimmed. audit_references: the missing anchors it reports are 3401 to 3403 and Chapter 24's 3450 and 3451 until merged. validate_diagram_readability flags no Chapter 22 diagram. Sub-agent review rounds not run (no sub-agent tool).
+
+Review round: critic, editor and fact-check items applied as listed in open_issues_22.md items 47 to 49; source 3404 added; cross-fixes 6 to 9 in cross_fix_E_22.md. Checks run: format_citations --check (only 3401 to 3404 missing until merged), fetch_eu_law check (22 clean), check_mermaid_diagrams (clean). audit_references and bookengine test left to the lead.
