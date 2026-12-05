@@ -42,3 +42,17 @@ E. Ledger E: later Google, OpenAI and Microsoft monthly token figures, any Anthr
 ## State of the test suite in the working tree
 
 The failures of `bookengine test` that remain in a copy of the tree concern other chapters (stubs, the table of contents while Chapter 14 is being written, figure captions without a source in Chapters 1 and 26, whitepaper counts); the files of Chapter 15 pass `format_citations --check`, `audit_references`, `check_mermaid_diagrams` (for its own diagram), `check_charts` and `validate_diagram_readability`.
+
+## Consolidation round (5 December 2026, fix/C)
+
+Closed in this round: item 1 (ECB 1.0801 USD per EUR on 2026-12-04 read from the ECB XML reference-rate file; "digits to be confirmed" removed); item 2 (the quoted phrases re-opened: "up to 1.5x in the last year" and "up to 2.7x" on the NVIDIA blogs, "incomplete and noisy" on the Epoch page, "remains close" and "almost 20%" in the IEA slides, "approximately 120kW" in the DGX guide, Annex XI point 2(e) in the Cellar text, "an increased pace of technology development" in Amazon's FY2024 10-K; all verbatim, one correction: Amazon's wording is "an increased pace", and the filing is [1147], not the Alphabet filing); item 7 (Vera Rubin: the Sparse specification footnote on the 50 PFLOPS NVFP4 figure, "Available Now", and NVIDIA's statement of 17 November 2026 that Vera Rubin NVL72 "has shipped"; the chapter now says "NVIDIA states that it has shipped; no delivery count is public"); item 9 (rack power now points to Chapter 16, which governs); item 14 (TKL-NR-1501 is now an illustrative record superseded by TKL-NR-2501 in Chapter 25, Mode 1).
+
+Changed by the writer: the owner's-case text follows the committed model (`capex_eur_per_accelerator` is empty; EUR 10,000 appears only as a unit step in arithmetic, with the break-even capex of about EUR 7,850 in Sweden and EUR 11,300 in Germany); the embedded YAML and Python of the chapter were stale against `charts/` and now equal them; Table 15.9 scope wording corrected; GB300 NVL72 v6.1 rack row added; the T2 verdict is "narrow support" with a head-on test against peak per euro; the 1.5-times disaggregation figure is labelled as rack against node.
+
+Remaining:
+- Item 3 (Internet Archive), 4 (MLCommons result pages 403 for the blog figures), 5 (v6.1 compatibility), 6 (audited power only in v5.0 and v5.1), 8 (availability years from vendor statements), 10 to 13, 15 to 20: unchanged.
+- Meta's 5.5-year server life could not be found in the Q3 2026 10-Q ([143]) and is not in the Alphabet filing; the sentence was removed from this chapter. Chapters 21 (line 193) and 23 (line 267) cite it to [141].
+- `data/mlperf_inference/tidy.csv` lacks the Llama 2 70B RDI row (Orrick 6x B200, 130,928 tokens/s) behind the 21,821 figure; the figure matches the v6.1 summary.csv.
+- The Eurostat "provisional" flag applies to the EU-27 value only (r1); not re-read in this round.
+- SemiAnalysis composite-index values (the 6.62 of the second half of 2023 was dropped), Silicon Data 2.53 against 3.19, OpenRouter's share of reasoning tokens, the Google token statements and the LBNL and Samsi figures were not re-opened in this round (r1 values stand).
+- Chart line joins across submitters (critic item 1) are handled in the data (`in_compatibility_range`, scope wording, Opus 5.5 per-same-text marker) and checked by `check_charts`; no spec change was made this round.
