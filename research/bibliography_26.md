@@ -1,0 +1,1 @@
+<!-- Bibliography fragment, Chapter 26 (reserved range 2601 to 2699). No new source: Chapter 26 introduces no new evidence and cites only sources that already exist (14, 1610, 1704, 1709 and 1784), by their existing numbers. -->

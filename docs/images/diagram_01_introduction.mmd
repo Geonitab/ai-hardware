@@ -1,6 +1,21 @@
 flowchart TB
-    Q[Question] --> T[Thesis]
-    T --> E[Evidence in the chapters]
-    T --> M[Method]
-    E --> C[Conclusions]
-    M --> C
+    Q["The question:<br/>build, buy or rent,<br/>housed and powered how"]:::geon-primary
+    T["The thesis<br/>T0 to T5"]:::geon-primary
+    M["The method<br/>Chapter 2: ledger,<br/>grades E1 to E5"]:::geon-muted
+    P2["Parts II and III<br/>L1 to L3: chips,<br/>memory, fabric"]:::geon-accent
+    P4["Part IV<br/>The token ledger"]:::geon-accent
+    P5["Part V<br/>L4 and L5: building,<br/>power, heat, supply"]:::geon-accent
+    P6["Part VI<br/>Cost, law,<br/>operation, method"]:::geon-accent
+    F["Falsifiers<br/>Table 1.1"]:::geon-highlight
+    C["Part VII<br/>Verdicts on T0 to T5"]:::geon-highlight
+    Q --> T
+    T --> P2
+    T --> P4
+    T --> P5
+    M -.-> P2
+    M -.-> P4
+    P2 --> P6
+    P4 --> P6
+    P5 --> P6
+    P6 --> C
+    F -.-> C
