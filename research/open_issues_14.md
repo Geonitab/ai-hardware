@@ -89,3 +89,6 @@ Everything below was unverifiable in the research round, was dropped from the ch
 - D1 wording applied to the Vera Rubin NVL72 row; the 17 November 2026 statement was not verified and is not added.
 - MLPerf Table 14.5 re-read against inference_rules.adoc (master, fetched 2026-12-05): all ten limits match. "Nearly 1.5x" disaggregation figure re-read in NVIDIA's MLPerf v5.1 blog: matches.
 - Still open: Artificial Analysis primary page for the Gemma 4 figures; Tom's Hardware and NVIDIA LPX figures not re-fetched this round; Rubin CPX status; per-phase measurements on TPU/ASIC.
+
+## Round 2 (2026-12-05)
+Open: T-553/23 appeal status; Qualcomm AI200 power and ship status (pages need JavaScript); sector rules on latency (DORA and others) not searched; no cross-architecture phase measurement beyond Usami et al.
