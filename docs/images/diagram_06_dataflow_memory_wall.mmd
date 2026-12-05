@@ -1,0 +1,13 @@
+flowchart TB
+    A[Weights in off-chip HBM]:::geon-muted
+    B[Decode limited by L2 bandwidth]:::geon-accent
+    C[Weights moved into on-chip SRAM]:::geon-primary
+    D[Bandwidth ceiling far above reported speed]:::geon-pattern
+    E[What limits speed now: open question]:::geon-highlight
+    F[Capacity limits model size and cost]:::geon-highlight
+    G[Book's reading: hybrid memory tiers]:::geon-primary
+    A --> B --> C --> D
+    D --> E
+    D --> F
+    E --> G
+    F --> G

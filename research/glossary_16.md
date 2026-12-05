@@ -1,0 +1,21 @@
+**Rack density** — the electrical power drawn by the IT equipment in one rack, in kW; a vendor figure is usually a maximum or designed value at a stated boundary, an operator survey figure a modal (most typical) value (Chapter 16).
+**Modal rack density** — the most typical rack density in a facility, as reported in operator surveys; the survey average is a mean of these per-facility values and not a count of racks (Chapter 16).
+**Thermal design power (TDP) and typical board power (TBP)** — the power ceilings a vendor publishes for an accelerator; they are configurable limits and not measured draw, and the two terms are not defined in the same way by different vendors (Chapter 16).
+**Direct liquid cooling (DLC)** — cooling in which a liquid loop carries heat away from components through cold plates on the chips, memory and power stages; air still removes the remainder, which was 13 to 15 per cent in the rack-scale cases of this chapter (Chapter 16).
+**Cold plate** — the heat exchanger mounted on a chip through which coolant flows in direct liquid cooling (Chapter 16).
+**Coolant distribution unit (CDU)** — the unit that transfers heat between the rack's technology loop and the facility water and controls the technology loop's flow and temperature (Chapter 16).
+**Approach temperature** — the difference between the temperature of the fluid leaving a heat exchanger and that of the other fluid or air entering it; the smaller it is, the larger and costlier the exchanger (Chapter 16).
+**Facility water class** — an ASHRAE class (W17, W27, W32, W40, W45, W+) named after the upper facility-water temperature in degrees Celsius that equipment in the class must tolerate while delivering full performance (Chapter 16).
+**Rack inlet** — the temperature of the coolant where it enters the rack (45 °C in the NVIDIA Vera Rubin NVL72 datasheet); the facility-water supply, from the heat-rejection plant to the CDU, is lower by the CDU approach (Chapter 16).
+**Coolant rise** — the temperature difference between coolant leaving and entering the rack; for a given heat load it sets the volume flow (Chapter 16).
+**Liquid-to-air unit** — a rack-side or in-row unit that moves liquid-loop heat into the room's air, so that cold-plate servers can run in a hall without a facility water loop; it relocates the air limit and does not remove it (Chapter 16).
+**Immersion cooling** — cooling in which IT equipment sits in a dielectric liquid, single-phase (circulated) or two-phase (boiling and condensing) (Chapter 16).
+**Power shelf** — the rack unit of power supplies that converts AC to the DC distributed on the rack busbar; its rating is installed capacity with redundancy, not rack load (Chapter 16).
+**Busbar** — the conductor that carries DC power along the rack to the compute trays; its current rating, at a given voltage, limits rack power (Chapter 16).
+**Sidecar power rack** — a rack beside the IT racks that holds the power conversion and backup energy storage, so that the whole IT rack serves accelerators (Chapter 16).
+**Higher-voltage DC distribution** — the family of proposals to distribute power to the rack at ±400 VDC or 800 VDC instead of 54 VDC, to cut current and copper; as of 2026-12-04 announced and specified, with no shipped native 800 VDC rack documented (Chapter 16).
+**Ride-through** — the ability of a load to stay connected through a voltage or frequency disturbance on the grid; a data hall whose UPS systems transfer to backup power during a disturbance removes its load from the grid at once (Chapter 16).
+**Power smoothing** — firmware, scheduling or energy storage that limits the swing of a training job's power between compute-heavy and communication-heavy phases, at a cost in energy or equipment (Chapter 16).
+**Design ambient** — the outdoor air temperature a heat-rejection plant is designed to serve; the book takes the hottest hour of at least ten years of local hourly data and not the mean (Chapter 16).
+**Reserved route** — space, structure, pipe and busbar routes held free in a hall for a future rack class, with no equipment installed (Chapter 16).
+**Rack class** — one of the book's design classes of rack, each with a power limit, cooling method and structural requirement: A air to 41 kW, B liquid-to-air, C direct liquid to 250 kW, D reserved route to 1 MW (Chapter 16).

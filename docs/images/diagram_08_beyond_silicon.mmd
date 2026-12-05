@@ -1,0 +1,18 @@
+flowchart TB
+    subgraph L2["L2 Memory: compute at the weights"]
+        A1[Digital<br/>in-memory]:::geon-primary
+        A2[Analogue<br/>in-memory]:::geon-accent
+        A3[Processing<br/>in DRAM]:::geon-accent
+    end
+    subgraph L3["L3 Interconnect: optics"]
+        B1[Co-packaged<br/>optics]:::geon-primary
+    end
+    subgraph L1["L1 Silicon: new arithmetic"]
+        C1[Neuromorphic<br/>sensors]:::geon-primary
+        C2[Photonic<br/>compute]:::geon-accent
+        C3[Superconducting,<br/>reversible]:::geon-muted
+    end
+    D1[Quantum computing for AI]:::geon-muted
+    A2 ~~~ B1
+    B1 ~~~ C2
+    C2 ~~~ D1

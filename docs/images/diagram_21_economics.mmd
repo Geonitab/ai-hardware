@@ -1,0 +1,13 @@
+flowchart TB
+    A[Accelerators and network]:::geon-accent --> O[Own and colocate]:::geon-primary
+    B[Facility, power and staff]:::geon-accent --> O
+    L[Useful-life choice]:::geon-outline --> K[Capital recovery per hour]:::geon-accent
+    K --> O
+    O --> H[Hourly cost, paid if idle]:::geon-primary
+    CL[Cloud list price]:::geon-primary --> H
+    N[Neocloud list price]:::geon-primary --> H
+    H --> R[EUR per million tokens]:::geon-primary
+    U[Utilisation divides hourly cost]:::geon-highlight --> R
+    O ~~~ CL
+    O ~~~ N
+    H ~~~ U

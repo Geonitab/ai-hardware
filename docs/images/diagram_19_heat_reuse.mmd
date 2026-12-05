@@ -1,0 +1,9 @@
+flowchart TB
+    A["Chips: all electricity becomes heat"]:::geon-primary --> B["Coolant loop: supply up to 45 °C"]:::geon-primary
+    B --> C["Heat exchanger: usable 35 to 60 °C"]:::geon-accent
+    C --> D["ERF counted where heat is handed off"]:::geon-highlight
+    C --> I["Unused heat: dry coolers or chillers"]:::geon-muted
+    D --> E["Heat pump lifts heat to 70 °C"]:::geon-accent
+    F["Electricity added: 22 to 27 per cent"]:::geon-highlight --> E
+    E --> G["Network: supply 55 to 120 °C"]:::geon-primary
+    G --> H["Homes: demand falls in summer"]:::geon-muted

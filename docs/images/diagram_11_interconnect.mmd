@@ -1,0 +1,18 @@
+flowchart TB
+    IN["Tensor, expert parallelism"]:::geon-primary
+    OUT["Data, pipeline parallelism"]:::geon-primary
+    SU["Scale-up: NVLink, ICI"]:::geon-accent
+    SO["Scale-out: InfiniBand, Ethernet"]:::geon-accent
+    LU["Limit: domain size, medium"]:::geon-muted
+    LO["Limit: routing, flow count"]:::geon-muted
+    MM["Llama 3: 42 of 419 interruptions"]:::geon-muted
+    AB["MegaScale: overlap 6.2 of 17.6 points"]:::geon-muted
+    GAP["Open: fabric share of MFU gap"]:::geon-highlight
+    IN --> SU
+    OUT --> SO
+    IN -.->|"if small"| SO
+    SU --> LU
+    SO --> LO
+    LU -.-> GAP
+    MM --> GAP
+    AB --> GAP

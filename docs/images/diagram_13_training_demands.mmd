@@ -1,0 +1,27 @@
+flowchart TB
+    N[Model size N]:::geon-primary
+    D[Tokens D]:::geon-primary
+    C[Compute: 6ND FLOP]:::geon-accent
+    M[Memory: 16 bytes per parameter]:::geon-accent
+    S[Split over many chips]:::geon-highlight
+    U[Scale-up fabric]:::geon-primary
+    O[Scale-out fabric]:::geon-primary
+    T[Tensor]:::geon-pattern
+    E[Expert]:::geon-pattern
+    Q[Sequence]:::geon-pattern
+    A[Data]:::geon-muted
+    P[Pipeline]:::geon-muted
+
+    N --> C
+    D --> C
+    N --> M
+    C --> S
+    M --> S
+    S --> U
+    S --> O
+    U --> T
+    U --> E
+    U --> Q
+    O --> E
+    O --> A
+    O --> P

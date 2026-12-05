@@ -1,0 +1,9 @@
+# Dataset: Llama 2 70B throughput per accelerator, selected series (Chapter 15, Figure 15.2)
+
+Derived dataset, E1 inputs and a derived output. Every row is copied from `data/mlperf_inference/tidy.csv` (audited MLPerf Inference results, closed division, datacentre suite, Availability available, benchmark `llama2-70b-99.9`, scenarios Offline and Server), which holds the best result per accelerator family, round and scenario. Retrieved 2026-12-04. Source numbers are the book's final numbers: v4.0 1531, v4.1 1532, v5.0 1533, v5.1 1534, v6.0 1535, v6.1 1536 (MLCommons result repositories).
+
+Selection (applied by `charts/build_chart_data.py`, no value typed by hand): accelerator families H100 SXM, H200 SXM, B200 SXM, B300 SXM, MI300X, MI325X and MI355X at exactly 8 accelerators per system; GB200 and GB300 NVL72 at 72 accelerators. Systems with other counts (single accelerators, 4, 16 or 32 accelerators), PCIe and NVL variants, workstation-class cards, Gaudi 2, Preview and RDI rows are left out of the figure and remain in `data/mlperf_inference/tidy.csv`.
+
+`tokens_per_s_per_accelerator` is the system tokens per second divided by `accelerators_in_system`, rounded to 0.1. It is the book's derived metric and not an MLCommons metric. `weights_precision` is the submission's `weight_data_types` field; for v4.0 and v4.1 the result files read do not state it. Every cell is the best submission in its group (a maximum, not a typical result); medians are in the `notes` column of the parent file. Latency limits: Offline none; Server TTFT 2,000 ms and TPOT 200 ms.
+
+Comparability: across rounds only where the MLPerf compatibility table says the benchmark did not change (Llama 2 70B: v4.0 to v6.0, no v6.1 column); across precisions the ratio contains both silicon and precision; across 8 and 72 accelerators the per-accelerator figures are different measurements.

@@ -1,0 +1,17 @@
+flowchart TB
+    A["Workload class and quality tolerance"]:::geon-primary
+    B["Candidate format per tensor"]:::geon-primary
+    C["Native rate, or bytes only? Datasheet, E3"]:::geon-accent
+    D["Weights plus KV cache fit? Derived bytes"]:::geon-accent
+    E["Speed on own engine and batch? Measure"]:::geon-accent
+    F["Quality within tolerance? Own slices, flips"]:::geon-highlight
+    G["No: next candidate or reference format"]:::geon-muted
+    H["Yes: ledger entry and precision-record"]:::geon-primary
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    F --> H
+    G --> B
