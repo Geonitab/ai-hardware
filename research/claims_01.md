@@ -14,7 +14,7 @@ Chapter 1 states the question and the thesis and restates a few dated findings o
 | C01-08 | AI Environment Chapter 10: per-unit figures falling while totals rose, consistent with rebound not demonstrating it | docs/15_generations_of_tokens.md:319 | 14 | Series | As the book describes it in Chapter 15 |
 | C01-09 | AI Export Control Chapters 4, 6, 8, 14: compute elsewhere, what is controlled, services and remote access, Europe's own controls | docs/20_supply_chain_and_geopolitics.md:17 | 15 | Series | Chapter numbers per the verified map of WRITING_PLAN section 6 |
 | C01-10 | In the T3 first wording chips were replaced in quarters; the ledger of Chapter 17 holds no source for that | docs/17_establishing_a_data_centre.md:143 | 1790 | E5 | Absence in evidence base |
-| C01-11 | Two comparators for the replacement cycle: vendor cadence about a year, buyer accounting life about six years in one filing | docs/17_establishing_a_data_centre.md:143 | 1790 | E4 | One filing (CoreWeave); cadence is intent |
+| C01-11 | Two comparators for the replacement cycle: vendor cadence about a year, buyer accounting life about six years in one filing | docs/17_establishing_a_data_centre.md:143 | 1772 | E4 | One filing (CoreWeave); cadence is intent |
 | C01-12 | Loss rate of a cluster is an operating loss within L1 and L2, not a layer | docs/23_operating_securing_and_retiring.md:3 | none on the line | E4 | Training clusters of 1,000 to 16,000 GPUs |
 | C01-13 | Prefill and decode bind different layers on the same chip | docs/14_inference_hardware.md:29 | none on the line | E2 | GPU and TPU systems |
 | C01-14 | Unit of delivery moved from a board of eight GPUs to a rack of seventy-two | docs/04_gpus.md:7 | none on the line | E3 | Vendor specification |
