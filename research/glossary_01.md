@@ -14,8 +14,16 @@
 
 **Outcome of a falsifier check** — one of three readings: the observation was looked for and met; looked for in an evidence base that could have shown it and not found; or not testable on the evidence at hand. Not found is not a test passed when the independent evidence is absent (Chapter 1).
 
-**Verdict (supported, supported in part, open, weakened, not supported)** — the five words in which Chapter 26 judges a part of the thesis; *open* means that the evidence cannot decide because it is absent, points both ways or is not independent of the party it favours (Chapter 1).
+**Verdict (supported, consistent, open, not tested)** — the four words in which Chapter 26 judges a part of the thesis, used in the same sense by every chapter. *Supported*: the evidence read supports the claim, or the narrower claim that is named, and none read contradicts it; its grade is given and the limits are listed. *Consistent*: the evidence fits the claim, but nothing read could have shown the claim wrong, so it is not a test. *Open*: the evidence cannot decide, because it is absent, points both ways, is not independent of the party it favours, or the chapters differ. *Not tested*: no chapter examined the claim or its falsifier. A claim with parts receives one word per part (Chapter 1, section "The verdicts").
 
 **Observable, expected, speculation** — the three labels for statements about the future, taken from *AI Governance*, Chapter 22: happening now and documented; supported by a stated trend or decided instrument and attributed; plausible and unsupported by present evidence (Chapter 1).
 
 **Thesis register** — the file under version control that holds each part of the thesis with its falsifier and the chapters that test it (Chapter 1), and, completed with verdicts, in Chapter 26.
+
+**Consistent (verdict)** — the verdict that the evidence fits a claim but nothing read could have shown the claim wrong, so it is not a test (Chapter 1, section "The verdicts").
+
+**Not tested (verdict)** — the verdict that no chapter examined the claim or its falsifier (Chapter 1, section "The verdicts").
+
+**Open (verdict)** — the verdict that the evidence cannot decide a claim, because it is absent, points both ways, is not independent of the party it favours, or the chapters differ (Chapter 1, section "The verdicts").
+
+**Supported (verdict)** — the verdict that the evidence read supports the claim, or the narrower claim that is named, and none read contradicts it; the grade of the evidence is given and the limits are listed (Chapter 1, section "The verdicts").
