@@ -1,6 +1,6 @@
 # Book Blueprint and Chapter Briefs {#book-blueprint}
 
-The editorial brief for every chapter of *AI Hardware*, Book 17 of The Transformed Architecture. The status of a chapter is outline, draft or complete. The authoritative working document is `research/WRITING_PLAN.md`; this page reproduces the premise, the red thread and the briefs.
+The editorial brief for every chapter of *AI Hardware*, Book 17 of The Transformed Architecture. The status of a chapter is outline, draft or complete; all 26 chapters in seven parts are complete. The authoritative working document is `research/WRITING_PLAN.md`; this page reproduces the premise, the red thread and the briefs.
 
 ## The book in one paragraph
 
@@ -10,15 +10,16 @@ The editorial brief for every chapter of *AI Hardware*, Book 17 of The Transform
 
 These are the author's own working conclusions, not findings of any source.
 
-- **T0, the binding constraint moves.** Over the generations of AI hardware the limit on capacity has moved from arithmetic (L1 Silicon) to memory bandwidth and capacity (L2 Memory), to the fabric between chips (L3 Interconnect) and, at present, to the building and the power that feed them (L4 Facility, L5 Energy). Each generation lowers the energy and cost of a token at constant quality; total demand has so far grown faster (the rebound of *AI Environment*, Chapter 10).
+- **T0, the binding constraint moves.** Four claims. (a) *Movement:* over the generations of AI hardware the limit on capacity has moved from arithmetic (L1 Silicon) to memory bandwidth and capacity (L2 Memory) and to the fabric between chips (L3 Interconnect). (b) *The present step:* at present, for new capacity in named areas, the limit lies in the building and the power that feed the hardware (L4 Facility, L5 Energy). (c) *Unit cost:* each generation lowers the energy and cost of a token at constant quality. (d) *Demand:* total demand has so far grown faster than unit cost has fallen (the rebound of *AI Environment*, Chapter 10).
 - **T1, fit beats rank.** No architecture is best at everything. GPUs, TPUs and other custom ASICs, dataflow and wafer-scale designs, FPGAs, NPUs and CPUs each fit some workload classes (W1 to W5) and fail others, and the fit depends on batch size, context length, latency target and numerical precision as much as on the chip.
 - **T2, the token ledger is the unit.** Peak operations per second and list price mislead. Architectures are compared on the token ledger: tokens per second per user and per accelerator and per rack, joules per token at the wall and at the meter, and euro per million tokens, each at a stated model, precision, context length and latency target, with an evidence grade (E1 to E5).
-- **T3, buildings are slower than chips.** Chips are replaced in quarters; grid connections, permits, cooling plant and buildings take years and last decades. Sites and power come first, the chip is the late-binding choice, and a facility is designed for several generations of rack power.
-- **T4, heat is an asset only where there is a sink.** Reusing heat works where a customer at the right temperature sits close by and the contract and the plant fit (Nordic district heating is the strongest European case); elsewhere it is small or absent. Reuse lowers the net energy use of a district; it does not lower the data centre's own electricity demand.
+- **T3, buildings are slower than chips.** Buildings are slower than the vendor cadence of chips: grid connection and construction take years and the buildings last decades, while vendors release a new generation about once a year (expected) and buyers keep accelerators for about five to six years (accounting life). The site and the power are decided before the chip.
+- **T4, heat is an asset only where there is a sink.** Reusing heat works where a customer at the right temperature sits close by and the contract and the plant fit, with Nordic district heating the best-documented European case; elsewhere it is small or absent. Reuse lowers the net energy use of a district. It does not lower the data centre's own electricity demand.
 - **T5, dependency is an architectural risk.** Concentration in foundry, advanced packaging and high-bandwidth memory, export controls and a proprietary software stack are design inputs. Optionality (portable software, more than one source, contract terms, a second site) is bought deliberately and has a price.
 
+**The verdicts.** Chapter 26 judges each part, and each sub-claim of T0, T3 and T4, in four words defined in Chapter 1: supported, consistent, open, not tested. The wording above is the wording after the chapters were written; the first formulation (chips replaced in quarters, T0 as one claim) was changed because the evidence did not support it.
 
-**What would show the thesis wrong** (stated per claim in Chapter 1, returned to in Chapter 26): against T0, a generation in which the binding constraint of leading deployments did not move, or a documented fall in total demand when unit cost falls; against T1, one architecture matching the best of the others on cost and energy per token across W1 to W4 at stated latency, at scale, shown by independent measurement; against T2, evidence that peak figures or list prices predict token cost as well as the ledger does; against T3, facilities delivered faster than the replacement cycle of the chips they were built for; against T4, heat reuse at scale outside areas with a heat network, or evidence that reuse changes the electricity demand of the data centre; against T5, supply, controls and software lock-in having no measurable effect on delivery times or cost.
+**What would show the thesis wrong** (stated per claim in Chapter 1, returned to in Chapter 26): against T0, a generation in which the binding constraint of leading deployments did not move, or a documented fall in total demand when unit cost falls; against T1, one architecture matching the best of the others on cost and energy per token across W1 to W4 at stated latency, at scale, shown by independent measurement; against T2, evidence that peak figures or list prices predict token cost as well as the ledger does; against T3, a grid connection and building for a comparable load delivered within a vendor generation, buildings retired within the accelerators' accounting life, or a documented buyer that decided the chip late and kept schedule and connection; against T4, heat reuse at scale outside areas with a heat network, or evidence that reuse changes the electricity demand of the data centre; against T5, supply, controls and software lock-in having no measurable effect on a buyer's delivery times or cost.
 
 
 ## The red thread
@@ -41,32 +42,32 @@ Evidence grades apply to every quantitative claim about a product: **E1** is a m
 
 | Chapter | Title | Status |
 |---|---|---|
-| 1 | Introduction: the question and the thesis | outline |
-| 2 | Foundations: what AI computes, and how to measure it. | outline |
-| 3 | From CPU to accelerator: how AI hardware came about. | outline |
-| 4 | GPUs: the general-purpose parallel engine. | outline |
-| 5 | TPUs and custom ASICs: systolic arrays at hyperscale. | outline |
-| 6 | Dataflow, wafer-scale and reconfigurable chips. | outline |
-| 7 | CPUs, NPUs and the edge. | outline |
-| 8 | Beyond digital silicon: in-memory, analogue, photonic, neuromorphic and quantum. | outline |
-| 9 | Memory: bandwidth, capacity and the memory wall. | outline |
-| 10 | Numerical formats, quantisation and sparsity. | outline |
-| 11 | Interconnect: scale-up, scale-out and the fabric. | outline |
-| 12 | Systems and software: servers, racks, compilers and lock-in. | outline |
-| 13 | Training hardware: what building a model demands. | outline |
-| 14 | Inference hardware: prefill, decode and serving. | outline |
-| 15 | Generations of tokens: throughput, energy and cost per token. | outline |
-| 16 | Power and cooling: from air to liquid. | outline |
-| 17 | Establishing a data centre: site, grid, permits and time. | outline |
-| 18 | Energy supply: grid, contracts, generation and flexibility. | outline |
-| 19 | Heat reuse and efficiency: PUE, ERE and district heating. | outline |
-| 20 | Supply chain and geopolitics: foundries, packaging, memory and controls. | outline |
-| 21 | Economics: total cost, utilisation and cost per token. | outline |
-| 22 | Law, regulation and reporting in Europe. | outline |
-| 23 | Operating, securing and retiring AI hardware. | outline |
-| 24 | Choosing hardware: from workload to architecture. | outline |
-| 25 | Practice: Nordvik Region and Hansa Mutual choose and build compute. | outline |
-| 26 | Conclusions: what follows for European organisations | outline |
+| 1 | Introduction: the question and the thesis | complete |
+| 2 | Foundations: what AI computes, and how to measure it. | complete |
+| 3 | From CPU to accelerator: how AI hardware came about. | complete |
+| 4 | GPUs: the general-purpose parallel engine. | complete |
+| 5 | TPUs and custom ASICs: systolic arrays at hyperscale. | complete |
+| 6 | Dataflow, wafer-scale and reconfigurable chips. | complete |
+| 7 | CPUs, NPUs and the edge. | complete |
+| 8 | Beyond digital silicon: in-memory, analogue, photonic, neuromorphic and quantum. | complete |
+| 9 | Memory: bandwidth, capacity and the memory wall. | complete |
+| 10 | Numerical formats, quantisation and sparsity. | complete |
+| 11 | Interconnect: scale-up, scale-out and the fabric. | complete |
+| 12 | Systems and software: servers, racks, compilers and lock-in. | complete |
+| 13 | Training hardware: what building a model demands. | complete |
+| 14 | Inference hardware: prefill, decode and serving. | complete |
+| 15 | Generations of tokens: throughput, energy and cost per token. | complete |
+| 16 | Power and cooling: from air to liquid. | complete |
+| 17 | Establishing a data centre: site, grid, permits and time. | complete |
+| 18 | Energy supply: grid, contracts, generation and flexibility. | complete |
+| 19 | Heat reuse and efficiency: PUE, ERE and district heating. | complete |
+| 20 | Supply chain and geopolitics: foundries, packaging, memory and controls. | complete |
+| 21 | Economics: total cost, utilisation and cost per token. | complete |
+| 22 | Law, regulation and reporting in Europe. | complete |
+| 23 | Operating, securing and retiring AI hardware. | complete |
+| 24 | Choosing hardware: from workload to architecture. | complete |
+| 25 | Practice: Nordvik Region and Hansa Mutual choose and build compute. | complete |
+| 26 | Conclusions: what follows for European organisations | complete |
 
 ## Briefs
 

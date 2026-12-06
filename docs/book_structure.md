@@ -4,6 +4,8 @@ This page describes how the manuscript of *AI Hardware* is organised. The author
 
 ## Parts and chapters
 
+The book has 26 chapters in seven parts, followed by the back matter.
+
 | Part | Chapter | File |
 |---|---|---|
 | Part I: The question | 1. Introduction: the question and the thesis | `01_introduction.md` |
