@@ -1,0 +1,8 @@
+flowchart TB
+    A[Dennard scaling ends]:::geon-muted --> B[Specialised parallel engines]:::geon-primary
+    B -.-> L1[L1 Silicon: arithmetic raised]:::geon-accent
+    L1 ~~~ L2[L2 Memory: named by sources]:::geon-accent
+    L2 ~~~ L3[L3 Interconnect: one vendor post]:::geon-pattern
+    L3 ~~~ L4[L4, L5: the book's reading]:::geon-outline
+    L4 -.-> H[Token ledger as the unit]:::geon-primary
+    X[Scaling laws and LLM demand]:::geon-highlight -.-> H

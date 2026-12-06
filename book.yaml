@@ -1,0 +1,23 @@
+# Configuration of this book for geon-book-engine (https://github.com/Geonitab/book-engine).
+title: "AI Hardware"
+subtitle: "Architectures, infrastructure and the economics of tokens"
+slug: ai_hardware
+series_name: The Transformed Architecture
+series_position: 17
+references_file: 29_references.md
+site_url: https://aihardware.geon.se
+repo_url: https://github.com/Geonitab/ai-hardware
+author: Conceived and directed by Gunnar Nordqvist; text written by AI agents under his direction.
+publisher: Gunnar Nordqvist, GEON IT AB
+copyright_holder: Gunnar Nordqvist, GEON IT AB
+year: '2026'
+figure_prefixes: [diagram, chart]
+figures: [charts]
+overview:
+  description: |-
+    AI Hardware is Book 17 of The Transformed Architecture. It asks which AI hardware a European organisation should build on, buy or rent, for which work, housed where and powered how, when the generations turn faster than the buildings that hold them. It follows the development of AI hardware, sets out the architectures (GPUs, TPUs and other custom chips, dataflow and wafer-scale designs, FPGAs, NPUs and CPUs) and what each is good at, and treats data-centre establishment, power, cooling, heat reuse, supply chain and cost, and what each hardware generation does to the throughput, energy and cost of a token.
+
+    It builds on the conclusions of Architecture as Code, AI Governance, AI Platform and Security, AI Red Team, AI Threat, The Transformed Security Architect, AI Boss, AI Blue, AI Purple, AI Operations, AI Leader, AI Developer, Vibe to Dev, AI Environment, AI Export Control and AI Solver.
+  target_audience: For enterprise and solution architects, chief technology and infrastructure officers, heads of data-centre and platform operations, procurement and public-sector leaders, board members, research and compute funders, sustainability and energy managers, and security and audit functions.
+checks:
+  - bookengine run validate_diagram_readability

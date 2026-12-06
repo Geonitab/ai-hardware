@@ -1,0 +1,6 @@
+flowchart TB
+    G1[V100, A100<br/>L1 Silicon: arithmetic]:::geon-primary --> G2[H100, H200<br/>L2 Memory: bandwidth]:::geon-primary
+    G2 --> G3[B200, GB200 rack<br/>L3 Interconnect: scale-up]:::geon-primary
+    G3 --> G4[B300, GB300<br/>L2 Memory: capacity]:::geon-primary
+    G4 --> G5[Vera Rubin rack<br/>L4 Facility: unmeasured]:::geon-primary
+    AMD[AMD line<br/>MI300X, MI355X, MI455X]:::geon-muted -.-> G3

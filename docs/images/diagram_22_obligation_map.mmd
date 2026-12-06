@@ -1,0 +1,23 @@
+flowchart TB
+    I1[AI Act<br/>Arts 51 to 55]:::geon-accent
+    I2[Efficiency Directive<br/>and NIS 2]:::geon-accent
+    I3[Ecodesign,<br/>CRA, WEEE]:::geon-accent
+    A1[Model<br/>provider]:::geon-primary
+    A2[Facility<br/>operator]:::geon-primary
+    A3[Product<br/>manufacturer]:::geon-primary
+    L13[L1 to L3<br/>Silicon, Memory,<br/>Interconnect]:::geon-highlight
+    L4[L4<br/>Facility]:::geon-highlight
+    L5[L5<br/>Energy]:::geon-highlight
+    T[No instrument<br/>measures a token]:::geon-muted
+
+    I1 --> A1
+    I2 --> A2
+    I3 --> A3
+    A1 -->|operations| L13
+    A1 -.->|Art 55 only| L4
+    A2 --> L4
+    A2 --> L5
+    A3 -->|as product| L13
+    L13 --> T
+    L4 --> T
+    L5 --> T
