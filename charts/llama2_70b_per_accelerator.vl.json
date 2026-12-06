@@ -1,9 +1,9 @@
 {
  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
- "description": "Llama 2 70B (99.9% accuracy target) tokens per second per accelerator, derived, audited MLPerf Inference v4.0 to v6.1, closed division, Available; markers only, no lines between rounds; v6.1 outside the MLCommons compatibility table; MLCommons results repositories (sources 1531 to 1536), retrieved 2026.",
+ "description": "Llama 2 70B (99.9% accuracy target) tokens per second per accelerator, derived, audited MLPerf Inference v4.0 to v6.1, closed division, Available; markers only, no lines between rounds; v6.1 outside the MLCommons compatibility table; MLCommons results repositories (sources 784, 785, 776, 786, 787 and 353), retrieved 2026.",
  "landscape": {
   "figure": "chart_llama2_70b_per_accelerator",
-  "source": "MLCommons MLPerf Inference result repositories v4.0 to v6.1 (sources 1531 to 1536); per-accelerator division by the book",
+  "source": "MLCommons MLPerf Inference result repositories v4.0 to v6.1 (sources 784, 785, 776, 786, 787 and 353); per-accelerator division by the book",
   "retrieved": "2026-12-04",
   "licence": "Derived figures are the book's own; upstream terms were not verified (see data SOURCE.md)",
   "vendor_survey": false

@@ -3,61 +3,61 @@
     "cost_per_mtok_utilisation": {
       "data": "data/cost_per_mtok/tidy.csv",
       "data_files": {
-        "data/cost_per_mtok/tidy.csv": "6df86861169acc72ead3b8f26559793504e2f4b870991952810cd478b025102a"
+        "data/cost_per_mtok/tidy.csv": "7fd00130b2620302cc44cde0ca7818e17472b2fccccebf7ef59fa99f1806d399"
       },
-      "data_sha256": "6df86861169acc72ead3b8f26559793504e2f4b870991952810cd478b025102a",
+      "data_sha256": "7fd00130b2620302cc44cde0ca7818e17472b2fccccebf7ef59fa99f1806d399",
       "png": "docs/images/chart_cost_per_mtok_utilisation.png",
-      "png_sha256": "a1d8cf4e8e6b792b25ab83144559b3a79690f3c688beb4715f1e6590475ed85c",
+      "png_sha256": "779278e23984da5c2bc97bff2d149194bce6f217e21cf946e6554b55b26790c9",
       "spec": "charts/cost_per_mtok_utilisation.vl.json",
-      "spec_sha256": "bfc3d0236fd2a37e2b5a349f50d5a7acead9ba303a6feceb8c0caa0b7b205439",
+      "spec_sha256": "be73d98022320515be6bea84f4b6e9637c978eab10c3be4bbafd347807e2d705",
       "svg": "docs/images/chart_cost_per_mtok_utilisation.svg",
       "svg_sha256": "52a7148923291e5b185b68e8f35fca4b5770bc322b219caecf900da51b8e165c",
-      "theme": "/tmp/claude-0/s/588897282301/scratchpad/ve/lib/python3.13/site-packages/bookengine/data/figures/chart_theme.json",
+      "theme": "/home/user/venv/lib/python3.13/site-packages/bookengine/data/figures/chart_theme.json",
       "theme_sha256": "292851013e8ea659c649185aad986c9901034eabd4ec68149f5d347949e7d26f"
     },
     "hosted_model_output_price": {
       "data": "data/hosted_model_prices/tidy.csv",
       "data_files": {
-        "data/hosted_model_prices/tidy.csv": "8c7077333281d55a509b896ca52978d70fca5bc2ae642dcca0bd4867223293f5"
+        "data/hosted_model_prices/tidy.csv": "b63b082db165d11d0c89409bfd37eb3aefbad7d9d14b65d096e8f537bbd6b11a"
       },
-      "data_sha256": "8c7077333281d55a509b896ca52978d70fca5bc2ae642dcca0bd4867223293f5",
+      "data_sha256": "b63b082db165d11d0c89409bfd37eb3aefbad7d9d14b65d096e8f537bbd6b11a",
       "png": "docs/images/chart_hosted_model_output_price.png",
-      "png_sha256": "949103afcc1a6c4d101aeb4c9d3a0ff9d757903e018a9978eea301581c4577e7",
+      "png_sha256": "54acfbcaa6e3705d184c9eeb07d4445decd6d2a9d0fc0bbfc0047c359a09e876",
       "spec": "charts/hosted_model_output_price.vl.json",
       "spec_sha256": "da1850118ede7b611c9b6b7097795ec087965e0897bada0e64051849397a026f",
       "svg": "docs/images/chart_hosted_model_output_price.svg",
       "svg_sha256": "8ef1c0c34a206360ee8e4ac3df840b1746541bc168827d60d0ea9be948185b1e",
-      "theme": "/tmp/claude-0/s/588897282301/scratchpad/ve/lib/python3.13/site-packages/bookengine/data/figures/chart_theme.json",
+      "theme": "/home/user/venv/lib/python3.13/site-packages/bookengine/data/figures/chart_theme.json",
       "theme_sha256": "292851013e8ea659c649185aad986c9901034eabd4ec68149f5d347949e7d26f"
     },
     "llama2_70b_per_accelerator": {
       "data": "data/llama2_70b_series/tidy.csv",
       "data_files": {
-        "data/llama2_70b_series/tidy.csv": "56f12393e85906273dcd3d4b2c78d4c7c8dbd85fdd35254a3e46ef497abbf3cf"
+        "data/llama2_70b_series/tidy.csv": "ef13fc8c5669ded01594b8b68ae4a8425ee131fb6944f48c2d9cf61e08655456"
       },
-      "data_sha256": "56f12393e85906273dcd3d4b2c78d4c7c8dbd85fdd35254a3e46ef497abbf3cf",
+      "data_sha256": "ef13fc8c5669ded01594b8b68ae4a8425ee131fb6944f48c2d9cf61e08655456",
       "png": "docs/images/chart_llama2_70b_per_accelerator.png",
-      "png_sha256": "6c4226ef6155298bfce553f128769d35cc2a56cee264241cd4cd0ccd31e584f4",
+      "png_sha256": "4407bfc62cfddb39e3cf86b910eea418fd86de54b5de233cb9dd5e081f80bea2",
       "spec": "charts/llama2_70b_per_accelerator.vl.json",
-      "spec_sha256": "7dcade576d3b7eaf7c29ce7f22ba48f1856573d8cd313c258662c2463332d1b2",
+      "spec_sha256": "5c580c644f378a33a42f2a2e9aec066017fd902cf408d9c7e60c5d7b8b1ded3d",
       "svg": "docs/images/chart_llama2_70b_per_accelerator.svg",
       "svg_sha256": "82ad904e158e299e82aec12fa6b175813cd3989479bb5fc12cc24478087c2c8d",
-      "theme": "/tmp/claude-0/s/588897282301/scratchpad/ve/lib/python3.13/site-packages/bookengine/data/figures/chart_theme.json",
+      "theme": "/home/user/venv/lib/python3.13/site-packages/bookengine/data/figures/chart_theme.json",
       "theme_sha256": "292851013e8ea659c649185aad986c9901034eabd4ec68149f5d347949e7d26f"
     },
     "rebound_tokens_electricity": {
       "data": "data/rebound_panels/tidy.csv",
       "data_files": {
-        "data/rebound_panels/tidy.csv": "6ddb8dd822027d2f1786ba02cf8f85c77923b0733e0c06998f8e70f036ed47f3"
+        "data/rebound_panels/tidy.csv": "a9f15a357609f8982eb8c891d3c6805d7a7989d81467648a5963a32619a40c32"
       },
-      "data_sha256": "6ddb8dd822027d2f1786ba02cf8f85c77923b0733e0c06998f8e70f036ed47f3",
+      "data_sha256": "a9f15a357609f8982eb8c891d3c6805d7a7989d81467648a5963a32619a40c32",
       "png": "docs/images/chart_rebound_tokens_electricity.png",
-      "png_sha256": "c01c3fa3c3801e73bb01266fdbcb53cc0d9267637a0a5425def58bd52b8c3842",
+      "png_sha256": "5ac3fb18257003d8c5bc91349a397909b044d493720411e785f58b3b4268f286",
       "spec": "charts/rebound_tokens_electricity.vl.json",
-      "spec_sha256": "99fdf4ff8fe2180d29517c1f010b761551d3f18b593a94d019feae7ea3e9e5ba",
+      "spec_sha256": "c9293d1d0f18f9e73f11898ef375b4ede2c3e30cf731cf66bdda9180fce81afd",
       "svg": "docs/images/chart_rebound_tokens_electricity.svg",
       "svg_sha256": "cff6a920e043515528c769cdd1cd1ae586cb3d0f0c2946363360a1a15c78c82e",
-      "theme": "/tmp/claude-0/s/588897282301/scratchpad/ve/lib/python3.13/site-packages/bookengine/data/figures/chart_theme.json",
+      "theme": "/home/user/venv/lib/python3.13/site-packages/bookengine/data/figures/chart_theme.json",
       "theme_sha256": "292851013e8ea659c649185aad986c9901034eabd4ec68149f5d347949e7d26f"
     }
   },

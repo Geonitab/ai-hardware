@@ -1,5 +1,7 @@
 # Dataset: audited MLPerf Inference results, LLM benchmarks (Chapter 15, ledger C15A)
 
+Source numbers: the `source_id` values are the canonical numbers of `docs/29_references.md`. The researchers' provisional keys were converted on 2026-12-06 by matching each source's address (key to address from `research/claims_15.md` and `research/bibliography_15.md`; table in `research/final_report_G6.md`). `unlisted:<address>` marks a source that is in no bibliography entry yet: none in this dataset.
+
 Retrieved 2026-12-04. Grade E1 for every performance and power value (audited MLPerf Inference result, MLCommons review, closed division). The derived columns and the J/token column are the book's own arithmetic (E1 inputs, derived output).
 
 ## Files
@@ -17,35 +19,35 @@ Retrieved 2026-12-04. Grade E1 for every performance and power value (audited ML
 5. `accelerators_in_system` = accelerators per node times number of nodes (v6.1: the `total_accelerators` field); `tokens_per_s_per_accelerator` = `system_tokens_per_s` divided by `accelerators_in_system`, rounded to 0.1. Example: 98,858.0 / 8 = 12,357.2 (v5.0, 8x B200 SXM, Offline).
 6. `precision` is the submission's `weight_data_types` field. For v4.0 and v4.1 the submissions' result files do not carry it in the files read: the cell reads "not stated in summary" (one v4.1 NVIDIA measurement JSON lists fp16 weights with a quantization transformation; compute precision not stated).
 7. `date` is the public results date on the MLCommons announcement (v4.0 2024-03-27, v4.1 2024-08-28, v5.0 2025-04-02, v5.1 2025-09-09, v6.0 2026-04-01, v6.1 2026-09-16).
-8. Latency limits of the scenarios: Offline none; Server TTFT 2,000 ms and TPOT 200 ms (confirmed in the v4.0 and v4.1 run logs: `ttft_latency (ns): 2000000000`, `tpot_latency (ns): 200000000`); Interactive TTFT 450 ms and TPOT 40 ms for Llama 2 70B (rules file, source 1507); other models have their own limits (rules file table).
+8. Latency limits of the scenarios: Offline none; Server TTFT 2,000 ms and TPOT 200 ms (confirmed in the v4.0 and v4.1 run logs: `ttft_latency (ns): 2000000000`, `tpot_latency (ns): 200000000`); Interactive TTFT 450 ms and TPOT 40 ms for Llama 2 70B (rules file, source 29); other models have their own limits (rules file table).
 
 ## Per-value locations
 
 | Rounds | Value location | Source id |
 |---|---|---|
-| v4.0 | `closed/<submitter>/results/<system>/llama2-70b-99.9/<Offline|Server>/performance/run_1/mlperf_log_summary.txt`, line "Tokens per second" (Offline) or "Completed tokens per second" (Server); accelerator count and status (available/preview) from `closed/<submitter>/systems/<system>.json` (`accelerators_per_node`, `number_of_nodes`, `status`, `framework`); repository commit 343c3d2 | 1501 |
-| v4.1 | same layout; commit 198fc46 | 1502 |
-| v5.0 | `summary_results.json`: fields Submitter, Availability, Category, Suite, System, Model, Scenario, Accelerator, `a#`, Nodes, Software, `weight_data_types`, Performance_Result (Units Tokens/s), Power_Result (Watts), Location; commit 0bc17ab | 1503 |
-| v5.1 | `summary_results.json`, same fields; commit 5ea4f62 | 1504 |
-| v6.0 | `summary_results.json`, same fields; commit 4d3916a | 1505 |
-| v6.1 | `summary.csv`: Organization, Availability, Division, SystemType, SystemName, Model, Scenario, Result, number_of_nodes, accelerator_model_name, total_accelerators, framework, weight_data_types, has_power, Units; commit 6623c6c | 1506 |
-| Rules, comparability, categories, power boundary | sources 1507 to 1511, 1520 | 1507 to 1511, 1520 |
-| Round dates, announced changes | sources 1512 to 1519 | 1512 to 1519 |
+| v4.0 | `closed/<submitter>/results/<system>/llama2-70b-99.9/<Offline|Server>/performance/run_1/mlperf_log_summary.txt`, line "Tokens per second" (Offline) or "Completed tokens per second" (Server); accelerator count and status (available/preview) from `closed/<submitter>/systems/<system>.json` (`accelerators_per_node`, `number_of_nodes`, `status`, `framework`); repository commit 343c3d2 | 784 |
+| v4.1 | same layout; commit 198fc46 | 785 |
+| v5.0 | `summary_results.json`: fields Submitter, Availability, Category, Suite, System, Model, Scenario, Accelerator, `a#`, Nodes, Software, `weight_data_types`, Performance_Result (Units Tokens/s), Power_Result (Watts), Location; commit 0bc17ab | 776 |
+| v5.1 | `summary_results.json`, same fields; commit 5ea4f62 | 786 |
+| v6.0 | `summary_results.json`, same fields; commit 4d3916a | 787 |
+| v6.1 | `summary.csv`: Organization, Availability, Division, SystemType, SystemName, Model, Scenario, Result, number_of_nodes, accelerator_model_name, total_accelerators, framework, weight_data_types, has_power, Units; commit 6623c6c | 353 |
+| Rules, comparability, categories, power boundary | sources 29 (rules), 31 (submission rules), 181 (messaging guidelines), 783 (compatibility table), 794 (power rules), 28 (MLPerf Power paper) | 29, 31, 181, 783, 794, 28 |
+| Round dates, announced changes | sources 782 (Llama 2 70B benchmark paper), 179 (v6.0 announcement), 34 (v6.1 announcement), 781 (v3.1 announcement); the announcements of v4.0, v4.1, v5.0 and v5.1 are read from mlcommons.org and have no bibliography entry yet (see research/final_report_G6.md) | 782, 179, 34, 781 |
 
 Retrieval: the repositories were read from github.com through a blobless git clone and `raw.githubusercontent.com`; announcement pages and the policy files from mlcommons.org and the `mlcommons/inference_policies` and `mlcommons/policies` repositories. The MLCommons results pages (mlcommons.org/benchmarks/inference-datacenter) load their tables by script; the v6.1 page links `summary.xlsx` of the v6.1 repository, which agrees with the `summary.csv` used here for the sheet "datacenter - closed" structure.
 
 ## What cannot be compared (state in the chapter)
 
-- Across rounds, only where the Compatibility Table (1510) says the benchmark did not change. For Llama 2 70B that is v4.0 to v6.0; the table has no v6.1 column. No change in accuracy target, token limits or conversational latency limits was found in the rules history for v4.0 to v6.1 (claim C15A-11), but a harness option (LoadGen++, v6.0) and the speculative-decoding allowance (interactive scenarios, v6.0 and v6.1) changed how submitters may run.
+- Across rounds, only where the Compatibility Table (783) says the benchmark did not change. For Llama 2 70B that is v4.0 to v6.0; the table has no v6.1 column. No change in accuracy target, token limits or conversational latency limits was found in the rules history for v4.0 to v6.1 (claim C15A-11), but a harness option (LoadGen++, v6.0) and the speculative-decoding allowance (interactive scenarios, v6.0 and v6.1) changed how submitters may run.
 - Across scenarios (Offline, Server, Interactive): different latency limits.
 - Across precisions: H100 and H200 submissions are fp8 weights, B200, B300, GB200, GB300 and MI355X mostly fp4, with the same 99.9% accuracy target; the ratio contains both silicon and precision.
-- Across system sizes: a rack of 72 (NVL72) or 512 accelerators is a different measurement from one 8-accelerator node; the per-accelerator division is a derived metric that MLCommons says must not be presented as an official metric (1509).
+- Across system sizes: a rack of 72 (NVL72) or 512 accelerators is a different measurement from one 8-accelerator node; the per-accelerator division is a derived metric that MLCommons says must not be presented as an official metric (181).
 - Maximum per cell, not typical: the CSV picks the best available result per cell; per-cell medians are in the notes.
 - Software stacks differ by submitter and round (TensorRT-LLM, vLLM, vendor stacks); several of the same-hardware gains are software gains.
 
 ## Power
 
-MLPerf Power measures AC power at the wall for the whole system under test (host, accelerators, memory, fans) with an external SPEC-approved analyzer, in the performance run only (1511); cooling plant and storage nodes are outside (1520). Power-measured LLM submissions in the tables read: v5.0 Fujitsu 8x H100 NVL (Llama 2 70B, Llama 2 70B Interactive, Mixtral, GPT-J); v5.1 Lenovo 8x B200 SXM (Llama 2 70B, Llama 3.1 405B, Llama 3.1 8B). v6.0 and v6.1 have no power rows. v4.0 and v4.1 include NVIDIA and Dell "MaxQ" Llama 2 70B power runs (files present; power not read, not in power.csv). Joules per token = `Power_Result` (W) / `Performance_Result` (tokens/s), e.g. 10,400.999 W / 102,909.0 tokens/s = 0.1011 J per token (v5.1, Lenovo SR680a V3, 8x B200 SXM, Llama 2 70B 99.9% Offline).
+MLPerf Power measures AC power at the wall for the whole system under test (host, accelerators, memory, fans) with an external SPEC-approved analyzer, in the performance run only (794); cooling plant and storage nodes are outside (28). Power-measured LLM submissions in the tables read: v5.0 Fujitsu 8x H100 NVL (Llama 2 70B, Llama 2 70B Interactive, Mixtral, GPT-J); v5.1 Lenovo 8x B200 SXM (Llama 2 70B, Llama 3.1 405B, Llama 3.1 8B). v6.0 and v6.1 have no power rows. v4.0 and v4.1 include NVIDIA and Dell "MaxQ" Llama 2 70B power runs (files present; power not read, not in power.csv). Joules per token = `Power_Result` (W) / `Performance_Result` (tokens/s), e.g. 10,400.999 W / 102,909.0 tokens/s = 0.1011 J per token (v5.1, Lenovo SR680a V3, 8x B200 SXM, Llama 2 70B 99.9% Offline).
 
 ## Open issues
 

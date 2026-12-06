@@ -1,9 +1,9 @@
 {
  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
- "description": "Google reported tokens per month (sources 1584 to 1587) beside modelled data-centre electricity (IEA 1592; LBNL 1594, 1595), two panels with different axes, retrieved 2026.",
+ "description": "Google reported tokens per month (sources 821 to 824) beside modelled data-centre electricity (IEA 829; LBNL 831, 832), two panels with different axes, retrieved 2026.",
  "landscape": {
   "figure": "chart_rebound_tokens_electricity",
-  "source": "Google (1584, 1585, 1586, 1587); IEA (1592); LBNL (1594, 1595)",
+  "source": "Google (821, 822, 823, 824); IEA (829); LBNL (831, 832)",
   "retrieved": "2026-12-04",
   "licence": "Derived figures are the book's own; upstream terms were not verified (see data SOURCE.md)",
   "vendor_survey": true

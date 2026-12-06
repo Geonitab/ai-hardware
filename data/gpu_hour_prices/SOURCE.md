@@ -1,6 +1,8 @@
 # data/gpu_hour_prices: cloud accelerator-hour list prices, rental indices, electricity price, depreciation lives
 
-Retrieved 2026-12-04. Claims ledger: `research/claims_15_E.md`. Bibliography: `research/bibliography_15_E.md` (1581 to 1599 allotted; `OVnn` overflow awaiting numbers).
+Source numbers: the `source_id` values are the canonical numbers of `docs/29_references.md`. The researchers' provisional keys were converted on 2026-12-06 by matching each source's address (key to address from `research/claims_15.md` and `research/bibliography_15.md`; table in `research/final_report_G6.md`). `unlisted:<address>` marks a source that is in no bibliography entry yet: the OVHcloud public-cloud price page (https://www.ovhcloud.com/en/public-cloud/prices/, three rows) and the Azure Learn size pages that gave the accelerator counts (addresses not recorded in the ledger). The Google TPU pricing page is in the bibliography twice (214 and 1155, same address); 214 is used, and `renumber_sources` should merge them.
+
+Retrieved 2026-12-04. Claims ledger: the C15E rows of `research/claims_15.md`.
 
 ## Files
 
@@ -23,22 +25,22 @@ Retrieved 2026-12-04. Claims ledger: `research/claims_15_E.md`. Bibliography: `r
 
 | Rows | Source | Grade | Place in source |
 |---|---|---|---|
-| AWS Capacity Blocks: p5, p5e, p5en, p6-b200, p6-b300, GB200 UltraServer | 1593 | E3 | Page "Amazon EC2 Capacity Blocks for ML: Reservation Prices", tables P5, P5e, P5en, P6-B200, P6-B300, P6e |
-| AWS on-demand and Reserved Instances | 1594 | E3 | JSON offer file, `products[sku].attributes` (instanceType, location, operatingSystem=Linux, tenancy=Shared, preInstalledSw=NA, capacitystatus=Used) joined to `terms` (OnDemand, Reserved) |
-| Google GPU machines | 1595 | E3 | Table "GPU-accelerated machines pricing": rows a3-highgpu-8g, a3-megagpu-8g, a3-ultragpu-8g, a4-highgpu-8g |
-| Google Cloud TPU | 1596 | E3 | Table "Regional pricing": rows Ironwood, Trillium, v5e, v5p |
-| Azure ND SKUs | 1597 | E3 | API `https://prices.azure.com/api/retail/prices`, filters serviceName=Virtual Machines, armSkuName and armRegionName, priceType Consumption or Reservation |
-| Azure accelerator counts | OV04 to OV07 | E3 | "Accelerators" tab of each Azure Learn size page |
-| Nebius | OV08 | E3 | Table "NVIDIA GPU Instances" |
-| OVHcloud | OV09 | E3 | Table "GPU Instances", France (Gravelines) |
-| Silicon Data index | OV10 | E5 | Latest-value box and daily table, 2026-11-05 to 2026-12-04 |
-| SemiAnalysis composite index | OV11 | E5 | "Detailed Pricing History" table (flattened text) |
-| SemiAnalysis one-year contract index | OV12 | E5 | Article text, article dated 2026-04-02 |
-| Electricity (Eurostat) | 1598 | E2 | Table nrg_pc_205, siec E7000, unit KWH, currency EUR, bands MWH_GE150000, MWH70000-149999, MWH20000-69999 |
-| Depreciation: Alphabet | 1599 | E2 | 10-K 2025, Note 1 (XBRL page R11) |
-| Depreciation: Microsoft | OV01 | E2 | 10-K FY2026, Note 1 (XBRL page R11) |
-| Depreciation: Amazon | OV02 | E2 | 10-K 2025, Property and Equipment table (XBRL page R26) |
-| Depreciation: Meta | OV03 | E2 | 10-K 2025, Critical Accounting Estimates |
+| AWS Capacity Blocks: p5, p5e, p5en, p6-b200, p6-b300, GB200 UltraServer | 234 | E3 | Page "Amazon EC2 Capacity Blocks for ML: Reservation Prices", tables P5, P5e, P5en, P6-B200, P6-B300, P6e |
+| AWS on-demand and Reserved Instances | 797 | E3 | JSON offer file, `products[sku].attributes` (instanceType, location, operatingSystem=Linux, tenancy=Shared, preInstalledSw=NA, capacitystatus=Used) joined to `terms` (OnDemand, Reserved) |
+| Google GPU machines | 1154 | E3 | Table "GPU-accelerated machines pricing": rows a3-highgpu-8g, a3-megagpu-8g, a3-ultragpu-8g, a4-highgpu-8g |
+| Google Cloud TPU | 214 | E3 | Table "Regional pricing": rows Ironwood, Trillium, v5e, v5p |
+| Azure ND SKUs | 1153 | E3 | API `https://prices.azure.com/api/retail/prices`, filters serviceName=Virtual Machines, armSkuName and armRegionName, priceType Consumption or Reservation |
+| Azure accelerator counts | unlisted (Azure Learn size pages, addresses not recorded) | E3 | "Accelerators" tab of each Azure Learn size page |
+| Nebius | 798 | E3 | Table "NVIDIA GPU Instances" |
+| OVHcloud | unlisted:ovhcloud.com/en/public-cloud/prices | E3 | Table "GPU Instances", France (Gravelines) |
+| Silicon Data index | 800 | E5 | Latest-value box and daily table, 2026-11-05 to 2026-12-04 |
+| SemiAnalysis composite index | 801 | E5 | "Detailed Pricing History" table (flattened text) |
+| SemiAnalysis one-year contract index | 802 | E5 | Article text, article dated 2026-04-02 |
+| Electricity (Eurostat) | 803 | E2 | Table nrg_pc_205, siec E7000, unit KWH, currency EUR, bands MWH_GE150000, MWH70000-149999, MWH20000-69999 |
+| Depreciation: Alphabet | 141 | E2 | 10-K 2025, Note 1 (XBRL page R11) |
+| Depreciation: Microsoft | 142 | E2 | 10-K FY2026, Note 1 (XBRL page R11) |
+| Depreciation: Amazon | 1298 | E2 | 10-K 2025, Property and Equipment table (XBRL page R26) |
+| Depreciation: Meta | 1297 | E2 | 10-K 2025, Critical Accounting Estimates |
 
 ## Region and comparability notes
 

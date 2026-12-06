@@ -1,5 +1,5 @@
 company,filing,filing_date,asset_class,useful_life_years,effective,source_id,grade,quote
-Alphabet,Form 10-K FY2025,2026-02-05,servers and network equipment,6,as stated in Note 1 (policy),1599,E2,We depreciate servers and network equipment generally over a period of six years.
-Microsoft,Form 10-K FY2026 (year to 2026-06-30),2026-07-29,servers and network equipment,2 to 6,Note 1 (policy),OV01,E2,"servers and network equipment, two to six years"
-Amazon,Form 10-K FY2025,2026-02-06,servers and networking equipment,5 to 6,"table of useful lives, Property and Equipment",OV02,E2,Servers and networking equipment: Five to six years
-Meta,Form 10-K FY2025,2026-01-29,servers and network assets,5.5 (most),effective 2025-01-01,OV03,E2,"increase in the estimated useful lives of most servers and network assets to 5.5 years, effective January 1, 2025"
+Alphabet,Form 10-K FY2025,2026-02-05,servers and network equipment,6,as stated in Note 1 (policy),141,E2,We depreciate servers and network equipment generally over a period of six years.
+Microsoft,Form 10-K FY2026 (year to 2026-06-30),2026-07-29,servers and network equipment,2 to 6,Note 1 (policy),142,E2,"servers and network equipment, two to six years"
+Amazon,Form 10-K FY2025,2026-02-06,servers and networking equipment,5 to 6,"table of useful lives, Property and Equipment",1298,E2,Servers and networking equipment: Five to six years
+Meta,Form 10-K FY2025,2026-01-29,servers and network assets,5.5 (most),effective 2025-01-01,1297,E2,"increase in the estimated useful lives of most servers and network assets to 5.5 years, effective January 1, 2025"

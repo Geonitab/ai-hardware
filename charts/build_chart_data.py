@@ -1,8 +1,8 @@
 """Regenerate the derived chart datasets of Chapter 15 from data/mlperf_inference, data/token_prices, data/rebound and charts/cost_model_15.yaml.
 
-Run from anywhere: python3 charts/build_chart_data.py. NUM maps the researchers' provisional source keys to the final source numbers of the chapter."""
-NUM = {'1509': '1501', '1543': '1502', 'C1562': '1503', '1544': '1504', 'C1563': '1505', 'C1564': '1506', '1546': '1507', 'C1566': '1508', 'C1565': '1509', '1545': '1510', '1548': '1511', '1547': '1512', 'C1567': '1513', '1549': '1514', 'C1569': '1515', '1550': '1516', 'C1570': '1517', '1551': '1518', '1552': '1519', '1553': '1520', '1556': '1521', '1555': '1522', 'C1568': '1523', '1559': '1524', '1519': '1525', '1513': '1526', '1507': '1527', '1510': '1528', '1517': '1529', '1518': '1530', '1501': '1531', '1502': '1532', '1503': '1533', '1504': '1534', '1505': '1535', '1506': '1536', '1521': '1537', '1524': '1538', '1525': '1539', '1557': '1540', 'C1580': '1541', '1558': '1542', 'C1574': '1543', 'C1575': '1544', 'C1573': '1545', '1511': '1546', '1520': '1547', '1528': '1548', '1529': '1549', '1534': '1550', '1533': '1551', '1594': '1552', 'OV08': '1553', 'X19': '1554', '1593': '1555', 'OV10': '1556', 'OV11': '1557', 'OV12': '1558', '1598': '1559', '1599': '1560', 'OV01': '1561', 'OV02': '1562', 'OV03': '1563', 'D1561': '1564', 'D1563': '1565', 'D1565': '1566', 'D1566': '1567', 'X6': '1568', 'D1569': '1569', 'D1572': '1570', 'X12': '1571', 'D1570': '1572', 'D1574': '1573', 'D1564': '1574', 'X14': '1575', 'D1573': '1576', 'D1568': '1577', 'D1571': '1578', 'D1580': '1579', 'D1578': '1580', 'D1576': '1581', 'D1577': '1582', 'D1579': '1583', '1581': '1584', '1582': '1585', '1583': '1586', '1584': '1587', '1585': '1588', '1586': '1589', '1587': '1590', '1588': '1591', '1589': '1592', '1590': '1593', '1591': '1594', '1592': '1595', '1560': '1596', '1526': '1597', 'AIACT': '1598'}
-"""Generate derived chart datasets (run from the repository root via build_all.py). Source numbers are final numbers."""
+Run from anywhere: python3 charts/build_chart_data.py. NUM maps the researchers' provisional source keys (the keys of the claims ledger research/claims_15.md: plain numbers and the C, D, X and OV prefixes) to the canonical source numbers of docs/29_references.md, matched by address (see research/final_report_G6.md). The script refuses to run if a number is not an entry of docs/29_references.md."""
+NUM = {'1509': '181', '1543': '43', 'C1562': '541', '1544': '148', 'C1563': '119', 'C1564': '124', '1546': '44', 'C1566': '45', 'C1565': '152', '1545': '47', '1548': '149', '1547': '151', 'C1567': '633', '1549': '49', 'C1569': '778', '1550': '160', 'C1570': '779', '1551': '48', '1552': '137', '1553': '544', '1556': '545', '1555': '546', 'C1568': '153', '1559': '780', '1519': '781', '1513': '782', '1507': '29', '1510': '783', '1517': '179', '1518': '34', '1501': '784', '1502': '785', '1503': '776', '1504': '786', '1505': '787', '1506': '353', '1521': '36', '1524': '788', '1525': '789', '1557': '790', 'C1580': '791', '1558': '792', 'C1574': '793', 'C1575': '777', 'C1573': '624', '1511': '794', '1520': '28', '1528': '795', '1529': '796', '1534': '50', '1533': '51', '1594': '797', 'OV08': '798', 'X19': '799', '1593': '234', 'OV10': '800', 'OV11': '801', 'OV12': '802', '1598': '803', '1599': '141', 'OV01': '142', 'OV02': '1298', 'OV03': '1297', 'D1561': '804', 'D1563': '805', 'D1565': '806', 'D1566': '807', 'X6': '808', 'D1569': '809', 'D1572': '810', 'X12': '811', 'D1570': '59', 'D1574': '812', 'D1564': '813', 'X14': '814', 'D1573': '815', 'D1568': '56', 'D1571': '57', 'D1580': '816', 'D1578': '817', 'D1576': '818', 'D1577': '819', 'D1579': '820', '1581': '821', '1582': '822', '1583': '823', '1584': '824', '1585': '825', '1586': '826', '1587': '827', '1588': '828', '1589': '829', '1590': '830', '1591': '831', '1592': '832', '1560': '73', '1526': '833', 'AIACT': '140'}
+"""Generate derived chart datasets (run from the repository root via build_all.py). Source numbers are the canonical numbers of docs/29_references.md."""
 import csv, re, sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
@@ -49,7 +49,7 @@ def prices(num):
         if k in keep and re.fullmatch(r'\d{4}-\d{2}-\d{2}',r['date_available']):
             m=lab[r['model']]
             out.append([r['provider'],m,r['date_available'],r['input_usd_per_mtok'],r['output_usd_per_mtok'],num[keep[k]],r['grade'],m if m in show else '','list price'])
-    # derived marker: Opus 5.5 output price per the same text as under the pre-4.7 tokenizer (about 30 per cent more tokens, source 1572); approximate
+    # derived marker: Opus 5.5 output price per the same text as under the pre-4.7 tokenizer (about 30 per cent more tokens, source 59); approximate
     out.append(['Anthropic','Opus 5.5 per same text as Opus 4.5','2026-09-22','','26.00',num['D1570'],'E5 (derived, approximate)','Opus 5.5 per same text (about 26)','adjusted'])
     out.sort(key=lambda x:(x[0],x[2]))
     write(ROOT/'data/hosted_model_prices/tidy.csv',['provider','model','date_announced','input_usd_per_mtok','output_usd_per_mtok','source_id','grade','label','kind'],out)
@@ -88,5 +88,11 @@ def cost(num):
                 rows.append([label,bl,u,round(cm.rented_eur_per_mtok(acc[name],basis,u),4),num['OV08'] if basis.startswith('nebius') else num['1594']])
     write(ROOT/'data/cost_per_mtok/tidy.csv',['accelerator','price_basis','utilisation','eur_per_mtok','price_source_id'],rows)
 
+def check_numbers(num):
+    refs=set(re.findall(r'\{#source-(\d+)\}',(ROOT/'docs/29_references.md').read_text(encoding='utf-8')))
+    missing=sorted({v for v in num.values() if v not in refs},key=int)
+    assert not missing, 'source numbers not in docs/29_references.md: %s'%missing
+
 if __name__=='__main__':
+    check_numbers(NUM)
     llama(NUM); prices(NUM); rebound(NUM); cost(NUM)
