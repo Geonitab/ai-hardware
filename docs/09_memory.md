@@ -8,7 +8,7 @@ This chapter concerns **L2 Memory**, the layer between the arithmetic of L1 Sili
 
 ![Tiers of memory around an accelerator, from on-die SRAM to NVMe, with capacity and peak bandwidth](images/diagram_09_memory.png)
 
-*Figure 9.1: Tiers of memory around an accelerator, with capacity and, where the evidence gives one, peak bandwidth from vendor specifications (E3). Source: vendor specifications in Tables 9.1, 9.3 and 9.7 and the CXL paragraph; GDDR7 is an alternative board memory, not a tier below HBM; the CXL and NVMe tiers have no bandwidth in the evidence). From HBM to LPDDR5X, bandwidth falls by a factor of 8 on a GH200 and 41 on a GB200 NVL72 rack, while capacity rises.*
+*Figure 9.1: Tiers of memory around an accelerator, with capacity and, where the evidence gives one, peak bandwidth from vendor specifications (E3). Source: vendor specifications in Tables 9.1, 9.3 and 9.7 and the CXL paragraph. GDDR7 is an alternative board memory, not a tier below HBM; the CXL and NVMe tiers have no bandwidth in the evidence. From HBM to LPDDR5X, bandwidth falls by a factor of 8 on a GH200 and 41 on a GB200 NVL72 rack, while capacity rises.*
 
 ## The argument in seven propositions
 

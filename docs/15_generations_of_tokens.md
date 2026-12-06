@@ -180,7 +180,7 @@ pue: 1.3                          # ASSUMPTION; Google reports 1.09 for its own 
 electricity_eur_per_kwh:          # Eurostat nrg_pc_205, band IG, 2026-S1, excl. VAT [803]
   SE: 0.0881
   DE: 0.1267
-depreciation_years: 6             # Alphabet Form 10-K 2025 [141]; Amazon 5 to 6 [1147]
+depreciation_years: 6             # Alphabet Form 10-K 2025 [141]; Amazon 5 to 6 [1145]
 capex_eur_per_accelerator: null   # no purchase price in the ledger: supply a quote (whole 8-GPU system / 8); the text's EUR 10,000 is a unit step, not a price
 sweep_bases: [aws_stockholm_on_demand, nebius_on_demand]
 accelerators:
