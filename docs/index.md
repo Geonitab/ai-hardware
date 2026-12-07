@@ -1,5 +1,9 @@
 # AI Hardware {#index}
 
+![Cover of AI Hardware](images/book-cover-web.png){ style="float:right; width:260px; max-width:40%; margin:0 0 1em 1.5em" }
+
+*Figure 0.1: The cover of AI Hardware. Illustrative: the design is the book's own (templates/book-cover.svg).*
+
 Welcome to the documentation portal for *AI Hardware: Architectures, infrastructure and the economics of tokens*, Book 17 of The Transformed Architecture. Conceived, directed and published by Gunnar Nordqvist. The text was written by AI agents under his briefs and was reviewed and approved by him. He is not the author of the book in the ordinary sense of the word.
 
 ## About the book
