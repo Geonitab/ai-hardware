@@ -1,0 +1,7 @@
+flowchart TB
+    R[Request with prompt]:::geon-muted --> S[Scheduler and prefix cache]:::geon-accent
+    S --> P[Prefill pool: W2<br/>binds on compute, L1]:::geon-primary
+    P --> T[KV cache transfer<br/>binds on link, L3]:::geon-accent
+    T --> D[Decode pool: W3<br/>binds on memory, L2]:::geon-primary
+    D --> O[Tokens streamed to user]:::geon-muted
+    S -.-> K[KV tiers: HBM, DRAM, SSD]:::geon-highlight

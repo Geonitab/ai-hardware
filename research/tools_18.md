@@ -1,5 +1,0 @@
-| Name | Purpose | Chapter | Artefact |
-|---|---|---|---|
-| Power-supply record (SRD-HM-1801, SRD-NR-1801) | Holds, in version control, the load at the meter, the grid path, the time to power of each route with its status and label, the claim, the ride-through data and the review triggers of a large AI load | 18 | YAML in the chapter (under 60 lines); long version for Hansa Mutual and Nordvik Region in Appendix A (`research/appendix_a_18.md`, A.18.1 and A.18.2) |
-| Worked-example calculation | Reproduces the energy, share-of-area, carbon and token figures of a stated 20 MW hall and of a stated queue, so that a reader can change the assumptions | 18 | Python in `research/appendix_a_18.md` (A.18.3) |
-| Practical guide: a power-supply plan for a large AI load | Eight steps from stating the load and boundary to setting the review, with roles, a default 90-day review and a definition of done | 18 | The guide in Chapter 18, with the power-supply record as its output; Table 18.3 lists the dated review triggers |

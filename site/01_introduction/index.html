@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://aihardware.geon.se/01_introduction/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Introduction: the question and the thesis - AI Hardware at aihardware.geon.se</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../stylesheets/code-dark.css" rel="stylesheet" />
+        <link href="../stylesheets/series-colours.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Introduction: the question and the thesis";
+        var mkdocs_page_input_path = "01_introduction.md";
+        var mkdocs_page_url = "/01_introduction/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> AI Hardware at aihardware.geon.se
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">Overview</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="..">Welcome</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../book_structure/">Book Structure</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../BOOK_BLUEPRINT/">Book Blueprint and Chapter Briefs</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation_workflow/">Documentation and Architecture Contribution Workflow</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part I – The question</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../part_i_the_question/">index</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Introduction: the question and the thesis</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#why-the-question-is-hard-to-answer-from-a-product-list">Why the question is hard to answer from a product list</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#what-the-series-gives-this-book">What the series gives this book</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#the-question">The question</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#the-five-layers">The five layers</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#the-other-concepts-that-run-through-the-book">The other concepts that run through the book</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#the-labels-for-the-future">The labels for the future</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#the-thesis">The thesis</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#what-would-show-each-part-wrong">What would show each part wrong</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#the-verdicts">The verdicts</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#the-thesis-register">The thesis register</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#how-the-evidence-is-read">How the evidence is read</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#how-the-book-is-organised">How the book is organised</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#what-the-book-does-not-cover">What the book does not cover</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#across-the-usage-modes">Across the usage modes</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#nordvik-region-and-hansa-mutual">Nordvik Region and Hansa Mutual</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#summary">Summary</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#sources">Sources</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../02_foundations/">Foundations: what AI computes, and how to measure it</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part II – Silicon: the architectures</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_ii_silicon/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../03_from_cpu_to_accelerator/">From CPU to accelerator: how AI hardware came about</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../04_gpus/">GPUs: the general-purpose parallel engine</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../05_tpus_and_custom_asics/">TPUs and custom ASICs: systolic arrays at hyperscale</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../06_dataflow_wafer_scale_and_fpgas/">Dataflow, wafer-scale and reconfigurable chips</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../07_cpus_npus_and_the_edge/">CPUs, NPUs and the edge</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../08_beyond_digital_silicon/">Beyond digital silicon: in-memory, analogue, photonic, neuromorphic and quantum</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part III – Memory, numbers and networks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_iii_memory_numbers_networks/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../09_memory/">Memory: bandwidth, capacity and the memory wall</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../10_numerical_formats/">Numerical formats, quantisation and sparsity</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../11_interconnect/">Interconnect: scale-up, scale-out and the fabric</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../12_systems_and_software/">Systems and software: servers, racks, compilers and lock-in</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part IV – Tokens</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_iv_tokens/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../13_training_hardware/">Training hardware: what building a model demands</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../14_inference_hardware/">Inference hardware: prefill, decode and serving</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../15_generations_of_tokens/">Generations of tokens: throughput, energy and cost per token</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part V – Infrastructure</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_v_infrastructure/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../16_power_and_cooling/">Power and cooling: from air to liquid</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../17_establishing_a_data_centre/">Establishing a data centre: site, grid, permits and time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../18_energy_supply/">Energy supply: grid, contracts, generation and flexibility</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../19_heat_reuse_and_efficiency/">Heat reuse and efficiency: PUE, ERE and district heating</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../20_supply_chain_and_geopolitics/">Supply chain and geopolitics: foundries, packaging, memory and controls</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part VI – Decisions</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_vi_decisions/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../21_economics/">Economics: total cost, utilisation and cost per token</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../22_law_regulation_and_reporting/">Law, regulation and reporting in Europe</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../23_operating_securing_and_retiring/">Operating, securing and retiring AI hardware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../24_choosing_hardware/">Choosing hardware: from workload to architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../25_practice_nordvik_and_hansa/">Practice: Nordvik Region and Hansa Mutual choose and build compute</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part VII – Conclusions</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_vii_conclusions/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../26_conclusions/">Conclusions: what follows for European organisations</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Appendices</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_appendices/">Appendices and Reference Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../27_glossary/">Glossary</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../28_appendix_a_code_examples/">Appendix A – Code examples</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../appendix_templates_and_tools/">Appendix B – Templates and tools</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../29_references/">References and Sources</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../30_about_the_author/">About the author</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://aihardware.geon.se/downloads/">Download</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">AI Hardware at aihardware.geon.se</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Part I – The question</li>
+      <li class="breadcrumb-item active">Introduction: the question and the thesis</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Geonitab/ai-hardware/edit/master/docs/01_introduction.md">Edit on ai-hardware</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="introduction">Introduction: the question and the thesis</h1>
+<p>A European organisation that wants AI capacity has to decide what to build on, what to buy, what to rent, where to house it and how to power it, at a time when new generations of hardware arrive every year or two and the buildings, grid connections and contracts that carry them are measured in years and decades. This book asks how that decision should be made and tests six working conclusions against the evidence of December 2026. This chapter states the question, defines the five layers of the book (<strong>L1 Silicon</strong>, <strong>L2 Memory</strong>, <strong>L3 Interconnect</strong>, <strong>L4 Facility</strong> and <strong>L5 Energy</strong>) and the labels for the future, names the other concepts that run through every chapter, states the thesis in six parts (T0 to T5) with the observation that would show each one wrong, and says how the book is organised and what it leaves out. It builds on <em>Architecture as Code</em> (<a href="../29_references/#source-1">1, Nordqvist, 2025</a>) and on the earlier volumes of the series, which it uses and does not repeat.</p>
+<blockquote>
+<p><em>Research question: Which AI hardware should a European organisation build on, buy or rent, for which work, housed where and powered how, when the generations turn faster than the buildings that hold them and the unit that matters is the token and not the peak operation?</em></p>
+<p><em>Answer in brief: The book does not answer the question with a product. It argues that the decision runs in a fixed order, from the work to the ledger of tokens, to the class of architecture that fits, to the form of sourcing, to the site and the power, and that it is reopened when a generation turns. The thesis that supports this procedure is tested in Parts II to VI and judged in Chapter 26 in four words: supported, consistent, open and not tested. In brief, the movement of the binding constraint toward memory is supported inside products and for decode, and its present step to the grid connection is supported for the allocation of power to new large loads in three Nordic systems; the token ledger (T2) is supported with limits; fit beats rank (T1) is supported as a mechanism and open as a ranking; buildings are slower than the vendor cadence (T3) is supported at the Swedish grid connection for sites that wait for a new station and open overall; heat reuse (T4) is open, with the narrower claim that reuse lowers a district's heat production consistent with the one delivered case; and the effect of dependency on a European buyer (T5) is open, with the exposure supported.</em></p>
+</blockquote>
+<p><img alt="The question, the thesis and the structure of the book" src="../images/diagram_01_introduction.png" /></p>
+<p><em>Figure 1.1: From the question of the book to the six parts of its thesis, the layers they concern and the chapters that test them. The arrangement is the book's own. Illustrative: the book's own arrangement of sources cited in the text.</em></p>
+<h2 id="why-the-question-is-hard-to-answer-from-a-product-list">Why the question is hard to answer from a product list</h2>
+<p>A product list answers the wrong question. A buyer who compares accelerators by their peak operations per second compares a specification and not a result, and the book shows in Chapter 2 and again in Chapter 15 how far the two can lie apart. A buyer who compares by the price of an accelerator-hour compares a price and not a cost of production, as Chapter 5 and Chapter 21 show. A buyer who chooses the chip first discovers that the grid connection, the permit, the cooling plant and the contract set the date at which anything runs, and that these have clocks of their own.</p>
+<p>Three observations, each taken from a later chapter and each dated, set the problem. First, the range of racks is wide. A survey of operators in 2026 reports typical rack densities of 7.8 to 11 kW (E5), while the vendor specifies about 120 kW for the GB200 NVL72 rack-scale system, 135 kW designed for the GB300 NVL72 and up to 227 kW for a Vera Rubin NVL72 profile (E3; Chapter 16 holds the record) (<a href="../29_references/#source-835">835, Uptime Institute, 2026</a>) (<a href="../29_references/#source-149">149, NVIDIA Corporation, 2026</a>) (<a href="../29_references/#source-839">839, NVIDIA, n.d.</a>) (<a href="../29_references/#source-840">840, NVIDIA, 2026</a>). Second, the clocks differ. Vendors state an annual rhythm of system generations, which is a statement of intent and is labelled <em>expected</em> (<a href="../29_references/#source-964">964, NVIDIA, 2025</a>), and where a new station on the Swedish transmission grid is needed, the operator's own phases sum to about 4.5 to 7.5 years, the book's sum of stated phases (Chapter 17) (<a href="../29_references/#source-914">914, Svenska kraftnät, 2025</a>). Third, access to power is being rationed. On 3 December 2026 Svenska kraftnät announced that it gives no preliminary notices for new withdrawals of 50 MW or more until 30 June 2027 (legal form open; Chapter 17) (<a href="../29_references/#source-909">909, Svenska kraftnät, 2026</a>), and the rules of Norway, Denmark and others are changing in the same months (Chapters 17 and 18).</p>
+<p>These observations do not by themselves decide anything. They show that a European organisation has to reason across layers, from the transistor to the grid, and that the evidence for each layer is of a different kind and of a different quality. The book is organised to keep those differences visible.</p>
+<h2 id="what-the-series-gives-this-book">What the series gives this book</h2>
+<p>The book is Book 17 of The Transformed Architecture, and it refers only to Books 1 to 16. It does not restate them. It uses five things from them, and summarises two volumes in a paragraph each so that the reader has no gap.</p>
+<p><em>Architecture as Code</em> (<a href="../29_references/#source-1">1, Nordqvist, 2025</a>) supplies the method of putting a decision and its evidence under version control; this book applies it to hardware, so that its artefacts (a thesis register in this chapter, an AI Decision Record in Chapter 24, a data-centre disclosure record in Chapter 22) are files that can be reviewed and diffed. <em>AI Governance</em> (Chapter 2) (<a href="../29_references/#source-2">2, Nordqvist, 2026</a>) supplies the usage modes, from <strong>Mode 0 Ambient AI</strong> to <strong>Mode 5 Autonomous production agents</strong>, which this book uses as the demand side, and its Chapter 22 supplies the three labels for the future, defined below. <em>AI Platform and Security</em> (Chapter 13) (<a href="../29_references/#source-3">3, Nordqvist, 2026</a>) treats infrastructure, compute and European digital sovereignty from the platform side. <em>AI Solver</em> (Chapter 21) (<a href="../29_references/#source-9">9, Nordqvist, 2026</a>) treats the compute, energy and cost of a solution that has to search a large space.</p>
+<p><em>AI Environment</em> (<a href="../29_references/#source-7">7, Nordqvist, 2026</a>) measures the footprint of AI: its energy, carbon, water and materials. Its Chapters 5 and 6 treat the footprint of a model and of a use, its Chapter 10 treats rebound and the growth of demand, and its Chapter 18 treats data centres in Europe. The series concluded there that per-unit figures were falling while data-centre totals rose, a pattern consistent with rebound and not a demonstration of it. This book supplies the hardware side of that account: what a generation of accelerators does to the energy and cost of a token (Chapter 15), and what the building and the grid then allow (Chapters 16 to 19). It does not use <em>AI Environment</em> as evidence for a fact about hardware.</p>
+<p><em>AI Export Control</em> (<a href="../29_references/#source-8">8, Nordqvist, 2026</a>) treats the controls on chips, systems, interconnect, software and technology (its Chapter 6), on services and remote access, where cloud compute can itself be an export (its Chapter 8), on Europe's own controls with Sweden as the worked case (its Chapter 14) and on compute that sits elsewhere (its Chapter 4). This book takes those controls as design inputs and cites them where a hardware choice meets them (Chapters 4, 5, 12, 13 and 20). It does not repeat the classification of items, which that volume holds.</p>
+<p>A reference to an earlier volume in this book supports a conclusion of the series. It never stands in for an external source for a fact about a product, a price or a rule.</p>
+<h2 id="the-question">The question</h2>
+<p>The question has five parts, and each of its words carries a choice.</p>
+<p><em>Which AI hardware</em> means a class of architecture first and a product second: GPUs, TPUs and other custom ASICs, dataflow and wafer-scale designs, FPGAs, NPUs, CPUs and, assessed by their readiness and not recommended for purchase, the approaches beyond digital silicon (Part II). <em>A European organisation</em> means an enterprise or a public authority subject to European law, whose scale lies between a few accelerators and a few thousand; the book does not address a hyperscaler that designs its own chips, though it uses their published papers. <em>Build on, buy or rent</em> means the sourcing form: own the hardware in an owned or leased facility, colocate it, rent it from a cloud or neocloud, or buy tokens from a hosted model (Chapters 21 and 24). <em>Housed where and powered how</em> means the site, the grid connection, the supply contract and the use of the heat (Chapters 16 to 19). <em>The unit that matters is the token</em> means that the comparison is made on the token ledger, defined below, and not on peak operations or list price.</p>
+<p>The reader of the book is an architect, a technology or infrastructure leader, a procurement or public-sector leader, a board member or a funder, or an employee representative who has to understand what the organisation is being asked to commit to. The standard is that of a thesis: every number is dated, graded and traceable, every statement about the future is labelled, and what the evidence cannot decide is said to be open.</p>
+<h2 id="the-five-layers">The five layers</h2>
+<p>The book divides the system that produces a token into five layers. The layers are the red thread: each chapter says which of them it concerns, by these names.</p>
+<p><strong>L1 Silicon</strong> is the arithmetic: the processor, its matrix units, its numerical formats and the process and packaging that make it. Chapters 3 to 8 and Chapter 10 treat it. <strong>L2 Memory</strong> is the store of weights and the cache of a running request: on-chip SRAM, high-bandwidth memory, DRAM and the tiers behind them, with their bandwidth and their capacity. Chapter 9 treats it, and Chapters 4, 6 and 14 meet it from the architecture side. <strong>L3 Interconnect</strong> is the fabric between chips: the scale-up network inside a rack-scale domain, the scale-out network between racks, and the optics. Chapter 11 treats it. <strong>L4 Facility</strong> is the building, its power distribution, cooling plant, permits and the heat that leaves it. Chapters 16, 17 and 19 treat it. <strong>L5 Energy</strong> is the supply of electricity: the grid connection, the contract, on-site generation and the flexibility of the load. Chapters 17 and 18 treat it. Systems and software (Chapter 12), training and inference (Chapters 13 and 14), supply chain (Chapter 20), economics (Chapter 21), law (Chapter 22) and operation (Chapter 23) cut across the layers and are treated in the terms of the layer they bear on.</p>
+<p>The layers are an analytical device, not a claim that nature joins them at these seams. In a rack-scale system the unit of delivery moved from a board to a rack whose power and cooling the facility must supply, which joins L1 to L4 in one specification (Chapters 4 and 16); the loss rate of a cluster is an operating loss within L1 and L2 and not a layer of its own (Chapter 23).</p>
+<h2 id="the-other-concepts-that-run-through-the-book">The other concepts that run through the book</h2>
+<p>Each concept below is defined once, in its home chapter. Here it is named, with its home, so that the reader can recognise it in every chapter.</p>
+<p><strong>The binding constraint</strong> is the layer with the lowest attainable rate at a stated operating point (Chapter 2). It belongs to a system, a workload and a batch size and not to a generation as a whole, a point Chapter 14 sharpens: prefill and decode bind different layers on the same chip. <strong>The workload classes</strong> are <strong>W1 Train</strong>, <strong>W2 Prefill</strong>, <strong>W3 Decode</strong>, <strong>W4 Retrieve and embed</strong> and <strong>W5 Perceive at the edge</strong> (Chapter 2). <strong>The token ledger</strong> is the set of terms in which hardware is compared: tokens per second per user, per accelerator and per rack; joules per token at the wall and at the meter; and euro per million tokens, each at a stated model, precision, context length and latency target (Chapter 2 gives the method, Chapter 15 the record and Chapter 21 the cost). <strong>The evidence grades</strong> are <strong>E1 Independently measured</strong>, <strong>E2 Standard or peer-reviewed</strong>, <strong>E3 Vendor specification</strong>, <strong>E4 Vendor-reported result</strong> and <strong>E5 Estimate</strong>; every quantitative claim about a product carries one, and a chapter never states a figure at a higher grade than its source supports (Chapter 2). <strong>The usage modes</strong> are those of <em>AI Governance</em> (Chapter 2) (<a href="../29_references/#source-2">2, Nordqvist, 2026</a>).</p>
+<h2 id="the-labels-for-the-future">The labels for the future</h2>
+<p>Every statement about the future in this book carries one of three labels, taken from <em>AI Governance</em> (Chapter 22) (<a href="../29_references/#source-2">2, Nordqvist, 2026</a>). <em>Observable</em> means happening now and documented. <em>Expected</em> means supported by a stated trend or by a decided instrument, such as an adopted regulation with a date or a vendor's stated plan, and is attributed to the body that makes it. <em>Speculation</em> means plausible and unsupported by present evidence. A forecast is attributed to its maker and is not turned into a finding by being quoted. The author's own projections are confined to labelled sections of the concluding chapters; in the middle chapters, where a chapter draws a conclusion of the book's own, it does so in a section headed as a conclusion and says that it is the book's reading.</p>
+<h2 id="the-thesis">The thesis</h2>
+<p>The thesis has six parts. They are the author's working conclusions and are not findings of any source. Each is testable: each is stated so that an observation could show it wrong, and each is assigned to the chapters that test it. Chapter 26 judges them.</p>
+<p>The wording below is the wording after the chapters were written. The thesis was formulated before the evidence was gathered, and two parts needed to change because the evidence separates what the first wording joined. T0 combined four claims that Chapters 4, 15, 17 and 18 test with different evidence. T3 spoke of chips replaced "in quarters", for which Chapter 17 found no source; it now compares the buildings with the two clocks that the evidence supplies, the vendors' cadence and the buyer's accounting life. The falsifiers of the first formulation are kept except one: T5's now concerns a buyer's delivery time or cost, because the only measured effects in the record fall on vendors, and the first wording did not say whose. T0(b) and T0(c), which the first formulation did not separate, have falsifiers of their own, and three reading rules follow the table.</p>
+<p><strong>T0, the binding constraint moves.</strong> Four claims. (a) <em>Movement:</em> over the generations of AI hardware the limit on capacity has moved from arithmetic (L1 Silicon) to memory bandwidth and capacity (L2 Memory) and to the fabric between chips (L3 Interconnect). (b) <em>The present step:</em> at present, for new capacity in named areas, the limit lies in the building and the power that feed the hardware (L4 Facility, L5 Energy). (c) <em>Unit cost:</em> each generation lowers the energy and cost of a token at constant quality. (d) <em>Demand:</em> total demand has so far grown faster than unit cost has fallen (the rebound of <em>AI Environment</em>, Chapter 10).</p>
+<p><strong>T1, fit beats rank.</strong> No architecture is best at everything. GPUs, TPUs and other custom ASICs, dataflow and wafer-scale designs, FPGAs, NPUs and CPUs each fit some of the workload classes W1 to W5 and fail others, and the fit depends on batch size, context length, latency target and numerical precision as much as on the chip.</p>
+<p><strong>T2, the token ledger is the unit.</strong> Peak operations per second and list price mislead. Architectures are compared on the token ledger, each term at a stated model, precision, context length and latency target, with an evidence grade.</p>
+<p><strong>T3, buildings are slower than chips.</strong> Buildings are slower than the vendor cadence of chips: grid connection and construction take years and the buildings last decades, while vendors release a new generation about once a year (expected) and buyers keep accelerators for about five to six years (accounting life). The site and the power are decided before the chip. The last sentence is the book's own inference about the order of decisions; no source documents a buyer who bound the chip late, and Chapter 26 labels it <em>speculation</em> on present evidence.</p>
+<p><strong>T4, heat is an asset only where there is a sink.</strong> Reusing heat works where a customer at the right temperature sits close by and the contract and the plant fit, with Nordic district heating the best-documented European case; elsewhere it is small or absent. Reuse lowers the net energy use of a district. It does not lower the data centre's own electricity demand.</p>
+<p><strong>T5, dependency is an architectural risk.</strong> Concentration in foundry, advanced packaging and high-bandwidth memory, export controls and a proprietary software stack are design inputs. Optionality (portable software, more than one source, contract terms, a second site) is bought deliberately and has a price.</p>
+<h3 id="what-would-show-each-part-wrong">What would show each part wrong</h3>
+<p>A claim that no observation could contradict is not a claim. Table 1.1 gives, for each part, the observation that would show it wrong, so that Chapter 26 can check it one by one and a reader can check it for themselves. Where an observation could be read in more than one way, a reading rule follows the table.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Would be shown wrong by</th>
+<th>Tested mainly in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T0(a) movement</td>
+<td>A generation in which the binding constraint of leading deployments did not move, or moved against the order L1, L2, L3</td>
+<td>Chapters 3, 4, 5, 6, 9, 11, 13</td>
+</tr>
+<tr>
+<td>T0(b) present step</td>
+<td>Evidence that new capacity in the named areas was not limited by the grid, the building or the permit</td>
+<td>Chapters 16, 17, 18, 20</td>
+</tr>
+<tr>
+<td>T0(c) unit cost</td>
+<td>A generation that did not lower the cost or energy of a token at constant quality</td>
+<td>Chapters 10, 15, 21</td>
+</tr>
+<tr>
+<td>T0(d) demand</td>
+<td>A documented fall in total demand when unit cost falls</td>
+<td>Chapters 15, 18</td>
+</tr>
+<tr>
+<td>T1 fit beats rank</td>
+<td>One architecture matching the best of the others on cost and energy per token across W1 to W4 at stated latency, at scale, shown by independent measurement</td>
+<td>Chapters 4 to 8, 12, 14</td>
+</tr>
+<tr>
+<td>T2 ledger is the unit</td>
+<td>Evidence that peak figures or list prices predict token cost as well as the ledger does</td>
+<td>Chapters 2, 5, 10, 14, 15, 21</td>
+</tr>
+<tr>
+<td>T3 buildings are slower</td>
+<td>A grid connection and building for a comparable load delivered within the interval between vendor generations (about a year); or buildings retired or rebuilt within the accelerators' accounting life of five to six years; or a documented buyer that decided the chip late and kept both the schedule and the connection</td>
+<td>Chapters 12, 16, 17, 18, 21, 22, 23, 24</td>
+</tr>
+<tr>
+<td>T4 heat reuse</td>
+<td>Heat reuse at scale outside areas with a heat network, or evidence that reuse changes the electricity demand of the data centre</td>
+<td>Chapters 16, 19, 22</td>
+</tr>
+<tr>
+<td>T5 dependency</td>
+<td>Supply, controls and software lock-in having no measurable effect on a buyer's delivery times or cost</td>
+<td>Chapters 3, 5, 8, 11, 12, 13, 20, 21, 23</td>
+</tr>
+</tbody>
+</table>
+<p><em>Reading rule for T3.</em> The two clocks are not of the same kind. The vendor cadence is a statement of intent and is labelled <em>expected</em>; the buyer's accounting life is a policy filed by companies (2 to 6 years for servers in Chapter 21, Table 21.6) and is not an economic life. The book judges the first sentence of T3 against the vendor cadence, the statement that buildings last decades as an accounting fact, and says that the economic life of accelerators is open. The order of decisions (the last sentence) is judged on whether a documented case exists.</p>
+<p><em>Reading rule for T5.</em> A measured effect on vendors or operators (a price rise, a deferral, a charge) is not a measured effect on a European buyer's delivery time or cost. The falsifier concerns the buyer. Where the evidence holds only the first, the book says so.</p>
+<p><em>Reading rule for all.</em> Absence of a disconfirming observation in the evidence this book read is not a test the claim has passed. Chapter 26 separates three outcomes: the observation was looked for, found and met; looked for and not found in an evidence base that could have shown it; and not testable on the evidence at hand.</p>
+<h3 id="the-verdicts">The verdicts</h3>
+<p>Each chapter's Summary states what it established for the claims it tests, and Chapter 26 draws the verdicts together in four words, used in the same sense by every chapter. <em>Supported</em>: the evidence read supports the claim, or the narrower claim that is named, and none read contradicts it; the grade of the evidence is given and the limits are listed. <em>Consistent</em>: the evidence fits the claim, but nothing read could have shown the claim wrong, so it is not a test. <em>Open</em>: the evidence cannot decide, because it is absent, or points both ways, or is not independent of the party it favours, or the chapters differ. <em>Not tested</em>: no chapter examined the claim or its falsifier. A claim with parts receives one word per part, and a narrower claim is named in the verdict and not hidden in a qualification.</p>
+<h3 id="the-thesis-register">The thesis register</h3>
+<p>The register of the six parts is a file under version control. Chapter 26 holds the same file with a verdict and the evidence behind each, in the four words above.</p>
+<pre><code class="language-yaml"># thesis-register v1 (Chapter 1): claims, falsifiers, chapters that test them.
+as_of: 2026-12-04
+claims:
+  - id: T0a
+    claim: The binding constraint moves L1 -&gt; L2 -&gt; L3 over generations.
+    falsifier: A generation in which the constraint of leading deployments did not move.
+    tested_in: [3, 4, 5, 6, 9, 11, 13]
+  - id: T0b
+    claim: At present, new capacity in named areas is limited by L4 and L5.
+    falsifier: New capacity in those areas not limited by grid, building or permit.
+    tested_in: [16, 17, 18, 20]
+  - id: T0c
+    claim: Each generation lowers energy and cost per token at constant quality.
+    falsifier: A generation that did not.
+    tested_in: [10, 15, 21]
+  - id: T0d
+    claim: Total demand has grown faster than unit cost has fallen.
+    falsifier: A documented fall in total demand when unit cost falls.
+    tested_in: [15, 18]
+  - id: T1
+    claim: Fit beats rank across W1 to W5.
+    falsifier: One architecture matching the best of the others across W1 to W4, independently measured.
+    tested_in: [4, 5, 6, 7, 8, 12, 14]
+  - id: T2
+    claim: The token ledger, not peak or list price, is the unit.
+    falsifier: Peak or list price predicting token cost as well as the ledger.
+    tested_in: [2, 5, 10, 14, 15, 21]
+  - id: T3
+    claim: Buildings are slower than the vendor cadence of chips (grid connection and construction take years, buildings last decades; vendors release a generation about once a year (expected); buyers keep accelerators about five to six years); site and power are decided before the chip.
+    falsifier: A connection and building delivered within a vendor generation; buildings retired within the accelerators' accounting life; a documented buyer that decided the chip late and kept schedule and connection.
+    comparators: [vendor_cadence_1y_expected, buyer_accounting_life_5_to_6y]
+    tested_in: [12, 16, 17, 18, 21, 22, 23, 24]
+  - id: T4
+    claim: Heat reuse needs a sink; it does not lower the facility's own electricity demand.
+    falsifier: Reuse at scale without a network, or reuse changing the facility's demand.
+    tested_in: [16, 19, 22]
+  - id: T5
+    claim: Dependency is an architectural risk; optionality has a price.
+    falsifier: No measurable effect of supply, controls or lock-in on a buyer's delivery or cost.
+    tested_in: [3, 5, 8, 11, 12, 13, 20, 21, 23]
+</code></pre>
+<h2 id="how-the-evidence-is-read">How the evidence is read</h2>
+<p>The book rests on documents opened and recorded, not on memory. Every chapter has a claims ledger with the source, address, date of retrieval, exact quotation, evidence grade and limitation of each claim, and the bibliography is the only list of sources the chapters may cite. State of the market is as of 4 December 2026. Announced is not available: a roadmap is labelled <em>expected</em> and the vendor named, and a product that has shipped is dated by its first general availability or first documented deployment. A vendor-reported result is E4 and never carries a conclusion alone. A figure's boundary is stated (chip, board, node, rack, facility at the wall, grid at the meter), and a comparison is like with like or says that it is not.</p>
+<p>Three limits follow, and they apply to every chapter. The book makes no measurements of its own: where it computes, from a roofline bound to a cost per million tokens, the figure is a derived estimate (E5) with its inputs shown. Much of the public evidence on hardware is written by the vendors it describes, and the one audited benchmark series that Chapter 15 relies on covers one model. And the evidence base is the sources found and read in this book; it is not a census of the market, and a chapter that finds no source says so and does not infer that none exists.</p>
+<p>Legal statements are attributed to the instrument and article, with their status as of the date, and are framed as organisational and architectural implications, not as legal advice. The AI Act's own terms are used: provider, deployer, high-risk AI system, general-purpose AI model, systemic risk.</p>
+<h2 id="how-the-book-is-organised">How the book is organised</h2>
+<p><strong>Part I, The question</strong> (Chapters 1 and 2) states the question and the thesis and then fixes the vocabulary and the method: the arithmetic of what AI computes, the roofline, the binding constraint, the workload classes, the token ledger and the evidence grades. Chapter 2 is the one place where the method is defined, and every later chapter uses it.</p>
+<p><strong>Part II, Silicon: the architectures</strong> (Chapters 3 to 8) follows how AI hardware came about and what each architecture is good at. Chapter 3 gives the history as an argument about the end of free speedup. Chapters 4 to 7 treat GPUs, TPUs and custom ASICs, dataflow, wafer-scale and reconfigurable chips, and CPUs, NPUs and the edge. Chapter 8 assesses the approaches beyond digital silicon by their readiness, and says what would have to be true for each to matter to a buyer. This part tests T1 most directly and T0(a) in part.</p>
+<p><strong>Part III, Memory, numbers and networks</strong> (Chapters 9 to 12) treats the layers that decide how fast a chip delivers what it computes: memory (Chapter 9), numerical formats (Chapter 10), the interconnect (Chapter 11) and the systems and software that carry them, with the question of lock-in (Chapter 12). It tests T0(a), T1 and T5.</p>
+<p><strong>Part IV, Tokens</strong> (Chapters 13 to 15) turns to the work. Chapter 13 treats training, Chapter 14 inference, and Chapter 15 sets the record of the token ledger across generations, which is the book's central empirical test of T2 and of the unit-cost part of T0.</p>
+<p><strong>Part V, Infrastructure</strong> (Chapters 16 to 20) moves from the chip to what houses and feeds it: power and cooling (Chapter 16), the sequence from decision to first token (Chapter 17), the supply of energy (Chapter 18), heat reuse and efficiency (Chapter 19) and the supply chain and its geopolitics (Chapter 20). It tests T0(b), T3, T4 and T5.</p>
+<p><strong>Part VI, Decisions</strong> (Chapters 21 to 25) turns the evidence into a decision. Chapter 21 treats cost and utilisation, Chapter 22 the European law that reaches the hardware, the facility and the product, and Chapter 23 operation, security and retirement. Chapter 24 gives the decision method, and Chapter 25 applies it to Nordvik Region and Hansa Mutual with numbers.</p>
+<p><strong>Part VII, Conclusions</strong> (Chapter 26) judges T0 to T5 against the evidence of the whole book, checks the observations of Table 1.1 one by one, introduces no new evidence, and ends with what a reader can do. The appendices hold the glossary, the long versions of the artefacts and the list of sources.</p>
+<p>Readers with a different purpose can enter at different points. An architect who has to specify a system reads Chapter 2, then the chapter of the architecture concerned, then Chapters 14 and 24. A technology or infrastructure leader who has to decide on a site reads Chapters 16 to 19 and 21. A procurement lead reads Chapters 12, 21, 22 and 24. A board or a funder reads this chapter, the Summaries of Chapters 15, 17, 21 and 24, and Chapter 26. An employee representative who has to understand what the organisation is asking staff and suppliers to commit to reads the same, and Chapters 23 and 25 for the operating duties and the worked cases. Every chapter ends with a Summary that says what it established for the claims it tests.</p>
+<h2 id="what-the-book-does-not-cover">What the book does not cover</h2>
+<p>The book does not cover chip design as an engineering discipline or fabrication process physics beyond what a buyer needs in order to read a roadmap and a supply risk (Chapters 3 and 20). It does not cover model architecture, training methods or the quality of models, except where they set the demand on hardware (Chapters 2, 10, 13 and 14). It does not treat quantum computing as a product, only the relation of quantum computing to AI and what has been demonstrated (Chapter 8). It does not rank vendors, recommend a product or give a price list; prices appear as dated inputs to derived estimates. It does not give legal advice. It does not cover consumer devices except as a case of W5 Perceive at the edge, nor fire safety, noise or seismic design of buildings, nor the economics of the model businesses that run on the hardware. Each chapter states what it does not claim, once, where the reader would otherwise assume it.</p>
+<h3 id="across-the-usage-modes">Across the usage modes</h3>
+<p>The usage modes (<a href="../29_references/#source-2">2, Nordqvist, 2026</a>) are the demand side, and the question of the book bears differently on each of them. The table is the book's reading, and the later chapters give the evidence.</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>What the question becomes</th>
+<th>Chapters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mode 0 Ambient AI</td>
+<td>Mostly a question of the supplier's hardware and the contract; edge hardware only where the data class or the network fixes the location</td>
+<td>7, 24</td>
+</tr>
+<tr>
+<td>Mode 1 Conversational assistants</td>
+<td>Interactive decode at a stated latency and cost per user; usually bought as tokens</td>
+<td>14, 15, 21</td>
+</tr>
+<tr>
+<td>Mode 2 Embedded workplace assistants</td>
+<td>Long-context prefill and retrieval; capacity and tier of memory</td>
+<td>9, 14, 24</td>
+</tr>
+<tr>
+<td>Mode 3 Agentic work tools</td>
+<td>Reasoning tokens and long contexts raise the tokens per task; cost per task joins the ledger</td>
+<td>14, 15</td>
+</tr>
+<tr>
+<td>Mode 4 Built AI applications</td>
+<td>The whole method, from the demand profile to the exit test</td>
+<td>12, 21, 24</td>
+</tr>
+<tr>
+<td>Mode 5 Autonomous production agents</td>
+<td>Continuous load that tolerates little curtailment: reserved capacity, firm power, a tested second platform</td>
+<td>17, 18, 24</td>
+</tr>
+</tbody>
+</table>
+<h3 id="nordvik-region-and-hansa-mutual">Nordvik Region and Hansa Mutual</h3>
+<p><em>Illustrative, and consistent with <code>docs/EXAMPLE_ORGANISATIONS.md</code>. Chapter 25 holds the worked cases, and this chapter adds no number to either profile.</em></p>
+<p>The two fictional organisations of the series carry the question through the book. <strong>Nordvik Region</strong>, a regional public authority in Sweden, has no data centre of its own and runs most of its work on a regional shared-services platform and a public cloud contract. Its demand is mixed and modest: assistants for documents and cases and a citizen-facing assistant (<strong>Mode 1 Conversational assistants</strong>, whose single ledger target is TKL-NR-2501 in Chapter 25), retrieval over its records, imaging analysis in its hospitals and occasional fine-tuning of small models, with its heaviest work on a national or EuroHPC allocation. Data residency and sovereignty rules for health and social-care records and public procurement constrain every choice, and a municipal district-heating network lies within reach of its candidate site. For Nordvik the question is first whether to own anything at all.</p>
+<p><strong>Hansa Mutual</strong>, a multinational mutual insurer headquartered in Hamburg, runs a hybrid: commercial cloud inside the Union for the assistants of its claims and underwriting functions, colocation space in Germany for a fixed estate that serves regulated workloads, and a research cluster for training, fine-tuning and catastrophe-model work. Compute used by entities outside the Union sits in a separate arrangement under export-control review. Its constraints are regulatory (DORA third-party risk, the AI Act obligations of Chapter 22) and commercial (cost per claim handled). For Hansa the question is how to divide work among three forms of sourcing and what would make it change the division. Chapter 24 gives the method and Chapter 25 runs it for both.</p>
+<h2 id="summary">Summary</h2>
+<p>This chapter stated the question of the book: which AI hardware a European organisation should build on, buy or rent, for which work, housed where and powered how, when the generations turn faster than the buildings and the unit that matters is the token. It defined the five layers, <strong>L1 Silicon</strong>, <strong>L2 Memory</strong>, <strong>L3 Interconnect</strong>, <strong>L4 Facility</strong> and <strong>L5 Energy</strong>, named the concepts that run through every chapter with their home chapters (the binding constraint, the workload classes <strong>W1 Train</strong> to <strong>W5 Perceive at the edge</strong>, the token ledger, the evidence grades <strong>E1</strong> to <strong>E5</strong> and the usage modes) and defined the three labels for the future.</p>
+<p>It stated the thesis in six parts, T0 to T5, with T0 divided into movement, the present step, unit cost and demand, and gave for each the observation that would show it wrong, with reading rules for the two clocks of T3, for a measured effect in T5 and for the difference between an observation not found and a claim tested. It gave the four verdict words that Chapter 26 uses (supported, consistent, open and not tested), and a thesis register as a file under version control. The wording is the one reached after the chapters were written, and it differs from the first formulation in two respects that the evidence required: T0 is split because its parts are tested by different evidence, and T3 compares the buildings with the vendor cadence and the buyer's accounting life, since no source supports replacement in quarters.</p>
+<p>It said how the evidence is read, as of 4 December 2026, with the limits that follow from a book that makes no measurements of its own, and how the seven parts are organised, and it said what the book does not cover. Chapter 2 turns from the question to the method: what AI computes, how to count it, and what a comparison must state before two figures can be set side by side.</p>
+<h2 id="sources">Sources</h2>
+<ol>
+<li><strong>Nordqvist, G. (2025).</strong> <em>Architecture as Code.</em> The Transformed Architecture, Book 1. (<a href="../29_references/#source-1">1, Nordqvist, 2025</a>)</li>
+<li><strong>Nordqvist, G. (2026).</strong> <em>AI Governance: Governing Artificial Intelligence in European Enterprises and Public Authorities.</em> The Transformed Architecture, Book 2. (<a href="../29_references/#source-2">2, Nordqvist, 2026</a>)</li>
+<li><strong>Nordqvist, G. (2026).</strong> <em>AI Platform and Security.</em> The Transformed Architecture, Book 3. (<a href="../29_references/#source-3">3, Nordqvist, 2026</a>)</li>
+<li><strong>Nordqvist, G. (2026).</strong> <em>AI Environment.</em> The Transformed Architecture, Book 14. (<a href="../29_references/#source-7">7, Nordqvist, 2026</a>)</li>
+<li><strong>Nordqvist, G. (2026).</strong> <em>AI Export Control.</em> The Transformed Architecture, Book 15. (<a href="../29_references/#source-8">8, Nordqvist, 2026</a>)</li>
+<li><strong>Nordqvist, G. (2026).</strong> <em>AI Solver: Using Artificial Intelligence to Solve Extremely Complex Problems in European Enterprises and Public Authorities.</em> The Transformed Architecture, Book 16. (<a href="../29_references/#source-9">9, Nordqvist, 2026</a>)</li>
+<li><strong>Uptime Institute (2026).</strong> <em>Uptime Institute Global Data Center Survey 2026</em> (UII Keynote Report 209, July 2026). (<a href="../29_references/#source-835">835, Uptime Institute, 2026</a>)</li>
+<li><strong>NVIDIA.</strong> <em>Hardware, NVIDIA DGX GB Rack Scale Systems User Guide.</em> (<a href="../29_references/#source-149">149, NVIDIA Corporation, 2026</a>)</li>
+<li><strong>NVIDIA.</strong> <em>FAQ, NVIDIA Mission Control Software Administration Guide (version 2.3.0).</em> (<a href="../29_references/#source-839">839, NVIDIA, n.d.</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>NVIDIA Vera Rubin Datasheet.</em> (<a href="../29_references/#source-840">840, NVIDIA, 2026</a>)</li>
+<li><strong>NVIDIA (2025).</strong> <em>GTC 2025: Announcements and Live Updates (keynote summary).</em> NVIDIA Blog. (<a href="../29_references/#source-964">964, NVIDIA, 2025</a>)</li>
+<li><strong>Svenska kraftnät (2025).</strong> <em>Principer och vägledning för anslutning till Stamnätet</em> (2025-07-01). (<a href="../29_references/#source-914">914, Svenska kraftnät, 2025</a>)</li>
+<li><strong>Svenska kraftnät (2026).</strong> <em>Besked om nya stora elanslutningar pausas för att värna elförsörjningen</em> (news item, 2026-12-03). (<a href="../29_references/#source-909">909, Svenska kraftnät, 2026</a>)</li>
+</ol>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../part_i_the_question/" class="btn btn-neutral float-left" title="index"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../02_foundations/" class="btn btn-neutral float-right" title="Foundations: what AI computes, and how to measure it">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Geonitab/ai-hardware" class="fa fa-code-fork" style="color: #fcfcfc"> ai-hardware</a>
+        </span>
+    
+    
+      <span><a href="../part_i_the_question/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../02_foundations/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mermaid-init.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

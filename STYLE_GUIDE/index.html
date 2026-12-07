@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://aihardware.geon.se/STYLE_GUIDE/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Editorial Style Guide - AI Hardware at aihardware.geon.se</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../stylesheets/code-dark.css" rel="stylesheet" />
+        <link href="../stylesheets/series-colours.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Editorial Style Guide";
+        var mkdocs_page_input_path = "STYLE_GUIDE.md";
+        var mkdocs_page_url = "/STYLE_GUIDE/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> AI Hardware at aihardware.geon.se
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">Overview</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="..">Welcome</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../book_structure/">Book Structure</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../BOOK_BLUEPRINT/">Book Blueprint and Chapter Briefs</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation_workflow/">Documentation and Architecture Contribution Workflow</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part I – The question</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_i_the_question/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../01_introduction/">Introduction: the question and the thesis</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../02_foundations/">Foundations: what AI computes, and how to measure it</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part II – Silicon: the architectures</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_ii_silicon/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../03_from_cpu_to_accelerator/">From CPU to accelerator: how AI hardware came about</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../04_gpus/">GPUs: the general-purpose parallel engine</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../05_tpus_and_custom_asics/">TPUs and custom ASICs: systolic arrays at hyperscale</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../06_dataflow_wafer_scale_and_fpgas/">Dataflow, wafer-scale and reconfigurable chips</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../07_cpus_npus_and_the_edge/">CPUs, NPUs and the edge</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../08_beyond_digital_silicon/">Beyond digital silicon: in-memory, analogue, photonic, neuromorphic and quantum</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part III – Memory, numbers and networks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_iii_memory_numbers_networks/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../09_memory/">Memory: bandwidth, capacity and the memory wall</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../10_numerical_formats/">Numerical formats, quantisation and sparsity</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../11_interconnect/">Interconnect: scale-up, scale-out and the fabric</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../12_systems_and_software/">Systems and software: servers, racks, compilers and lock-in</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part IV – Tokens</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_iv_tokens/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../13_training_hardware/">Training hardware: what building a model demands</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../14_inference_hardware/">Inference hardware: prefill, decode and serving</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../15_generations_of_tokens/">Generations of tokens: throughput, energy and cost per token</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part V – Infrastructure</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_v_infrastructure/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../16_power_and_cooling/">Power and cooling: from air to liquid</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../17_establishing_a_data_centre/">Establishing a data centre: site, grid, permits and time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../18_energy_supply/">Energy supply: grid, contracts, generation and flexibility</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../19_heat_reuse_and_efficiency/">Heat reuse and efficiency: PUE, ERE and district heating</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../20_supply_chain_and_geopolitics/">Supply chain and geopolitics: foundries, packaging, memory and controls</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part VI – Decisions</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_vi_decisions/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../21_economics/">Economics: total cost, utilisation and cost per token</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../22_law_regulation_and_reporting/">Law, regulation and reporting in Europe</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../23_operating_securing_and_retiring/">Operating, securing and retiring AI hardware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../24_choosing_hardware/">Choosing hardware: from workload to architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../25_practice_nordvik_and_hansa/">Practice: Nordvik Region and Hansa Mutual choose and build compute</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part VII – Conclusions</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_vii_conclusions/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../26_conclusions/">Conclusions: what follows for European organisations</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Appendices</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_appendices/">Appendices and Reference Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../27_glossary/">Glossary</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../28_appendix_a_code_examples/">Appendix A – Code examples</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../appendix_templates_and_tools/">Appendix B – Templates and tools</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../29_references/">References and Sources</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../30_about_the_author/">About the author</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://aihardware.geon.se/downloads/">Download</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">AI Hardware at aihardware.geon.se</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Editorial Style Guide</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Geonitab/ai-hardware/edit/master/docs/STYLE_GUIDE.md">Edit on ai-hardware</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="style-guide">Editorial Style Guide</h1>
+<h2 id="purpose">Purpose</h2>
+<p>This guide defines the editorial standards for all reader-facing content in the repository of the book. It ensures that every manuscript chapter, supporting document, and diagram text is written in consistent British English while respecting technical terminology and brand language.</p>
+<h2 id="language-standard">Language Standard</h2>
+<ul>
+<li>Use Oxford-standard British English spelling and grammar across all Markdown, HTML, and diagram annotations.</li>
+<li>Retain original spelling for proper nouns, trademarks, API fields, CLI commands, configuration keys, and code identifiers.</li>
+<li>Prefer inclusive, internationally recognisable phrasing and avoid colloquialisms.</li>
+</ul>
+<h2 id="preferred-spellings">Preferred Spellings</h2>
+<p>The following table lists common conversions that must be applied during reviews:</p>
+<table>
+<thead>
+<tr>
+<th>American English</th>
+<th>British English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>organize, organized, organizing</td>
+<td>organise, organised, organising</td>
+</tr>
+<tr>
+<td>organization, organizations, organizational</td>
+<td>organisation, organisations, organisational</td>
+</tr>
+<tr>
+<td>optimize, optimized, optimizing</td>
+<td>optimise, optimised, optimising</td>
+</tr>
+<tr>
+<td>optimization, optimizations, optimizer</td>
+<td>optimisation, optimisations, optimiser</td>
+</tr>
+<tr>
+<td>color, colors, color-coded</td>
+<td>colour, colours, colour-coded</td>
+</tr>
+<tr>
+<td>center, centered, centers</td>
+<td>centre, centred, centres</td>
+</tr>
+<tr>
+<td>behavior, behavioral</td>
+<td>behaviour, behavioural</td>
+</tr>
+<tr>
+<td>digitization, digitalization</td>
+<td>digitisation, digitalisation</td>
+</tr>
+<tr>
+<td>containerization</td>
+<td>containerisation</td>
+</tr>
+<tr>
+<td>analyze, analyzing</td>
+<td>analyse, analysing</td>
+</tr>
+<tr>
+<td>labeling, labeled</td>
+<td>labelling, labelled</td>
+</tr>
+<tr>
+<td>modeling, modeled</td>
+<td>modelling, modelled</td>
+</tr>
+<tr>
+<td>modernization, standardization</td>
+<td>modernisation, standardisation</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Note:</strong> When a spelling appears inside code samples, configuration files, or API responses, keep the source spelling. Update accompanying prose and comments to British English instead.</p>
+</blockquote>
+<h2 id="grammar-and-punctuation">Grammar and Punctuation</h2>
+<ul>
+<li>Apply the serial (Oxford) comma in lists for clarity.</li>
+<li>Use single quotation marks (<code>‘ ’</code>) for quotations within quotations; otherwise prefer double quotation marks.</li>
+<li>Write dates in ISO format (<code>2025-10-15</code>) or in long-form style (<code>15 October 2025</code>).</li>
+<li>Hyphenate compound adjectives where it improves readability (e.g., “code-first mindset”).</li>
+</ul>
+<h2 id="terminology-and-tone">Terminology and Tone</h2>
+<ul>
+<li>Refer to this book by its title, in italics, and to the earlier volumes as <em>Architecture as Code</em>, <em>AI Governance</em>, <em>AI Platform and Security</em>, <em>AI Red Team</em>, <em>AI Threat</em>, <em>The Transformed Security Architect</em>, <em>AI Boss</em>, <em>AI Blue</em>, <em>AI Purple</em>, <em>AI Operations</em>, <em>AI Leader</em>, <em>AI Developer</em>, <em>Vibe to Dev</em>, <em>AI Environment</em> and <em>AI Export Control</em>, as far as the series order allows. <strong>AI Architecture</strong> remains the name of the discipline of the series' AI volumes.</li>
+<li>Use the series' usage modes by their exact names, from <strong>Mode 0 Ambient AI</strong> to <strong>Mode 5 Autonomous production agents</strong>, and the autonomy levels from <strong>Level 0 Advisory</strong> to <strong>Level 4 Autonomous</strong> as <strong>degrees of delegation</strong>.</li>
+<li>Describe adversary behaviour by technique (for example MITRE ATT&amp;CK or ATLAS) at the level needed to design detections, controls and tests. Never include working exploit code, malware, payloads, jailbreak or prompt-injection strings, phishing kits or step-by-step intrusion instructions. Write "AI" rather than "A.I." or "artificial intelligence" after first use.</li>
+<li>Refer to the companion discipline and book as <strong>Architecture as Code</strong>, keeping “as” in lower case and capitalising “Architecture” and “Code”. Avoid “Architecture As Code” or “architecture as code”.</li>
+<li>Use the European Union's own terminology for regulatory roles and concepts: <strong>provider</strong>, <strong>deployer</strong>, <strong>high-risk AI system</strong>, <strong>general-purpose AI model</strong>, <strong>systemic risk</strong>, <strong>conformity assessment</strong>, <strong>notified body</strong>, <strong>market surveillance authority</strong>. Write the regulation as <strong>the AI Act</strong> after first introducing it as Regulation (EU) 2024/1689.</li>
+<li>Refer to Directive (EU) 2022/2555 as <strong>NIS 2</strong>, to Regulation (EU) 2022/2554 as <strong>DORA</strong>, to Regulation (EU) 2024/2847 as <strong>the Cyber Resilience Act</strong>, to the General Data Protection Regulation as <strong>the GDPR</strong> and to the Charter of Fundamental Rights of the European Union as <strong>the Charter</strong>, after first citing the legal instrument. Cite articles exactly as the instrument does (for example NIS 2 Article 23, DORA Articles 17 to 19, GDPR Article 33), each verified against the live text at eur-lex.europa.eu.</li>
+<li>Write model and technique names consistently: <strong>large language model (LLM)</strong>, <strong>foundation model</strong>, <strong>retrieval-augmented generation (RAG)</strong>, <strong>agent</strong>, <strong>orchestrator</strong>, <strong>tool use</strong>, <strong>Model Context Protocol (MCP)</strong>.</li>
+<li>Do not anthropomorphise systems. A system ranks, assigns, flags, scores, recommends or drafts; it does not want, judge, trust or decide in the human sense. Write “the scheduling system assigned the shift” rather than “the algorithm decided she was unreliable”. Write “decides” for a system only where a decision was formally delegated to it, and then name who delegated it and under which delegation profile.</li>
+<li>Legal statements describe organisational and architectural implications; they are not legal advice. Attribute them to the specific instrument and article where possible, and name the member state whose national law an example uses.</li>
+<li>Refer to audiences collectively as “practitioners”, “security leaders”, “employee representatives”, “teams” or “organisations” rather than region-specific labels unless the chapter explicitly targets a geography.</li>
+<li>Use “programme” for initiatives and “programme owners” in keeping with British usage.</li>
+<li>Maintain formal, instructional tone that suits professional and academic readers.</li>
+</ul>
+<h2 id="diagram-and-asset-text">Diagram and Asset Text</h2>
+<ul>
+<li>When editing Mermaid, Structurizr, or image annotations, ensure on-screen captions, callouts, and labels follow British English.</li>
+<li>Regenerate images or diagrams after updating embedded text to keep rendered assets in sync.</li>
+</ul>
+<h3 id="gantt-chart-best-practices">Gantt Chart Best Practices</h3>
+<p>When creating or updating Gantt chart diagrams:
+1. <strong>Theme Configuration</strong>: Always include the GEON theme init block at the top of <code>.mmd</code> files:
+   <code>mermaid
+   %%{init: {'theme':'base', 'themeVariables': {...}}}%%</code>
+2. <strong>Colour Palette</strong>: Use approved GEON colours for consistency:
+   - Done tasks: <code>#1E3A8A</code> (GEON Blue Dark) with white text <code>#F8FAFC</code>
+   - Active tasks: <code>#2563EB</code> (GEON Blue) with white text <code>#F8FAFC</code>
+   - Future tasks: <code>#60A5FA</code> (GEON Blue Light) with dark text <code>#0F172A</code>
+   - Backgrounds: <code>#E0F2FE</code> (Ice Blue) and <code>#F8FAFF</code> (Ice Blue Light)
+3. <strong>Accessibility</strong>: Ensure all text has sufficient contrast (WCAG AA minimum 4.5:1 for normal text)
+4. <strong>Typography</strong>: Use Inter font family matching the book's design system
+5. <strong>British English</strong>: Task labels must use British spelling (e.g., "Optimisation" not "Optimization")
+6. <strong>Regeneration</strong>: Run <code>npx mmdc -i &lt;file&gt;.mmd -o &lt;file&gt;.png -b transparent</code> after any changes</p>
+<h2 id="citation-and-reference-style">Citation and Reference Style</h2>
+<p>All chapters must follow a single consistent citation standard throughout the manuscript.</p>
+<h3 id="inline-citations">Inline citations</h3>
+<p>Every inline citation gives the source number, the author or organisation, and the year, and links to the bibliography entry:</p>
+<pre><code class="language-markdown">The AI Act assigns obligations by role ([1, European Union, 2024](34_references.md#source-1)).
+</code></pre>
+<p>This renders as "(1, European Union, 2024)". The rules for the author label are:</p>
+<ul>
+<li>One author: the surname, for example <code>Westrum</code>.</li>
+<li>Two authors: both surnames joined by an ampersand, for example <code>Skelton &amp; Pais</code>.</li>
+<li>Three or more authors: the first surname followed by <code>et al.</code>, for example <code>Raji et al.</code>.</li>
+<li>Organisations: a short, recognisable name, for example <code>European Union</code> for EU legislation, <code>NIST</code>, <code>ENISA</code>, <code>ISO/IEC</code>, <code>OWASP</code>, <code>NCSC</code>.</li>
+<li>Year: the publication year; <code>n.d.</code> for undated web pages and living documentation.</li>
+</ul>
+<p>Do not write labels by hand. Add the entry to <code>34_references.md</code>, cite it with any label, and run <code>bookengine run format_citations --fix</code>, which derives the label and year from the bibliography entry. <code>bookengine run format_citations --check</code> and the test suite fail when a label does not match the bibliography.</p>
+<p>Where an author is named in the sentence, do not repeat the year in prose; let the citation carry it:</p>
+<pre><code class="language-markdown">The Cyber AI Profile ([17, NIST, 2025](34_references.md#source-17)) distinguishes three focus areas for AI in cybersecurity.
+</code></pre>
+<p>Do <strong>not</strong> use bare attributions such as <code>Red Hat (2023)</code> without an accompanying citation, and do not wrap a citation in a second pair of parentheses.</p>
+<h3 id="end-of-chapter-sources-sections">End-of-chapter sources sections</h3>
+<p>Each chapter closes with a <code>## Sources</code> section listing the works it cites as an ordered list. Each entry gives the authors and year in <strong>bold</strong>, the title in <em>italics</em>, the publisher or URL, and ends with the inline citation for that source:</p>
+<pre><code class="language-markdown">## Sources
+
+1. **National Institute of Standards and Technology.** *Cybersecurity Framework Profile for Artificial Intelligence (Cyber AI Profile).* NIST. ([17, NIST, n.d.](34_references.md#source-17))
+2. **MITRE Corporation.** *MITRE ATT&amp;CK.* ([8, MITRE, n.d.](34_references.md#source-8))
+</code></pre>
+<h3 id="one-series-no-duplicates">One series, no duplicates</h3>
+<p>On <code>main</code>, sources are numbered 1, 2, 3 … without gaps, in the order they appear in <code>34_references.md</code>, each source appears exactly once, however many times it is cited, and the bibliography contains only works the book cites. Work in progress may use a reserved number range to avoid collisions between parallel drafts; before merging to <code>main</code>, run <code>bookengine run renumber_sources --apply</code>, which removes uncited sources, merges duplicates (same URL, or same title and year) and renumbers every citation, anchor and Sources list, then <code>bookengine run format_citations --fix</code> and <code>bookengine run update_reference_backlinks</code>.</p>
+<h3 id="bibliography-anchor-format">Bibliography anchor format</h3>
+<p>When adding or editing entries in <code>34_references.md</code>, use pandoc-native span syntax for numbered source anchors:</p>
+<pre><code class="language-markdown">[**Source [N]:**]{#source-N}
+</code></pre>
+<p>This format (using the <code>bracketed_spans</code> extension) works consistently across all output formats: MkDocs, PDF, EPUB, and DOCX.</p>
+<p><strong>Do not</strong> use HTML <code>&lt;a id="source-N"&gt;&lt;/a&gt;</code> anchors: they are not reliably processed by all pandoc output backends.</p>
+<p>When adding a new source:
+3. Assign the next available source number N.
+4. Add <code>&lt;a id="source-N"&gt;&lt;/a&gt;**Source [N]:** Author (Year). *Title.* Publisher.</code> to the appropriate category in <code>34_references.md</code>. Put the year in parentheses after the authors so that the citation label can be derived; omit it for undated pages.
+5. Cite the source in the chapter and run <code>bookengine run format_citations --fix</code>.
+6. Add the entry to the chapter's <code>## Sources</code> section and run <code>bookengine run update_reference_backlinks</code>.</p>
+<h3 id="prohibited-citation-forms">Prohibited citation forms</h3>
+<ul>
+<li>Category descriptions such as "Industry reports on AI adoption trends" are <strong>not</strong> acceptable citations; replace with the actual document or remove.</li>
+<li>Placeholder text such as "Best practice documentation from leading organisations" must not appear in published content.</li>
+<li>Unresolved template strings such as <code>YYYYMM</code> in evidence file paths must be replaced with concrete values or explained in prose.</li>
+</ul>
+<h3 id="the-references-chapter">The references chapter</h3>
+<p><code>docs/34_references.md</code> (the file named by <code>references_file</code> in <code>book.yaml</code>) is the canonical bibliography. Every source cited inline must have a corresponding entry there. Source anchor IDs must follow the pattern <code>source-N</code> (e.g., <code>#source-4</code>).</p>
+<h2 id="review-checklist">Review Checklist</h2>
+<p>Before submitting or approving a pull request:
+1. Re-read modified content for British spelling and consistent terminology using this guide as the reference.
+2. Confirm that any intentional American spellings are limited to code elements or quoted material.
+3. Update diagrams and captions after changing text embedded in source files.
+4. Run <code>bookengine test -q</code> and <code>bookengine build --all-formats</code> when manuscript content changes to verify outputs.</p>
+<h2 id="further-reading">Further Reading</h2>
+<ul>
+<li><code>README.md</code> – project overview, contribution workflow, and automation commands.</li>
+<li><code>AUTHOR_PERSONA.md</code> – authorial voice, technical register, and IT architect vocabulary.</li>
+<li><code>DIAGRAM_STYLE_GUIDE.md</code> – colour palette, typography, and diagram presentation standards.</li>
+<li><code>BOOK_BLUEPRINT.md</code> – premise, audience, and chapter briefs for the book.</li>
+</ul>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Geonitab/ai-hardware" class="fa fa-code-fork" style="color: #fcfcfc"> ai-hardware</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mermaid-init.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

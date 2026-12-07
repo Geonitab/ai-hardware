@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://aihardware.geon.se/03_from_cpu_to_accelerator/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>From CPU to accelerator: how AI hardware came about - AI Hardware at aihardware.geon.se</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../stylesheets/code-dark.css" rel="stylesheet" />
+        <link href="../stylesheets/series-colours.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "From CPU to accelerator: how AI hardware came about";
+        var mkdocs_page_input_path = "03_from_cpu_to_accelerator.md";
+        var mkdocs_page_url = "/03_from_cpu_to_accelerator/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> AI Hardware at aihardware.geon.se
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">Overview</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="..">Welcome</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../book_structure/">Book Structure</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../BOOK_BLUEPRINT/">Book Blueprint and Chapter Briefs</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation_workflow/">Documentation and Architecture Contribution Workflow</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part I – The question</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_i_the_question/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../01_introduction/">Introduction: the question and the thesis</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../02_foundations/">Foundations: what AI computes, and how to measure it</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part II – Silicon: the architectures</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../part_ii_silicon/">index</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">From CPU to accelerator: how AI hardware came about</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#the-argument-in-brief">The argument in brief</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#dennard-scaling-and-its-end">Dennard scaling and its end</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#the-end-of-the-free-lunch-multicore-and-domain-specific-architecture">The end of the free lunch: multicore and domain-specific architecture</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#the-gpu-from-graphics-engine-to-general-parallel-engine">The GPU: from graphics engine to general parallel engine</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tensor-cores-and-mixed-precision">Tensor cores and mixed precision</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#the-first-tpu-an-inference-chip">The first TPU: an inference chip</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#training-silicon-tpu-v2-v3-bfloat16-and-the-a100">Training silicon: TPU v2, v3, bfloat16 and the A100</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#scaling-laws-large-models-and-the-demand-shock">Scaling laws, large models and the demand shock</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#compute-becomes-the-unit-of-progress">Compute becomes the unit of progress</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#the-demand-shock-in-company-filings">The demand shock in company filings</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#compute-becomes-a-legal-quantity">Compute becomes a legal quantity</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#the-counter-position-the-story-is-hardware-driven">The counter-position: the story is hardware-driven</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#a-dated-timeline-of-generations-2012-to-2026">A dated timeline of generations, 2012 to 2026</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#worked-example-growth-rates-doubling-times-and-ridge-points">Worked example: growth rates, doubling times and ridge points</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#practical-guide-dating-a-hardware-claim">Practical guide: dating a hardware claim</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#europes-position-in-the-history">Europe's position in the history</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#upstream-tools-and-research">Upstream: tools and research</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#ip-arm">IP: Arm</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#policy-the-chips-act-and-the-20-percent-target">Policy: the Chips Act and the 20 percent target</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#compute-programmes-ai-factories-and-gigafactories">Compute programmes: AI Factories and gigafactories</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#european-processors-and-accelerator-companies">European processors and accelerator companies</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#what-this-means">What this means</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#across-the-usage-modes">Across the usage modes</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#nordvik-region-and-hansa-mutual">Nordvik Region and Hansa Mutual</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#summary">Summary</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#sources">Sources</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../04_gpus/">GPUs: the general-purpose parallel engine</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../05_tpus_and_custom_asics/">TPUs and custom ASICs: systolic arrays at hyperscale</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../06_dataflow_wafer_scale_and_fpgas/">Dataflow, wafer-scale and reconfigurable chips</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../07_cpus_npus_and_the_edge/">CPUs, NPUs and the edge</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../08_beyond_digital_silicon/">Beyond digital silicon: in-memory, analogue, photonic, neuromorphic and quantum</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part III – Memory, numbers and networks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_iii_memory_numbers_networks/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../09_memory/">Memory: bandwidth, capacity and the memory wall</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../10_numerical_formats/">Numerical formats, quantisation and sparsity</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../11_interconnect/">Interconnect: scale-up, scale-out and the fabric</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../12_systems_and_software/">Systems and software: servers, racks, compilers and lock-in</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part IV – Tokens</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_iv_tokens/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../13_training_hardware/">Training hardware: what building a model demands</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../14_inference_hardware/">Inference hardware: prefill, decode and serving</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../15_generations_of_tokens/">Generations of tokens: throughput, energy and cost per token</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part V – Infrastructure</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_v_infrastructure/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../16_power_and_cooling/">Power and cooling: from air to liquid</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../17_establishing_a_data_centre/">Establishing a data centre: site, grid, permits and time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../18_energy_supply/">Energy supply: grid, contracts, generation and flexibility</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../19_heat_reuse_and_efficiency/">Heat reuse and efficiency: PUE, ERE and district heating</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../20_supply_chain_and_geopolitics/">Supply chain and geopolitics: foundries, packaging, memory and controls</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part VI – Decisions</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_vi_decisions/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../21_economics/">Economics: total cost, utilisation and cost per token</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../22_law_regulation_and_reporting/">Law, regulation and reporting in Europe</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../23_operating_securing_and_retiring/">Operating, securing and retiring AI hardware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../24_choosing_hardware/">Choosing hardware: from workload to architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../25_practice_nordvik_and_hansa/">Practice: Nordvik Region and Hansa Mutual choose and build compute</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part VII – Conclusions</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_vii_conclusions/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../26_conclusions/">Conclusions: what follows for European organisations</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Appendices</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_appendices/">Appendices and Reference Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../27_glossary/">Glossary</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../28_appendix_a_code_examples/">Appendix A – Code examples</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../appendix_templates_and_tools/">Appendix B – Templates and tools</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../29_references/">References and Sources</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../30_about_the_author/">About the author</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://aihardware.geon.se/downloads/">Download</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">AI Hardware at aihardware.geon.se</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Part II – Silicon: the architectures</li>
+      <li class="breadcrumb-item active">From CPU to accelerator: how AI hardware came about</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Geonitab/ai-hardware/edit/master/docs/03_from_cpu_to_accelerator.md">Edit on ai-hardware</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="from-cpu-to-accelerator">From CPU to accelerator: how AI hardware came about</h1>
+<p>This chapter tells the history of AI hardware as an argument about the end of free speedup, and it asks whether T0, the claim that the binding constraint moves, has support in the record of the generations. Chapter 2 defines the binding constraint as the layer among L1 Silicon, L2 Memory, L3 Interconnect, L4 Facility and L5 Energy with the lowest attainable rate at a stated operating point. The history cannot run that test on 2012 hardware: it applies the idea to the leading deployment of each generation, not to a workload class, and uses the authors' own statements of what limited them as a proxy, so it supplies hypotheses for Chapters 4 to 15, not tests. A history of peak figures cannot say what a token costs (Chapter 2, Chapter 15), but it can say when each figure was true. T5, that dependency is an architectural risk, is touched in the section on Europe.</p>
+<blockquote>
+<p><em>Research question:</em> Why did AI computing move from general-purpose processors to specialised parallel hardware, and what did the sources say limited each generation?</p>
+<p><em>Answer in brief:</em> Power ended free speedup between about 2004 and 2012, and moving data costs far more energy than arithmetic, so specialised parallel hardware took over. Two sources (AlexNet, the first TPU) state memory as a limit beside arithmetic and a third (GPT-3) records it as a design reason; the order L1, L2, L3 is the book's reading, and coexistence fits the evidence better.</p>
+</blockquote>
+<p><img alt="The history of AI hardware: coexisting layers, by level of evidence" src="../images/diagram_03_from_cpu_to_accelerator.png" /></p>
+<p><em>Figure 3.1: From the end of Dennard scaling to the token ledger. The layers coexist and none hands over to the next; dashed lines are not causal. L1 and L2 are source-stated, L3 rests on one vendor post, and L4 and L5 are the book's reading, tested in Part V. Source: the book's own diagram, drawn from the sources of the argument table below (Krizhevsky et al., 2012; Jouppi et al., 2017; Dean &amp; Hölzle, 2017; Brown et al., 2020).</em></p>
+<p><strong>Scope.</strong> The chapter covers the data-centre accelerators of NVIDIA, Google, AWS, Microsoft, Meta, AMD and Intel, the generations for which primary documents were opened, so the record is weighted towards United States suppliers. It does not cover Chinese accelerators (Chapter 5), wafer-scale and dataflow designs such as Cerebras and Groq (Chapter 6), CPUs, FPGAs and edge silicon (Chapters 6 and 7), or the GPU generations between 2012 and 2017 (Chapter 4). The timeline has no row for HBM, NVLink or InfiniBand (Chapters 9 and 11).</p>
+<h2 id="the-argument-in-brief">The argument in brief</h2>
+<p>Each proposition is supported below and carries the observation that would show it wrong.</p>
+<ol>
+<li>Free speedup ended between about 2004 and 2012, and power, not transistor count, became the limit on single-thread performance. <em>Wrong if</em> single-thread benchmark performance kept growing at its earlier rate after 2012.</li>
+<li>Specialisation pays because moving data and decoding instructions cost far more energy than arithmetic. <em>Wrong if</em> accelerators spent no less energy per task than general-purpose processors at system level; the cited energies are circuit-level, and the nearest system datum is the first TPU's builder-measured TOPS per watt.</li>
+<li>A GPU programmable in C was available when deep learning needed arithmetic; AlexNet in 2012 is a hardware event among others, with data and network design as co-causes. <em>Wrong if</em> CPUs had reached the same result at comparable cost in 2012; this is not tested here.</li>
+<li>Two sources name memory beside arithmetic and a third records it as a design reason; the order L1, L2, L3 is the book's reading, and coexistence is the better description. <em>Wrong if</em> contemporary documents named power or the network first; none was sought.</li>
+<li>NVIDIA Data Center revenue rose steeply from fiscal 2024 after a fiscal 2023 that is mostly pre-ChatGPT, which is consistent with a demand shock but does not prove one; the capital expenditure data begin in 2024 and cannot show one. <em>Wrong if</em> the pre-launch growth rate had continued: it was 1.4 times in fiscal 2023 and 3.2 in fiscal 2024, so the test is not failed, though other causes are not excluded.</li>
+<li>Compute scaling (chips, money and time) outweighed algorithms in the best decomposition for language models, but no source separates chip efficiency from spend, so "hardware-driven" is not established. <em>Wrong if</em> a decomposition of modern models gave algorithms the larger share.</li>
+<li>Europe's strengths lie upstream, in lithography tools, and no source in the evidence base built for this chapter shows European data-centre accelerator volume; Axelera AI accelerators appear in two documented AI Factory systems with no volume stated, so it stands but is not secure. <em>Wrong if</em> one source names such volume, or a non-European supplier of leading-edge tools.</li>
+</ol>
+<h2 id="dennard-scaling-and-its-end">Dennard scaling and its end</h2>
+<p>Dennard and colleagues stated the scaling rules for the MOSFET (the transistor of integrated logic) in 1974. With a dimensionless factor K, dimensions, voltage, current and circuit delay fall by 1/K, power per circuit falls by 1/K^2, and power density is unchanged (<a href="../29_references/#source-63">63, Dennard et al., 1974</a>). The paper draws the consequence for heat: because area falls by K^2, "even if many more circuits are placed on a given integrated circuit chip, the cooling problem is essentially unchanged" (<a href="../29_references/#source-63">63, Dennard et al., 1974</a>). "Free" is the book's gloss, not the paper's. The same paper notes that the response time of a long line is unchanged by scaling, so long signal paths cannot use faster devices, a statement about the micron-scale lines of 1974 (<a href="../29_references/#source-63">63, Dennard et al., 1974</a>). Moore's law is a separate statement about components per circuit at minimum cost, and the 18 months often attributed to him appears in neither of his papers of 1965 and 1975 (<a href="../29_references/#source-65">65, Moore, 1965</a>) (<a href="../29_references/#source-66">66, Moore, 1975</a>).</p>
+<p>Bohr, a process-technology leader at Intel, explained why the rules stopped. The 1974 work "ignored the impact of transistor sub-threshold leakage on overall chip power", the current that flows when a transistor is nominally off. After 30 years of scaling that leakage had risen from below 10^-10 to above 10^-7 amperes per micrometre (the source prints the lower unit as "amps/mm", read here as per micrometre), so threshold voltage, and with it operating voltage, were hard to scale further (<a href="../29_references/#source-64">64, Bohr, 2007</a>). He concludes that the letter of Dennard's law could no longer be followed while its spirit was alive (<a href="../29_references/#source-64">64, Bohr, 2007</a>); the text is a newsletter retrospective by a party with an interest in continued scaling, on Intel's 2007 data.</p>
+<p>The end has more than one date, because the sources measure different things.</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Where the break is placed</th>
+<th>What is measured</th>
+<th>Grade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bohr (<a href="../29_references/#source-64">64, Bohr, 2007</a>)</td>
+<td>The letter of the law could no longer be followed in 2007</td>
+<td>Device physics: leakage and voltage on Intel processes</td>
+<td>E2 (editorial)</td>
+</tr>
+<tr>
+<td>Hennessy and Patterson (<a href="../29_references/#source-67">67, Hennessy &amp; Patterson, 2019</a>)</td>
+<td>Slowed significantly in 2007, almost nothing by 2012</td>
+<td>Power per mm^2 of Intel processors (their Figure 3)</td>
+<td>E2</td>
+</tr>
+<tr>
+<td>Thompson and Spanuth (<a href="../29_references/#source-71">71, Thompson &amp; Spanuth, 2018</a>)</td>
+<td>2004 to 2005</td>
+<td>Quality-adjusted performance per dollar of processors, from US Bureau of Labor Statistics data: 48 percent a year in 2000 to 2004, under 10 percent a year from 2008</td>
+<td>E5 (working paper)</td>
+</tr>
+</tbody>
+</table>
+<p>The series are not combined here: a price index, the power density of processors and the physics of a transistor are different measures. The chapter writes "2004 to 2012" and attributes each date to its measure.</p>
+<h2 id="the-end-of-the-free-lunch-multicore-and-domain-specific-architecture">The end of the free lunch: multicore and domain-specific architecture</h2>
+<p>Hennessy and Patterson set the size of the change. Their Figure 6, single-program integer performance (SPECint, a standard single-thread benchmark, relative to the VAX-11/780), prints four eras: RISC, 52 percent a year; the end of Dennard scaling and multicore, 23 percent; Amdahl's law (the limit that a program's serial part sets on parallel speedup), 12 percent; and "End of the Line", 3 percent a year (<a href="../29_references/#source-67">67, Hennessy &amp; Patterson, 2019</a>). The last, about 3 percent a year in the latest period (to about 2018), is for a single-thread integer benchmark, not for throughput or parallel workloads. The authors infer that with Dennard scaling gone the limit is thermal design power and that "inefficiency limits improvement in performance to only a few percent per year", and expected the roughly 15-fold gap between Moore's law and Intel's transistor counts to grow (an <em>expected</em> statement of 2018) (<a href="../29_references/#source-67">67, Hennessy &amp; Patterson, 2019</a>).</p>
+<p>Multicore was the response from 2005. Esmaeilzadeh and colleagues projected in 2011, from a model fed with measurements of more than 150 processors, that at 22 nm 21 percent of a fixed-size chip must be powered off and at 8 nm more than 50 percent, leaving "a nearly 24-fold gap from a target of doubled performance per generation" through 2024 (<a href="../29_references/#source-68">68, Esmaeilzadeh et al., 2011</a>). It is a projection under ITRS assumptions that the chapter does not test.</p>
+<p>The argument for specialisation rests on circuit-level energy. At 45 nm Horowitz puts a DRAM access at 1 to 2 nJ against about 10 pJ for a functional operation, "a couple of orders-of-magnitude", and a programmable processor at 70 pJ per instruction against a few pJ for the operation (<a href="../29_references/#source-69">69, Horowitz, 2014</a>). Dally, Turakhia and Han put the energy to fetch and interpret an instruction at 10 to 4,000 times that of a simple add, and conclude that domain-specific accelerators are "one of the few remaining ways" to improve performance and efficiency now that Moore's law has ended (<a href="../29_references/#source-70">70, Dally et al., 2020</a>). Horowitz's figures show that data movement already dominated energy in 2014. The two sources are not independent, their boundary is the circuit, not the board, and two authors build accelerators (Dally at NVIDIA, Patterson on the TPU papers).</p>
+<h2 id="the-gpu-from-graphics-engine-to-general-parallel-engine">The GPU: from graphics engine to general parallel engine</h2>
+<p>NVIDIA's Tesla architecture, "introduced in November 2006 in the GeForce 8800 GPU", unified the vertex and pixel processors into a massively multithreaded array programmable in C or through graphics APIs (<a href="../29_references/#source-80">80, Lindholm et al., 2008</a>); the paper is peer reviewed and written by NVIDIA engineers. CUDA has two dates. NVIDIA says in a retrospective of November 2026 that it announced CUDA in November 2006 (<a href="../29_references/#source-83">83, Murray, 2026</a>). Its archive lists CUDA Toolkit 1.0 as June 2007 (<a href="../29_references/#source-82">82, NVIDIA, 2026</a>), and the Programming Guide 1.0 is dated 23 June 2007 (<a href="../29_references/#source-81">81, NVIDIA, 2007</a>). The chapter writes: announced November 2006, first toolkit June 2007.</p>
+<p>The only precursor in the ledger is Raina, Madhavan and Ng, who report a GPU implementation of deep belief network learning (an early deep-learning model) up to 70 times faster than a dual-core CPU implementation for large models, and a four-layer network with 100 million parameters learned in around a day instead of several weeks (<a href="../29_references/#source-84">84, Raina et al., 2009</a>). "Up to" is a best case, the baseline is a dual-core CPU implementation, and "several weeks" is the authors' estimate. Other work of 2009 to 2011 is not in the ledger.</p>
+<p>AlexNet is the moment the hardware limit became visible. Krizhevsky, Sutskever and Hinton trained a network of 60 million parameters and 650,000 neurons, five convolutional and three fully connected layers, on 1.2 million training images with "a very efficient GPU implementation", in five to six days on two NVIDIA GTX 580 3 GB GPUs (<a href="../29_references/#source-85">85, Krizhevsky et al., 2012</a>). In ILSVRC-2012 their entry reached a top-5 test error of 15.3 percent against 26.2 percent for the second-best; the figure is self-reported and is for an ensemble, two of whose networks were pre-trained on a larger ImageNet release (<a href="../29_references/#source-85">85, Krizhevsky et al., 2012</a>). Hardware was one cause; the network design and the data were others, and the ledgers do not measure the data. The authors state the hardware limit directly: "the network's size is limited mainly by the amount of memory available on current GPUs and by the amount of training time that we are willing to tolerate", which is why it was spread across two GPUs. They also expected that results "can be improved simply by waiting for faster GPUs and bigger datasets" (<a href="../29_references/#source-85">85, Krizhevsky et al., 2012</a>). Memory and training time are named together, so the source supports coexisting limits, not a hand-over.</p>
+<p>cuDNN's authors noted in 2014 that kernel work "must be repeated as new parallel processors emerge" (<a href="../29_references/#source-86">86, Chetlur et al., 2014</a>) (Chapter 12).</p>
+<h2 id="tensor-cores-and-mixed-precision">Tensor cores and mixed precision</h2>
+<p>NVIDIA announced the Tesla V100 on 10 May 2017 with "120 teraflops of deep learning performance", without a ship date (<a href="../29_references/#source-88">88, NVIDIA, 2017</a>). The white paper, version 1.1 of August 2017, gives 125 Tensor TFLOPS peak "based on GPU Boost clock", with FP16 inputs and FP32 accumulation, beside 900 GB/s of HBM2 memory bandwidth (<a href="../29_references/#source-87">87, NVIDIA, 2017</a>). The chapter uses 125 and names the document; 120 is the figure of the press release. Both are specifications (E3), not results.</p>
+<p>Mixed-precision training with half-precision values and an FP32 master copy "nearly halves memory requirements and, on recent GPUs, speeds up arithmetic" without loss of accuracy in the authors' experiments (<a href="../29_references/#source-89">89, Micikevicius et al., 2018</a>). Precision is a hardware feature that changes memory as well as arithmetic; Chapter 10 owns the ladder of formats.</p>
+<p>The constraint relieved was 16-bit matrix-multiply throughput. The white paper does not say memory is next; that is the book's reading.</p>
+<h2 id="the-first-tpu-an-inference-chip">The first TPU: an inference chip</h2>
+<p>Google's first TPU has been deployed in its data centres "since 2015" to accelerate neural-network inference; the paper gives no month (<a href="../29_references/#source-90">90, Jouppi et al., 2017</a>). Its peak is 92 TeraOps per second, a specification of 8-bit integer operations (E3), against 34 GB/s of bandwidth to the off-chip weight memory (<a href="../29_references/#source-90">90, Jouppi et al., 2017</a>). Google's projection that voice search for three minutes a day would double its data centres prompted a chip built in 15 months, and training stayed on off-the-shelf GPUs (<a href="../29_references/#source-90">90, Jouppi et al., 2017</a>).</p>
+<p>On six production workloads, 95 percent of Google's inference demand, the TPU was on average about 15 to 30 times faster than its contemporary GPU or CPU (an NVIDIA K80 and an Intel Haswell), with TOPS per watt about 30 to 80 times higher (<a href="../29_references/#source-90">90, Jouppi et al., 2017</a>). The paper is peer reviewed (E2), but it is a measurement by the chip's maker on its own workloads, against 2015 contemporaries, with the K80 run without Boost mode. It is not E1.</p>
+<p>Four of the six applications were memory-bandwidth limited on the TPU; with the K80's GDDR5 memory the authors estimate it would be 30 to 50 times faster, a hypothetical revision (<a href="../29_references/#source-90">90, Jouppi et al., 2017</a>). So the paper itself puts memory bandwidth beside arithmetic from the first day of deployment. The specifications agree: 92 TOPS against 34 GB/s is a ridge point near 2,700 operations per byte when a multiply-accumulate counts as two operations, as the 92 TOPS does and as Chapter 2 counts; the paper prints about 1,350, counting it as one (the book's arithmetic, E5; Chapter 2 defines the ridge point as the arithmetic intensity at which the bandwidth roof meets the compute roof).</p>
+<h2 id="training-silicon-tpu-v2-v3-bfloat16-and-the-a100">Training silicon: TPU v2, v3, bfloat16 and the A100</h2>
+<p>Google announced its second-generation TPU on 17 May 2017: devices of "up to 180 teraflops of floating-point performance" and a 64-device pod of up to 11.5 petaflops, offered through Google Cloud. Availability was "coming" and the precision basis is not stated (<a href="../29_references/#source-91">91, Dean &amp; Hölzle, 2017</a>). The post says each device includes a custom high-speed network for pods. That sentence is the only source in the ledger for the fabric becoming part of the chip design (L3), and it is a vendor blog. Google's TPU v4 paper, peer reviewed (ISCA 2023) and by the vendor's engineers, says that v4 has been "deployed since 2020" (<a href="../29_references/#source-92">92, Jouppi et al., 2023</a>).</p>
+<p>The A100 is the next GPU step. NVIDIA's white paper lists dense peak rates per GPU of 312 TFLOPS for FP16 and BF16, doubled with 2:4 structured sparsity, which applies only to networks pruned to that pattern (<a href="../29_references/#source-94">94, NVIDIA, 2020</a>). The chapter gives the dense figure first. The white paper also gives 1,555 GB/s of HBM2 bandwidth, 73 percent more than the V100 (<a href="../29_references/#source-94">94, NVIDIA, 2020</a>). NVIDIA's press release of 14 May 2020 says the A100 "is in full production and shipping to customers worldwide" (<a href="../29_references/#source-95">95, NVIDIA, 2020</a>), a vendor statement (E4) whose general-availability date was not independently verified.</p>
+<h2 id="scaling-laws-large-models-and-the-demand-shock">Scaling laws, large models and the demand shock</h2>
+<h3 id="compute-becomes-the-unit-of-progress">Compute becomes the unit of progress</h3>
+<p>The Transformer's big model was trained on eight NVIDIA P100 GPUs in 3.5 days, at an estimated 2.3 × 10^19 FLOP (training time times GPUs times an assumed sustained 9.5 TFLOPS per P100) (<a href="../29_references/#source-13">13, Vaswani et al., 2017</a>). GPT-3, three years later, is recorded at 3.14 × 10^23 FLOP (the authors' calculation). It was trained on V100 GPUs on "part of a high-bandwidth cluster provided by Microsoft", with model parallelism used "without running out of memory"; the paper gives no GPU count, duration or utilisation, so none is inferred (<a href="../29_references/#source-96">96, Brown et al., 2020</a>). The ratio is about 14,000, an order of magnitude only, since the methods differ (E5). Memory is the paper's stated reason for a design choice; the book reads the cluster network as the next limit, which no source states.</p>
+<p>Kaplan and colleagues found that loss scales as a power law with model size, data and compute (<a href="../29_references/#source-18">18, Kaplan et al., 2020</a>). Hoffmann and colleagues changed the allocation: model size and training tokens should be scaled equally, and Chinchilla (70 billion parameters, 1.4 trillion tokens, the compute of Gopher) outperformed Gopher and GPT-3 (<a href="../29_references/#source-19">19, Hoffmann et al., 2022</a>). Both are empirical fits recorded as preprints, for training cost only. The move from about 1.7 training tokens per parameter in GPT-3 to 20 in Chinchilla is a change of recipe, not of hardware (the book's arithmetic).</p>
+<p>Epoch AI estimates that the training compute of notable models grew about 4.1 times a year (90 percent CI 3.7 to 4.6) from 2010 to May 2024 (<a href="../29_references/#source-74">74, Sevilla &amp; Roldán, 2024</a>) and 5 times a year for frontier language models since 2020 on its dashboard of 5 November 2026 (<a href="../29_references/#source-75">75, Epoch AI, 2026</a>). Both are E5 estimates. Epoch says the trend is likely to hold "absent new bottlenecks or large breakthroughs", an <em>expected</em> statement and not an observation.</p>
+<h3 id="the-demand-shock-in-company-filings">The demand shock in company filings</h3>
+<p>OpenAI introduced ChatGPT on 30 November 2022 as a free research preview (<a href="../29_references/#source-117">117, OpenAI, 2022</a>). The hardware was already in design or build: NVIDIA announced the H100 about eight months earlier (<a href="../29_references/#source-118">118, NVIDIA, 2022</a>) and started shipping it in the fiscal year that ended on 29 January 2023 (<a href="../29_references/#source-121">121, NVIDIA Corporation, 2023</a>); AWS made Trainium (Trn1) generally available seven weeks before (<a href="../29_references/#source-130">130, AWS, 2022</a>). The launch cannot have caused these generations; the question is whether it changed volume.</p>
+<p>NVIDIA's revenue is a supply-side figure: it records what was sold, not what was asked for, and the ledgers do not measure whether supply limited sales. Fiscal 2023 ended two months after the launch and is mostly pre-ChatGPT, so its USD 15.0 billion is the nearest pre-shock datum, and its factor of 1.4 on fiscal 2022 the pre-shock growth rate.</p>
+<table>
+<thead>
+<tr>
+<th>NVIDIA fiscal year (ended)</th>
+<th>Data Center revenue, USD million</th>
+<th>Factor on prior year</th>
+<th>Source, grade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2023 (29 January 2023)</td>
+<td>15,005</td>
+<td>1.4 (fiscal 2022: 10,613)</td>
+<td>(<a href="../29_references/#source-121">121, NVIDIA Corporation, 2023</a>), E2</td>
+</tr>
+<tr>
+<td>2024 (28 January 2024)</td>
+<td>47,525</td>
+<td>3.2</td>
+<td>(<a href="../29_references/#source-122">122, NVIDIA Corporation, 2025</a>), E2</td>
+</tr>
+<tr>
+<td>2025 (26 January 2025)</td>
+<td>115,186</td>
+<td>2.4</td>
+<td>(<a href="../29_references/#source-122">122, NVIDIA Corporation, 2025</a>), E2</td>
+</tr>
+<tr>
+<td>2026 (25 January 2026)</td>
+<td>193,737</td>
+<td>1.7</td>
+<td>(<a href="../29_references/#source-123">123, NVIDIA Corporation, 2026</a>), E2</td>
+</tr>
+</tbody>
+</table>
+<p>Data Center is NVIDIA's end-market line, Compute plus Networking: revenue, not units or tokens. Fiscal 2026 ended on 25 January 2026, so it is mostly calendar 2025 (<a href="../29_references/#source-123">123, NVIDIA Corporation, 2026</a>). For fiscal 2026 the filing states that Data Center computing grew 59 percent and networking 142 percent (<a href="../29_references/#source-123">123, NVIDIA Corporation, 2026</a>); the Compute and Networking amounts in the ledger do not sum to the printed total, so only the total and the rates are used. For the quarter ended 25 October 2026 (13 weeks, inferred from the fiscal calendar) NVIDIA reports Data Center revenue of USD 107.6 billion, up 110 percent on a year earlier (<a href="../29_references/#source-125">125, NVIDIA, 2026</a>); the release is unaudited (E4), and the quarter is 2.3 times the whole of fiscal 2024 (the book's arithmetic). NVIDIA's own outlook for the fourth quarter of fiscal 2027 is total revenue of USD 130.0 billion plus or minus 3 percent (<a href="../29_references/#source-125">125, NVIDIA, 2026</a>), an <em>expected</em> company figure.</p>
+<p>The steep rise from fiscal 2024 is consistent with a demand shock; it does not prove one. Rival causes are not tested: model releases other than ChatGPT, cloud roadmaps already under way, and limits on production. The split does not show a steady shift to the fabric: Networking grew 1.5 times against 2.6 times for Compute in fiscal 2025, and 142 against 59 percent in fiscal 2026. Revenue is not a limit, and Networking includes products inside racks, so the series says nothing about which layer binds.</p>
+<table>
+<thead>
+<tr>
+<th>Company</th>
+<th>Measure and period</th>
+<th>Latest figures as filed, USD billion</th>
+<th>2026, company expectation</th>
+<th>Definition to note</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alphabet</td>
+<td>Capital expenditures, calendar year</td>
+<td>52.5 (2024); 91.4 (2025)</td>
+<td>"Significantly increase" on 2025; no figure</td>
+<td>Cash line for property and equipment; not AI-only</td>
+<td>(<a href="../29_references/#source-141">141, Alphabet, 2026</a>)</td>
+</tr>
+<tr>
+<td>Amazon</td>
+<td>Cash capital expenditures, calendar year</td>
+<td>77.7 (2024); 128.3 (2025)</td>
+<td>About 220; "meaningfully increase in 2027"</td>
+<td>Cash, net of proceeds and incentives; includes fulfilment network; not AI-only</td>
+<td>(<a href="../29_references/#source-141">141, Alphabet, 2026</a>) (<a href="../29_references/#source-143">143, Meta, 2026</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>The capital expenditure data in the ledger begin in 2024, so they cannot show a shock. Alphabet's grew 1.7 times from 2024 to 2025 and Amazon's 1.7 times; both companies expect more in 2026 (<em>expected</em>).</p>
+<h3 id="compute-becomes-a-legal-quantity">Compute becomes a legal quantity</h3>
+<p>Article 51(2) of the AI Act, Regulation (EU) 2024/1689, presumes that a general-purpose AI model has high impact capabilities pursuant to Article 51(1), point (a), a criterion for classing a model as one with systemic risk (Chapters 13 and 22), when the cumulative computation used for its training is greater than 10^25 floating point operations; Article 51(3) lets the Commission amend the figure by delegated act (<a href="../29_references/#source-140">140, European Union, 2024</a>). The consolidated text of 27 July 2026 shows 10^25; later amendment was not checked. The quantity of the scaling laws became a quantity in EU law, at about 32 times the GPT-3 estimate (the book's arithmetic).</p>
+<h2 id="the-counter-position-the-story-is-hardware-driven">The counter-position: the story is hardware-driven</h2>
+<p>The strongest opposing view is that the history is read backwards from the chips: algorithms and data, not hardware, drove the progress. The evidence answers two of its parts and cannot answer the others. Hernandez and Brown (a preprint, not graded E2) measured that training an ImageNet classifier to AlexNet-level accuracy needed 44 times less compute in 2019 than in 2012, "algorithmic efficiency doubling every 16 months", against 11 times from Moore's law over the same period (the wording of the arXiv abstract page); hardware and algorithmic gains "multiply and can be on a similar scale" (<a href="../29_references/#source-72">72, Hernandez &amp; Brown, 2020</a>). Ho and colleagues (a preprint, not graded E2) estimate that the compute needed to reach a set performance in language-model pre-training halved about every 8 months (95 percent CI about 5 to 14 months), "substantially faster than hardware gains per Moore's Law", and put the transformer at the equivalent of 3 to 46 times compute at the time (<a href="../29_references/#source-73">73, Ho et al., 2024</a>). Chinchilla shows a better recipe moving the frontier on a fixed budget (<a href="../29_references/#source-19">19, Hoffmann et al., 2022</a>). The evidence cannot answer the other parts: data, which no ledger measures, and whether the available hardware shaped which algorithms succeeded.</p>
+<p>Each answered part has limits. The 44 times is for one vision task, and the paper's footnote gives 30 times if AlexNet had trained for 62 rather than 90 epochs; the 11 times is a Moore's-law comparator, not a measured hardware gain (<a href="../29_references/#source-72">72, Hernandez &amp; Brown, 2020</a>). The 8-month halving is measured on perplexity on two small benchmarks, and the body of the paper gives a median of 8.4 months (95 percent CI 4.5 to 14.3). The same paper's decomposition goes the other way: "the increase in compute made an even larger contribution", 60 to 95 percent of the gains against 5 to 40 percent for algorithms (<a href="../29_references/#source-73">73, Ho et al., 2024</a>). That compute is compute scaling: the number of chips, the money spent and the time run, as well as the efficiency of each chip, and the ledger does not separate them. Required compute falling 2.8 times a year (from the abstract's 8 months; 2.7 from the body's 8.4) and training compute rising 4 to 5 times a year (Epoch, E5) are different quantities (the book's arithmetic).</p>
+<h2 id="a-dated-timeline-of-generations-2012-to-2026">A dated timeline of generations, 2012 to 2026</h2>
+<p>The argument table holds the rows for which a limit can be discussed, with the workload class, the constraint relieved and the next layer, marked (s) where the source states it and (b) where it is the book's reading. "Inference" and "Not stated" are outside the classes W1 to W5 as Chapter 2 scopes them. The status register holds the dated record that later chapters use and do not repeat. Specifications are held for Chapters 4 and 5.</p>
+<table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Event</th>
+<th>Workload</th>
+<th>Constraint relieved</th>
+<th>Next layer</th>
+<th>Grade, source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2012</td>
+<td>AlexNet on two GTX 580 GPUs</td>
+<td>W1, image classification</td>
+<td>Arithmetic throughput (b)</td>
+<td>L2 Memory beside training time (s)</td>
+<td>E2, (<a href="../29_references/#source-85">85, Krizhevsky et al., 2012</a>)</td>
+</tr>
+<tr>
+<td>2015</td>
+<td>First-generation TPU deployed</td>
+<td>Inference</td>
+<td>Energy and cost of 8-bit inference (b)</td>
+<td>L2 Memory (s: four of six applications bandwidth-limited)</td>
+<td>E2 paper, E3 for 92 TOPS, (<a href="../29_references/#source-90">90, Jouppi et al., 2017</a>)</td>
+</tr>
+<tr>
+<td>2017, announced</td>
+<td>Tesla V100, tensor peak 125 TFLOPS</td>
+<td>W1</td>
+<td>16-bit matrix throughput (b)</td>
+<td>L2 Memory (b)</td>
+<td>E3, (<a href="../29_references/#source-87">87, NVIDIA, 2017</a>)</td>
+</tr>
+<tr>
+<td>2017, announced</td>
+<td>Cloud TPU (TPU v2) with a pod network</td>
+<td>W1</td>
+<td>Training scale (b)</td>
+<td>L3 Interconnect (b; one vendor post)</td>
+<td>E3, (<a href="../29_references/#source-91">91, Dean &amp; Hölzle, 2017</a>)</td>
+</tr>
+<tr>
+<td>2020</td>
+<td>A100, dense 312 TFLOPS at FP16 or BF16, 1,555 GB/s</td>
+<td>W1</td>
+<td>16-bit throughput (b)</td>
+<td>L2 Memory (b: the ridge point rises)</td>
+<td>E3, (<a href="../29_references/#source-94">94, NVIDIA, 2020</a>)</td>
+</tr>
+<tr>
+<td>2020</td>
+<td>GPT-3 trained on part of a high-bandwidth cluster</td>
+<td>W1</td>
+<td>Aggregate memory and compute by parallelism (b)</td>
+<td>L2 Memory (b: the paper's design response); L3 Interconnect (b)</td>
+<td>E2, (<a href="../29_references/#source-96">96, Brown et al., 2020</a>); the FLOP count is E5</td>
+</tr>
+<tr>
+<td>2024, announced</td>
+<td>GB200 NVL72, a liquid-cooled rack-scale system</td>
+<td>Not stated</td>
+<td>Scale-up beyond one node (b)</td>
+<td>L4 Facility (b; Part V)</td>
+<td>E3, (<a href="../29_references/#source-120">120, NVIDIA, 2024</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>Only AlexNet and the first TPU state a limit in the source's own words, and both put memory beside arithmetic. The table has no row in which L2 was shown relieved, and the L3 step rests on one vendor post and the book's reading of one paper. The rows are the generations that have a published account, not a systematic sample, and no search for documents naming a different limit was run. None of the rows is E1: the audited benchmark that Chapter 2 grades E1 (MLPerf Training (<a href="../29_references/#source-27">27, Mattson et al., 2020</a>)) post-dates the generations before 2017, and audited results for later generations are for Chapters 4, 14 and 15.</p>
+<table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Product</th>
+<th>Basis and statement</th>
+<th>Grade, source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2015</td>
+<td>First-generation TPU</td>
+<td>Deployed "since 2015" (Google); month not given</td>
+<td>E2, (<a href="../29_references/#source-90">90, Jouppi et al., 2017</a>)</td>
+</tr>
+<tr>
+<td>2017</td>
+<td>Tesla V100</td>
+<td>Announced 10 May; first delivery not found</td>
+<td>E3, (<a href="../29_references/#source-88">88, NVIDIA, 2017</a>)</td>
+</tr>
+<tr>
+<td>2017</td>
+<td>Cloud TPU (TPU v2)</td>
+<td>Announced 17 May; availability "coming" (Google)</td>
+<td>E3, (<a href="../29_references/#source-91">91, Dean &amp; Hölzle, 2017</a>)</td>
+</tr>
+<tr>
+<td>2018</td>
+<td>Cloud TPU</td>
+<td>Generally available 27 June, 180 teraflops (Google release note; it does not name v2)</td>
+<td>E4, (<a href="../29_references/#source-128">128, Google Cloud, 2026</a>)</td>
+</tr>
+<tr>
+<td>2019</td>
+<td>Cloud TPU v3</td>
+<td>Generally available 31 January (Google)</td>
+<td>E4, (<a href="../29_references/#source-128">128, Google Cloud, 2026</a>)</td>
+</tr>
+<tr>
+<td>2019</td>
+<td>AWS Inferentia (Inf1)</td>
+<td>Generally available 3 December (AWS)</td>
+<td>E4, (<a href="../29_references/#source-129">129, AWS, 2019</a>)</td>
+</tr>
+<tr>
+<td>2019</td>
+<td>Cloud TPU v2 and v3 Pods</td>
+<td>Generally available 5 December (Google)</td>
+<td>E4, (<a href="../29_references/#source-128">128, Google Cloud, 2026</a>)</td>
+</tr>
+<tr>
+<td>2020</td>
+<td>A100</td>
+<td>"In full production and shipping" on 14 May (NVIDIA)</td>
+<td>E4, (<a href="../29_references/#source-95">95, NVIDIA, 2020</a>)</td>
+</tr>
+<tr>
+<td>2020</td>
+<td>TPU v4</td>
+<td>"Deployed since 2020" (Google authors)</td>
+<td>E2, (<a href="../29_references/#source-92">92, Jouppi et al., 2023</a>)</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>H100</td>
+<td>Announced 22 March, availability "starting in the third quarter"</td>
+<td>E3, (<a href="../29_references/#source-118">118, NVIDIA, 2022</a>)</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>AWS Trainium (Trn1)</td>
+<td>Generally available 10 October (AWS)</td>
+<td>E4, (<a href="../29_references/#source-130">130, AWS, 2022</a>)</td>
+</tr>
+<tr>
+<td>FY2023 (to 29 January 2023)</td>
+<td>H100</td>
+<td>Shipping started in the fiscal year (filing)</td>
+<td>E2, (<a href="../29_references/#source-121">121, NVIDIA Corporation, 2023</a>)</td>
+</tr>
+<tr>
+<td>2023</td>
+<td>H200</td>
+<td>Announced 13 November, shipping <em>expected</em> in the second quarter of 2024; NVIDIA's claim to be the first GPU with HBM3e</td>
+<td>E3, (<a href="../29_references/#source-119">119, NVIDIA, 2023</a>)</td>
+</tr>
+<tr>
+<td>2023</td>
+<td>AMD Instinct MI300X</td>
+<td>"Announced the availability" on 6 December (AMD)</td>
+<td>E4, (<a href="../29_references/#source-136">136, AMD, 2023</a>)</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>Blackwell</td>
+<td>Announced 18 March</td>
+<td>E3, (<a href="../29_references/#source-120">120, NVIDIA, 2024</a>)</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>Meta MTIA</td>
+<td>"Deployed ... and is now serving models in production", 10 April (Meta)</td>
+<td>E4, (<a href="../29_references/#source-134">134, Meta, 2024</a>)</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>H200</td>
+<td>Available at CoreWeave by 28 August (NVIDIA)</td>
+<td>E4, (<a href="../29_references/#source-124">124, NVIDIA, 2024</a>)</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>AWS Trainium2</td>
+<td>Generally available 3 December (AWS)</td>
+<td>E4, (<a href="../29_references/#source-131">131, AWS, 2024</a>)</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>Trillium (TPU v6e)</td>
+<td>Generally available, release note of 16 December (Google)</td>
+<td>E4, (<a href="../29_references/#source-128">128, Google Cloud, 2026</a>)</td>
+</tr>
+<tr>
+<td>FY2025 Q4 (to 26 January 2025)</td>
+<td>Blackwell</td>
+<td>Production systems shipping (filing)</td>
+<td>E2, (<a href="../29_references/#source-122">122, NVIDIA Corporation, 2025</a>)</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>AMD MI350 Series</td>
+<td>Unveiled 12 June; first shipment not found</td>
+<td>E4, (<a href="../29_references/#source-137">137, AMD, 2025</a>)</td>
+</tr>
+<tr>
+<td>FY2026 Q2 (to 27 July 2025, derived from the fiscal calendar)</td>
+<td>Blackwell Ultra (GB300)</td>
+<td>Production units shipping (filing)</td>
+<td>E2, (<a href="../29_references/#source-123">123, NVIDIA Corporation, 2026</a>)</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>AWS Trainium3</td>
+<td>UltraServers generally available 2 December (AWS)</td>
+<td>E4, (<a href="../29_references/#source-132">132, AWS, 2025</a>)</td>
+</tr>
+<tr>
+<td>2026</td>
+<td>Microsoft Maia 200</td>
+<td>"Deployed" in the US Central region, 26 January, per Microsoft</td>
+<td>E4, (<a href="../29_references/#source-133">133, Microsoft, 2026</a>)</td>
+</tr>
+<tr>
+<td>2026</td>
+<td>Meta MTIA 300</td>
+<td>In production, 11 March, per Meta; MTIA 400, 450 and 500 <em>expected</em> by Meta</td>
+<td>E4, (<a href="../29_references/#source-135">135, Meta, 2026</a>)</td>
+</tr>
+<tr>
+<td>2026</td>
+<td>Ironwood (TPU7x)</td>
+<td>Generally available 31 March; preview from 24 November 2025 (Google release notes)</td>
+<td>E4, (<a href="../29_references/#source-128">128, Google Cloud, 2026</a>)</td>
+</tr>
+<tr>
+<td>FY2027 Q3 (to 25 October 2026)</td>
+<td>Vera Rubin NVL72</td>
+<td>NVIDIA states that it has shipped; no delivery count is public (unaudited release of 17 November)</td>
+<td>E4, (<a href="../29_references/#source-125">125, NVIDIA, 2026</a>)</td>
+</tr>
+<tr>
+<td>2026</td>
+<td>AMD Helios racks with MI450</td>
+<td>Running at named customers, 3 November (AMD)</td>
+<td>E4, (<a href="../29_references/#source-138">138, AMD, 2026</a>)</td>
+</tr>
+<tr>
+<td>2026</td>
+<td>Intel Crescent Island</td>
+<td>Customer sampling <em>expected</em> in the second half; not confirmed by 2026-12-04</td>
+<td>E3, (<a href="../29_references/#source-139">139, Intel, 2025</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>Rows are ordered by the date of the statement and, for fiscal periods, by period end. The year is that of the first dated statement of the kind named in the third column: announcement, deployment, general availability or shipping. A row that says "announced" is not availability. One rule grades vendor status statements E4, and announcements and datasheet specifications E3.</p>
+<h3 id="worked-example-growth-rates-doubling-times-and-ridge-points">Worked example: growth rates, doubling times and ridge points</h3>
+<p>Inputs are published values with their grades in the comments; the outputs are the book's arithmetic (E5). Other ratios in the text, such as the capital expenditure factors, are single divisions of the printed figures.</p>
+<pre><code class="language-python">&quot;&quot;&quot;Chapter 3 worked example: rates, doubling times and ridge points.
+Inputs are published values (grades in comments); outputs are the book's arithmetic (E5).&quot;&quot;&quot;
+from math import log2
+
+def doubling_years(rate):            # annual growth rate -&gt; years to double
+    return 1 / log2(1 + rate)
+
+def factor_per_year(months):         # doubling or halving time in months -&gt; factor per year
+    return 2 ** (12 / months)
+
+# Hennessy and Patterson 2019, Figure 6 (single-thread SPECint, E2): printed rate and doubling time
+eras = {&quot;RISC&quot;: (0.52, 1.5), &quot;multicore&quot;: (0.23, 3.5), &quot;Amdahl&quot;: (0.12, 6), &quot;end of the line&quot;: (0.03, 20)}
+for name, (rate, printed) in eras.items():
+    print(f&quot;{name:16s} implied doubling {doubling_years(rate):5.1f} y, printed {printed} y&quot;)
+print(&quot;2X per 1.5 y = %.0f%% a year; 2X per 20 y = %.1f%% a year&quot; % (100 * (2 ** (1 / 1.5) - 1), 100 * (2 ** (1 / 20) - 1)))
+
+# Epoch AI (E5): growth of training compute as a factor per year -&gt; doubling time in months
+for label, f in {&quot;notable models 2010 to 2024&quot;: 4.1, &quot;frontier models since 2020&quot;: 5.0}.items():
+    print(f&quot;{label}: doubling every {12 / log2(f):.1f} months&quot;)
+
+# Ho et al. 2024 (preprint, not graded E2): required compute halves every 8 months (95% CI 5 to 14)
+for m in (8, 5, 14):
+    print(f&quot;halving every {m:2d} months = {factor_per_year(m):.2f}x less compute per year&quot;)
+
+# Ridge point = peak operations per second / memory bandwidth (specifications, E3, dense)
+chips = {&quot;TPU v1, 8-bit, 2015&quot;: (92e12, 34e9),
+         &quot;V100, FP16 tensor, 2017&quot;: (125e12, 900e9),
+         &quot;A100, FP16 dense, 2020&quot;: (312e12, 1555e9)}
+for name, (ops, bw) in chips.items():
+    print(f&quot;{name:24s} ridge point {ops / bw:6.0f} operations per byte&quot;)
+print(&quot;TPU v1 with a MAC counted as one operation: %.0f&quot; % (92e12 / 2 / 34e9))
+print(&quot;V100 to A100: peak x%.2f, bandwidth x%.2f&quot; % (312 / 125, 1555 / 900))
+
+# Other derived figures (GPT-3 and Transformer FLOP, tokens, NVIDIA filings in USD million)
+print(&quot;GPT-3 / Transformer %.0f; 1e25 / GPT-3 %.1f; tokens per parameter %.1f and %.1f&quot;
+      % (3.14e23 / 2.3e19, 1e25 / 3.14e23, 300 / 175, 1.4e12 / 70e9))
+print(&quot;FY2025 Compute x%.1f, Networking x%.1f&quot; % (102196 / 38950, 12990 / 8575))
+rev = [15005, 47525, 115186, 193737]
+print(&quot;revenue factors:&quot;, [round(b / a, 1) for a, b in zip(rev, rev[1:])], &quot;FY2026 / FY2023: %.1f&quot; % (rev[-1] / rev[0]))
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Result</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hennessy and Patterson eras, implied doubling</td>
+<td>1.7, 3.3, 6.1 and 23.4 years against printed 1.5, 3.5, 6 and 20</td>
+<td>The printed labels are approximate. The widest gap is RISC: 2X per 1.5 years would be 59 percent a year, not 52. A doubling in 20 years compounds to 3.5 percent a year, against the printed 3. Use the printed percentage with its scope</td>
+</tr>
+<tr>
+<td>Epoch growth</td>
+<td>Doubling every 5.9 months (4.1 times a year) and 5.2 months (5 times a year)</td>
+<td>Agrees with the 5.2 months on the dashboard</td>
+</tr>
+<tr>
+<td>Ho et al. halving</td>
+<td>2.83, 5.28 and 1.81 times less compute per year for 8, 5 and 14 months</td>
+<td>The interval is wide: the bounds differ by about a factor of three in annual terms</td>
+</tr>
+<tr>
+<td>Ridge point</td>
+<td>About 2,706 (first TPU, 8-bit, to weight memory, a multiply-accumulate counted as two operations; 1,353 counted as one, the paper's 1,350), 139 (V100) and 201 (A100, dense)</td>
+<td>Not comparable across rows: precision, memory and operation counting differ</td>
+</tr>
+<tr>
+<td>V100 to A100</td>
+<td>Peak arithmetic × 2.50, bandwidth × 1.73</td>
+<td>The ridge point rose by 44 percent in one generation</td>
+</tr>
+<tr>
+<td>Other</td>
+<td>GPT-3 over Transformer 13,652; threshold over GPT-3 31.8; 1.7 and 20 tokens per parameter; Networking and Compute factors for fiscal 2025 1.5 and 2.6; revenue factors 3.2, 2.4, 1.7 and 12.9 for fiscal 2026 over 2023</td>
+<td>Revenue, not units</td>
+</tr>
+</tbody>
+</table>
+<p>For FP16 tensor operations at dense peak, arithmetic grew 2.5 times and bandwidth 1.7 times from the V100 to the A100, so a kernel needed 44 percent more operations per byte moved from memory to reach the peak. This illustrates why memory is named beside arithmetic; it does not show it, because a ridge point against DRAM bandwidth ignores on-chip reuse. With sparsity the A100 figure would be 401, hence dense first. Dense FP16 or BF16 ridge points run 139 (V100), 201 (A100) and 295 (H100, from Chapter 2), a rise of about 47 percent from the A100 to the H100, then 247 to 315 across the 2023 to 2025 parts of Chapter 2: a rise over three generations and no clear rise after. The H100 is not a row of the argument table, and FP8 is not shown (Chapter 10). Chapter 2's within-vendor statement agrees: about -5 percent from the H100 to the B200 and about +28 percent from the MI300X to the MI355X. These are peaks, not sustained rates.</p>
+<h3 id="practical-guide-dating-a-hardware-claim">Practical guide: dating a hardware claim</h3>
+<p><strong>Purpose.</strong> Fix the date at which a statement about a hardware generation was true, so that comparisons, purchases and risk notes rest on availability, not announcement.</p>
+<p><strong>Roles.</strong> The architect owns the record, procurement supplies contract dates, and a second person opens the source and signs.</p>
+<p><strong>Steps.</strong></p>
+<ol>
+<li>Name the object: product, generation, scope (chip, package, node or rack) and precision.</li>
+<li>Find the primary document and record its type (specification, filing, vendor release, paper), its date and its evidence grade E1 to E5 (Chapter 2). No E1 source exists for a status claim; say so.</li>
+<li>Record three dates separately: announced, first shipped or deployed, and generally available to a customer of your kind in your region. Write "not found" where the source gives none.</li>
+<li>Record who states each date; a vendor retrospective written years later is not a contemporary document.</li>
+<li>Convert a fiscal date to a period (NVIDIA's fiscal 2026 ended on 25 January 2026) and give a peak figure with its precision and sparsity assumption, dense figure first.</li>
+<li>Label every statement about the future <em>expected</em> or <em>speculation</em> and name who makes it.</li>
+<li>Set a re-check date. The book's default, not a sourced interval, is the earlier of 90 days and any purchase decision; adapt it to the procurement rules and the contract.</li>
+</ol>
+<pre><code class="language-yaml"># Illustrative claim-dating record, kept with the decision it supports
+claim: &quot;Vera Rubin NVL72 has begun shipping&quot;
+subject: {vendor: NVIDIA, generation: &quot;Vera Rubin&quot;, product: &quot;Vera Rubin NVL72&quot;, scope: rack, precision: &quot;not applicable (rack-level claim)&quot;}
+as_of: 2026-12-04
+sources:
+  - {id: 375, type: vendor earnings release, published: 2026-11-17, grade: E4}
+  - {id: 373, type: annual report on Form 10-K, published: 2026-02-25, grade: E2}
+e1_available: false   # no independent measurement exists for a status claim
+dates:
+  announced:
+    value: &quot;unveiled in fiscal 2026 (27 January 2025 to 25 January 2026); day not found&quot;
+    stated_by: &quot;NVIDIA, 10-K (source 373)&quot;
+  first_shipped:
+    value: &quot;fiscal Q3 2027 (27 July to 25 October 2026)&quot;
+    stated_by: &quot;NVIDIA, earnings release (source 375)&quot;
+  generally_available:
+    value: &quot;not found&quot;
+    vendor_reported: &quot;Oracle Cloud Infrastructure and Google Cloud A5X instances, source 375&quot;
+    region: &quot;not stated&quot;
+    stated_by: &quot;NVIDIA, earnings release (source 375), vendor-reported&quot;
+future_statements:
+  - text: &quot;Production shipments in the second half of fiscal 2027&quot;
+    label: expected
+    stated_by: &quot;NVIDIA, 10-K (source 373)&quot;
+    note: &quot;Met inside the stated window (26 July 2026 to 31 January 2027) by the shipping statement above&quot;
+owner: &quot;architect (role)&quot;
+verified_by: &quot;second reviewer (role)&quot;
+source_opened: true
+verified_on: 2026-12-04
+recheck_by: 2027-03-04
+decision_use: &quot;Not evidence of availability for a delivery date; the contract states one&quot;
+</code></pre>
+<p><strong>Definition of done.</strong> The record holds the three dates or "not found", each with who states it, a primary source with its grade, an as-of date, an owner, a verifier and a re-check date; every future statement is labelled; and the verifier has opened the source.</p>
+<h2 id="europes-position-in-the-history">Europe's position in the history</h2>
+<p>The sentence to test is that Europe's strengths lie upstream, in lithography tools and IP, and not in AI-accelerator volume. "Europe" is used in two senses, kept apart: the Union, which the Chips Act, the Decision and the AI Factories concern, and the United Kingdom, where Arm and Graphcore are registered. "Volume" means data-centre AI accelerators and is the book's yardstick, not the Union's. The ECA says the Union "focuses on ASICs" in microchip production (Annex I, paragraph 06), a category it defines as chips "tailored to specific tasks in industrial applications, such as automotive and manufacturing" (paragraph 03) (<a href="../29_references/#source-111">111, European Court of Auditors, 2025</a>); whether AI accelerators count among them it does not say, and the chapter does not test it. The search behind "no European accelerator volume" covered the ECA report, the Chips Act and Decision texts, EuroHPC pages for three of the 19 AI Factory sites, and SiPearl and Graphcore sources; the other 16 sites were not looked up.</p>
+<h3 id="upstream-tools-and-research">Upstream: tools and research</h3>
+<p>ASML states in its Annual Report 2025 that it "is currently the world's only manufacturer of EUV lithography systems" (<a href="../29_references/#source-107">107, ASML, 2026</a>), a company statement (E4) and not a measure of market share. A report by the Semiconductor Industry Association and the Boston Consulting Group of May 2024 says one European company makes up 87 percent of the lithography market (E5; the market definition is not in the sentence) (<a href="../29_references/#source-116">116, Varadarajan et al., 2024</a>). ASML expects its EXE platform to support high-volume manufacturing from 2027 (<em>expected</em>, by ASML), and says its output is limited by the capacity of Carl Zeiss SMT, its sole supplier of critical optics (<a href="../29_references/#source-107">107, ASML, 2026</a>), and it opened a joint High NA lithography lab with imec in Veldhoven on 3 June 2024 (<a href="../29_references/#source-108">108, imec and ASML, 2024</a>). The European Court of Auditors (ECA) describes the Union as holding "a key competitive advantage in producing equipment for advanced microchip manufacturing", with logic design led by the United States, and records that the Union's share of global manufacturing capacity across all chip types fell to "just 9 %" in 2020 and that it had no manufacturing capability below 22 nm that year (<a href="../29_references/#source-111">111, European Court of Auditors, 2025</a>). Which nodes in the register use EUV tools is not established here; Chapter 20 follows that chain.</p>
+<p>The same control test applies to tools and to IP. The ledger does not evidence ASML's dependence on United States content. It does record the ECA's sentence that "the export of ASML's advanced equipment to China was restricted as the outcome of discussions between the US and the Netherlands" (<a href="../29_references/#source-111">111, European Court of Auditors, 2025</a>).</p>
+<h3 id="ip-arm">IP: Arm</h3>
+<p>Arm is a United Kingdom company. Its first silicon was operational on 25 April 1985 (<a href="../29_references/#source-105">105, Furber, 2017</a>) and the first chip was delivered to Acorn on 26 April (<a href="../29_references/#source-102">102, Walshe, 2015</a>), two events; it was founded as a company in November 1990 as a joint venture of Acorn, Apple and VLSI Technology, on its own account (<a href="../29_references/#source-104">104, Arm Editorial Team, 2026</a>). Its annual report for the year to 31 March 2026 gives registration in England and Wales and SoftBank's holding as about 86.4 percent on 21 May 2026 (<a href="../29_references/#source-106">106, Arm Holdings plc, 2026</a>). Arm's IP sits in the CPUs of AI systems, for example NVIDIA's Grace CPU Superchip, announced on 22 March 2022 (<a href="../29_references/#source-100">100, NVIDIA, 2022</a>). Arm also reports that its Neoverse V series cores meet or exceed United States and United Kingdom export-control thresholds and need licences for the PRC (<a href="../29_references/#source-106">106, Arm Holdings plc, 2026</a>). <em>AI Export Control</em>, Chapter 6, covers what is controlled (<a href="../29_references/#source-8">8, Nordqvist, 2026</a>).</p>
+<h3 id="policy-the-chips-act-and-the-20-percent-target">Policy: the Chips Act and the 20 percent target</h3>
+<p>Regulation (EU) 2023/1781, the Chips Act, sets two general objectives in Article 1: competitiveness and innovation capacity, and a better-functioning internal market through resilience and security of supply (<a href="../29_references/#source-109">109, European Union, 2023</a>). Article 13(1) covers first-of-a-kind facilities "for the production of equipment or key components for such equipment", so the instrument reaches the tool chain as well as fabs, and Article 5(a)(ii) names accelerators among supportable design activities beside other chip types, so its objective is not limited to data-centre accelerators and sets no volume target (<a href="../29_references/#source-109">109, European Union, 2023</a>).</p>
+<p>The Chips Act contains no 20 percent figure: a scan of its Articles and recitals finds none (<a href="../29_references/#source-109">109, European Union, 2023</a>). The target is in Decision (EU) 2022/2481, Article 4(1), point (2)(b): by 2030, production of cutting-edge semiconductors in the Union at least 20 percent of world production in value (<a href="../29_references/#source-110">110, European Union, 2022</a>). The ECA reports that the Commission adopted it "as the overarching objective of the Chips Act", which would need roughly four times the production capacity, and concludes that the strategy "is very unlikely to be sufficient" for it, with a Commission-contracted forecast of 11.7 percent in 2030 (an E5 forecast quoted by an E2 report) (<a href="../29_references/#source-111">111, European Court of Auditors, 2025</a>). The measures differ: the Decision speaks of production in value, the ECA's conclusion of a "share in the global market value chain by revenue". Article 4(2) required the Commission to review the targets by 30 June 2026; no report and no revised target were found, an absence of evidence from three Commission pages. The Commission's page of 24 November 2026 says it will review the targets in 2027 (<em>expected</em>, by the Commission) and that the Union accounts for only 9 percent of the global semiconductor market against the target of 20 percent (<a href="../29_references/#source-79">79, European Commission, 2026</a>); the Digital Decade Board advised on 29 June 2026 that the market-share metric be reconsidered. The Commission's page on its Chips Act 2.0 proposal of 3 June 2026 says the Union "remains dependent on third countries in key areas such as advanced chip manufacturing or semiconductor design" (<a href="../29_references/#source-101">101, European Commission, 2026</a>); the proposal is not assessed here.</p>
+<h3 id="compute-programmes-ai-factories-and-gigafactories">Compute programmes: AI Factories and gigafactories</h3>
+<p>Regulation (EU) 2024/1732 added AI factories, entities providing AI supercomputing services, to the EuroHPC Regulation (<a href="../29_references/#source-112">112, Council of the European Union, 2024</a>); EuroHPC reported 19 selected sites on 10 October 2025 (<a href="../29_references/#source-114">114, European High Performance Computing Joint Undertaking, 2025</a>). Contract announcements for three sites state their hardware (E4; contracts, not deliveries). HammerHAI in Germany is based on liquid-cooled NVIDIA GB200 NVL4 systems with an inference partition using hardware accelerators from Axelera AI, a Netherlands-based company (<a href="../29_references/#source-76">76, European High Performance Computing Joint Undertaking, 2026</a>). IT4LIA in Italy combines GB200 NVL4 with Axelera AI inference accelerators and European-designed SiPearl CPUs (<a href="../29_references/#source-77">77, European High Performance Computing Joint Undertaking, 2026</a>). MeluXina-AI in Luxembourg uses GB200 NVL4 systems with 1,008 GPUs (<a href="../29_references/#source-78">78, European High Performance Computing Joint Undertaking, 2026</a>). No volume of Axelera or SiPearl parts is stated.</p>
+<p>Regulation (EU) 2026/150 of 16 January 2026 added AI gigafactories, large-scale facilities for the lifecycle of very large AI models (<a href="../29_references/#source-113">113, Council of the European Union, 2026</a>). It contains no rule on the origin of processors. Its Article 3(1) says the ecosystem is to be "based as far as possible on a European supply chain", and Article 3(3) provides for safeguarding "the security of the supply chain of procured technologies and systems". Article 12b(3) requires the call to restrict consortium participation to entities from participating states, specified associated countries and third countries that do not contravene the security and defence interests of the Union, and Article 12b(21) lets the Joint Undertaking establish framework contracts for "essential and high-demand components, such as advanced AI processors" (<a href="../29_references/#source-113">113, Council of the European Union, 2026</a>). Status as of 2026-12-04: the call for tenders for up to seven gigafactories is open, with deadlines of 30 December 2026 (Lot 2) and 4 February 2027 (Lot 1), and no consortium is selected (<a href="../29_references/#source-115">115, European High Performance Computing Joint Undertaking, 2026</a>).</p>
+<h3 id="european-processors-and-accelerator-companies">European processors and accelerator companies</h3>
+<p>SiPearl powered on its Rhea1 processor on 13 May 2026 and says general availability is scheduled for the end of 2026 (<em>expected</em>, by SiPearl); the company calls it "the most complex server CPU ever designed in Europe", a claim attributed to SiPearl (<a href="../29_references/#source-97">97, SiPearl, 2026</a>). The first samples went to Bull for the JUPITER cluster on 22 September 2026; the promised performance figures had not been found by 2026-12-04 (<a href="../29_references/#source-98">98, SiPearl, 2026</a>). Rhea1 is a CPU, not an accelerator (Chapter 5). Graphcore, a British accelerator company, announced on 11 July 2024 that SoftBank Group had acquired it, with its headquarters remaining in Bristol (<a href="../29_references/#source-99">99, Graphcore, 2024</a>); the ledger holds no record of its shipments.</p>
+<h2 id="what-this-means">What this means</h2>
+<p>This section holds the book's own conclusions from the evidence above.</p>
+<p><strong>On T0.</strong> The record supports a weaker statement than the ordered sequence. Two sources state memory as a limit beside arithmetic (AlexNet: memory and training time; the first TPU: four of six applications bandwidth-limited), and a third records memory as the reason for a design choice (GPT-3). Horowitz (2014) shows that data movement already dominated energy then. The order L1, L2, L3 is therefore the book's reading, and coexistence is the better description. Chapter 2's ridge points neither confirm nor refute movement across vendors (about -5 percent for NVIDIA from the H100 to the B200, about +28 percent for AMD from the MI300X to the MI355X). The step to L3 rests on one vendor post, and the step to L4 and L5 on the book's reading. The verdict is therefore: T0 is consistent with coexisting limits at L1 and L2, open at L3, L4 and L5 (for Parts III and V), and not tested as a movement of the binding constraint across generations, which a history of peaks cannot test. The falsifier of Chapter 1, a generation in which the constraint did not move, was not met by any row, but the rows are not a systematic sample, none is E1, and no search for contrary documents was run.</p>
+<p><strong>On the counter-position.</strong> The book accepts that on one vision task algorithmic efficiency gained 44 times against 11 for the Moore's-law comparator over the same period, and that the algorithmic share in language modelling is real. It does not accept that this removes hardware from the explanation, because T0 concerns where limits sat, not what caused progress. A peak figure is still not the cause of a model's quality, and Chapter 15 must not present it as one.</p>
+<p><strong>On the demand shock.</strong> Revenue is a supply-side figure and the capital expenditure data begin in 2024, so neither shows demand, and neither shows unit cost falling at constant quality, the other half of T0, which Chapter 15 holds; the rebound of <em>AI Environment</em>, Chapter 10 is visible here only on the demand side (<a href="../29_references/#source-7">7, Nordqvist, 2026</a>).</p>
+<p><strong>On Europe and T5.</strong> As a statement about where lithography tools are made, the sentence is supported at E4 and E5, with qualitative corroboration at E2 from the ECA ("key competitive advantage", not "only"); the control and export decisions that affect the tools are not tested beyond the ECA's sentence. For IP the same standard applies: Arm is a United Kingdom company controlled by SoftBank, and its cores need export licences under United States and United Kingdom controls. For data-centre accelerator volume the sentence is supported only by absence in the evidence base built for this chapter, with the search stated above, and it is not secure: Axelera AI accelerators appear in two documented AI Factory systems, with no volume stated, beside NVIDIA hardware in all three. Whether the Chips Act and the compute programmes will change the picture is <em>speculation</em>, since no source in the ledger estimates their effect. T5 is open here: a sole supplier of optics, export controls on IP and tools, and public AI Factory systems built on NVIDIA hardware are sourced dependencies, and their effect is not measured.</p>
+<p><strong>For buyers.</strong> Three filed production steps (H100, Blackwell, Blackwell Ultra, the last dated by derivation) and one vendor-reported step in an unaudited release (Vera Rubin NVL72) fall between fiscal 2023 and the third quarter of fiscal 2027, at most four years and nine months (the book's arithmetic). That is data for T3 (buildings are slower than the vendor cadence of chips; the test is in Chapter 17), and it means a claim about a generation needs its date recorded before it is used. <em>Expected</em>, on Amazon's own statement, capital expenditure will "meaningfully increase in 2027" (<a href="../29_references/#source-143">143, Meta, 2026</a>); the book makes no forecast of its own.</p>
+<h3 id="across-the-usage-modes">Across the usage modes</h3>
+<p>The usage modes are those of <em>AI Governance</em>, Chapter 2 (<a href="../29_references/#source-2">2, Nordqvist, 2026</a>). As in Chapter 2, the table maps each mode to likely workload classes and the ledger term most exposed. The readings are the book's inferences, not findings of a source, and none is quantified in this chapter.</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Likely dominant classes</th>
+<th>Ledger term most exposed</th>
+<th>What the demand growth meant (the book's reading)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mode 0 Ambient AI</td>
+<td>W2 and W3 in short calls; W5 on devices</td>
+<td>Euro per call, as a price</td>
+<td>Absorbed inside products; the buyer sees a price, not the ledger</td>
+</tr>
+<tr>
+<td>Mode 1 Conversational assistants</td>
+<td>W3 at interactive latency</td>
+<td>Tokens per second per user</td>
+<td>The mode of the ChatGPT launch of 30 November 2022 (E4), a documented launch that coincides with the revenue rise</td>
+</tr>
+<tr>
+<td>Mode 2 Embedded workplace assistants</td>
+<td>W2 with long context, W4</td>
+<td>Time to first token and euro per million tokens</td>
+<td>Inference per employee, bought as a feature; workforce effects are outside this book (<em>AI Boss</em> (<a href="../29_references/#source-4">4, Nordqvist, 2026</a>))</td>
+</tr>
+<tr>
+<td>Mode 3 Agentic work tools</td>
+<td>W3, long context</td>
+<td>Joules and euro per task</td>
+<td>More model calls per task, so demand counted in tokens, not users</td>
+</tr>
+<tr>
+<td>Mode 4 Built AI applications</td>
+<td>W1 (small), W2 to W4</td>
+<td>The full ledger line</td>
+<td>The organisation meets the build, buy or rent decision of this book</td>
+</tr>
+<tr>
+<td>Mode 5 Autonomous production agents</td>
+<td>W2 and W3 at volume</td>
+<td>Euro per task and tokens per second per accelerator</td>
+<td>Continuous load that raises the value of utilisation</td>
+</tr>
+</tbody>
+</table>
+<h3 id="nordvik-region-and-hansa-mutual">Nordvik Region and Hansa Mutual</h3>
+<p><em>Illustrative; consistent with <code>docs/EXAMPLE_ORGANISATIONS.md</code>. The inferences below are the book's reading, not rules.</em> Nordvik Region has no data centre of its own and runs most of its workloads on a regional shared-services platform and a public cloud contract; its heaviest work uses a national or EuroHPC allocation. First, its demand is bought through channels with their own dates, so a contract naming a generation and a delivery date would protect it better than one naming a product line. Second, the AI Factories may be an access route to an allocation, but eligibility was not examined, and the three documented systems are NVIDIA-based with European inference accelerators in two, so a request should ask about the installed hardware of the site concerned. Third, a claim-dating record for each hardware claim in a tender would help meet its procurement and data-residency constraints.</p>
+<p>Hansa Mutual runs a hybrid: a commercial cloud inside the Union, a fixed-size inference estate in German colocation, and a research cluster. An estate in colocation is bought into one generation, and NVIDIA's filings and release show four production steps in under five years, so the book reads refresh as a planning input (Chapter 21). A vendor's statement that a generation is shipping is E4, not a delivery date. Compute used by entities outside the Union sits in a separate arrangement under export-control review; because Arm's export-licence statement concerns the IP of host CPUs, the book suggests that the review look at a chip's IP origin as well as its silicon (<em>AI Export Control</em>; Chapter 20).</p>
+<h2 id="summary">Summary</h2>
+<p>The history of AI hardware is an argument about the end of free speedup. Dennard scaling kept power density constant as dimensions fell, and between about 2004 and 2012, depending on the measure, it ended. Single-thread integer performance growth fell from 52 to about 3 percent a year, and the energy of data movement explained why specialisation paid. AlexNet used the GPU arithmetic of its day, and, in the book's reading, the V100, the first TPU and the A100 each raised throughput at L1 Silicon.</p>
+<p>For T0 the verdict is consistent, not supported: the record is consistent with coexisting limits, with sources putting memory (L2 Memory) beside arithmetic in 2012 and 2015 and GPT-3 recording memory as a design reason. The order L1, L2, L3 is the book's reading, the step to L3 Interconnect rests on one vendor post, L4 Facility and L5 Energy are open until Part V, and movement of the constraint is not tested here. The sources give peaks and company statements, so the token ledger cannot yet say what each step did to the cost of a token. The counter-position is answered only in part: on one vision task algorithmic efficiency gained 44 times against 11 for Moore's law.</p>
+<p>For Europe, the Chips Act has no 20 percent figure; the target is in Decision (EU) 2022/2481, Article 4(1), point (2)(b), and the ECA says the strategy is very unlikely to be sufficient for it. The sentence is supported for where lithography tools are made, qualified for IP (Arm is a United Kingdom company controlled by SoftBank), and, for data-centre accelerator volume, supported only by absence in the evidence base built for this chapter, with Axelera AI as a European accelerator in two documented AI Factory systems. T5 is open: the dependencies are sourced and consistent with the claim, and their effect on delivery time or cost is not measured here. Chapter 4 turns to the GPU and gives the specifications behind the generations that this chapter only dated.</p>
+<h2 id="sources">Sources</h2>
+<ol>
+<li><strong>Nordqvist, G. (2026).</strong> <em>AI Governance: Governing Artificial Intelligence in European Enterprises and Public Authorities.</em> The Transformed Architecture, Book 2, published at aig.geon.se. (<a href="../29_references/#source-2">2, Nordqvist, 2026</a>)</li>
+<li><strong>Nordqvist, G. (2026).</strong> <em>AI Boss.</em> The Transformed Architecture, Book 7, published at aiboss.geon.se. (<a href="../29_references/#source-4">4, Nordqvist, 2026</a>)</li>
+<li><strong>Nordqvist, G. (2026).</strong> <em>AI Environment.</em> The Transformed Architecture, Book 14, published at environment.geon.se. (<a href="../29_references/#source-7">7, Nordqvist, 2026</a>)</li>
+<li><strong>Nordqvist, G. (2026).</strong> <em>AI Export Control.</em> The Transformed Architecture, Book 15, published at exportcontrol.geon.se. (<a href="../29_references/#source-8">8, Nordqvist, 2026</a>)</li>
+<li><strong>Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, L. and Polosukhin, I. (2017).</strong> <em>Attention Is All You Need.</em> 31st Conference on Neural Information Processing Systems (NIPS 2017); arXiv:1706.03762 (v7, 2 August 2023). (<a href="../29_references/#source-13">13, Vaswani et al., 2017</a>)</li>
+<li><strong>Kaplan, J., McCandlish, S. et al. (2020).</strong> <em>Scaling Laws for Neural Language Models.</em> arXiv:2001.08361 (v1, 23 January 2020). (<a href="../29_references/#source-18">18, Kaplan et al., 2020</a>)</li>
+<li><strong>Hoffmann, J., Borgeaud, S., Mensch, A. et al. (2022).</strong> <em>Training Compute-Optimal Large Language Models.</em> arXiv:2203.15556 (v1, 29 March 2022). (<a href="../29_references/#source-19">19, Hoffmann et al., 2022</a>)</li>
+<li><strong>Mattson, P., Cheng, C., Coleman, C., et al. (2020).</strong> <em>MLPerf Training Benchmark.</em> Proceedings of the 3rd MLSys Conference, Austin, TX (arXiv:1910.01500v3). (<a href="../29_references/#source-27">27, Mattson et al., 2020</a>)</li>
+<li><strong>Dennard, R.H., Gaensslen, F.H., Yu, H.-N., Rideout, V.L., Bassous, E. and LeBlanc, A.R. (1974).</strong> <em>Design of ion-implanted MOSFET's with very small physical dimensions.</em> IEEE Journal of Solid-State Circuits, SC-9(5), pp. 256-268. (<a href="../29_references/#source-63">63, Dennard et al., 1974</a>)</li>
+<li><strong>Bohr, M. (2007).</strong> <em>A 30 year retrospective on Dennard's MOSFET scaling paper.</em> IEEE Solid-State Circuits Society Newsletter, 12(1), pp. 11-13. (<a href="../29_references/#source-64">64, Bohr, 2007</a>)</li>
+<li><strong>Moore, G.E. (1965).</strong> <em>Cramming more components onto integrated circuits.</em> Electronics, 19 April 1965, pp. 114-117; reprinted in Proceedings of the IEEE, 86(1), January 1998, pp. 82-85. (<a href="../29_references/#source-65">65, Moore, 1965</a>)</li>
+<li><strong>Moore, G.E. (1975).</strong> <em>Progress in digital integrated electronics.</em> Technical Digest, International Electron Devices Meeting, IEEE, 1975, pp. 11-13; reprinted in IEEE Solid-State Circuits Society Newsletter, 20(3), September 2006. (<a href="../29_references/#source-66">66, Moore, 1975</a>)</li>
+<li><strong>Hennessy, J.L. and Patterson, D.A. (2019).</strong> <em>A new golden age for computer architecture.</em> Communications of the ACM, 62(2), pp. 48-60. (<a href="../29_references/#source-67">67, Hennessy &amp; Patterson, 2019</a>)</li>
+<li><strong>Esmaeilzadeh, H., Blem, E., St. Amant, R., Sankaralingam, K. and Burger, D. (2011).</strong> <em>Dark silicon and the end of multicore scaling.</em> Proceedings of the 38th International Symposium on Computer Architecture (ISCA '11). (<a href="../29_references/#source-68">68, Esmaeilzadeh et al., 2011</a>)</li>
+<li><strong>Horowitz, M. (2014).</strong> <em>Computing's energy problem (and what we can do about it).</em> 2014 IEEE International Solid-State Circuits Conference (ISSCC), Digest of Technical Papers, Session 1 (Plenary), 1.1, pp. 10-14. (<a href="../29_references/#source-69">69, Horowitz, 2014</a>)</li>
+<li><strong>Dally, W.J., Turakhia, Y. and Han, S. (2020).</strong> <em>Domain-specific hardware accelerators.</em> Communications of the ACM, 63(7), pp. 48-57. (<a href="../29_references/#source-70">70, Dally et al., 2020</a>)</li>
+<li><strong>Thompson, N.C. and Spanuth, S. (2018).</strong> <em>The decline of computers as a general purpose technology: why deep learning and the end of Moore's law are fragmenting computing.</em> Working paper, MIT and RWTH Aachen, November 2018 (the version later published in Communications of the ACM, 64(3), 2021, was not opened). (<a href="../29_references/#source-71">71, Thompson &amp; Spanuth, 2018</a>)</li>
+<li><strong>Hernandez, D. and Brown, T.B. (2020).</strong> <em>Measuring the algorithmic efficiency of neural networks.</em> arXiv:2005.04305 [cs.LG], 8 May 2020. (<a href="../29_references/#source-72">72, Hernandez &amp; Brown, 2020</a>)</li>
+<li><strong>Ho, A., Besiroglu, T., Erdil, E., Owen, D., Rahman, R., Guo, Z.C., Atkinson, D., Thompson, N. and Sevilla, J. (2024).</strong> <em>Algorithmic progress in language models.</em> arXiv:2403.05812 [cs.CL], 9 March 2024. (<a href="../29_references/#source-73">73, Ho et al., 2024</a>)</li>
+<li><strong>Sevilla, J. and Roldán, E. (2024).</strong> <em>Training compute of frontier AI models grows by 4-5x per year.</em> Epoch AI, report of 28 May 2024. (<a href="../29_references/#source-74">74, Sevilla &amp; Roldán, 2024</a>)</li>
+<li><strong>Epoch AI (2026).</strong> <em>Trends in AI</em> (dashboard, page marked "Updated Nov. 5, 2026"). Epoch AI. (<a href="../29_references/#source-75">75, Epoch AI, 2026</a>)</li>
+<li><strong>European High Performance Computing Joint Undertaking (2026).</strong> <em>EuroHPC JU Signs Contract to Deploy AI Supercomputer HammerHAI.</em> Press release, 16 March 2026. (<a href="../29_references/#source-76">76, European High Performance Computing Joint Undertaking, 2026</a>)</li>
+<li><strong>European High Performance Computing Joint Undertaking (2026).</strong> <em>EuroHPC JU Signs Contract to Boost AI Capabilities with IT4LIA AI Factory.</em> Press release, 22 April 2026. (<a href="../29_references/#source-77">77, European High Performance Computing Joint Undertaking, 2026</a>)</li>
+<li><strong>European High Performance Computing Joint Undertaking (2026).</strong> <em>EuroHPC JU signs contract for MeluXina-AI, a new AI-optimised supercomputer for the Luxembourg AI Factory.</em> Press release, 22 July 2026. (<a href="../29_references/#source-78">78, European High Performance Computing Joint Undertaking, 2026</a>)</li>
+<li><strong>European Commission (2026).</strong> <em>2026 State of the Digital Decade package.</em> Shaping Europe's digital future, page last updated 24 November 2026. (<a href="../29_references/#source-79">79, European Commission, 2026</a>)</li>
+<li><strong>Lindholm, E., Nickolls, J., Oberman, S. and Montrym, J. (2008).</strong> <em>NVIDIA Tesla: A Unified Graphics and Computing Architecture.</em> IEEE Micro, 28(2), pp. 39-55 (DOI 10.1109/MM.2008.31). (<a href="../29_references/#source-80">80, Lindholm et al., 2008</a>)</li>
+<li><strong>NVIDIA (2007).</strong> <em>NVIDIA CUDA Compute Unified Device Architecture: Programming Guide, Version 1.0 (23 June 2007).</em> NVIDIA Corporation. (<a href="../29_references/#source-81">81, NVIDIA, 2007</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>CUDA Toolkit Archive.</em> NVIDIA Developer (page as of 2026-12-04, listing CUDA Toolkit 1.0 as June 2007). (<a href="../29_references/#source-82">82, NVIDIA, 2026</a>)</li>
+<li><strong>Murray, B. (2026).</strong> <em>CUDA at 20: How the Platform Transformed Scientific Computing.</em> NVIDIA Blog, 16 November 2026. (<a href="../29_references/#source-83">83, Murray, 2026</a>)</li>
+<li><strong>Raina, R., Madhavan, A. and Ng, A. Y. (2009).</strong> <em>Large-scale deep unsupervised learning using graphics processors.</em> Proceedings of the 26th International Conference on Machine Learning (ICML), Montreal, pp. 873-880. (<a href="../29_references/#source-84">84, Raina et al., 2009</a>)</li>
+<li><strong>Krizhevsky, A., Sutskever, I. and Hinton, G. E. (2012).</strong> <em>ImageNet Classification with Deep Convolutional Neural Networks.</em> Advances in Neural Information Processing Systems 25 (NIPS 2012). (<a href="../29_references/#source-85">85, Krizhevsky et al., 2012</a>)</li>
+<li><strong>Chetlur, S., Woolley, C., Vandermersch, P., Cohen, J., Tran, J., Catanzaro, B. and Shelhamer, E. (2014).</strong> <em>cuDNN: Efficient Primitives for Deep Learning.</em> arXiv:1410.0759 (v1 3 October 2014, v3 18 December 2014). (<a href="../29_references/#source-86">86, Chetlur et al., 2014</a>)</li>
+<li><strong>NVIDIA (2017).</strong> <em>NVIDIA Tesla V100 GPU Architecture: The World's Most Advanced Data Center GPU.</em> White paper WP-08608-001_v1.1, August 2017. NVIDIA Corporation. (<a href="../29_references/#source-87">87, NVIDIA, 2017</a>)</li>
+<li><strong>NVIDIA (2017).</strong> <em>NVIDIA Launches Revolutionary Volta GPU Platform, Fueling Next Era of AI and High Performance Computing.</em> Press release, 10 May 2017. NVIDIA Newsroom. (<a href="../29_references/#source-88">88, NVIDIA, 2017</a>)</li>
+<li><strong>Micikevicius, P., Narang, S., Alben, J., Diamos, G., Elsen, E., Garcia, D., Ginsburg, B., Houston, M., Kuchaiev, O., Venkatesh, G. and Wu, H. (2018).</strong> <em>Mixed Precision Training.</em> International Conference on Learning Representations (ICLR 2018); arXiv:1710.03740 (v3 15 February 2018). (<a href="../29_references/#source-89">89, Micikevicius et al., 2018</a>)</li>
+<li><strong>Jouppi, N. P., Young, C., Patil, N., Patterson, D. et al. (2017).</strong> <em>In-Datacenter Performance Analysis of a Tensor Processing Unit.</em> Proceedings of the 44th International Symposium on Computer Architecture (ISCA), Toronto; arXiv:1704.04760. (<a href="../29_references/#source-90">90, Jouppi et al., 2017</a>)</li>
+<li><strong>Dean, J. and Hölzle, U. (2017).</strong> <em>Build and train machine learning models on our new Google Cloud TPUs.</em> Google Blog, 17 May 2017. (<a href="../29_references/#source-91">91, Dean &amp; Hölzle, 2017</a>)</li>
+<li><strong>Jouppi, N. P., Kurian, G., Li, S., Ma, P., Nagarajan, R., Nai, L., Patil, N., Subramanian, S., Swing, A., Towles, B., Young, C., Zhou, X., Zhou, Z. and Patterson, D. (2023).</strong> <em>TPU v4: An Optically Reconfigurable Supercomputer for Machine Learning with Hardware Support for Embeddings.</em> ISCA 2023; arXiv:2304.01433 (v1 4 April 2023, v3 20 April 2023). (<a href="../29_references/#source-92">92, Jouppi et al., 2023</a>)</li>
+<li><strong>NVIDIA (2020).</strong> <em>NVIDIA A100 Tensor Core GPU Architecture: Unprecedented Acceleration at Every Scale.</em> White paper, V1.0. NVIDIA Corporation. (<a href="../29_references/#source-94">94, NVIDIA, 2020</a>)</li>
+<li><strong>NVIDIA (2020).</strong> <em>NVIDIA's New Ampere Data Center GPU in Full Production.</em> Press release, 14 May 2020. NVIDIA Newsroom. (<a href="../29_references/#source-95">95, NVIDIA, 2020</a>)</li>
+<li><strong>Brown, T. B., Mann, B., Ryder, N., Subbiah, M., Kaplan, J. et al. (2020).</strong> <em>Language Models are Few-Shot Learners.</em> arXiv:2005.14165 (v1 28 May 2020). (<a href="../29_references/#source-96">96, Brown et al., 2020</a>)</li>
+<li><strong>SiPearl (2026).</strong> <em>Rhea1 brought to life, one giant leap for EU sovereignty.</em> Press release, 26 May 2026. (<a href="../29_references/#source-97">97, SiPearl, 2026</a>)</li>
+<li><strong>SiPearl (2026).</strong> <em>SiPearl delivers the first Rhea1 CPUs to Bull for integration into JUPITER.</em> Press release, 22 September 2026. (<a href="../29_references/#source-98">98, SiPearl, 2026</a>)</li>
+<li><strong>Graphcore (2024).</strong> <em>Graphcore joins SoftBank Group to build next generation of AI compute.</em> Graphcore, 11 July 2024. (<a href="../29_references/#source-99">99, Graphcore, 2024</a>)</li>
+<li><strong>NVIDIA (2022).</strong> <em>NVIDIA Introduces Grace CPU Superchip.</em> Press release, 22 March 2022. (<a href="../29_references/#source-100">100, NVIDIA, 2022</a>)</li>
+<li><strong>European Commission (2026).</strong> <em>Proposal for the Chips Act 2.0.</em> Digital strategy, published 3 June 2026. (<a href="../29_references/#source-101">101, European Commission, 2026</a>)</li>
+<li><strong>Walshe, B. (2015).</strong> <em>A Brief History of Arm: Part 1.</em> Arm Community blog, 21 April 2015. (<a href="../29_references/#source-102">102, Walshe, 2015</a>)</li>
+<li><strong>Arm Editorial Team (2026).</strong> <em>The official history of Arm.</em> Arm Newsroom (page dated 24 March 2026). (<a href="../29_references/#source-104">104, Arm Editorial Team, 2026</a>)</li>
+<li><strong>Furber, S. (2017).</strong> <em>Microprocessors: the engines of the digital age.</em> Proceedings of the Royal Society A, 473(2199), 20160893. DOI: 10.1098/rspa.2016.0893. (<a href="../29_references/#source-105">105, Furber, 2017</a>)</li>
+<li><strong>Arm Holdings plc (2026).</strong> <em>Annual Report on Form 20-F for the fiscal year ended 31 March 2026.</em> U.S. Securities and Exchange Commission, file number 001-41800. (<a href="../29_references/#source-106">106, Arm Holdings plc, 2026</a>)</li>
+<li><strong>ASML Holding N.V. (2026).</strong> <em>ASML Annual Report 2025: Strategic report section.</em> ASML (PDF created 24 February 2026). (<a href="../29_references/#source-107">107, ASML, 2026</a>)</li>
+<li><strong>imec and ASML (2024).</strong> <em>Imec and ASML open joint High NA EUV Lithography Lab offering an early development platform to the leading-edge semiconductor ecosystem.</em> Press release, Leuven and Veldhoven, 3 June 2024. (<a href="../29_references/#source-108">108, imec and ASML, 2024</a>)</li>
+<li><strong>European Parliament and Council of the European Union (2023).</strong> <em>Regulation (EU) 2023/1781 of 13 September 2023 establishing a framework of measures for strengthening Europe's semiconductor ecosystem and amending Regulation (EU) 2021/694 (Chips Act).</em> Official Journal of the European Union, L 229, 18.9.2023, p. 1. (<a href="../29_references/#source-109">109, European Union, 2023</a>)</li>
+<li><strong>European Parliament and Council of the European Union (2022).</strong> <em>Decision (EU) 2022/2481 of 14 December 2022 establishing the Digital Decade Policy Programme 2030.</em> Official Journal of the European Union, L 323, 19.12.2022, p. 4. (<a href="../29_references/#source-110">110, European Union, 2022</a>)</li>
+<li><strong>European Court of Auditors (2025).</strong> <em>Special report 12/2025: The EU's strategy for microchips. Reasonable progress in its implementation but the Chips Act is very unlikely to be sufficient to reach the overly ambitious Digital Decade target.</em> Publications Office of the European Union (report adopted by Chamber II on 26 February 2025). (<a href="../29_references/#source-111">111, European Court of Auditors, 2025</a>)</li>
+<li><strong>Council of the European Union (2024).</strong> <em>Council Regulation (EU) 2024/1732 of 17 June 2024 amending Regulation (EU) 2021/1173 as regards a EuroHPC initiative for start-ups in order to boost European leadership in trustworthy artificial intelligence.</em> Official Journal of the European Union, L, 19.6.2024. (<a href="../29_references/#source-112">112, Council of the European Union, 2024</a>)</li>
+<li><strong>Council of the European Union (2026).</strong> <em>Council Regulation (EU) 2026/150 of 16 January 2026 amending Regulation (EU) 2021/1173 on establishing the European High Performance Computing Joint Undertaking.</em> Official Journal of the European Union, L, 19.1.2026. (<a href="../29_references/#source-113">113, Council of the European Union, 2026</a>)</li>
+<li><strong>European High Performance Computing Joint Undertaking (2025).</strong> <em>The EuroHPC JU Selects Six Additional AI Factories to Expand Europe's AI Capabilities.</em> Press release, 10 October 2025. (<a href="../29_references/#source-114">114, European High Performance Computing Joint Undertaking, 2025</a>)</li>
+<li><strong>European High Performance Computing Joint Undertaking (2026).</strong> <em>Call for tenders for the selection of Artificial Intelligence Gigafactory Consortia and the establishment of AI Gigafactories.</em> EuroHPC JU call page (notices updated 5 and 25 November 2026). (<a href="../29_references/#source-115">115, European High Performance Computing Joint Undertaking, 2026</a>)</li>
+<li><strong>Varadarajan, R., Koch-Weser, I., Richard, C., Fitzgerald, J., Singh, J., Thornton, M., Casanova, R. and Isaacs, D. (2024).</strong> <em>Emerging Resilience in the Semiconductor Supply Chain.</em> Boston Consulting Group and Semiconductor Industry Association, May 2024. (<a href="../29_references/#source-116">116, Varadarajan et al., 2024</a>)</li>
+<li><strong>OpenAI (2022).</strong> <em>Introducing ChatGPT.</em> OpenAI, 30 November 2022. (<a href="../29_references/#source-117">117, OpenAI, 2022</a>)</li>
+<li><strong>NVIDIA (2022).</strong> <em>NVIDIA Announces Hopper Architecture, the Next Generation of Accelerated Computing.</em> NVIDIA Newsroom, press release, 22 March 2022. (<a href="../29_references/#source-118">118, NVIDIA, 2022</a>)</li>
+<li><strong>NVIDIA (2023).</strong> <em>NVIDIA Supercharges Hopper, the World's Leading AI Computing Platform.</em> NVIDIA Newsroom, press release, 13 November 2023. (<a href="../29_references/#source-119">119, NVIDIA, 2023</a>)</li>
+<li><strong>NVIDIA (2024).</strong> <em>NVIDIA Blackwell Platform Arrives to Power a New Era of Computing.</em> NVIDIA Newsroom, press release, 18 March 2024. (<a href="../29_references/#source-120">120, NVIDIA, 2024</a>)</li>
+<li><strong>NVIDIA Corporation (2023).</strong> <em>Annual Report on Form 10-K for the fiscal year ended January 29, 2023.</em> U.S. Securities and Exchange Commission, filed 24 February 2023. (<a href="../29_references/#source-121">121, NVIDIA Corporation, 2023</a>)</li>
+<li><strong>NVIDIA Corporation (2025).</strong> <em>Annual Report on Form 10-K for the fiscal year ended January 26, 2025.</em> U.S. Securities and Exchange Commission, filed 26 February 2025. (<a href="../29_references/#source-122">122, NVIDIA Corporation, 2025</a>)</li>
+<li><strong>NVIDIA Corporation (2026).</strong> <em>Annual Report on Form 10-K for the fiscal year ended January 25, 2026.</em> U.S. Securities and Exchange Commission, filed 25 February 2026. (<a href="../29_references/#source-123">123, NVIDIA Corporation, 2026</a>)</li>
+<li><strong>NVIDIA (2024).</strong> <em>NVIDIA Announces Financial Results for Second Quarter Fiscal 2025.</em> NVIDIA Newsroom, press release, 28 August 2024. (<a href="../29_references/#source-124">124, NVIDIA, 2024</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>NVIDIA Announces Financial Results for Third Quarter Fiscal 2027.</em> NVIDIA Newsroom, press release, 17 November 2026. (<a href="../29_references/#source-125">125, NVIDIA, 2026</a>)</li>
+<li><strong>Google Cloud (2026).</strong> <em>Cloud TPU release notes.</em> Google Cloud Documentation (page state as retrieved 2026-12-04). (<a href="../29_references/#source-128">128, Google Cloud, 2026</a>)</li>
+<li><strong>Amazon Web Services (2019).</strong> <em>Introducing Amazon EC2 Inf1 Instances, high performance and the lowest cost machine learning inference in the cloud.</em> AWS What's New, posted 3 December 2019. (<a href="../29_references/#source-129">129, AWS, 2019</a>)</li>
+<li><strong>Amazon Web Services (2022).</strong> <em>Announcing Amazon EC2 Trn1 instances for high-performance, cost-effective deep learning training.</em> AWS What's New, posted 10 October 2022. (<a href="../29_references/#source-130">130, AWS, 2022</a>)</li>
+<li><strong>Amazon Web Services (2024).</strong> <em>Amazon EC2 Trn2 instances are generally available.</em> AWS What's New, posted 3 December 2024. (<a href="../29_references/#source-131">131, AWS, 2024</a>)</li>
+<li><strong>Amazon Web Services (2025).</strong> <em>Announcing Amazon EC2 Trn3 UltraServers for faster, lower-cost generative AI training.</em> AWS What's New, posted 2 December 2025. (<a href="../29_references/#source-132">132, AWS, 2025</a>)</li>
+<li><strong>Microsoft (2026).</strong> <em>Maia 200: The AI accelerator built for inference.</em> Official Microsoft Blog, 26 January 2026. (<a href="../29_references/#source-133">133, Microsoft, 2026</a>)</li>
+<li><strong>Meta (2024).</strong> <em>Introducing Our Next Generation Infrastructure for AI.</em> Meta Newsroom, 10 April 2024. (<a href="../29_references/#source-134">134, Meta, 2024</a>)</li>
+<li><strong>Meta (2026).</strong> <em>Expanding Meta's Custom Silicon to Power Our AI Workloads.</em> Meta Newsroom, 11 March 2026. (<a href="../29_references/#source-135">135, Meta, 2026</a>)</li>
+<li><strong>AMD (2023).</strong> <em>AMD Delivers Leadership Portfolio of Data Center AI Solutions with AMD Instinct MI300 Series.</em> AMD press release, 6 December 2023. (<a href="../29_references/#source-136">136, AMD, 2023</a>)</li>
+<li><strong>AMD (2025).</strong> <em>AMD Unveils Vision for an Open AI Ecosystem, Detailing New Silicon, Software and Systems at Advancing AI 2025.</em> AMD press release, 12 June 2025 (updated 20 October 2025). (<a href="../29_references/#source-137">137, AMD, 2025</a>)</li>
+<li><strong>AMD (2026).</strong> <em>AMD Reports Third Quarter 2026 Financial Results.</em> AMD press release, 3 November 2026. (<a href="../29_references/#source-138">138, AMD, 2026</a>)</li>
+<li><strong>Intel (2025).</strong> <em>Intel to Expand AI Accelerator Portfolio with New GPU.</em> Intel Newsroom, 14 October 2025. (<a href="../29_references/#source-139">139, Intel, 2025</a>)</li>
+<li><strong>European Union (2024).</strong> <em>Regulation (EU) 2024/1689 of the European Parliament and of the Council of 13 June 2024 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act), Article 51, consolidated version of 27 July 2026 (CELEX 02024R1689-20260727).</em> Publications Office of the European Union, Cellar. (<a href="../29_references/#source-140">140, European Union, 2024</a>)</li>
+<li><strong>Alphabet Inc. (2026).</strong> <em>Annual Report on Form 10-K for the fiscal year ended December 31, 2025.</em> U.S. Securities and Exchange Commission, filed 5 February 2026. (<a href="../29_references/#source-141">141, Alphabet, 2026</a>)</li>
+<li><strong>Amazon.com, Inc. (2026).</strong> <em>Quarterly Report on Form 10-Q for the quarterly period ended September 30, 2026.</em> U.S. Securities and Exchange Commission, filed 30 October 2026. (<a href="../29_references/#source-143">143, Meta, 2026</a>)</li>
+</ol>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../part_ii_silicon/" class="btn btn-neutral float-left" title="index"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../04_gpus/" class="btn btn-neutral float-right" title="GPUs: the general-purpose parallel engine">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Geonitab/ai-hardware" class="fa fa-code-fork" style="color: #fcfcfc"> ai-hardware</a>
+        </span>
+    
+    
+      <span><a href="../part_ii_silicon/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../04_gpus/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mermaid-init.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

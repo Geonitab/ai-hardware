@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://aihardware.geon.se/16_power_and_cooling/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Power and cooling: from air to liquid - AI Hardware at aihardware.geon.se</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../stylesheets/code-dark.css" rel="stylesheet" />
+        <link href="../stylesheets/series-colours.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Power and cooling: from air to liquid";
+        var mkdocs_page_input_path = "16_power_and_cooling.md";
+        var mkdocs_page_url = "/16_power_and_cooling/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> AI Hardware at aihardware.geon.se
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">Overview</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="..">Welcome</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../book_structure/">Book Structure</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../BOOK_BLUEPRINT/">Book Blueprint and Chapter Briefs</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation_workflow/">Documentation and Architecture Contribution Workflow</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part I – The question</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_i_the_question/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../01_introduction/">Introduction: the question and the thesis</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../02_foundations/">Foundations: what AI computes, and how to measure it</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part II – Silicon: the architectures</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_ii_silicon/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../03_from_cpu_to_accelerator/">From CPU to accelerator: how AI hardware came about</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../04_gpus/">GPUs: the general-purpose parallel engine</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../05_tpus_and_custom_asics/">TPUs and custom ASICs: systolic arrays at hyperscale</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../06_dataflow_wafer_scale_and_fpgas/">Dataflow, wafer-scale and reconfigurable chips</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../07_cpus_npus_and_the_edge/">CPUs, NPUs and the edge</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../08_beyond_digital_silicon/">Beyond digital silicon: in-memory, analogue, photonic, neuromorphic and quantum</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part III – Memory, numbers and networks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_iii_memory_numbers_networks/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../09_memory/">Memory: bandwidth, capacity and the memory wall</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../10_numerical_formats/">Numerical formats, quantisation and sparsity</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../11_interconnect/">Interconnect: scale-up, scale-out and the fabric</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../12_systems_and_software/">Systems and software: servers, racks, compilers and lock-in</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part IV – Tokens</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_iv_tokens/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../13_training_hardware/">Training hardware: what building a model demands</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../14_inference_hardware/">Inference hardware: prefill, decode and serving</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../15_generations_of_tokens/">Generations of tokens: throughput, energy and cost per token</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part V – Infrastructure</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../part_v_infrastructure/">index</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Power and cooling: from air to liquid</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#how-to-read-the-figures">How to read the figures</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#proposition-1-the-distance-between-the-installed-base-and-rack-scale-systems-is-large-and-megawatt-racks-are-announced-not-shipping">Proposition 1: the distance between the installed base and rack-scale systems is large, and megawatt racks are announced, not shipping</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#proposition-2-density-rose-because-the-scale-up-domain-is-kept-in-one-rack-more-than-because-the-gpus-draw-more">Proposition 2: density rose because the scale-up domain is kept in one rack more than because the GPUs draw more</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#proposition-3-air-has-a-practical-ceiling-and-the-ceiling-is-a-property-of-the-rack-not-of-ai">Proposition 3: air has a practical ceiling, and the ceiling is a property of the rack, not of AI</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#proposition-4-the-rack-inlet-temperature-is-a-design-choice-that-couples-cooling-water-use-and-the-quality-of-heat">Proposition 4: the rack inlet temperature is a design choice that couples cooling, water use and the quality of heat</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#worked-example-heat-and-coolant-flow-for-a-stated-rack">Worked example: heat and coolant flow for a stated rack</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#proposition-5-water-use-is-set-by-the-heat-rejection-design-and-europe-now-requires-it-to-be-reported">Proposition 5: water use is set by the heat-rejection design, and Europe now requires it to be reported</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#proposition-6-electrical-distribution-is-moving-towards-higher-voltage-dc-on-announced-roadmaps-grid-events-are-a-ride-through-problem-and-equipment-lead-times-set-the-schedule">Proposition 6: electrical distribution is moving towards higher-voltage DC on announced roadmaps, grid events are a ride-through problem, and equipment lead times set the schedule</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#distribution">Distribution</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#load-swings-and-grid-events">Load swings and grid events</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#lead-times">Lead times</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#proposition-7-climate-sets-the-extremes-and-the-rack-inlet-sets-how-much-mechanical-cooling-remains-the-size-of-the-nordic-advantage-for-liquid-cooled-sites-was-not-measured">Proposition 7: climate sets the extremes, and the rack inlet sets how much mechanical cooling remains; the size of the Nordic advantage for liquid-cooled sites was not measured</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#what-this-means">What this means</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#practical-guide-a-rack-density-and-cooling-readiness-check">Practical guide: a rack-density and cooling-readiness check</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#across-the-usage-modes">Across the usage modes</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#nordvik-region-and-hansa-mutual">Nordvik Region and Hansa Mutual</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#summary">Summary</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#sources">Sources</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../17_establishing_a_data_centre/">Establishing a data centre: site, grid, permits and time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../18_energy_supply/">Energy supply: grid, contracts, generation and flexibility</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../19_heat_reuse_and_efficiency/">Heat reuse and efficiency: PUE, ERE and district heating</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../20_supply_chain_and_geopolitics/">Supply chain and geopolitics: foundries, packaging, memory and controls</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part VI – Decisions</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_vi_decisions/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../21_economics/">Economics: total cost, utilisation and cost per token</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../22_law_regulation_and_reporting/">Law, regulation and reporting in Europe</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../23_operating_securing_and_retiring/">Operating, securing and retiring AI hardware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../24_choosing_hardware/">Choosing hardware: from workload to architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../25_practice_nordvik_and_hansa/">Practice: Nordvik Region and Hansa Mutual choose and build compute</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part VII – Conclusions</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_vii_conclusions/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../26_conclusions/">Conclusions: what follows for European organisations</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Appendices</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_appendices/">Appendices and Reference Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../27_glossary/">Glossary</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../28_appendix_a_code_examples/">Appendix A – Code examples</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../appendix_templates_and_tools/">Appendix B – Templates and tools</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../29_references/">References and Sources</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../30_about_the_author/">About the author</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://aihardware.geon.se/downloads/">Download</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">AI Hardware at aihardware.geon.se</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Part V – Infrastructure</li>
+      <li class="breadcrumb-item active">Power and cooling: from air to liquid</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Geonitab/ai-hardware/edit/master/docs/16_power_and_cooling.md">Edit on ai-hardware</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="power-and-cooling">Power and cooling: from air to liquid</h1>
+<p>A hall that houses AI hardware is limited by what its electrical and cooling systems can deliver to one rack. The like-for-like step between two AI systems is about 2.9 to 3.2 (the book's arithmetic), while the distance between the typical rack of the installed base and the vendor-specified maxima of rack-scale systems is 11 to 29 at its extremes (two named pairs). This chapter concerns <strong>L4 Facility</strong> and <strong>L5 Energy</strong>, where T0 expects the binding constraint of leading deployments to sit. It tests T3: buildings are slower than the vendor cadence of chips (grid connection and construction take years and the buildings last decades, which is the book's premise and not sourced here, while vendors release a new generation about once a year (<em>expected</em>) and buyers keep accelerators for about five to six years, an accounting life; the site and the power are decided before the chip). It touches T4 where heat leaves the rack (Chapter 19). Every figure carries an evidence grade, E1 to E5, and every statement about the future one of the labels <em>observable</em>, <em>expected</em> or <em>speculation</em> of <em>AI Governance</em>, Chapter 22 (<a href="../29_references/#source-2">2, Nordqvist, 2026</a>).</p>
+<p><em>Research question: How far apart are the typical rack and the rack-scale systems, what does each step of cooling and power distribution cost in temperature, water and lead time, and what does that leave for a designer serving several chip generations?</em></p>
+<p><em>Answer in brief: A surveyed typical rack draws 7.8 to 11 kW; rack-scale systems are specified at about 120 kW (GB200 NVL72, announced 2024), 135 kW (GB300 NVL72, shipped 2025) and up to 227 kW (Vera Rubin NVL72, MaxP profile; NVIDIA states that it has shipped; no delivery count is public). That is a distance, not a rise in the average; the like-for-like step from four DGX H100 nodes to a GB200 NVL72 is 2.9 to 3.2 (120 or 132 kW), indicatively mostly GPU count. Megawatt racks are announced, not shipping. Air stays adequate for eight-GPU nodes if the hall delivers the airflow (about 6,400 cfm at 41 kW), not for rack-scale parts. The rack inlet temperature sets the hours of mechanical cooling and the quality of heat. Grid-scale transformers take two to three years; no source times a whole hall. If a hall cannot be rebuilt per generation, it needs a stated envelope of rack classes up to about 250 kW and, as the book's judgement without cost evidence, a reserved route to one megawatt.</em></p>
+<p><img alt="Temperatures from chip to outdoor air, with the heat-reuse branch" src="../images/diagram_16_power_cooling.png" /></p>
+<p><em>Figure 16.1: The temperature budget between chip and air. Case limit: ASHRAE TC 9.9 (2021). Rack outlet: NVIDIA's roughly 55 °C (E4) to QCT's 65 °C maximum (E3). Rack inlet: LUMI's 32 °C to the 45 °C of the Vera Rubin NVL72. CDU approach: Google's Project Deschutes, 3 K (E4); the dry-cooler approach is not known. Hottest hour: SMHI, Stockholm-Observatoriekullen, 2015 to 2025. 80 °C: LUMI's heat-pump outlet. Illustrative: the book's own arrangement of sources cited in the text.</em></p>
+<h3 id="how-to-read-the-figures">How to read the figures</h3>
+<p>A chip figure is a configurable ceiling (thermal design power, TDP, or typical board power, TBP), not measured draw. For racks, a <em>maximum</em> is a vendor's stated limit, a <em>designed</em> figure a design value and a <em>rating</em> installed capacity, such as a power shelf, not a load. Status words are <em>shipped</em> (delivery stated), <em>in production</em> (production stated, delivery not), <em>announced</em> and <em>expected</em>. Two temperatures are kept apart: the <em>rack inlet</em>, the coolant temperature at the rack (45 °C in the Vera Rubin NVL72 datasheet), and the <em>facility-water supply</em>, the water leaving the heat-rejection plant for the cooling distribution unit (CDU); ASHRAE's classes are named after facility water. Three terms recur: <em>PUE</em> (power usage effectiveness, total facility energy divided by IT equipment energy, defined in Chapter 19), <em>MGX</em> (the name of NVIDIA's modular rack architecture, here only as the source of a 250 kW ceiling) and <em>MaxP</em>, <em>MaxQ</em> and <em>MaxLPS</em> (the three power profiles of the Vera Rubin NVL72 datasheet, of which the datasheet defines MaxLPS only).</p>
+<p>Grades follow Chapter 2: E2 is kept for law, standards and peer-reviewed papers; consortium specifications are E3, vendor-staff preprints and operator reports E4, and surveys, committee white papers, modelled estimates and press E5. Independent measurement of rack power in service is absent. Not covered: cost per kW, fire safety, noise, leak detection, seismic design, Swedish permit and water law, and counts of inference racks. PUE, WUE and ERE belong to Chapter 19, and the PUE values compared here have unlike boundaries. The series' treatment of European data centres is in <em>AI Environment</em>, Chapter 18 (<a href="../29_references/#source-7">7, Nordqvist, 2026</a>); grid connection (Chapter 17), electricity supply (Chapter 18) and equipment security (Chapter 23) have their own chapters.</p>
+<h2 id="proposition-1-the-distance-between-the-installed-base-and-rack-scale-systems-is-large-and-megawatt-racks-are-announced-not-shipping">Proposition 1: the distance between the installed base and rack-scale systems is large, and megawatt racks are announced, not shipping</h2>
+<p>Uptime Institute's 2026 survey (E5, self-selected respondents) reports that the average of operators' modal, that is most typical, rack densities passed 11 kW for the first time, after 9 kW in 2025. A few new high-density facilities pull it up; without them it is 7.8 kW, against 7.5 kW in 2025, the better indicator of trend. The most common design density remains 4 to 5 kW, and 24 per cent have some racks of 30 kW or more, up from 19 per cent (the text; its Figure 4 implies about 18) (<a href="../29_references/#source-835">835, Uptime Institute, 2026</a>).</p>
+<p>At the other end NVIDIA specifies about 120 kW for the GB200 NVL72 (<a href="../29_references/#source-149">149, NVIDIA Corporation, 2026</a>), a designed 135 kW for the GB300 NVL72 (<a href="../29_references/#source-839">839, NVIDIA, n.d.</a>) and, for the Vera Rubin NVL72, three operating profiles of one rack: 156 kW (MaxLPS), 187 kW (MaxQ) and 227 kW (MaxP) (<a href="../29_references/#source-840">840, NVIDIA, 2026</a>). All are E3 vendor specifications; the datasheet defines MaxLPS (chip, thermal, system and software technologies for output within a fixed power budget) but not MaxP or MaxQ, and no source opened shows a customer running MaxP. NVIDIA's MaxLPS blog of 24 August 2026 gives a different pair, 136 cut to 101 kW, labelled Vera Rubin NVL72 in its text and GB300 in its figure (<a href="../29_references/#source-741">741, NVIDIA, 2026</a>); it does not reconcile with the datasheet, which the book uses. NVIDIA states that it shipped the GB200 NVL72 in 2024 and the GB300 NVL72 in 2025 (<a href="../29_references/#source-842">842, Bhargava et al., 2026</a>). For the Vera Rubin NVL72, NVIDIA stated on 17 November 2026 that it "has shipped", with racks running at partners including CoreWeave and Oracle Cloud Infrastructure (<a href="../29_references/#source-125">125, NVIDIA, 2026</a>); no delivery count is public. CoreWeave announced availability on 30 September 2026 (<a href="../29_references/#source-904">904, Pitts, 2026</a>) and Oracle general availability on 27 October 2026 (<a href="../29_references/#source-905">905, NVIDIA, 2026</a>) (read through a summarising extract), after NVIDIA's statement of 31 May 2026 that shipments would begin "this fall" (<a href="../29_references/#source-484">484, NVIDIA, 2026</a>).</p>
+<p><em>Table 16.1: Rack and node power as of 2026-12-04. Figures are maxima or designed power at the stated boundary, not measured loads. Sources: as cited in the rows.</em></p>
+<table>
+<thead>
+<tr>
+<th>System or case</th>
+<th>Status</th>
+<th>Figure</th>
+<th>Grade</th>
+<th>Source</th>
+<th>Limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Surveyed typical rack, all workloads</td>
+<td>Survey, July 2026</td>
+<td>11 kW (7.8 kW without a few new sites)</td>
+<td>E5</td>
+<td>(<a href="../29_references/#source-835">835, Uptime Institute, 2026</a>)</td>
+<td>Mean of modal values, self-selected respondents</td>
+</tr>
+<tr>
+<td>DGX A100 node, air-cooled</td>
+<td>Shipped</td>
+<td>6.5 kW max</td>
+<td>E3</td>
+<td>(<a href="../29_references/#source-898">898, NVIDIA, n.d.</a>)</td>
+<td>One node, at the supply limit</td>
+</tr>
+<tr>
+<td>DGX H100/H200 node, air-cooled</td>
+<td>Shipped</td>
+<td>10.2 kW max</td>
+<td>E3</td>
+<td>(<a href="../29_references/#source-718">718, NVIDIA, n.d.</a>)</td>
+<td>One node</td>
+</tr>
+<tr>
+<td>DGX B200 node, air-cooled</td>
+<td>Shipped</td>
+<td>14.3 kW max</td>
+<td>E3</td>
+<td>(<a href="../29_references/#source-719">719, NVIDIA, n.d.</a>)</td>
+<td>One node</td>
+</tr>
+<tr>
+<td>DGX B300 node, air-cooled</td>
+<td>Shipped</td>
+<td>15 kW system max</td>
+<td>E3</td>
+<td>(<a href="../29_references/#source-836">836, NVIDIA, n.d.</a>)</td>
+<td>One node</td>
+</tr>
+<tr>
+<td>Four DGX H100 in one rack</td>
+<td>Vendor design guide</td>
+<td>40.8 kW</td>
+<td>E3</td>
+<td>(<a href="../29_references/#source-866">866, NVIDIA, 2023</a>)</td>
+<td>Four nodes at maximum</td>
+</tr>
+<tr>
+<td>GB200 NVL72 rack</td>
+<td>Announced 2024; first availability not documented here</td>
+<td>About 120 kW</td>
+<td>E3</td>
+<td>(<a href="../29_references/#source-149">149, NVIDIA Corporation, 2026</a>)</td>
+<td>"Approximately"; OEM sheets quote more (not opened)</td>
+</tr>
+<tr>
+<td>GB300 NVL72 rack</td>
+<td>Shipped 2025 (NVIDIA)</td>
+<td>135 kW designed</td>
+<td>E3</td>
+<td>(<a href="../29_references/#source-839">839, NVIDIA, n.d.</a>)</td>
+<td>Software guide's design figure</td>
+</tr>
+<tr>
+<td>Vera Rubin NVL72 rack</td>
+<td>NVIDIA states that it has shipped (17 Nov 2026); no delivery count is public</td>
+<td>156, 187 or 227 kW by profile</td>
+<td>E3</td>
+<td>(<a href="../29_references/#source-840">840, NVIDIA, 2026</a>)</td>
+<td>The datasheet names three profiles and defines MaxLPS only; MaxP and MaxQ are named, not defined; no customer shown running MaxP</td>
+</tr>
+<tr>
+<td>MGX 1.2 architecture</td>
+<td>Specified 12 Oct 2026</td>
+<td>Up to 250 kW</td>
+<td>E3</td>
+<td>(<a href="../29_references/#source-843">843, NVIDIA, 2026</a>)</td>
+<td>A ceiling, not a load</td>
+</tr>
+<tr>
+<td>AMD Helios, 72 MI455X GPUs</td>
+<td>In production; first deployment expected Q4 2026</td>
+<td>No rack kW public</td>
+<td>E3</td>
+<td>(<a href="../29_references/#source-846">846, AMD, 2026</a>)</td>
+<td>Power given under non-disclosure ((<a href="../29_references/#source-894">894, AMD, 2026</a>))</td>
+</tr>
+<tr>
+<td>NVIDIA Kyber</td>
+<td>Announced; 2027 per NVIDIA's 2025 post (<em>expected</em>)</td>
+<td>600 kW reported at GTC 2025, not restated</td>
+<td>E5</td>
+<td>(<a href="../29_references/#source-902">902, Lockwood, 2026</a>)</td>
+<td>No NVIDIA document opened gives kW</td>
+</tr>
+<tr>
+<td>Google ±400 VDC rack</td>
+<td>Announced</td>
+<td>Up to 1 MW</td>
+<td>E4</td>
+<td>(<a href="../29_references/#source-847">847, Iyengar &amp; Huffman, 2025</a>)</td>
+<td>Design direction, no date</td>
+</tr>
+<tr>
+<td>Mt. Diablo power rack</td>
+<td>Specification effective 8 Oct 2026</td>
+<td>800 kW to 1 MW or more</td>
+<td>E3</td>
+<td>(<a href="../29_references/#source-631">631, Open Compute Project, 2026</a>)</td>
+<td>A sidecar rack, not an IT rack</td>
+</tr>
+</tbody>
+</table>
+<p>The like-for-like steps are small:  Uptime's series without outliers moved from 7.5 to 7.8 kW in a year, the DGX node maximum from 6.5 kW (A100) to 15 kW (B300) by 2.3, and four DGX H100 to a GB200 NVL72 by 2.9 to 3.2 (Proposition 2). The factor of 11 to 29 is the extreme pair (120 kW against 11 kW at the lower end; 227 kW, a MaxP profile no customer is shown running, against 7.8 kW at the upper end; the book's arithmetic): it compares the mean of modal racks of all workloads in a self-selected survey (E5) with vendor maxima (E3), so it measures a distance and not a rise in one quantity.</p>
+<p>Beyond 227 kW the evidence turns from shipped to announced. NVIDIA's March 2026 post describes Kyber as the next MGX NVL rack with 144 GPUs in the NVLink domain, without kW or date (<a href="../29_references/#source-842">842, Bhargava et al., 2026</a>); the 600 kW dates from GTC 2025, when Kyber was a 576-GPU rack, and was not restated (<a href="../29_references/#source-902">902, Lockwood, 2026</a>). Google forecasts more than 500 kW per machine-learning rack before 2030 (<em>expected</em>, its own projection) and announces ±400 VDC for up to 1 MW per rack (<a href="../29_references/#source-847">847, Iyengar &amp; Huffman, 2025</a>). NVIDIA's 2025 post places full-scale 800 VDC production with Kyber in 2027 (<a href="../29_references/#source-844">844, Blake et al., 2025</a>) (<em>expected</em>, on its roadmap); the OCP Foundation says the designs are incomplete (<a href="../29_references/#source-849">849, Grossner et al., 2026</a>). The megawatt rack is announced, not shipping, as of 2026-12-04.</p>
+<p><strong>The counter-position at its best.</strong> The distance compares a typical rack with a flagship. Most operators have no rack above 30 kW, so the hall most readers manage is the 7.8 kW one. That is correct, which is why the heading states a distance. The claim concerns a hall designed now for a long life, which must receive systems specified at 120 to 250 kW; in the EUDCA survey 33.9 per cent of the high-end European operators that answered report average AI-rack power of 50 kW or more (derived from its bands; a share of respondents, not of racks; E5) (<a href="../29_references/#source-895">895, EUDCA and Pb7 Research, 2026</a>).</p>
+<h2 id="proposition-2-density-rose-because-the-scale-up-domain-is-kept-in-one-rack-more-than-because-the-gpus-draw-more">Proposition 2: density rose because the scale-up domain is kept in one rack more than because the GPUs draw more</h2>
+<p>Chip power has risen within each vendor's line.</p>
+<p><em>Table 16.2: Accelerator power ceilings as of 2026-12-04. Definitions differ between vendors. Sources: as cited in the rows.</em></p>
+<table>
+<thead>
+<tr>
+<th>Accelerator</th>
+<th>Figure</th>
+<th>Grade</th>
+<th>Source</th>
+<th>Limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NVIDIA V100 SXM2</td>
+<td>300 W</td>
+<td>E3</td>
+<td>(<a href="../29_references/#source-539">539, NVIDIA, 2018</a>)</td>
+<td>Ceiling</td>
+</tr>
+<tr>
+<td>NVIDIA A100 SXM</td>
+<td>400 W</td>
+<td>E3</td>
+<td>(<a href="../29_references/#source-144">144, NVIDIA Corporation (undated &amp; page current at retrieval), n.d.</a>)</td>
+<td>Column read from table order; custom SKUs up to 500 W</td>
+</tr>
+<tr>
+<td>NVIDIA H100 SXM</td>
+<td>Up to 700 W, configurable</td>
+<td>E3</td>
+<td>(<a href="../29_references/#source-43">43, NVIDIA, n.d.</a>)</td>
+<td>Ceiling</td>
+</tr>
+<tr>
+<td>NVIDIA B200 in HGX</td>
+<td>Up to 1,000 W, configurable</td>
+<td>E3</td>
+<td>(<a href="../29_references/#source-837">837, NVIDIA, n.d.</a>)</td>
+<td>Ceiling</td>
+</tr>
+<tr>
+<td>NVIDIA B200 in GB200 NVL72</td>
+<td>Up to 1,200 W, configurable</td>
+<td>E3</td>
+<td>(<a href="../29_references/#source-837">837, NVIDIA, n.d.</a>)</td>
+<td>Not the superchip total</td>
+</tr>
+<tr>
+<td>NVIDIA B300 in GB300 NVL72</td>
+<td>Up to 1,400 W (HGX B300: 1,100 W)</td>
+<td>E3</td>
+<td>(<a href="../29_references/#source-838">838, NVIDIA, n.d.</a>)</td>
+<td>Ceiling</td>
+</tr>
+<tr>
+<td>AMD MI355X</td>
+<td>1,400 W typical board power</td>
+<td>E3</td>
+<td>(<a href="../29_references/#source-845">845, AMD, n.d.</a>)</td>
+<td>TBP, not TDP</td>
+</tr>
+<tr>
+<td>AMD MI455X (Helios)</td>
+<td>2,500 W maximum TBP, liquid-cooled</td>
+<td>E3</td>
+<td>(<a href="../29_references/#source-629">629, AMD, 2026</a>)</td>
+<td>In production per AMD</td>
+</tr>
+<tr>
+<td>NVIDIA Rubin</td>
+<td>No TDP published; 1,800 W assumed for NVL4 in a footnote</td>
+<td>E3</td>
+<td>(<a href="../29_references/#source-840">840, NVIDIA, 2026</a>)</td>
+<td>An assumption in a projection</td>
+</tr>
+</tbody>
+</table>
+<p>Within NVIDIA's line the ceiling rose from 300 W (V100) to 1,400 W (B300), a factor of 4.7 over five product generations (the book's arithmetic); it is not the pair compared next.</p>
+<p>Chip power does not explain the rack alone. Four DGX H100 nodes (32 GPUs, 40.8 kW at node maxima) and a GB200 NVL72 (72 GPUs, about 120 kW designed) differ in rack power by 2.9 (3.2 if QCT's summed 132 kW is used for the rack). GPU count differs by 2.25 and rack power per GPU, 1.28 kW against 1.67 kW, by 1.31; 2.25 times 1.31 is 2.9. The chip ceiling rose 1.71 between those parts (700 W to 1,200 W) but rack power per GPU 1.31, which the book does not reconcile: a node maximum and a designed rack figure are different boundaries. An eight-GPU DGX B200 node (14.3 kW, 1.79 kW per GPU) and the GB200 NVL72 (1.67 kW per GPU) show no rise in power per GPU, so there the whole step comes from GPU count. On both pairs most of the step comes indicatively from more GPUs in one rack (the book's arithmetic; the boundaries differ, so this is not a decomposition).</p>
+<p>NVIDIA states that the 72-GPU NVLink domain required over 100 lb of steel, a 1,400 A busbar (as quoted; about 70 to 76 kW at 50 to 54 V, which does not reconcile with 120 kW, so not used) and over 5,000 copper cables (E3) (<a href="../29_references/#source-899">899, NVIDIA, 2024</a>). It does not write there that copper reach forces the single rack; the trade press and an analyst argue that at 1.8 TB/s per GPU the cables could stretch only a few feet (E5) (<a href="../29_references/#source-900">900, The Register, 2026</a>) (<a href="../29_references/#source-901">901, Dell'Oro Group, 2026</a>). The Vera Rubin NVL72 weighs roughly 4,000 lb (about 1.8 tonnes, converted by the book) (E3) (<a href="../29_references/#source-842">842, Bhargava et al., 2026</a>).</p>
+<p><strong>The counter-position at its best.</strong> Density is a vendor's choice, not physics: nothing in the ledger shows that a 72-GPU domain must sit in one rack except an E5 argument about cables, and AMD's Helios also places 72 GPUs in one, double-wide, ORW rack (<a href="../29_references/#source-862">862, AMD, 2025</a>) (<a href="../29_references/#source-629">629, AMD, 2026</a>), while publishing no rack power (<a href="../29_references/#source-894">894, AMD, 2026</a>). Conceded for physics; the design inference is narrower: both vendors whose rack-scale systems ship or are in production chose the 72-GPU rack, and a hall is built for products that exist.</p>
+<h2 id="proposition-3-air-has-a-practical-ceiling-and-the-ceiling-is-a-property-of-the-rack-not-of-ai">Proposition 3: air has a practical ceiling, and the ceiling is a property of the rack, not of AI</h2>
+<p>ASHRAE Technical Committee 9.9 states the constraint in airflow and fan power: a rack of 40 to 50 kW could need up to 5,000 cfm where the best floor tile delivers 1,900 cfm, and fan power of 10 to 20 per cent of server power, at least 5 kW in a 50 kW rack, comes from the same UPS as the IT load (E5, a 2021 committee white paper with no single cut-off in kW) (<a href="../29_references/#source-848">848, ASHRAE Technical Committee 9.9, 2021</a>).</p>
+<p>Vendor practice supports a higher figure for eight-GPU nodes: NVIDIA's design guide puts four DGX H100 systems, 40.8 kW, in an air-cooled rack, requires 157 ft³/min per kilowatt and warns that cooling capacity could constrain rack power density (E3) (<a href="../29_references/#source-866">866, NVIDIA, 2023</a>). Node power has since risen to 14.3 kW (B200) and 15 kW (B300), so four B200 nodes draw 57 kW at maximum: a 41 kW air hall must accept two nodes per rack (28.6 to 30 kW) or move to liquid (the book's arithmetic; the design guide for those generations was not opened). The airflow condition is not small: at 157 cfm per kW a 41 kW rack needs about 6,437 cfm, 3.4 times the 1,900 cfm of the best floor tile and above ASHRAE's 5,000 cfm for 40 to 50 kW, so the 41 kW rests on the vendor's guide and on containment or equivalent supply that the guide, and not the book, specifies (the book's arithmetic).</p>
+<p>Rack-scale products depart from air. Every NVL72 product has liquid-cooled compute and switch trays (<a href="../29_references/#source-149">149, NVIDIA Corporation, 2026</a>) (<a href="../29_references/#source-838">838, NVIDIA, n.d.</a>) (<a href="../29_references/#source-842">842, Bhargava et al., 2026</a>), but a liquid-cooled rack still rejects heat to air: in the GB200 the networking and storage stay air-cooled (<a href="../29_references/#source-149">149, NVIDIA Corporation, 2026</a>), and the DGX Vera Rubin NVL72 guide lists air-cooled power supplies (<a href="../29_references/#source-841">841, NVIDIA, 2026</a>). QCT's implementation at an ambient of up to 35 °C puts 17 kW to air and 115 kW to liquid (E3) (<a href="../29_references/#source-854">854, QCT, 2025</a>); CoreWeave states 85 and 15 per cent for its GB200 clusters (E4) (<a href="../29_references/#source-897">897, CoreWeave, 2025</a>), Vertiv's 2021 white paper 70 to 75 per cent liquid (E3) (<a href="../29_references/#source-856">856, Vertiv, 2021</a>) and Supermicro up to 98 per cent (E4) (<a href="../29_references/#source-855">855, Supermicro, 2025</a>).</p>
+<p>Liquid-to-air units let cold-plate servers run in legacy halls (E4) (<a href="../29_references/#source-859">859, Microsoft, 2024</a>); QCT's stand-alone unit removes 75 kW at 110 L/min with coolant 10 K above ambient (E3) (<a href="../29_references/#source-854">854, QCT, 2025</a>). They hand their heat to the room's air system, so they relocate the limit (the book's reading). An OCP white paper by door suppliers models rear-door heat exchangers on a 30 kW rack (E4) (<a href="../29_references/#source-851">851, Open Compute Project et al., 2023</a>); no catalogue capacity was verified. Immersion is specified by OCP in single-phase and two-phase forms (E3) (<a href="../29_references/#source-869">869, Open Compute Project et al., 2023</a>); of Uptime's 94 direct-liquid-cooling users in 2024, 26 per cent used single-phase and 13 per cent two-phase immersion (E5) (<a href="../29_references/#source-863">863, Uptime Institute, 2024</a>).</p>
+<p><strong>The counter-position at its best: air cooling will remain adequate for most inference, and liquid has costs.</strong> In Uptime's surveys more than 80 per cent of operators in 2025 had no rack above 30 kW (<a href="../29_references/#source-834">834, Uptime Institute, 2025</a>), and 76 per cent in 2026 were below 30 kW at their highest rack (read from chart text) (<a href="../29_references/#source-835">835, Uptime Institute, 2026</a>). In the EUDCA survey 83.0 per cent of European operators use air cooling for high-power racks (multiple answers) and 57.3 per cent report average AI-rack power below 30 kW (derived; E5) (<a href="../29_references/#source-895">895, EUDCA and Pb7 Research, 2026</a>). In Uptime's 2024 survey 22 per cent used some direct liquid cooling; the barriers named were cost (41 per cent), reliability (38) and leaks (27) (E5) (<a href="../29_references/#source-863">863, Uptime Institute, 2024</a>). NVIDIA sells air-cooled eight-GPU Blackwell nodes at 14.3 to 15 kW (<a href="../29_references/#source-719">719, NVIDIA, n.d.</a>) (<a href="../29_references/#source-836">836, NVIDIA, n.d.</a>), and Uptime finds inference matching training, 21 per cent each, as a driver of the densest racks (<a href="../29_references/#source-835">835, Uptime Institute, 2026</a>).</p>
+<p>Against that stands operator experience: Google reports liquid cooling in operation since the TPU v3 of 2018 and about 1 GW of liquid-cooled capacity by 2024 (E4) (<a href="../29_references/#source-847">847, Iyengar &amp; Huffman, 2025</a>) (<a href="../29_references/#source-857">857, Padilla, 2025</a>); liquid is not a 2024 NVIDIA departure. Conceded in part: air cooling is adequate for the installed base and for inference on eight-GPU nodes of 10 to 15 kW, at up to about 41 kW per rack only if the hall delivers about 6,400 cfm to it, and not by design for the rack-scale NVL72 products. No source opened measures the share of inference racks that are air-cooled, so the book states none.</p>
+<h2 id="proposition-4-the-rack-inlet-temperature-is-a-design-choice-that-couples-cooling-water-use-and-the-quality-of-heat">Proposition 4: the rack inlet temperature is a design choice that couples cooling, water use and the quality of heat</h2>
+<p>ASHRAE's Fifth Edition names its liquid-cooling classes after the upper facility-water temperature (W17 to W45 and W+) and counts a server as in a class only if it performs fully over the whole range (<a href="../29_references/#source-848">848, ASHRAE Technical Committee 9.9, 2021</a>). TC 9.9 expected in 2021 that case temperature limits would fall from 80 to 90 °C towards the low 70s °C for processors with high-bandwidth memory (E5) (<a href="../29_references/#source-848">848, ASHRAE Technical Committee 9.9, 2021</a>). OCP groups the coolant temperatures hyperscale users have or want into bands of 40 to 45, 30 to 37 and 15 to 25 °C (E3) (<a href="../29_references/#source-850">850, Open Compute Project et al., 2023</a>).</p>
+<p>Products now sit in the top band. The Vera Rubin NVL72 datasheet specifies a 45 °C inlet with 100 per cent liquid cooling engineered for it (<a href="../29_references/#source-840">840, NVIDIA, 2026</a>). An NVIDIA blog says coolant leaves the chip at roughly 55 °C, that chillers may run only a few days a year and, citing unnamed "industry estimates" with no method, that each degree of higher chiller-plant temperature cuts cooling energy costs by about 4 per cent (E4) (<a href="../29_references/#source-852">852, Parker, 2026</a>). QCT specifies a 45 °C maximum inlet and a 65 °C maximum return for its GB200 NVL72 rack (E3) (<a href="../29_references/#source-854">854, QCT, 2025</a>). LUMI uses 32 °C (<a href="../29_references/#source-864">864, Robertsén, 2024</a>) and JUPITER 36 °C in and 42 to 44 °C out (<a href="../29_references/#source-888">888, von St. Vieth, 2025</a>), both E4.</p>
+<p>Warm water is not free. HPE and the Leibniz Supercomputing Centre raised the inlet of a four-node Cray EX2500 test system from 25 to 40 °C. Average node power under the HPL benchmark rose 2.7 per cent (2,582 to 2,651 W; the book's arithmetic), HPL performance fell 1.4 per cent and efficiency 4.0 per cent, and the drop is larger between 35 and 40 °C (<a href="../29_references/#source-865">865, Wilde et al., 2024</a>). The grade is E4: four nodes, constant flow, and a chip (MI250X) that is not current. The cost of warm water is measurable and steepens towards 40 °C; no test at 45 °C for current parts was found.</p>
+<p>The return temperature sets what heat can be reused (Chapter 19). LUMI's outlet is around 40 °C (<a href="../29_references/#source-864">864, Robertsén, 2024</a>); CSC gives 58 °C at the heat-pump inlet and 80 °C at its outlet, with a coefficient of performance of 4, and does not explain the step between rack outlet and heat-pump inlet (<a href="../29_references/#source-887">887, Kerttula &amp; Heiskanen, 2024</a>). The heat is low-grade: a 45 °C inlet returns at about 55 °C (NVIDIA's blog) to 58 °C (derived from QCT's flow below), and 65 °C is QCT's maximum. The rack inlet therefore sets the hours of mechanical cooling (and so refrigerant and electricity), whether evaporative water is needed on the hottest hours (Proposition 5) and the quality of the heat.</p>
+<h3 id="worked-example-heat-and-coolant-flow-for-a-stated-rack">Worked example: heat and coolant flow for a stated rack</h3>
+<p><em>Illustrative. The case is a GB200 NVL72 in QCT's QoolRack design at an ambient of up to 35 °C, which gives 17 kW to air and 115 kW to liquid (<a href="../29_references/#source-854">854, QCT, 2025</a>), the only split opened. QCT states no rack total: the 132 kW is the book's sum, and equals half of the 264 kW shelf input NVIDIA gives (eight 33 kW shelves, N+N; Proposition 6), so it is not independent evidence of load. NVIDIA's own figure for rack consumption is approximately 120 kW (<a href="../29_references/#source-149">149, NVIDIA Corporation, 2026</a>).</em></p>
+<p>The heat balance is Q = ṁ · cp · ΔT. For water at 310 K, NIST gives cp 4.1792 kJ/(kg·K) and density 993.38 kg/m³ (<a href="../29_references/#source-867">867, NIST, n.d.</a>); for propylene glycol at 30 per cent and 40 °C the data sheet gives 3.903 kJ/(kg·K) and 1,019.56 kg/m³ (<a href="../29_references/#source-868">868, Dow, 2019</a>).</p>
+<p>At a 10 K rise with water, ṁ = 115 kW ÷ (4.1792 kJ/(kg·K) × 10 K) = 2.752 kg/s, or 166.2 L/min: 1.45 L/min per kW of heat to liquid. At 20 K it halves to 83.1 L/min; the glycol mix needs 173.4 and 86.7 L/min. OCP's target of a 10 K rise and 1.5 L/min per kW (<a href="../29_references/#source-850">850, Open Compute Project et al., 2023</a>) agrees with the 1.45 to 1.51 computed here.</p>
+<p>Two sources give similar flows but different rises for this rack. QCT states up to 130 L/min per rack (<a href="../29_references/#source-854">854, QCT, 2025</a>); at 115 kW that is a rise of 12.8 K for water and 13.3 K for the glycol mix, so a 45 °C inlet returns at about 58 °C, not at QCT's maximum of 65 °C; 130 L/min is a ceiling, not the design point. A press account of the GTC 2024 keynote gives 2 L/s and a 20 K rise (E5) (<a href="../29_references/#source-853">853, Mann, 2024</a>), which carries 166 kW, 38 per cent above the rack. The book uses neither as a design value.</p>
+<p>Air still has work to do. If the DGX H100 requirement of 157 cfm per kW applied (an assumption, to size the order of magnitude), 17 kW would need 2,669 cfm, more than the 1,900 cfm of the best floor tile (<a href="../29_references/#source-848">848, ASHRAE Technical Committee 9.9, 2021</a>), for a rack that is 87 per cent liquid-cooled. For the Vera Rubin NVL72 at MaxP, with all 227 kW to water (an upper bound, since the guide lists air-cooled power supplies (<a href="../29_references/#source-841">841, NVIDIA, 2026</a>)), the flow is 328 L/min at 10 K and 164 at 20 K; a 1 MW rack at 10 K would need about 1,445 L/min.</p>
+<pre><code class="language-yaml">record: CALC-16-01
+status: illustrative
+rack:
+  system: &quot;GB200 NVL72, QCT QoolRack design case, ambient up to 35 degC&quot;
+  heat_to_liquid_kw: 115        # E3, source 854
+  heat_to_air_kw: 17            # E3, source 854
+  sum_kw: 132                   # the book's sum; QCT states no total
+  nvidia_stated_rack_kw: 120    # E3, source 149
+fluids:
+  water_310k: {cp_kj_per_kg_k: 4.1792, density_kg_per_m3: 993.38}    # NIST, source 868
+  pg30_40c: {cp_kj_per_kg_k: 3.903, density_kg_per_m3: 1019.56}      # Dow, source 869
+method: &quot;m_dot = Q / (cp * dT); l_min = m_dot / density * 60000&quot;
+results:        # per kW of heat to liquid (115 kW)
+  - {fluid: water, rise_k: 10, m_dot_kg_s: 2.752, l_min: 166.2, l_min_per_kw: 1.45}
+  - {fluid: water, rise_k: 20, m_dot_kg_s: 1.376, l_min: 83.1, l_min_per_kw: 0.72}
+  - {fluid: pg30, rise_k: 10, m_dot_kg_s: 2.946, l_min: 173.4, l_min_per_kw: 1.51}
+  - {fluid: pg30, rise_k: 20, m_dot_kg_s: 1.473, l_min: 86.7, l_min_per_kw: 0.75}
+checks:
+  qct_flow_l_min: 130                  # a maximum, E3, source 854
+  rise_at_130_l_min_k: {water: 12.8, pg30: 13.3}
+  keynote_flow_l_min: 120              # press account, E5, source 853
+  keynote_capacity_at_20_k_kw: 166.1
+  keynote_rise_at_120_kw_k: 14.5
+vera_rubin_case:
+  assumption: &quot;all 227 kW (MaxP, source 840) goes to a water loop; an upper bound&quot;
+  water_l_min: {rise_10_k: 328.1, rise_20_k: 164.0}
+air_side_assumption: &quot;157 cfm per kW (DGX H100, source 867) x 17 kW = 2669 cfm&quot;
+</code></pre>
+<h2 id="proposition-5-water-use-is-set-by-the-heat-rejection-design-and-europe-now-requires-it-to-be-reported">Proposition 5: water use is set by the heat-rejection design, and Europe now requires it to be reported</h2>
+<p>Water usage effectiveness (WUE) is Chapter 19's concept and the reporting duties are Chapter 22's. As Union law at 2026-12-04, and as organisational implications and not legal advice, Member States must require data centres of at least 500 kW installed IT power to make the information of Annex VII public (Directive (EU) 2023/1791, Article 12(1)) (<a href="../29_references/#source-885">885, European Union, 2023</a>), and reporting operators communicate annually to a European database the information and indicators of Annexes I and II (Delegated Regulation (EU) 2024/1364, Articles 1 and 3, read in the Publications Office text). The Annexes could not be retrieved in either instrument, so their contents, water input and refrigerant items included, are unverified in this book (<a href="../29_references/#source-884">884, European Commission, 2024</a>).</p>
+<p>Two implications follow. Whether the reported items include the coolant supply or rack return temperature is not verified, so in the book's reading the hall should record those itself. And Regulation (EU) 2024/573, Annex IV point 7(d), as read earlier from the Official Journal and not re-opened in this round, prohibits placing on the market, from 1 January 2027, chillers above 12 kW that contain fluorinated greenhouse gases with a GWP of 750, except where required for safety at the site (<a href="../29_references/#source-886">886, European Union, 2024</a>); the text reads "with a GWP of 750", the wording is doubtful, and the book reads 750 as the threshold. The Regulation does not mention data centres; that dry coolers need no refrigerant is the book's inference.</p>
+<p>The evidence on water use is modelled or operator-reported. The Lawrence Berkeley National Laboratory models that United States data centres directly consumed about 66 billion litres in 2023 (site WUE just over 0.36 L/kWh) and nearly 800 billion litres indirectly at power plants, 4.52 L/kWh (E5, modelled, United States only). A low site WUE is not necessarily good: air-cooled chillers use no water but more energy (<a href="../29_references/#source-860">860, Shehabi et al., 2024</a>). Meta states that its typical design is direct-to-chip, closed-loop, with dry coolers and no operational water use in cooling (<a href="../29_references/#source-893">893, Meta, 2025</a>).</p>
+<p><strong>The counter-position at its best.</strong> Chasing zero site water moves the water elsewhere: if mechanical cooling raises electricity use and generation consumes more water per kWh than the site, the net may rise. The modelled figures support the premise (4.52 L/kWh at power plants against 0.36 on site, United States). Conceded as a warning about the metric: the Union duty reports site water, so, in the book's reading, a designer should also ask the electricity supplier for an indirect figure.</p>
+<h2 id="proposition-6-electrical-distribution-is-moving-towards-higher-voltage-dc-on-announced-roadmaps-grid-events-are-a-ride-through-problem-and-equipment-lead-times-set-the-schedule">Proposition 6: electrical distribution is moving towards higher-voltage DC on announced roadmaps, grid events are a ride-through problem, and equipment lead times set the schedule</h2>
+<h3 id="distribution">Distribution</h3>
+<p>NVIDIA argues that 54 V distribution hits physical limits above 200 kW and would need up to 200 kg of copper busbar for a 1 MW rack (<a href="../29_references/#source-844">844, Blake et al., 2025</a>); 1 MW is 18.5 kA at 54 V and 1.25 kA at 800 V (the book's arithmetic). Shelf ratings exceed the rack load for redundancy: the GB200 NVL72 has eight shelves of 33 kW input with N+N redundancy (<a href="../29_references/#source-149">149, NVIDIA Corporation, 2026</a>), 264 kW against about 120 kW. The DGX Vera Rubin NVL72 has four shelves rated 110 kW each (<a href="../29_references/#source-841">841, NVIDIA, 2026</a>): 440 kW is the nameplate sum, installed conversion capacity, against a MaxP of 227 kW. NVIDIA's SuperPOD document says that only three shelves are required for full rack power, 330 kW, and describes the arrangement as N+N redundancy in the data centre (<a href="../29_references/#source-626">626, NVIDIA, 2026</a>); three of four is N+1 at shelf level by the book's arithmetic, and the user guide names no scheme. Neither 440 nor 330 kW is a load; other chapters refer here for both. A shelf rating is not a facility feed; the user guide gives the feed as two 100 A whips per shelf at 415 to 480 V AC (<a href="../29_references/#source-841">841, NVIDIA, 2026</a>). If the whips are three-phase (not stated in the text opened), 100 A at 415 V is about 72 kW, and eight whips are about 575 kW at nameplate, 2.5 times MaxP; derated to 80 per cent, two whips give about 115 kW, close to the 110 kW shelf (the book's arithmetic, indicative). The connection hardware is therefore sized to roughly twice the load,, which step 3 keeps apart from capacity.</p>
+<p>Two higher-voltage designs compete. Google proposes ±400 VDC with a sidecar and claims about 3 per cent better end-to-end efficiency (<a href="../29_references/#source-847">847, Iyengar &amp; Huffman, 2025</a>); NVIDIA proposes single-ended 800 VDC and claims up to 5 per cent against current 54 V systems (<a href="../29_references/#source-844">844, Blake et al., 2025</a>) (<a href="../29_references/#source-870">870, Huntington &amp; Tu, 2025</a>). The baselines differ and neither states a method. OCP's Mt. Diablo specification (effective 8 October 2026) defines a sidecar power rack with nominal ±400 VDC out and an optional differential 800 VDC (<a href="../29_references/#source-631">631, Open Compute Project, 2026</a>). NVIDIA's October 2026 post gives no ship date for an 800 VDC rack (<a href="../29_references/#source-843">843, NVIDIA, 2026</a>); no source opened documents one shipping. A move to 800 VDC from 2027 is <em>expected</em> on NVIDIA's roadmap alone, with the topology unsettled.</p>
+<h3 id="load-swings-and-grid-events">Load swings and grid events</h3>
+<p>Two mechanisms are kept apart. The first is the swing of synchronous training, a property of the load. A preprint by Microsoft, OpenAI and NVIDIA staff reports power falling close to idle in the communication phase, swings that "can amount to tens or hundreds of megawatts" and energy concentrated between 0.2 and 3 Hz, close to resonant modes of turbine-generator shafts (E4, a vendor-staff preprint with fleet data, on training and not inference) (<a href="../29_references/#source-872">872, Choukse et al., 2025</a>). It states a risk, not an incident, and none attributed to training swings was found; that such swings disturb grids is <em>expected</em> on the authors' analysis alone. NVIDIA reports that GB300 NVL72 shelf storage cut peak grid demand by up to 30 per cent in one training run (E4) (<a href="../29_references/#source-871">871, Dimitrov et al., 2025</a>).</p>
+<p>The second is loss of load after a voltage disturbance, a ride-through failure. NERC reviews a 230 kV fault on 10 July 2024 after which about 1,500 MW of data-centre load, disconnected on the customer side, was lost (<a href="../29_references/#source-873">873, NERC, 2025</a>). PJM reports that on 22 July 2026 a 230 kV line in Northern Virginia was removed from service and approximately 3,800 MW of large load transferred to backup generation in two waves, 2,970 MW and 1,099 MW (E4, preliminary findings) (<a href="../29_references/#source-903">903, PJM, 2026</a>); Texas RE's "roughly 3,000 MW" matches the first wave (E5) (<a href="../29_references/#source-874">874, Texas RE, 2026</a>). These are United States events, not shown to concern AI training, and show a failure to ride through, not an oscillation. ENTSO-E's position of 22 December 2025 refers to common minimum connection requirements for data centres as a basis for national use (<a href="../29_references/#source-875">875, ENTSO-E, 2025</a>), not a rule; that it leads to ride-through and load-step data being requested of European halls is <em>speculation</em>.</p>
+<h3 id="lead-times">Lead times</h3>
+<p><em>Table 16.3: Electrical and heat-rejection equipment lead times. The dates differ from the as-of date of 2026-12-04: the transformer and switchgear rows are United States, Q2 2025. Analyst, consultancy and institutional-report figures are E5. Sources: as cited in the rows.</em></p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Figure</th>
+<th>Region and date</th>
+<th>Grade</th>
+<th>Source</th>
+<th>Limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Power transformers</td>
+<td>128 weeks average (10 weeks down on the quarter)</td>
+<td>United States, Q2 2025</td>
+<td>E5</td>
+<td>(<a href="../29_references/#source-876">876, Wood Mackenzie, 2025</a>)</td>
+<td>Analyst survey</td>
+</tr>
+<tr>
+<td>Generator step-up transformers; switchgear</td>
+<td>143 weeks; 44 weeks</td>
+<td>United States, Q2 2025</td>
+<td>E5</td>
+<td>(<a href="../29_references/#source-876">876, Wood Mackenzie, 2025</a>)</td>
+<td>As above</td>
+</tr>
+<tr>
+<td>Cables and transformers, grid scale</td>
+<td>2 to 3 years</td>
+<td>European Union, 2025</td>
+<td>E5</td>
+<td>(<a href="../29_references/#source-877">877, Joint Research Centre, 2025</a>)</td>
+<td>Transmission items, not data-centre units</td>
+</tr>
+<tr>
+<td>Large generators</td>
+<td>About 100 to 105 weeks through 2025, 110 in 2026</td>
+<td>Americas, 2026</td>
+<td>E5</td>
+<td>(<a href="../29_references/#source-878">878, Linesight, 2026</a>)</td>
+<td>Consultancy survey</td>
+</tr>
+<tr>
+<td>Generators and transformers</td>
+<td>"Primary bottleneck"; generators over 100 weeks</td>
+<td>Europe, 2026</td>
+<td>E5</td>
+<td>(<a href="../29_references/#source-879">879, Linesight, 2026</a>)</td>
+<td>No transformer figure in the text</td>
+</tr>
+<tr>
+<td>Switchgear, UPS, STS, PDUs</td>
+<td>Low 30s to 40 weeks by 2026</td>
+<td>Americas, 2026</td>
+<td>E5</td>
+<td>(<a href="../29_references/#source-878">878, Linesight, 2026</a>)</td>
+<td>Grouped figure</td>
+</tr>
+<tr>
+<td>Air-cooled chillers</td>
+<td>About 42 weeks through 2025, 36 to 40 in 2026</td>
+<td>Europe, 2026</td>
+<td>E5</td>
+<td>(<a href="../29_references/#source-879">879, Linesight, 2026</a>)</td>
+<td>No country detail</td>
+</tr>
+</tbody>
+</table>
+<p>The pattern is by class, and the dates differ (the United States rows are Q2 2025, 17 months old; no European figure for a data-hall transformer was found). Grid-scale transformers take 2.5 years (128 weeks, converted by the book) in the United States, and the Union's science service puts cables and transformers at grid scale at two to three years (<a href="../29_references/#source-877">877, Joint Research Centre, 2025</a>), generators about two years (100 to 110 weeks), and standardised switchgear, UPS and chillers 30 to 44 weeks (<a href="../29_references/#source-878">878, Linesight, 2026</a>) (<a href="../29_references/#source-879">879, Linesight, 2026</a>). Shipment statements for 2024, 2025 and 2026 (Table 16.1) give a chip cadence of about one year (the book's arithmetic), so a 128-week grid-scale order spans more than two rack generations if the GB200 year of 2024 is used and about two if it is 2025, the year in Chapter 15's Table 15.2 (NVIDIA states 2024 for shipment; Chapter 15 gives the year of first availability or sale reported). The cadence evidence is NVIDIA's only; no AMD or Google series was opened. This is evidence for T3, not a test: grid-scale equipment is not a hall's equipment, no source opened measures the delivery time of a complete hall (Chapter 17), and none gives the life of a hall, so T3 stays open for the hall. Backup generators of 1 to under 50 MW may fall under Directive (EU) 2015/2193 (Article 2(1), verified), which does not name data centres; applying it is the book's reading (<a href="../29_references/#source-881">881, European Union, 2015</a>).</p>
+<p><strong>The counter-position at its best.</strong> Lead times are easing and standard designs shorten them: power-transformer lead times fell by 10 weeks in one quarter (<a href="../29_references/#source-876">876, Wood Mackenzie, 2025</a>), switchgear and chillers take 30 to 44 weeks, and the 800 VDC date rests on one vendor's roadmap. The easing dates from the same Q2 2025 quarter. Conceded for standard items, as the table shows. It does not reach large transformers and generators, and in the book's reading the answer to an unsettled topology is a reserved path, not a bet.</p>
+<h2 id="proposition-7-climate-sets-the-extremes-and-the-rack-inlet-sets-how-much-mechanical-cooling-remains-the-size-of-the-nordic-advantage-for-liquid-cooled-sites-was-not-measured">Proposition 7: climate sets the extremes, and the rack inlet sets how much mechanical cooling remains; the size of the Nordic advantage for liquid-cooled sites was not measured</h2>
+<p>The case for the advantage rests on documented sites. CSC reports for Kajaani, the site of LUMI, free cooling around the year and a free-cooling PUE below 1.05 for 2023, its boundary undefined (E4) (<a href="../29_references/#source-887">887, Kerttula &amp; Heiskanen, 2024</a>); Green Mountain states a design PUE of 1.2 or below with fjord water at 8 °C (E4, marketing page) (<a href="../29_references/#source-889">889, Green Mountain, 2026</a>); Meta said in 2015 that Luleå's climate let outside air cool its servers (<a href="../29_references/#source-892">892, Meta, 2015</a>), and Uptime ascribes the PUEs of 1.3 or better reported by 15 per cent of respondents to high-latitude facilities (E5) (<a href="../29_references/#source-834">834, Uptime Institute, 2025</a>).</p>
+<p>Two findings limit it. Google lists Hamina in Finland, cooled with seawater (<a href="../29_references/#source-890">890, Google, 2026</a>), at 1.09 to 1.10, against 1.08 for Dublin, 1.07 to 1.08 for Eemshaven and 1.06 to 1.07 for Fredericia, with a fleet average of 1.09 for 2025 (E4, trailing twelve months) (<a href="../29_references/#source-891">891, Google, 2026</a>). The boundaries differ, so the comparison shows only that fleet-average PUE does not separate the sites; it says nothing about water or liquid-cooled halls. And the design that Meta calls typical, direct-to-chip with closed-loop dry coolers (<a href="../29_references/#source-893">893, Meta, 2025</a>), works in any climate the coolant temperature allows (the book's reading), as JUPITER at Jülich, not Nordic, uses free-cooling towers and one chiller (E4) (<a href="../29_references/#source-888">888, von St. Vieth, 2025</a>).</p>
+<p>The extremes, not the mean, set the design ambient; the book counts them from SMHI hourly data (E1 inputs, dry-bulb only). At Stockholm-Observatoriekullen over 2015 to 2025 the hours above 25 °C ranged from 20 (2017) to 383 (2018), hours above 30 °C were zero in six of eleven years and at most 46, and the hottest hour was 34.0 °C (2022) (<a href="../29_references/#source-882">882, SMHI, 2026</a>). At Luleå-Kallax hours above 20 °C ranged from 58 (2017) to 538 (2018), and the hottest hour was 31.4 °C (2025) (<a href="../29_references/#source-883">883, SMHI, 2026</a>). The limits are one station each (an airport at Luleå), no wet-bulb data and no warm-climate station.</p>
+<p>A dry cooler delivers water only above outdoor air by its approach temperature, which no primary source opened gives. With a 32 °C rack inlet, as at LUMI, Stockholm's hottest hour of 34.0 °C lies above it before any approach, and Luleå's 31.4 °C leaves no margin. With a 45 °C rack inlet, as for the Vera Rubin NVL72, and a CDU approach of 3 K (Project Deschutes, E4) (<a href="../29_references/#source-858">858, Kabbani, 2025</a>), the facility-water supply would be about 42 °C, 8 K above Stockholm's hottest hour before the dry-cooler approach. These are bounds, not results; warmer sites were not tested, so the book does not say whether climate or inlet class matters more.</p>
+<p><strong>The counter-position at its best.</strong> A cold climate lowers the hours of mechanical cooling, and a few extreme hours do not remove the saving. Conceded for halls using outside air and for the mean of the year. Whether it shrinks for liquid-cooled halls with a warm inlet is not shown: the Hamina comparison is air-side PUE, and no warm-climate series was computed.</p>
+<h2 id="what-this-means">What this means</h2>
+<p><em>This section draws the book's own conclusions from the seven propositions.</em></p>
+<p>A hall for several generations cannot be specified by one rack density. If it cannot be rebuilt per generation, it needs an envelope of classes, each with power, cooling and structure (the book's judgement): an air class at up to about 41 kW given about 6,400 cfm per rack, a hybrid class at the rating of its liquid-to-air unit, a direct-liquid class to about 250 kW (the Vera Rubin NVL72's 227 kW MaxP and the MGX 1.2 ceiling) and, as a reservation only, a route to one megawatt with space, structure, pipe and busbar routes and no equipment. That class D will be needed is <em>expected</em> on announcements and a forecast alone, and its value is the book's judgement. The strongest counter-position is that operators build halls per generation, or modular halls, and that oversized feeds, pipes and floors strand capital; no cost per kW or stranded-capital figure was found. The book's judgement, with no cost source, is that a reservation costs routes and space, not equipment, and that a hall which cannot be rebuilt per generation, such as one under a long colocation contract, should make it. The decision of highest leverage is the rack inlet class and not the cooling technology: it fixes the hours of mechanical cooling, the need for evaporative water, the refrigerant plant and the quality of heat. The schedule risk is the electrical shell: grid-scale transformers take two to three years and generators about two, and orders are placed against generations that are <em>expected</em> to arrive after the order.</p>
+<p>For the thesis, the chapter shows that grid-scale equipment takes longer than a chip generation (two to three years against a vendor cadence of about one year) and leaves T3 open for the hall: no source opened measures a whole hall's time to power or its life, and the chapter does not test it. For T0 it shows that vendors specify the rack by power and coolant, consistent with a binding constraint at L4 and L5 but not a measure of it (Chapter 26 judges). For T4 coolant leaves the racks opened at about 55 to 58 °C (65 °C is QCT's maximum), below the 80 °C of LUMI's heat pumps; no general heat-network supply temperature was opened.</p>
+<h3 id="practical-guide-a-rack-density-and-cooling-readiness-check">Practical guide: a rack-density and cooling-readiness check</h3>
+<p><strong>Purpose.</strong> Decide, before a hall is designed or a colocation contract signed, which rack classes the hall must host over its life, and record it so that it can be re-run when a generation turns.</p>
+<p><strong>Roles.</strong> The facility architect owns the check; the hardware demand owner supplies the hardware profile; mechanical and electrical engineers supply plant limits; the reporting lead maps the duties; procurement puts the results into the tender or contract.</p>
+<p><strong>Steps.</strong></p>
+<ol>
+<li>List the hardware generations expected in the hall's life: the one shipping today and the next two announced, each rack figure at its maximum profile and each cooling mode, marked shipped, in production, announced or expected.</li>
+<li>Fix the rack classes. Defaults: A, air, up to 41 kW per rack so that the vendor-supported four-H100 rack of 40.8 kW fits, only where the hall delivers 157 cfm per kW (6,437 cfm at 41 kW; state the supply per rack and the containment), nodes per rack equal to the lower of 41 kW and the airflow limit divided by the node maximum, rounded down (four H100 nodes, two B200 nodes); B, liquid-to-air, the rating of the unit chosen (QCT's stand-alone unit removes 75 kW at 110 L/min with coolant 10 K above ambient, E3); C, direct liquid, 250 kW; D, a reserved route to 1 MW, no equipment.</li>
+<li>Size upstream capacity (transformers, UPS, busway) per class from the load of the class: 227 kW for a Vera Rubin NVL72 at MaxP, 250 kW for class C, with the redundancy the supplier states (N+N per NVIDIA's SuperPOD text); size the rack-side connection from the cord and breaker ratings of the product ordered (two 100 A whips per shelf at 415 to 480 V AC, of the order of 500 kW for four shelves) and ask the supplier for the permitted draw per whip, so that the connection is not mistaken for the capacity. This split is the book's judgement. Keep the in-rack bus at 54 V DC, reserve conduit and floor space for a ±400 VDC sidecar or 800 VDC row power, and obtain the ride-through and load-step data a grid operator may require.</li>
+<li>Choose the rack inlet and the facility-water supply as two values. Default: the highest rack inlet the hardware supports (45 °C for the Vera Rubin NVL72), a facility-water supply lower by the CDU approach (3 K in the Deschutes case), dry cooling at that supply and a separate loop for cooler classes. Size pipes and CDUs for 1.5 L/min per kW of heat to liquid (a 10 K rise), and for 0.75 L/min per kW only where the hardware permits 20 K. Take the air-side share from the product's documents: 13 to 15 per cent in GB200 cases, 25 to 30 per cent in Vertiv's 2021 designs, undocumented for the Vera Rubin NVL72.</li>
+<li>Test the climate with local hourly data: take the hottest hour of at least ten years as the design ambient, count the hours above the facility-water supply less the dry-cooler approach, and record the approach and its source. Do not use a mean.</li>
+<li>Settle water and refrigerant. Default: closed loop with dry coolers; if evaporative top-up stays, size the source for the worst case and meter total water input (EN 50600-4-9; whether the reporting Annex requires it is unverified). Keep a refrigerant register and check any chiller above 12 kW against Regulation (EU) 2024/573, Annex IV point 7.</li>
+<li>Check structure (a rack of about 1.8 tonnes) and order or reserve long-lead items above 44 weeks at design freeze, with the date by which each must be ordered to meet the opening.</li>
+<li>Map the record to Article 12 of Directive (EU) 2023/1791 and the reporting of Delegated Regulation (EU) 2024/1364 (check its Annexes I and II), adding coolant supply and rack return temperatures, and re-run the check at each new rack-scale generation and at least every twelve months.</li>
+</ol>
+<p><strong>Artefact.</strong> A site-readiness record under version control. The values are defaults or assumptions and must be adapted.</p>
+<pre><code class="language-yaml">record: SRD-NR-1601
+status: illustrative
+subject: &quot;hall of the hosting supplier, design envelope for three hardware generations&quot;
+reviewed: 2026-12-04
+review_trigger: &quot;each new rack-scale generation, or 12 months&quot;
+selected_class: A               # the book's reading for the supplier hall, not a decision and not for the candidate site
+rack_classes:
+  - {id: A, cooling: air, max_kw: 41, airflow_cfm_per_kw: 157, airflow_cfm_at_max: 6437, rule: &quot;nodes per rack = floor(min(41, delivered_cfm / 157) / node max kW)&quot;}
+  - {id: B, cooling: liquid_to_air, max_kw: 75, rule: &quot;rating of the unit selected; QCT stand-alone 75 kW, E3&quot;}
+  - {id: C, cooling: direct_liquid, max_kw: 250, rule: &quot;MGX 1.2 ceiling; VR NVL72 MaxP 227 kW&quot;}
+  - {id: D, cooling: reserved_route, max_kw: 1000, rule: &quot;space, structure, pipes, busbar; announced, not shipping&quot;}
+power:
+  feed_basis: &quot;upstream: class load (VR NVL72 MaxP 227 kW; class C 250 kW); connection: whips, about 500 kW for four shelves, indicative; the book's judgement&quot;
+  feed_kw_per_rack: pending     # whip rating and permitted draw from the supplier
+  in_rack_bus_v_dc: 54
+  reserved_paths: [&quot;+/-400 VDC sidecar&quot;, &quot;800 VDC row power&quot;]
+  ride_through_data: pending    # a transmission system operator may ask
+  load_step_mitigation: [firmware_floor, rack_storage]
+cooling:
+  rack_inlet_c: 45
+  cdu_approach_k: 3             # Project Deschutes, E4; replace with the CDU datasheet
+  facility_water_supply_c: 42   # rack inlet less CDU approach
+  rise_k: 10
+  flow_l_min_per_kw_liquid: 1.5
+  air_share_of_rack: pending    # product documents; case values 0.13-0.15 (GB200), 0.25-0.30 (Vertiv 2021)
+  design_ambient_c: pending     # hottest hour in at least 10 years of local hourly data
+  dry_cooler_approach_k: pending  # vendor datasheet value
+water_and_refrigerant:
+  default: closed_loop_dry_cooling
+  w_in_metering: &quot;EN 50600-4-9&quot;
+  refrigerant_register: true
+  chiller_check: &quot;Regulation (EU) 2024/573 Annex IV point 7, from 2027-01-01&quot;
+structure:
+  rack_mass_kg_max: 1814        # 4,000 lb, Vera Rubin NVL72, source 842
+  floor_load_kg_m2: pending
+long_lead:
+  - {item: power_transformer, weeks: 128, basis: &quot;United States, Q2 2025, E5&quot;, european_figure: pending}
+  - {item: generator, weeks: 110, basis: &quot;Americas, 2026, E5&quot;}
+  - {item: switchgear, weeks: 44, basis: &quot;United States, Q2 2025, E5&quot;, european_figure: pending}
+reporting: [&quot;Directive (EU) 2023/1791 Art. 12&quot;, &quot;Delegated Regulation (EU) 2024/1364 Annexes I and II (contents unverified)&quot;]
+</code></pre>
+<p><strong>Definition of done.</strong> The record exists, every <code>pending</code> value has an owner and a date, each class traces to a generation listed in step 1, the long-lead dates are in the programme plan, the reporting fields are mapped to a data source and the review trigger is in the architecture calendar.</p>
+<h3 id="across-the-usage-modes">Across the usage modes</h3>
+<p>The table is the book's reading, not evidence of rack counts; the one measured link is Uptime's finding that inference matches training as a driver of dense racks (<a href="../29_references/#source-835">835, Uptime Institute, 2026</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>How demand reaches the facility</th>
+<th>Consequence for rack class (the book's reading)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mode 0 Ambient AI</td>
+<td>Through providers' services; the buyer sees no rack</td>
+<td>A contract question: ask which rack class and cooling mode the provider uses</td>
+</tr>
+<tr>
+<td>Mode 1 Conversational assistants</td>
+<td>Interactive W2 Prefill and W3 Decode at volume</td>
+<td>Eight-GPU air-cooled nodes or rack-scale systems, chosen by the provider</td>
+</tr>
+<tr>
+<td>Mode 2 Embedded workplace assistants</td>
+<td>Steady, working-hours load</td>
+<td>As Mode 1; the load shape matters for the electrical feed</td>
+</tr>
+<tr>
+<td>Mode 3 Agentic work tools</td>
+<td>Longer sessions with more tokens per task</td>
+<td>Sustained rather than bursty load; cooling sized for continuous heat</td>
+</tr>
+<tr>
+<td>Mode 4 Built AI applications</td>
+<td>The organisation chooses hardware and sourcing</td>
+<td>The mode in which the readiness check applies directly</td>
+</tr>
+<tr>
+<td>Mode 5 Autonomous production agents</td>
+<td>Continuous, scheduled and event-driven load</td>
+<td>Little idle time for maintenance; plan redundancy in cooling and power</td>
+</tr>
+</tbody>
+</table>
+<h3 id="nordvik-region-and-hansa-mutual">Nordvik Region and Hansa Mutual</h3>
+<p><em>Illustrative; consistent with <code>docs/EXAMPLE_ORGANISATIONS.md</code>.</em></p>
+<p>Nordvik Region has no data centre today; it runs most work on a shared-services platform and a public cloud contract, and its candidate site is a dormant option (Chapter 25). Its demand is mixed and modest, so the likely outcome of step 2 for the supplier hall that hosts it is class A with a reserved route. That reading is for the supplier hall, not for the candidate site, and is not a decision. Before any commitment to the site it would run SRD-NR-1601. In the book's reading, the facility-water supply chosen in step 4 determines whether a heat pump is needed to serve the district-heating network within reach; distance and temperature are set in Chapter 25. The heaviest work uses a national or EuroHPC allocation, so those questions fall on the host.</p>
+<p>Hansa Mutual uses colocation space in Germany for a fixed inference estate, cloud inside the Union for its assistants and a research cluster for training. For the colocation estate the check becomes a contract schedule: SRD-HM-1601 records the rack class and cooling mode at delivery, the upgrade path to the next generation, the provider's rack inlet and facility-water supply and the data the provider reports under Article 12 of the Energy Efficiency Directive, including water usage and temperatures, which the tenant should obtain by contract. The research cluster carries the load-swing risk of synchronous training, so its host should state ride-through and smoothing arrangements, within Hansa's DORA third-party risk process (Chapter 22). German statutes were not opened; numbers are set in Chapters 24 and 25.</p>
+<h2 id="summary">Summary</h2>
+<p>This chapter concerned <strong>L4 Facility</strong> and <strong>L5 Energy</strong> and tested T3. A surveyed typical rack draws 7.8 to 11 kW; rack-scale systems are specified at 120 kW (GB200 NVL72), 135 kW (GB300 NVL72) and up to 227 kW (Vera Rubin NVL72, MaxP; NVIDIA states that it has shipped; no delivery count is public). The factor of 11 to 29 is a distance at the extremes; the like-for-like step is 2.9 to 3.2. Megawatt racks are announced, not shipping.</p>
+<p>Air cooling has a practical ceiling set by airflow and fan power; it is adequate for the installed base and eight-GPU nodes at up to about 41 kW per rack (about 6,400 cfm), not for rack-scale parts. The rack inlet temperature (45 °C for the newest rack) couples cooling energy, evaporative water and the quality of heat, and warm water is not free. Union reporting covers site water, not power-plant water; its annexes are unverified here.</p>
+<p>On the electrical side, 800 VDC from 2027 is <em>expected</em> on NVIDIA's roadmap alone. Load swings from training are a stated risk with no incident attributed; the documented grid events are United States losses of load after faults. For T3 the chapter shows only that grid-scale equipment (two to three years) is slower than a chip generation (about one year); T3 is open for the hall, since no source measures a complete hall or its life. T0 is consistent with the findings but not measured; the Nordic advantage for liquid-cooled sites was not measured.</p>
+<p>If a hall cannot be rebuilt per generation, it needs, in the book's judgement, a stated envelope of rack classes up to about 250 kW, a reserved route to one megawatt and early orders for long-lead equipment; its cost was not found.</p>
+<h2 id="sources">Sources</h2>
+<ol>
+<li><strong>Nordqvist, G. (2026).</strong> <em>AI Governance: Governing Artificial Intelligence in European Enterprises and Public Authorities.</em> The Transformed Architecture, Book 2, published at aig.geon.se. (<a href="../29_references/#source-2">2, Nordqvist, 2026</a>)</li>
+<li><strong>Nordqvist, G. (2026).</strong> <em>AI Environment.</em> The Transformed Architecture, Book 14, published at environment.geon.se. (<a href="../29_references/#source-7">7, Nordqvist, 2026</a>)</li>
+<li><strong>Uptime Institute (2026).</strong> <em>Uptime Institute Global Data Center Survey 2026</em> (UII Keynote Report 209, July 2026). Uptime Institute. (<a href="../29_references/#source-835">835, Uptime Institute, 2026</a>)</li>
+<li><strong>NVIDIA.</strong> <em>Hardware, NVIDIA DGX GB Rack Scale Systems User Guide.</em> NVIDIA Corporation. (<a href="../29_references/#source-149">149, NVIDIA Corporation, 2026</a>)</li>
+<li><strong>NVIDIA.</strong> <em>FAQ, NVIDIA Mission Control Software Administration Guide (version 2.3.0).</em> NVIDIA Corporation. (<a href="../29_references/#source-839">839, NVIDIA, n.d.</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>NVIDIA Vera Rubin Datasheet.</em> NVIDIA Corporation. (<a href="../29_references/#source-840">840, NVIDIA, 2026</a>)</li>
+<li><strong>Bhargava, R., Allison, T. and Petty, H. (2026).</strong> <em>NVIDIA Vera Rubin POD: Seven Chips, Five Rack-Scale Systems, One AI Supercomputer.</em> NVIDIA Technical Blog, 16 March 2026. (<a href="../29_references/#source-842">842, Bhargava et al., 2026</a>)</li>
+<li><strong>Pitts, S. (2026).</strong> <em>From Training to Production, NVIDIA and CoreWeave Close the Loop on Agentic AI.</em> NVIDIA Blog, 30 September 2026. (<a href="../29_references/#source-904">904, Pitts, 2026</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>NVIDIA and Oracle Expand NVIDIA Vera Rubin to Multi-Gigawatt Scale and Bring NVIDIA Vera CPU to Oracle Cloud Infrastructure.</em> Press release, 27 October 2026. (<a href="../29_references/#source-905">905, NVIDIA, 2026</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>NVIDIA Vera Rubin Ramps Into Full Production to Power Agentic AI Factories Worldwide.</em> NVIDIA Newsroom, 31 May 2026. (<a href="../29_references/#source-484">484, NVIDIA, 2026</a>)</li>
+<li><strong>NVIDIA.</strong> <em>Introduction to NVIDIA DGX A100 System, NVIDIA DGX A100 User Guide.</em> NVIDIA Corporation. (<a href="../29_references/#source-898">898, NVIDIA, n.d.</a>)</li>
+<li><strong>NVIDIA.</strong> <em>Introduction to NVIDIA DGX H100/H200 Systems, NVIDIA DGX H100/H200 User Guide.</em> NVIDIA Corporation. (<a href="../29_references/#source-718">718, NVIDIA, n.d.</a>)</li>
+<li><strong>NVIDIA.</strong> <em>Introduction to NVIDIA DGX B200 Systems, NVIDIA DGX B200 User Guide.</em> NVIDIA Corporation. (<a href="../29_references/#source-719">719, NVIDIA, n.d.</a>)</li>
+<li><strong>NVIDIA.</strong> <em>Introduction to NVIDIA DGX B300 System, NVIDIA DGX B300 User Guide.</em> NVIDIA Corporation. (<a href="../29_references/#source-836">836, NVIDIA, n.d.</a>)</li>
+<li><strong>NVIDIA (2023).</strong> <em>NVIDIA DGX SuperPOD: Data Center Design Featuring NVIDIA DGX H100 Systems, Planning a Data Center Deployment.</em> NVIDIA Corporation. (<a href="../29_references/#source-866">866, NVIDIA, 2023</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>OCP Global Summit: Amid Ecosystem Adoption, NVIDIA Opens Vera Rubin Architecture to Help Scale AI Factories Worldwide.</em> NVIDIA Blog, 12 October 2026. (<a href="../29_references/#source-843">843, NVIDIA, 2026</a>)</li>
+<li><strong>AMD (2026).</strong> <em>AAI 2026: AMD Delivers Full-Stack Compute for the Agentic AI Era.</em> Press release, 23 July 2026. AMD. (<a href="../29_references/#source-846">846, AMD, 2026</a>)</li>
+<li><strong>AMD (2026).</strong> <em>AMD Launches Helios: The Highest Performing Rackscale AI Infrastructure Solution.</em> AMD Blog, 23 July 2026. (<a href="../29_references/#source-894">894, AMD, 2026</a>)</li>
+<li><strong>Lockwood, G. K. (2026).</strong> <em>GTC 2026 recap.</em> Glenn K. Lockwood's blog, March 2026. (<a href="../29_references/#source-902">902, Lockwood, 2026</a>)</li>
+<li><strong>Iyengar, M. &amp; Huffman, A. (2025).</strong> <em>Enabling 1 MW IT racks and liquid cooling at OCP EMEA Summit.</em> Google Cloud Blog, 29 April 2025. (<a href="../29_references/#source-847">847, Iyengar &amp; Huffman, 2025</a>)</li>
+<li><strong>Microsoft, Meta and Google (2026).</strong> <em>Mt. Diablo Disaggregated Power Rack Specification, version 1.0.0, Base Specification, effective 8 October 2026.</em> Open Compute Project. (<a href="../29_references/#source-631">631, Open Compute Project, 2026</a>)</li>
+<li><strong>Blake, M., Hsu, M., Goldwasser, I., Petty, H. and Huntington, J. (2025).</strong> <em>NVIDIA 800 VDC Architecture Will Power the Next Generation of AI Factories.</em> NVIDIA Technical Blog, 20 May 2025 (updated 31 July 2025). (<a href="../29_references/#source-844">844, Blake et al., 2025</a>)</li>
+<li><strong>Grossner, C., Kelly, J. and Ball, Z. (2026).</strong> <em>Realizing the OCP Open Data Center Ecosystem Vision.</em> Open Compute Project Foundation, 12 October 2026. (<a href="../29_references/#source-849">849, Grossner et al., 2026</a>)</li>
+<li><strong>EUDCA and Pb7 Research (2026).</strong> <em>State of European Data Centres 2026.</em> European Data Centre Association. (<a href="../29_references/#source-895">895, EUDCA and Pb7 Research, 2026</a>)</li>
+<li><strong>NVIDIA.</strong> <em>NVIDIA Tesla V100 GPU Accelerator</em> (datasheet). NVIDIA Corporation. (<a href="../29_references/#source-539">539, NVIDIA, 2018</a>)</li>
+<li><strong>NVIDIA.</strong> <em>NVIDIA A100 Tensor Core GPU</em> (product page). NVIDIA Corporation. (<a href="../29_references/#source-144">144, NVIDIA Corporation (undated &amp; page current at retrieval), n.d.</a>)</li>
+<li><strong>NVIDIA.</strong> <em>NVIDIA H100 Tensor Core GPU</em> (product page). NVIDIA Corporation. (<a href="../29_references/#source-43">43, NVIDIA, n.d.</a>)</li>
+<li><strong>NVIDIA.</strong> <em>NVIDIA Blackwell Datasheet.</em> NVIDIA Corporation. (<a href="../29_references/#source-837">837, NVIDIA, n.d.</a>)</li>
+<li><strong>NVIDIA.</strong> <em>NVIDIA Blackwell Ultra Datasheet.</em> NVIDIA Corporation. (<a href="../29_references/#source-838">838, NVIDIA, n.d.</a>)</li>
+<li><strong>AMD.</strong> <em>AMD Instinct MI355X GPUs</em> (product page and specifications). AMD. (<a href="../29_references/#source-845">845, AMD, n.d.</a>)</li>
+<li><strong>AMD (2026).</strong> <em>AMD Helios Rackscale Solution Powered by AMD Instinct MI455X GPUs</em> (data centre solutions brochure). AMD. (<a href="../29_references/#source-629">629, AMD, 2026</a>)</li>
+<li><strong>NVIDIA (2024).</strong> <em>NVIDIA Contributes NVIDIA GB200 NVL72 Designs to Open Compute Project.</em> NVIDIA Technical Blog, 15 October 2024. (<a href="../29_references/#source-899">899, NVIDIA, 2024</a>)</li>
+<li><strong>The Register (2026).</strong> <em>Nvidia embraces optical scale-up as copper reaches limits.</em> The Register, 5 April 2026. (<a href="../29_references/#source-900">900, The Register, 2026</a>)</li>
+<li><strong>Dell'Oro Group (2026).</strong> <em>Inside OCP Global Summit 2026: Cold Plates, 800 Vdc Sidecars, and a Buildout at Full Steam.</em> Dell'Oro Group. (<a href="../29_references/#source-901">901, Dell'Oro Group, 2026</a>)</li>
+<li><strong>AMD (2025).</strong> <em>AMD "Helios": Advancing Openness in AI Infrastructure Built on Meta's 2025 OCP Open Rack for AI Design.</em> AMD Blog, 14 October 2025. (<a href="../29_references/#source-862">862, AMD, 2025</a>)</li>
+<li><strong>ASHRAE Technical Committee 9.9 (2021).</strong> <em>Emergence and Expansion of Liquid Cooling in Mainstream Data Centers (white paper).</em> ASHRAE. (<a href="../29_references/#source-848">848, ASHRAE Technical Committee 9.9, 2021</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>NVIDIA DGX VR NVL72 User Guide</em> (5 November 2026). NVIDIA Corporation. (<a href="../29_references/#source-841">841, NVIDIA, 2026</a>)</li>
+<li><strong>QCT (2025).</strong> <em>QCT QoolRack Stand-alone: Advanced Liquid Cooling for NVIDIA GB200 NVL72 Systems.</em> Quanta Cloud Technology (QCT). (<a href="../29_references/#source-854">854, QCT, 2025</a>)</li>
+<li><strong>CoreWeave (2025).</strong> <em>Why You Need Liquid Cooling for AI Performance at Scale.</em> CoreWeave, blog. (<a href="../29_references/#source-897">897, CoreWeave, 2025</a>)</li>
+<li><strong>Vertiv (2021).</strong> <em>Understanding Data Center Liquid Cooling Options and Infrastructure Requirements (white paper).</em> Vertiv Group Corp. (<a href="../29_references/#source-856">856, Vertiv, 2021</a>)</li>
+<li><strong>Supermicro (2025).</strong> <em>Supermicro's DLC-2, the Next-Generation Direct Liquid Cooling Solutions, Aims to Reduce Data Center Power, Water, Noise, and Space (press release, 14 May 2025).</em> Super Micro Computer, Inc. (<a href="../29_references/#source-855">855, Supermicro, 2025</a>)</li>
+<li><strong>Microsoft (2024).</strong> <em>Liquid cooling heat exchanger units: Transforming air-cooled datacenters for AI workloads (infographic).</em> Microsoft Datacenters. (<a href="../29_references/#source-859">859, Microsoft, 2024</a>)</li>
+<li><strong>Open Compute Project, George, J., Fernandes, J., Cacho Alonso, J. C. and others (2023).</strong> <em>Evaluating the Limits of Door Heat Exchanger Solutions Optimized for Open Rack V3.</em> Open Compute Project Foundation. (<a href="../29_references/#source-851">851, Open Compute Project et al., 2023</a>)</li>
+<li><strong>Open Compute Project, Brink, R. (Promersion), Gullbrand, J. (Intel) and others (2023).</strong> <em>Immersion Requirements Rev 2.0, first amended, Revision 2.10.</em> Open Compute Project Foundation. (<a href="../29_references/#source-869">869, Open Compute Project et al., 2023</a>)</li>
+<li><strong>Uptime Institute (2024).</strong> <em>Uptime Institute 2024 Cooling Systems Survey: Direct Liquid Cooling Results (May 2024).</em> Uptime Institute. (<a href="../29_references/#source-863">863, Uptime Institute, 2024</a>)</li>
+<li><strong>Uptime Institute (2025).</strong> <em>Uptime Institute Global Data Center Survey 2025</em> (UII Keynote Report 180, July 2025). Uptime Institute. (<a href="../29_references/#source-834">834, Uptime Institute, 2025</a>)</li>
+<li><strong>Padilla, J. (2025).</strong> <em>Evolution of Google's IT Liquid Cooling: From Prototype to 1GW Scale and Beyond.</em> Hot Chips 2025 tutorial slides (presented at ITherm 2025, Dallas). (<a href="../29_references/#source-857">857, Padilla, 2025</a>)</li>
+<li><strong>Open Compute Project, OAI Cooling workstream (Chen, C., Trieu, D., Shah, T. and others) (2023).</strong> <em>OCP OAI System Liquid Cooling Guidelines.</em> Open Compute Project Foundation. (<a href="../29_references/#source-850">850, Open Compute Project et al., 2023</a>)</li>
+<li><strong>Parker, J. (2026).</strong> <em>Hotter Than a Hot Tub: The 45°C Breakthrough to Cool AI's Biggest Machines.</em> NVIDIA Blog, 21 June 2026. (<a href="../29_references/#source-852">852, Parker, 2026</a>)</li>
+<li><strong>Robertsén, F. (2024).</strong> <em>Sustainability in HPC, a look at LUMI.</em> CSC / LUMI consortium, presentation (Brookhaven National Laboratory ModSim 2024 workshop). (<a href="../29_references/#source-864">864, Robertsén, 2024</a>)</li>
+<li><strong>von St. Vieth, B. (2025).</strong> <em>JUPITER: State of Matters.</em> Jülich Supercomputing Centre, presentation at the HPC User Forum, October 2025. (<a href="../29_references/#source-888">888, von St. Vieth, 2025</a>)</li>
+<li><strong>Wilde, T., Ott, M., Guyan, P. and Martin, S. (2024).</strong> <em>First analysis on cooling temperature impacts on MI250X exascale nodes (HPE Cray EX235A).</em> Cray User Group (CUG) 2024, HPE and Leibniz Supercomputing Centre (LRZ). (<a href="../29_references/#source-865">865, Wilde et al., 2024</a>)</li>
+<li><strong>Kerttula, M. &amp; Heiskanen, E. (2024).</strong> <em>World-Class Sustainability with Heat Re-Use in LUMI EuroHPC Data Centre.</em> CSC, presentation at the seminar of the project Konesalien hukkalämmöt hyödyksi, Kajaani University of Applied Sciences, 13 March 2024. (<a href="../29_references/#source-887">887, Kerttula &amp; Heiskanen, 2024</a>)</li>
+<li><strong>National Institute of Standards and Technology.</strong> <em>Isobaric Properties for Water, NIST Chemistry WebBook, SRD 69.</em> NIST. (<a href="../29_references/#source-867">867, NIST, n.d.</a>)</li>
+<li><strong>Dow (2019).</strong> <em>DOWFROST Heat Transfer Fluid, Technical Data Sheet (Form No. 180-01314-1019).</em> The Dow Chemical Company. (<a href="../29_references/#source-868">868, Dow, 2019</a>)</li>
+<li><strong>Mann, T. (2024).</strong> <em>One rack. 120kW of compute. Taking a closer look at Nvidia's DGX GB200 NVL72 beast.</em> The Register, 21 March 2024. (<a href="../29_references/#source-853">853, Mann, 2024</a>)</li>
+<li><strong>European Parliament and Council of the European Union (2023).</strong> <em>Directive (EU) 2023/1791 of 13 September 2023 on energy efficiency and amending Regulation (EU) 2023/955 (recast).</em> Official Journal of the European Union, L 231, 20.9.2023. (<a href="../29_references/#source-885">885, European Union, 2023</a>)</li>
+<li><strong>European Commission (2024).</strong> <em>Commission Delegated Regulation (EU) 2024/1364 of 14 March 2024 on the first phase of the establishment of a common Union rating scheme for data centres.</em> Official Journal of the European Union, L series, 17.5.2024. (<a href="../29_references/#source-884">884, European Commission, 2024</a>)</li>
+<li><strong>European Parliament and Council of the European Union (2024).</strong> <em>Regulation (EU) 2024/573 of 7 February 2024 on fluorinated greenhouse gases.</em> Official Journal of the European Union, L series, 20.2.2024. (<a href="../29_references/#source-886">886, European Union, 2024</a>)</li>
+<li><strong>Shehabi, A., Smith, S., Hubbard, A., Newkirk, A., Lei, N., Saddik, A. B., Holecek, B., Koomey, J., Masanet, E. and Sartor, D. (2024).</strong> <em>2024 United States Data Center Energy Usage Report (LBNL-2001637).</em> Lawrence Berkeley National Laboratory. (<a href="../29_references/#source-860">860, Shehabi et al., 2024</a>)</li>
+<li><strong>Meta (2025).</strong> <em>Advancing Water Stewardship in Our Data Center Communities.</em> Meta Newsroom, 17 December 2025. (<a href="../29_references/#source-893">893, Meta, 2025</a>)</li>
+<li><strong>Huntington, J. &amp; Tu, M. (2025).</strong> <em>800 VDC Architecture for Next-Generation AI Infrastructure.</em> NVIDIA white paper (PDF metadata creation date 9 October 2025; the document carries no printed date). (<a href="../29_references/#source-870">870, Huntington &amp; Tu, 2025</a>)</li>
+<li><strong>Choukse, E. et al. (2025).</strong> <em>Power Stabilization for AI Training Datacenters.</em> arXiv:2508.14318v2 [cs.AR], 21 August 2025 (authors from Microsoft, OpenAI and NVIDIA). (<a href="../29_references/#source-872">872, Choukse et al., 2025</a>)</li>
+<li><strong>Dimitrov, R., Petty, H., Srivastava, N. and Blake, M. (2025).</strong> <em>How New GB300 NVL72 Features Provide Steady Power for AI.</em> NVIDIA Technical Blog, 28 July 2025 (updated 27 August 2025). (<a href="../29_references/#source-871">871, Dimitrov et al., 2025</a>)</li>
+<li><strong>NERC (2025).</strong> <em>Incident Review: Considering Simultaneous Voltage-Sensitive Load Reductions.</em> NERC (PDF creation date 8 January 2025). (<a href="../29_references/#source-873">873, NERC, 2025</a>)</li>
+<li><strong>PJM (2026).</strong> <em>PJM, Dominion Review Large Load Transfer Event.</em> PJM Inside Lines, 11 August 2026. (<a href="../29_references/#source-903">903, PJM, 2026</a>)</li>
+<li><strong>Texas RE (2026).</strong> <em>Large Load Risk.</em> Texas Reliability Entity newsletter, August 2026. (<a href="../29_references/#source-874">874, Texas RE, 2026</a>)</li>
+<li><strong>ENTSO-E (2025).</strong> <em>ENTSO-E position on the need for national connection requirements to ensure EU power system stability.</em> ENTSO-E, 22 December 2025. (<a href="../29_references/#source-875">875, ENTSO-E, 2025</a>)</li>
+<li><strong>Wood Mackenzie (2025).</strong> <em>Mind the gap: tackling supply-chain challenges in the electric T&amp;D sector.</em> Wood Mackenzie, 15 October 2025. (<a href="../29_references/#source-876">876, Wood Mackenzie, 2025</a>)</li>
+<li><strong>Joint Research Centre (2025).</strong> <em>Clean Energy Technology Observatory: Electricity Grids in the European Union, 2025 Status Report on Technology Development, Trends, Value Chains and Markets.</em> Publications Office of the European Union, Luxembourg, JRC144103, doi:10.2760/7561135. (<a href="../29_references/#source-877">877, Joint Research Centre, 2025</a>)</li>
+<li><strong>Linesight (2026).</strong> <em>Supply chain, Industry trends and supply chain dynamics 2026: Americas.</em> Linesight (Q2 2026 survey; URL path 'cmi-2026-june'). (<a href="../29_references/#source-878">878, Linesight, 2026</a>)</li>
+<li><strong>Linesight (2026).</strong> <em>Supply chain, Industry trends and supply chain dynamics 2026: Europe.</em> Linesight (Q2 2026 survey; URL path 'cmi-2026-june'). (<a href="../29_references/#source-879">879, Linesight, 2026</a>)</li>
+<li><strong>European Parliament and Council (2015).</strong> <em>Directive (EU) 2015/2193 of 25 November 2015 on the limitation of emissions of certain pollutants into the air from medium combustion plants.</em> Official Journal of the European Union. (<a href="../29_references/#source-881">881, European Union, 2015</a>)</li>
+<li><strong>Green Mountain (2026).</strong> <em>Cooling.</em> Green Mountain AS, Technology pages. (<a href="../29_references/#source-889">889, Green Mountain, 2026</a>)</li>
+<li><strong>Meta (2015).</strong> <em>Lulea Facebook Data Center Cooling Fans</em> (media gallery, 21 May 2015). Meta Newsroom. (<a href="../29_references/#source-892">892, Meta, 2015</a>)</li>
+<li><strong>Google (2026).</strong> <em>Hamina, Finland.</em> Google Data Centers, location page. (<a href="../29_references/#source-890">890, Google, 2026</a>)</li>
+<li><strong>Google (2026).</strong> <em>Data center efficiency: power usage effectiveness.</em> Google Data Centers. (<a href="../29_references/#source-891">891, Google, 2026</a>)</li>
+<li><strong>SMHI (2026).</strong> <em>Lufttemperatur, Stockholm-Observatoriekullen A (station 98230), hourly corrected archive 1996-10-01 to 2026.</em> Swedish Meteorological and Hydrological Institute, open data. (<a href="../29_references/#source-882">882, SMHI, 2026</a>)</li>
+<li><strong>SMHI (2026).</strong> <em>Lufttemperatur, Luleå-Kallax Flygplats (station 162860), corrected archive 1945 to 2026.</em> Swedish Meteorological and Hydrological Institute, open data. (<a href="../29_references/#source-883">883, SMHI, 2026</a>)</li>
+<li><strong>Kabbani, H. (2025).</strong> <em>Project Deschutes: A 2MW CDU.</em> Invited presentation, ARPA-E COOLERCHIPS meeting, St Louis, 20 to 21 November 2025. (<a href="../29_references/#source-858">858, Kabbani, 2025</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>NVIDIA DGX SuperPOD: Next Generation Scalable Infrastructure for AI Factories, Reference Architecture Featuring NVIDIA DGX Vera Rubin NVL72 Systems.</em> NVIDIA Corporation. (<a href="../29_references/#source-626">626, NVIDIA, 2026</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>NVIDIA Announces Financial Results for Third Quarter Fiscal 2027.</em> NVIDIA Newsroom, press release, 17 November 2026. (<a href="../29_references/#source-125">125, NVIDIA, 2026</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>Maximizing AI Factory Performance per Watt with NVIDIA DSX MaxLPS.</em> NVIDIA Technical Blog, 24 August 2026. (<a href="../29_references/#source-741">741, NVIDIA, 2026</a>)</li>
+</ol>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../part_v_infrastructure/" class="btn btn-neutral float-left" title="index"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../17_establishing_a_data_centre/" class="btn btn-neutral float-right" title="Establishing a data centre: site, grid, permits and time">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Geonitab/ai-hardware" class="fa fa-code-fork" style="color: #fcfcfc"> ai-hardware</a>
+        </span>
+    
+    
+      <span><a href="../part_v_infrastructure/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../17_establishing_a_data_centre/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mermaid-init.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

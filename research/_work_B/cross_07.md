@@ -1,6 +1,0 @@
-# Cross-fixes from Chapter 7
-
-1. docs/02_*.md, evidence-grade table (about lines 216 to 220): add a row or note for preprints (E4 unless a peer-reviewed version is confirmed; independence of authors noted beside it) and for filings (E2 under L2). Chapter 7 now follows "preprint with no peer-reviewed version confirmed is E4" (L2); Chapter 11 (UALink specification graded E2) and Chapter 21 (Hu et al. E4 consistent) should align.
-2. D6: Chapters 10 (line 235), 14 (184), 22 (139, 151): label the 2 December 2027, 2 August 2028, 14 January 2027 (Machinery) and 11 December 2027 (CRA) dates *expected*; the CRA Article 14 reporting date of 11 September 2026 is past and needs none. Evidence: AI Act consolidated Article 113(c); Regulation 2026/1744 Article 4 (in force third day after publication); CRA Article 71(2); Machinery Regulation Article 54.
-3. Chapter 22: Machinery Regulation applies from 14 January 2027 (Article 54), not 20 January; Omnibus delegated acts for machinery "shall apply by 2 August 2028" (Machinery Regulation Article 8 as amended by 2026/1744 Article 3(1)).
-4. Chapter 20: Mobileye 10-Q (quarter ended 26 September 2026) says all EyeQ SoCs come from a single supplier and that Mobileye is substantially reliant on STMicroelectronics.

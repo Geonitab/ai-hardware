@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://aihardware.geon.se/09_memory/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Memory: bandwidth, capacity and the memory wall - AI Hardware at aihardware.geon.se</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../stylesheets/code-dark.css" rel="stylesheet" />
+        <link href="../stylesheets/series-colours.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Memory: bandwidth, capacity and the memory wall";
+        var mkdocs_page_input_path = "09_memory.md";
+        var mkdocs_page_url = "/09_memory/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> AI Hardware at aihardware.geon.se
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">Overview</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="..">Welcome</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../book_structure/">Book Structure</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../BOOK_BLUEPRINT/">Book Blueprint and Chapter Briefs</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation_workflow/">Documentation and Architecture Contribution Workflow</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part I – The question</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_i_the_question/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../01_introduction/">Introduction: the question and the thesis</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../02_foundations/">Foundations: what AI computes, and how to measure it</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part II – Silicon: the architectures</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_ii_silicon/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../03_from_cpu_to_accelerator/">From CPU to accelerator: how AI hardware came about</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../04_gpus/">GPUs: the general-purpose parallel engine</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../05_tpus_and_custom_asics/">TPUs and custom ASICs: systolic arrays at hyperscale</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../06_dataflow_wafer_scale_and_fpgas/">Dataflow, wafer-scale and reconfigurable chips</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../07_cpus_npus_and_the_edge/">CPUs, NPUs and the edge</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../08_beyond_digital_silicon/">Beyond digital silicon: in-memory, analogue, photonic, neuromorphic and quantum</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part III – Memory, numbers and networks</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../part_iii_memory_numbers_networks/">index</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Memory: bandwidth, capacity and the memory wall</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#the-argument-in-seven-propositions">The argument in seven propositions</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tiers-of-memory-and-what-an-access-costs">Tiers of memory and what an access costs</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#bandwidth-lagged-arithmetic-the-memory-wall">Bandwidth lagged arithmetic: the memory wall</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#hbm-generations-the-standard-and-what-vendors-report">HBM generations: the standard and what vendors report</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#products-capacity-and-bandwidth-announced-and-shipping">Products: capacity and bandwidth, announced and shipping</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#the-kv-cache-and-decode-a-worked-sizing">The KV cache and decode: a worked sizing</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#worked-example-kv-cache-sizing-and-a-decode-step-illustrative">Worked example: KV-cache sizing and a decode step (illustrative)</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#capacity-or-bandwidth-the-strongest-counter-position">Capacity or bandwidth: the strongest counter-position</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#the-case-that-capacity-binds">The case that capacity binds</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#where-the-evidence-points-the-other-way">Where the evidence points the other way</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#what-this-means-where-each-limit-binds">What this means: where each limit binds</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#memory-tiering-and-its-limits">Memory tiering and its limits</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#packaging-and-concentration">Packaging and concentration</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#trends-hbm4-hbm4e-and-cxl">Trends: HBM4, HBM4E and CXL</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#europe-pilot-lines-a-measurement-and-a-system">Europe: pilot lines, a measurement and a system</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#from-sizing-to-practice">From sizing to practice</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#practical-guide-size-memory-for-a-serving-deployment">Practical guide: size memory for a serving deployment</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#artefact-the-memory-budget-model">Artefact: the memory budget model</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#across-the-usage-modes">Across the usage modes</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#nordvik-region-and-hansa-mutual">Nordvik Region and Hansa Mutual</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#summary">Summary</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#sources">Sources</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../10_numerical_formats/">Numerical formats, quantisation and sparsity</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../11_interconnect/">Interconnect: scale-up, scale-out and the fabric</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../12_systems_and_software/">Systems and software: servers, racks, compilers and lock-in</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part IV – Tokens</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_iv_tokens/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../13_training_hardware/">Training hardware: what building a model demands</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../14_inference_hardware/">Inference hardware: prefill, decode and serving</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../15_generations_of_tokens/">Generations of tokens: throughput, energy and cost per token</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part V – Infrastructure</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_v_infrastructure/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../16_power_and_cooling/">Power and cooling: from air to liquid</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../17_establishing_a_data_centre/">Establishing a data centre: site, grid, permits and time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../18_energy_supply/">Energy supply: grid, contracts, generation and flexibility</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../19_heat_reuse_and_efficiency/">Heat reuse and efficiency: PUE, ERE and district heating</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../20_supply_chain_and_geopolitics/">Supply chain and geopolitics: foundries, packaging, memory and controls</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part VI – Decisions</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_vi_decisions/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../21_economics/">Economics: total cost, utilisation and cost per token</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../22_law_regulation_and_reporting/">Law, regulation and reporting in Europe</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../23_operating_securing_and_retiring/">Operating, securing and retiring AI hardware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../24_choosing_hardware/">Choosing hardware: from workload to architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../25_practice_nordvik_and_hansa/">Practice: Nordvik Region and Hansa Mutual choose and build compute</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part VII – Conclusions</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_vii_conclusions/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../26_conclusions/">Conclusions: what follows for European organisations</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Appendices</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_appendices/">Appendices and Reference Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../27_glossary/">Glossary</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../28_appendix_a_code_examples/">Appendix A – Code examples</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../appendix_templates_and_tools/">Appendix B – Templates and tools</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../29_references/">References and Sources</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../30_about_the_author/">About the author</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://aihardware.geon.se/downloads/">Download</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">AI Hardware at aihardware.geon.se</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Part III – Memory, numbers and networks</li>
+      <li class="breadcrumb-item active">Memory: bandwidth, capacity and the memory wall</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Geonitab/ai-hardware/edit/master/docs/09_memory.md">Edit on ai-hardware</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="memory">Memory: bandwidth, capacity and the memory wall</h1>
+<p>This chapter concerns <strong>L2 Memory</strong>, the layer between the arithmetic of L1 Silicon and the fabric of L3 Interconnect, and the two workload classes that it shapes most: <strong>W2 Prefill</strong>, which writes the key-value (KV) cache, and <strong>W3 Decode</strong>, which reads that cache and the model weights again for every token produced. It asks where the binding constraint sits in each, and what that does to the token ledger (Chapter 2). Every figure carries an evidence grade, from <strong>E1 Independently measured</strong> to <strong>E5 Estimate</strong>, and a peak figure is called a specification. The chapter tests three parts of the thesis. T0 says the binding constraint moves, here from arithmetic to memory. T1 says fit beats rank: what binds depends on batch, context and model as much as on the chip. T5 is tested briefly: three companies concentrate DRAM, the input to HBM, and Chapter 20 treats supply in full.</p>
+<p><em>Research question: At which combinations of model, batch size, context length, and memory generation does memory bandwidth limit the per-user token rate of decode and at which does memory capacity limit the throughput of a node, and what do tiering and the next generations of high-bandwidth memory change?</em></p>
+<p><em>Answer in brief: Decode is bound by memory bandwidth at small batch, and independent measurement on an H100 found small models still memory-bound at large batch; no measurement of a 70B-class model at long context was found. Capacity sets how many sequences fit, so at long context it sets the batch and node throughput; bandwidth sets the time of each step and the per-user token rate at that batch. The claim that capacity alone is the constraint is conceded for feasibility and node throughput and rejected for per-user token rate, on arithmetic and small-model evidence; no cost per token is computed. The coherent CPU tier holds 1.3 to 5 times the capacity of HBM at a bandwidth lower by a factor of 8 to 41 (specifications); tiering is supported for prefix reuse, not for the interactive per-token read. The newest HBM generation is stated with dated sources; no European HBM producer appears in the evidence.</em></p>
+<p><img alt="Tiers of memory around an accelerator, from on-die SRAM to NVMe, with capacity and peak bandwidth" src="../images/diagram_09_memory.png" /></p>
+<p><em>Figure 9.1: Tiers of memory around an accelerator, with capacity and, where the evidence gives one, peak bandwidth from vendor specifications (E3). Source: vendor specifications in Tables 9.1, 9.3 and 9.7 and the CXL paragraph. GDDR7 is an alternative board memory, not a tier below HBM; the CXL and NVMe tiers have no bandwidth in the evidence. From HBM to LPDDR5X, bandwidth falls by a factor of 8 on a GH200 and 41 on a GB200 NVL72 rack, while capacity rises.</em></p>
+<h2 id="the-argument-in-seven-propositions">The argument in seven propositions</h2>
+<p>The chapter argues seven propositions, each as strong as its weakest evidence.</p>
+<ol>
+<li>Peak bandwidth has grown more slowly than peak arithmetic for about twenty years, which raises the ridge point; decode binds on bandwidth at small batch because it performs about one FLOP per byte (E2, peak figures; worked example, step 7).</li>
+<li>Between HBM and the coherent CPU tier bandwidth falls by a factor of 8 to 41 while capacity rises by only 1.3 to 5 (specifications, Table 9.7); CXL and NVMe have no bandwidth figure in the evidence; one 2014 source puts a DRAM access two orders of magnitude above arithmetic in energy; on-package memory sets the decode ledger.</li>
+<li>By specification, HBM capacity and bandwidth per accelerator both rose across generations but not in proportion; what the newest generation ships is contested.</li>
+<li>The attention design sizes the KV cache as much as the parameter count does: grouped-query attention cuts it by a factor of 8 for Llama 3.1 70B, and DeepSeek-V2's latent attention caches 1.76 per cent of what full multi-head caching of the same network would (derived).</li>
+<li>Capacity and bandwidth bind at different operating points; at long context both bind, capacity setting the batch (node throughput) and bandwidth the step time (per-user token rate).</li>
+<li>Tiering buys capacity at lower bandwidth and is supported for prefix reuse and throughput-oriented work, mostly on author-reported results (E4).</li>
+<li>DRAM, the input to HBM, is concentrated in three firms (T5, E5); no measured HBM share was found, and the evidence names no European HBM producer.</li>
+</ol>
+<p><strong>Scope.</strong> The chapter reports no measured tokens per second; its evidence holds no audited result. Chapter 10 covers precision, Chapter 11 interconnect, Chapter 20 supply, and Chapter 2 the roofline.</p>
+<h2 id="tiers-of-memory-and-what-an-access-costs">Tiers of memory and what an access costs</h2>
+<p>Table 9.1 lists the memory an accelerator sees, by placement, capacity and speed.</p>
+<p><strong>Table 9.1: Memory tiers in AI systems, with figures from the evidence base (as of 2026-12-04)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Memory</th>
+<th>Placement</th>
+<th>Role</th>
+<th>Figures</th>
+<th>Grade, source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SRAM</td>
+<td>On the processor die</td>
+<td>Registers and caches; in wafer-scale designs the store for weights</td>
+<td>WSE-3: 44 GB on-chip; densest block reported by Intel (18A) and TSMC (N2) at ISSCC 2025: 38.1 Mb/mm2; N3E bit cell 0.021 µm2, equal to N5</td>
+<td>E3 (<a href="../29_references/#source-492">492, Cerebras Systems, 2024</a>); E5 (<a href="../29_references/#source-323">323, Moore, 2025</a>) (<a href="../29_references/#source-495">495, Patel &amp; Ahmad, 2022</a>)</td>
+</tr>
+<tr>
+<td>HBM</td>
+<td>Stacked DRAM beside the processor</td>
+<td>Weights and KV cache of the accelerator</td>
+<td>141 GB at 4.8 TB/s (H200) to 288 GB at 8 TB/s (Blackwell Ultra); Rubin listed at 288 GB</td>
+<td>E3 (<a href="../29_references/#source-148">148, NVIDIA Corporation (undated &amp; page current at retrieval), n.d.</a>) (<a href="../29_references/#source-150">150, Aubrey &amp; K. and Stam, 2025</a>) (<a href="../29_references/#source-153">153, NVIDIA Corporation (undated &amp; page current at retrieval), n.d.</a>)</td>
+</tr>
+<tr>
+<td>GDDR7</td>
+<td>On the board</td>
+<td>Inference cards</td>
+<td>96 GB at 1,597 GB/s (RTX PRO 6000 Blackwell Server Edition); JEDEC: up to 192 GB/s per device</td>
+<td>E3 (<a href="../29_references/#source-485">485, NVIDIA, n.d.</a>); E2, trade-press reproduction (<a href="../29_references/#source-481">481, ServeTheHome, 2024</a>)</td>
+</tr>
+<tr>
+<td>LPDDR5X</td>
+<td>Attached to the CPU</td>
+<td>A second tier, reached over a coherent link</td>
+<td>Up to 480 GB at up to 500 GB/s (GH200); LPDDR6 standard published 2025-07, no AI product verified</td>
+<td>E3 (<a href="../29_references/#source-519">519, NVIDIA Corporation, 2025</a>); E2, trade-press reproduction (<a href="../29_references/#source-482">482, JEDEC Solid State Technology Association, 2025</a>)</td>
+</tr>
+<tr>
+<td>DDR5</td>
+<td>CPU memory modules</td>
+<td>Bulk capacity; bandwidth is its weakness</td>
+<td>No figure in the evidence</td>
+<td>E2, a qualitative statement (<a href="../29_references/#source-514">514, Ma &amp; Patterson, 2026</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>SRAM did not shrink at one recent node transition, so more on-chip capacity costs area. TSMC disclosed at IEDM 2022 that the N3E bit cell, 0.021 µm2, equalled N5 (<a href="../29_references/#source-495">495, Patel &amp; Ahmad, 2022</a>) (E5, a trade report of the disclosure), and the densest SRAM block reported by Intel (18A) and TSMC (N2) at ISSCC 2025 was 38.1 Mb/mm2 with a 0.021 µm2 cell (<a href="../29_references/#source-323">323, Moore, 2025</a>) (E5, a trade report on N2 and 18A, not N3E). A wafer-scale chip holds 44 GB of SRAM by specification (<a href="../29_references/#source-492">492, Cerebras Systems, 2024</a>) (E3, a press release of 2024-03-13 that gives no bandwidth).</p>
+<p>The energy side rests on one source. Horowitz states that a DRAM access costs 1 to 2 nJ, "a couple of orders-of-magnitude still higher" than an on-chip cache access or an arithmetic operation of about 10 pJ (<a href="../29_references/#source-69">69, Horowitz, 2014</a>) (E2), and expects it to stay large at 10 pJ per bit. The boundary is narrow: 2014, 40 nm-class processors. No energy-per-bit figure for HBM, LPDDR5X, CXL or NVMe was found, so the chapter states no joules per token for memory and the energy term of the token ledger for L2 Memory stays open.</p>
+<h2 id="bandwidth-lagged-arithmetic-the-memory-wall">Bandwidth lagged arithmetic: the memory wall</h2>
+<p>Gholami and colleagues compared the growth of peak server hardware over about twenty years and report peak FLOPS growing 3.0 times every two years, DRAM bandwidth 1.6 times and interconnect bandwidth 1.4 times (<a href="../29_references/#source-322">322, Gholami et al., 2024</a>) (E2). Compounded, they give about 60,000 times for FLOPS against 100 and 30 times. They conclude that "the main performance bottleneck is increasingly shifting to memory bandwidth". Ma and Patterson give a narrower datum: NVIDIA GPU 64-bit FLOPS rose 80 times from 2012 to 2022 while bandwidth rose 17 times (<a href="../29_references/#source-514">514, Ma &amp; Patterson, 2026</a>) (E2). The two gaps differ about fivefold: Gholami's rates give peak FLOPS outgrowing DRAM bandwidth by (3.0 / 1.6)^5, about 23 times in ten years, and Ma and Patterson's figures give 80 / 17, about 4.7 times (both derived). Gholami's series states no precision, so mixed precisions may inflate the gap. Read the direction, not the size.</p>
+<p>Further limits: both are peak figures with endpoints of the authors' choice, Ma and Patterson's figure is FP64, and Gholami's decoder analysis covers BERT and GPT-2 class models at batch 1 and says only that bandwidth "can become" the bottleneck. The trend explains why the ridge point is high; arithmetic intensity explains why decode sits left of it (worked example, step 7). For T0 the evidence is a trend in peak figures plus one small-model measurement, reported below.</p>
+<h2 id="hbm-generations-the-standard-and-what-vendors-report">HBM generations: the standard and what vendors report</h2>
+<p>High-bandwidth memory stacks DRAM dies on through-silicon vias beside the processor. Table 9.2 separates what the JEDEC standard defines from what vendors list for their own parts. The JEDEC figures come from trade-press reproductions of JEDEC's press releases, because jedec.org could not be opened; re-check them against the standards before print.</p>
+<p><strong>Table 9.2: HBM3 to HBM4E, standard against vendor figures (as of 2026-12-04)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Generation</th>
+<th>Basis</th>
+<th>Pin rate</th>
+<th>Bandwidth per stack</th>
+<th>Capacity and height</th>
+<th>Grade, source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HBM3</td>
+<td>JEDEC JESD238, 2022-01</td>
+<td>Up to 6.4 Gb/s</td>
+<td>819 GB/s per device</td>
+<td>4-, 8-, 12-high; 16-high as a provision; 4 to 64 GB per device (the 64 GB ceiling assumes 16-high)</td>
+<td>E2 (<a href="../29_references/#source-479">479, ServeTheHome, 2022</a>)</td>
+</tr>
+<tr>
+<td>HBM3E</td>
+<td>Vendor lists; no JEDEC text opened</td>
+<td>SK hynix: 9.6 Gb/s and higher</td>
+<td>SK hynix: 1.23 TB/s and higher; Micron: more than 1.2 TB/s</td>
+<td>SK hynix: 24 to 36 GB, 8- and 12-high</td>
+<td>E3 (<a href="../29_references/#source-487">487, SK hynix, n.d.</a>) (<a href="../29_references/#source-486">486, Micron Technology, n.d.</a>)</td>
+</tr>
+<tr>
+<td>HBM4</td>
+<td>JEDEC JESD270-4, 2025-04</td>
+<td>Up to 8 Gb/s, 2048-bit interface</td>
+<td>Up to 2 TB/s</td>
+<td>4- to 16-high, 24 or 32 Gb dies; 64 GB at 16-high with 32 Gb dies</td>
+<td>E2 (<a href="../29_references/#source-480">480, JEDEC Solid State Technology Association, 2025</a>)</td>
+</tr>
+<tr>
+<td>HBM4</td>
+<td>Micron</td>
+<td>Over 11 Gb/s</td>
+<td>More than 2.8 TB/s</td>
+<td>36 GB, 12-high; "high-volume production" on an undated page</td>
+<td>E3 (<a href="../29_references/#source-486">486, Micron Technology, n.d.</a>)</td>
+</tr>
+<tr>
+<td>HBM4</td>
+<td>SK hynix</td>
+<td>11.0 Gb/s and higher</td>
+<td>2.8 TB/s and higher</td>
+<td>24 to 48 GB; 8-, 12- and 16-high options; 12-layer in mass production per a press report of 2026-08-24; 16-layer in qualification</td>
+<td>E3 (<a href="../29_references/#source-487">487, SK hynix, n.d.</a>); E5 (<a href="../29_references/#source-488">488, Herald Business, 2026</a>)</td>
+</tr>
+<tr>
+<td>HBM4</td>
+<td>Samsung</td>
+<td>11.7 Gb/s, up to 13</td>
+<td>Up to 3.3 TB/s</td>
+<td>12-layer, 24 to 36 GB; mass production announced 2026-02-12; 16-layer 48 GB planned</td>
+<td>E4 (<a href="../29_references/#source-489">489, TrendForce, 2026</a>)</td>
+</tr>
+<tr>
+<td>HBM4E</td>
+<td>Samsung samples, 2026-05</td>
+<td>14 Gb/s, scalable to 16</td>
+<td>Up to 3.6 TB/s</td>
+<td>12-layer, 48 GB; sampling only</td>
+<td>E4 (<a href="../29_references/#source-490">490, TrendForce, 2026</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>Two readings follow. First, the standard is a floor of what vendors list, not a ceiling: every HBM4 vendor lists a pin rate above 8 Gb/s. Second, a headline figure can state headroom: on the 2048-bit interface 11.7 Gb/s gives 3.0 TB/s, and 3.3 TB/s needs 13 Gb/s (derived), so Samsung's 3.3 is the upper end of its range. HBM4 over HBM3 is a factor of 2.4 in bandwidth per stack by standard (2 against 0.819 TB/s) and about 2.3 by vendor lists (2.8 against 1.2 to 1.23 TB/s). TrendForce reports that JEDEC set a relaxed nominal package thickness of 775 micrometres for 12-high and 16-high HBM4, which reduced the immediate need for hybrid bonding (<a href="../29_references/#source-483">483, TrendForce, 2025</a>) (E5, secondary; it does not say what vendors use).</p>
+<h2 id="products-capacity-and-bandwidth-announced-and-shipping">Products: capacity and bandwidth, announced and shipping</h2>
+<p>Table 9.3 lists current accelerators by memory; the board and CPU memories are in Table 9.1. Availability is given only where an opened source states it. All bandwidths are peak specifications, and "derived" values are divisions of system totals.</p>
+<p><strong>Table 9.3: Accelerator memory by product (as of 2026-12-04)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Memory</th>
+<th>Capacity</th>
+<th>Peak bandwidth</th>
+<th>Availability</th>
+<th>Grade, source</th>
+<th>Limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NVIDIA H100 SXM</td>
+<td>HBM3 (named on the page for the NVL variant)</td>
+<td>80 GB</td>
+<td>3.35 TB/s</td>
+<td>Year not stated in source</td>
+<td>E3 (<a href="../29_references/#source-43">43, NVIDIA, n.d.</a>)</td>
+<td>NVL variant: 94 GB, 3.9 TB/s; undated page</td>
+</tr>
+<tr>
+<td>NVIDIA H200</td>
+<td>HBM3e</td>
+<td>141 GB</td>
+<td>4.8 TB/s</td>
+<td>Page says "Now available"; undated</td>
+<td>E3 (<a href="../29_references/#source-148">148, NVIDIA Corporation (undated &amp; page current at retrieval), n.d.</a>)</td>
+<td>Peak; undated page</td>
+</tr>
+<tr>
+<td>NVIDIA B200 (DGX B200, eight GPUs)</td>
+<td>HBM3e</td>
+<td>1,440 GB per system; 180 GB per GPU (derived)</td>
+<td>64 TB/s per system; 8 TB/s per GPU (derived)</td>
+<td>Not stated in source</td>
+<td>E3 (<a href="../29_references/#source-45">45, NVIDIA, n.d.</a>)</td>
+<td>System totals</td>
+</tr>
+<tr>
+<td>NVIDIA GB200 NVL72</td>
+<td>HBM3E</td>
+<td>13.4 TB per rack; 186 GB per GPU (derived)</td>
+<td>576 TB/s per rack</td>
+<td>Page still asks for sign-up; not used for dating</td>
+<td>E3 (<a href="../29_references/#source-47">47, NVIDIA, n.d.</a>)</td>
+<td>Stale page</td>
+</tr>
+<tr>
+<td>NVIDIA Blackwell Ultra (B300, GB300 NVL72)</td>
+<td>HBM3e</td>
+<td>288 GB per GPU</td>
+<td>8 TB/s per GPU</td>
+<td>Announced 2025 (blog of 2025-08-22); GB300 NVL72 page says "Available Now", undated</td>
+<td>E3 (<a href="../29_references/#source-150">150, Aubrey &amp; K. and Stam, 2025</a>) (<a href="../29_references/#source-151">151, NVIDIA Corporation (undated &amp; page current at retrieval), n.d.</a>)</td>
+<td>The blog corrects its own stack count</td>
+</tr>
+<tr>
+<td>NVIDIA Vera Rubin</td>
+<td>HBM4</td>
+<td>288 GB per GPU; 20.7 TB per rack</td>
+<td>19.2 TB/s per GPU on the NVL72 page; 22 TB/s per GPU and 130 TB/s for eight (16.25 each, derived) on the HGX page; 1,400 TB/s per rack</td>
+<td>Vendor statements, dated in the text below: 2026-05-31 (shipments "this fall"), 2026-07-21; NVIDIA states that it has shipped (2026-11-17, quarter to 2026-10-25); no delivery count is public; the undated NVL72 page says "Available Now"; the undated HGX banner is a teaser of the 2026-05-31 release</td>
+<td>E3 (<a href="../29_references/#source-153">153, NVIDIA Corporation (undated &amp; page current at retrieval), n.d.</a>) (<a href="../29_references/#source-44">44, NVIDIA, n.d.</a>); E4 (<a href="../29_references/#source-125">125, NVIDIA, 2026</a>) (<a href="../29_references/#source-484">484, NVIDIA, 2026</a>) (<a href="../29_references/#source-454">454, NVIDIA, 2026</a>); E5 (<a href="../29_references/#source-505">505, Rojas, 2026</a>)</td>
+<td>NVIDIA's pages disagree on bandwidth; delivery is a vendor statement, no count</td>
+</tr>
+<tr>
+<td>AMD Instinct MI355X</td>
+<td>HBM3E</td>
+<td>288 GB</td>
+<td>8 TB/s</td>
+<td>AMD release of 2025-06-12: MI350 Series racks rolling out at hyperscalers, broad availability planned for the second half of 2025; no later delivery evidence opened</td>
+<td>E5 (<a href="../29_references/#source-493">493, TechRadar, 2024</a>); E4 (<a href="../29_references/#source-137">137, AMD, 2025</a>)</td>
+<td>Figures from pre-launch press of 2024-10-10</td>
+</tr>
+<tr>
+<td>AMD Instinct MI455X</td>
+<td>HBM4</td>
+<td>432 GB</td>
+<td>Up to 23.3 TB/s</td>
+<td>Shipping planned from end of Q3 2026 (press, 2026-08-03)</td>
+<td>E5 (<a href="../29_references/#source-494">494, Network World, 2026</a>)</td>
+<td>AMD's claim via press; delivery not verified</td>
+</tr>
+<tr>
+<td>Google TPU7x (Ironwood)</td>
+<td>HBM</td>
+<td>192 GiB per chip</td>
+<td>About 7.37 TB/s per chip</td>
+<td>General availability on Google Cloud 2026-03-31</td>
+<td>E3 (<a href="../29_references/#source-216">216, Google Cloud, 2026</a>) (<a href="../29_references/#source-128">128, Google Cloud, 2026</a>)</td>
+<td>GiB, not GB; one cloud</td>
+</tr>
+</tbody>
+</table>
+<p>Three observations follow. First, from H100 to Blackwell Ultra the capacity per GPU rose 3.6 times, NVIDIA's own figure (<a href="../29_references/#source-150">150, Aubrey &amp; K. and Stam, 2025</a>) (E3), and the bandwidth 2.4 times (8 / 3.35). Second, the time to read all of a GPU's memory once, which is capacity divided by bandwidth, rose from 23.9 ms for the H100 (80 GB / 3.35 TB/s) to 29.4 ms for the H200 and 36.0 ms for Blackwell Ultra, and for Rubin it is 17.7 ms at 16.25 TB/s, 15.0 ms at 19.2 TB/s or 13.1 ms at 22 TB/s (derived from specifications). The figure is not monotonic (the B200 value is 22.5 ms, 180 GB / 8 TB/s), and the Rubin specifications would reverse the rise (<em>speculation</em>: the basis is NVIDIA's unverified specification, and delivery at those figures is not confirmed). Third, the Rubin entries need care: two NVIDIA pages disagree. The NVL72 page gives 19.2 TB/s per GPU; the HGX page gives 22 TB/s per GPU in one row and 130 TB/s for the eight GPUs of its NVL8 board in another, 16.25 TB/s each (derived). Status, as each source states it, with its date: NVIDIA's release of 2026-05-31 says production shipments are "set to begin starting this fall" (E4); its blog of 2026-07-21 says NVL72 production is ramping with racks running at five named partners (E4); a trade report of 2026-08-04 says NVIDIA told reporters on 2026-07-21 that systems were shipping to named customers (E5, relaying NVIDIA), and relays one customer statement, CoreWeave's to Bloomberg, which was not opened. Two undated pages were read on 2026-12-04: the NVL72 page says "Available Now" (E3), and a banner on the HGX page repeats the headline of the 2026-05-31 release and says server makers are "manufacturing at scale and shipping Vera Rubin-based systems" (E3). Its subject is the supply chain, and it is a teaser of that release, not a later status. NVIDIA's results release of 2026-11-17, for the quarter to 2026-10-25, says that Vera Rubin NVL72 "has shipped" and that racks are running at the same five partners (<a href="../29_references/#source-125">125, NVIDIA, 2026</a>) (E4, a statement about itself); it gives no count of units or racks. The book's phrase is therefore: NVIDIA states that it has shipped; no delivery count is public. No customer-confirmed deployment was opened. The MI455X is a plan reported by press; no delivery was found by 2026-12-04, which is not evidence of non-delivery.</p>
+<h2 id="the-kv-cache-and-decode-a-worked-sizing">The KV cache and decode: a worked sizing</h2>
+<p>Chapter 2 defines the KV cache and shows why decode sits far to the memory side of the roofline at small batch. The cache stores the keys and values of earlier tokens and is loaded from off-chip memory for each generated token (<a href="../29_references/#source-12">12, Pope et al., 2022</a>) (E2). Its size per token depends on the attention design.</p>
+<p>The vLLM authors give the mechanism for OPT-13B, which uses full multi-head attention at FP16: one token takes 800 KiB (2 × 5,120 × 40 layers × 2 bytes = 819,200 B) and one request of 2,048 tokens as much as 1.6 GB (<a href="../29_references/#source-14">14, Kwon et al., 2023</a>) (E2). In the 2023 systems they profiled, only 20.4 to 38.2 per cent of cache memory held token states; their paging scheme removed this fragmentation waste (2 to 4 times higher throughput, E4).</p>
+<p>Attention variants change the size more than any serving technique. Shazeer proposed multi-query attention because incremental decoding is slow owing to the memory-bandwidth cost of loading keys and values (<a href="../29_references/#source-509">509, Shazeer, 2019</a>) (E2). Grouped-query attention (GQA) reaches quality close to multi-head attention at a speed comparable to multi-query attention (<a href="../29_references/#source-16">16, Ainslie et al., 2023</a>) (E2, T5 models). Llama 3 uses GQA with 8 key-value heads in its 8B, 70B, and 405B models (<a href="../29_references/#source-15">15, Llama Team, 2024</a>) (E3). DeepSeek-V2 caches a compressed latent, (d_c + d_h^R) elements per token and layer, instead of 2 n_h d_h (<a href="../29_references/#source-507">507, DeepSeek-AI, 2024</a>) (E2 for the formula).</p>
+<p>Pope and colleagues show that the cache can dominate the step: for a 500B-plus model with multi-head attention, batch 512, and context 2,048, the cache totals 3 TB, three times the parameters, and the compute core is "essentially idle" (<a href="../29_references/#source-12">12, Pope et al., 2022</a>) (E2, an analytical model; PaLM itself uses multi-query attention, which shrinks the figure).</p>
+<h3 id="worked-example-kv-cache-sizing-and-a-decode-step-illustrative">Worked example: KV-cache sizing and a decode step (illustrative)</h3>
+<p>The formula, generalising the vLLM arithmetic to grouped-query attention: KV bytes per token = 2 (keys and values) × layers × KV heads × head dimension × bytes per element. Inputs for Llama 3.1 70B: 80 layers, hidden size 8,192, 64 attention heads, and 8 key-value heads (<a href="../29_references/#source-506">506, Meta, 2024</a>) (E3, a mirror of Meta's configuration file that agrees with the Llama 3 report (<a href="../29_references/#source-15">15, Llama Team, 2024</a>)). The head dimension is 8,192 / 64 = 128 (derived). Elements are BF16 at 2 bytes and one GB is 10^9 bytes (assumptions). The policy (assumption) is the largest batch that fits, every sequence at full context length.</p>
+<ol>
+<li>Per token: 2 × 80 × 8 × 128 × 2 B = 327,680 B = 320 KiB.</li>
+<li>Per sequence: 8,192 tokens give 2.68 GB; 32,768 tokens give 10.74 GB; 131,072 tokens give 42.95 GB (exactly 40 GiB).</li>
+<li>Node, an assumption: eight H100 SXM, 8 × 80 GB = 640 GB, aggregate peak bandwidth 8 × 3.35 = 26.8 TB/s (<a href="../29_references/#source-43">43, NVIDIA, n.d.</a>) (specification). Weights at BF16 for a nominal 70 × 10^9 parameters: 140 GB. Reserve for activations, fragmentation, and runtime: 10 per cent of node memory, 64 GB, the low end of the 10 to 20 per cent of the practical guide (assumption; measure it). Free for cache: 640 − 64 − 140 = 436 GB.</li>
+<li>Sequences that fit: 436 / 42.95 = 10.2, so 10 at 128K tokens; 436 / 10.74 = 40 at 32K; 436 / 2.68 = 162 at 8K. At 15 and 20 per cent the 128K batch is 9 and 8 and the 32K batch 37 and 34; with no reserve 11, 46, and 186 fit, a ceiling.</li>
+<li>Lower bound on one decode step, every byte read once at peak bandwidth, no overlap loss. Weights: 140 GB / 26.8 TB/s = 5.2 ms. At 128K with 10 sequences the cache is 429.5 GB, 16.0 ms, so the step is at least 21.25 ms: at most 47.1 tokens per second per sequence and 471 per node. At 8K with 162 sequences the cache is 434.9 GB, the step 21.45 ms, 46.6 tokens per second per sequence and about 7,550 per node.</li>
+<li>Smaller batches at 128K: batch 1 gives 6.8 ms, at most 146 tokens per second; batch 5 gives 13.2 ms, 75.5 per sequence and 378 per node.</li>
+<li>Intensity: about 2 FLOPs per parameter against 2 bytes per BF16 weight is about 1 FLOP per byte at batch 1. The H100 SXM ridge point is about 989.5 TFLOPS / 3.35 TB/s = 295 FLOP per byte, if dense BF16 is half of the 1,979 TFLOPS "with sparsity" on the page (assumption; the page does not state the dense value). Decode at small batch is two orders of magnitude on the memory side of the ridge. At batch 162 the weight matrices need 2.27 × 10^13 FLOP, 2.9 ms on eight GPUs at that rate, against 21.45 ms of memory time, so the step stays memory-bound (attention FLOPs excluded).</li>
+</ol>
+<p>Under the policy of filling the free memory, the node reads about 570 GB per step whatever the context, so the step is 21 to 22 ms at 8K and at 128K alike. That step is a consequence of the batch chosen, not an independent finding: a smaller batch gives a faster step. Under this policy, context costs batch size, 162 sequences against 10, a throughput ratio of 16. At 128K, 10 sequences read 3.1 times the bytes of the weights.</p>
+<p>Limits. The sizing omits tensor-parallel all-reduce time, the achieved fraction of peak bandwidth and the cost of attention itself. It assumes every sequence at full length, a BF16 cache where FP8 caches are common (halving the cache, Chapter 10), and nominal 70 × 10^9 parameters. Most omissions lengthen the step, so the floors are an upper bound on per-user rate, not a forecast.</p>
+<p><strong>Table 9.4: Cache size by model at 2 bytes per element (derived)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Cache elements per token</th>
+<th>Bytes per token</th>
+<th>Per sequence at 131,072 tokens</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Llama 3.1 70B, GQA, 8 KV heads</td>
+<td>163,840</td>
+<td>327,680</td>
+<td>42.95 GB</td>
+<td>(<a href="../29_references/#source-506">506, Meta, 2024</a>)</td>
+</tr>
+<tr>
+<td>Llama 3.1 70B with 64 KV heads (counterfactual)</td>
+<td>1,310,720</td>
+<td>2,621,440</td>
+<td>343.6 GB</td>
+<td>8 times the GQA figure; one sequence fits in 436 GB, not two</td>
+</tr>
+<tr>
+<td>Llama 3.1 405B, 126 layers, 8 KV heads</td>
+<td>258,048</td>
+<td>516,096</td>
+<td>67.65 GB</td>
+<td>(<a href="../29_references/#source-15">15, Llama Team, 2024</a>); weights at BF16 for a nominal 405 × 10^9 parameters are 810 GB, more than 640 GB</td>
+</tr>
+<tr>
+<td>DeepSeek-V2, MLA, 60 layers</td>
+<td>34,560</td>
+<td>69,120</td>
+<td>9.06 GB</td>
+<td>(512 + 64) × 60 elements (<a href="../29_references/#source-507">507, DeepSeek-AI, 2024</a>) (<a href="../29_references/#source-508">508, DeepSeek-AI, 2024</a>)</td>
+</tr>
+<tr>
+<td>DeepSeek-V2 with full multi-head caching (counterfactual)</td>
+<td>1,966,080</td>
+<td>3,932,160</td>
+<td>515.4 GB</td>
+<td>MLA is 1.76 per cent of it, a factor of 56.9</td>
+</tr>
+</tbody>
+</table>
+<p>The DeepSeek-V2 authors report a 93.3 per cent reduction against DeepSeek 67B (<a href="../29_references/#source-507">507, DeepSeek-AI, 2024</a>) (E4), a different model, so the same-network figure of Table 9.4 is the comparable one. DeepSeek-V2 supports a context of 128K tokens by its authors' statement (<a href="../29_references/#source-507">507, DeepSeek-AI, 2024</a>) (E4), so the 131,072-token column is within it; the configuration file allows 163,840 positions (<a href="../29_references/#source-508">508, DeepSeek-AI, 2024</a>). The formula reproduces the vLLM figure for OPT-13B: 819,200 B per token, 1.68 GB for 2,048 tokens against the paper's "1.6 GB". A cache stored in fewer bits scales the figures: KIVI reports 2.6 times lower peak memory and up to 4 times larger batch for a 2-bit cache on Llama-2-7B (<a href="../29_references/#source-510">510, Liu et al., 2024</a>) (E4, one A100 80 GB); Chapter 10 treats precision.</p>
+<p>Table 9.5 repeats the sizing for assumed eight-GPU nodes.</p>
+<p><strong>Table 9.5: Llama 3.1 70B at BF16 by node generation, 10 per cent reserve (derived, peak)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Memory, GB</th>
+<th>Peak bandwidth, TB/s</th>
+<th>Sequences at 128K</th>
+<th>Step floor at 128K, ms</th>
+<th>Tokens/s per node at 128K</th>
+<th>Sequences at 8K</th>
+<th>Step floor at 8K, ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8 × H100 (80 GB, 3.35 TB/s)</td>
+<td>640</td>
+<td>26.8</td>
+<td>10</td>
+<td>21.25</td>
+<td>471</td>
+<td>162</td>
+<td>21.45</td>
+</tr>
+<tr>
+<td>8 × H200 (141 GB, 4.8 TB/s)</td>
+<td>1,128</td>
+<td>38.4</td>
+<td>20</td>
+<td>26.0</td>
+<td>769</td>
+<td>326</td>
+<td>26.4</td>
+</tr>
+<tr>
+<td>8 × Blackwell Ultra (288 GB, 8 TB/s)</td>
+<td>2,304</td>
+<td>64.0</td>
+<td>45</td>
+<td>32.4</td>
+<td>1,389</td>
+<td>720</td>
+<td>32.4</td>
+</tr>
+<tr>
+<td>8 × Rubin, HGX NVL8 board (288 GB, 130 TB/s for eight, 16.25 each, vendor specification)</td>
+<td>2,304</td>
+<td>130.0</td>
+<td>45</td>
+<td>15.9</td>
+<td>2,822</td>
+<td>720</td>
+<td>15.9</td>
+</tr>
+<tr>
+<td>8 × Rubin at the NVL72 page's 19.2 TB/s per GPU (vendor specification)</td>
+<td>2,304</td>
+<td>153.6</td>
+<td>45</td>
+<td>13.5</td>
+<td>3,335</td>
+<td>720</td>
+<td>13.5</td>
+</tr>
+</tbody>
+</table>
+<p>From H100 to Blackwell Ultra capacity grows faster than bandwidth: a node holds 4.5 times as many 128K sequences, node throughput at that length rises about 3 times, and the step floor rises from 21.25 to 32.4 ms, so per-user speed at a full batch falls. That follows from filling the memory: at a fixed 10 sequences of 128K the Blackwell Ultra floor is (140 + 429.5) / 64 = 8.9 ms, faster than the H100's. The table sizes BF16 (Chapter 10). The first Rubin row is the eight-GPU board at the lower listed bandwidth, 130 TB/s; at the NVL72 page's 19.2 TB/s the floor is 13.5 ms, and at 22 TB/s per GPU 11.8 ms (vendor specifications that disagree).</p>
+<h2 id="capacity-or-bandwidth-the-strongest-counter-position">Capacity or bandwidth: the strongest counter-position</h2>
+<h3 id="the-case-that-capacity-binds">The case that capacity binds</h3>
+<p>Weights are fixed; the cache grows with context and with every concurrent user. At 128K tokens an eight-GPU node holds ten sequences of a 70B GQA model, and a 405B model at BF16 does not fit the node at all (worked example). Gholami and colleagues put the growth of large Transformer parameter counts at about 410 times every two years against about 2 times for single-GPU memory (<a href="../29_references/#source-322">322, Gholami et al., 2024</a>) (E2; the 410 is fitted to selected models).</p>
+<p>Operators report the same pressure: the stored KV cache has grown "far exceeding the capacity of GPU memory" (<a href="../29_references/#source-512">512, Cheng et al., 2025</a>) (E4, the project's own statistics), and in Moonshot AI's traces local DRAM supports only up to 50 per cent of the theoretical cache hit rate (<a href="../29_references/#source-513">513, Qin et al., 2025</a>) (E2, one operator). Ma and Patterson identify capacity as the weakness of HBM and say capacity determines the minimum hardware needed to hold a model (<a href="../29_references/#source-514">514, Ma &amp; Patterson, 2026</a>) (E2, a perspective). Prices also rose: the normalised price per GB and per GB/s of one HBM stack rose 1.35 times from 2023 to 2025 while the cost per GB of DDR4 fell to 0.54 times from 2022 to 2025 (<a href="../29_references/#source-514">514, Ma &amp; Patterson, 2026</a>) (E5, the authors' compilation of secondary price data over different windows), and Epoch AI estimates that HBM was 63 per cent of AI chip component costs in Q4 2025 (<a href="../29_references/#source-498">498, Somala, 2026</a>) (E5, a model). The chapter derives no price per token. Paging removed the 2023 fragmentation waste, so the remaining pressure is real.</p>
+<h3 id="where-the-evidence-points-the-other-way">Where the evidence points the other way</h3>
+<p>Per-user rate differs. Decode is memory-bound at small batch by arithmetic, as the worked example shows, and an independent measurement on an H100 found that large-batch inference remains memory-bound, with over 50 per cent of attention-kernel cycles stalled on data access (<a href="../29_references/#source-26">26, Recasens et al., 2025</a>) (E1, a group at the Barcelona Supercomputing Center, UPC, and IBM Research; small models only, OPT-1.3B and 2.7B and Llama-2-7B and 13B; peer review not verified). A roofline analysis of Llama-2-7b on an A6000 finds all decode computations memory-bound (<a href="../29_references/#source-211">211, Yuan et al., 2024</a>) (E5, analytical, one model and one GPU). None of these tests a 70B-class model at long context, where the capacity claim lives, so in that regime the rejection rests on the worked arithmetic and not on measurement. The remedies in the evidence mostly reduce bytes read per token: multi-query and grouped-query attention, latent attention, and cache quantisation (<a href="../29_references/#source-509">509, Shazeer, 2019</a>) (<a href="../29_references/#source-16">16, Ainslie et al., 2023</a>) (<a href="../29_references/#source-507">507, DeepSeek-AI, 2024</a>) (<a href="../29_references/#source-510">510, Liu et al., 2024</a>). Ma and Patterson, who stress capacity, also state that decode is memory bound while prefill is often compute bound (<a href="../29_references/#source-514">514, Ma &amp; Patterson, 2026</a>).</p>
+<h3 id="what-this-means-where-each-limit-binds">What this means: where each limit binds</h3>
+<p>The two positions describe two limits of one system. This is the book's own reading, not a finding of any source; its basis is the worked example, with its 10 per cent reserve and fill-the-memory policy. Capacity defines the feasible region of context length times batch. Bandwidth defines the time per step inside it. Table 9.6 says where each binds.</p>
+<p><strong>Table 9.6: Where capacity and bandwidth bind in decode (the book's reading)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Operating point</th>
+<th>What binds</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Batch 1, short context</td>
+<td>Bandwidth: the weight read, about 1 FLOP per byte</td>
+<td>Worked example, step 7; (<a href="../29_references/#source-322">322, Gholami et al., 2024</a>); (<a href="../29_references/#source-26">26, Recasens et al., 2025</a>)</td>
+</tr>
+<tr>
+<td>Many sequences, short context</td>
+<td>Bandwidth sets step time at that batch; capacity allows a large batch (162 at 8K)</td>
+<td>Worked example, steps 4 and 5; Table 9.5</td>
+</tr>
+<tr>
+<td>Long context, cache fills memory</td>
+<td>Both: capacity limits the batch (10 at 128K), bandwidth sets the step at that batch (21.25 ms floor)</td>
+<td>Worked example, steps 4 to 6; Table 9.5; (<a href="../29_references/#source-12">12, Pope et al., 2022</a>)</td>
+</tr>
+<tr>
+<td>Model larger than node memory</td>
+<td>Capacity, absolutely</td>
+<td>Table 9.4 (405B at BF16)</td>
+</tr>
+<tr>
+<td>Shared prefix reused across requests</td>
+<td>Capacity of a cache tier, then the tier's bandwidth against the cost of recomputing</td>
+<td>(<a href="../29_references/#source-513">513, Qin et al., 2025</a>); (<a href="../29_references/#source-512">512, Cheng et al., 2025</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>The concession is exact. Capacity alone does not constrain per-user rate in long-context serving, because a node whose cache fills memory still reads that cache at bandwidth speed on every step. Bandwidth alone does not constrain node throughput, because without capacity the batch collapses; capacity also constrains feasibility, as for a 405B model on this node. For T1 this illustrates the thesis for one model on one node family: which memory generation fits depends on the operating point. If a Rubin node delivered its listed 130 TB/s, Table 9.5 shows the 128K step floor falling from 32.4 ms to 15.9 ms at an unchanged batch of 45, which would shift the balance back towards capacity (<em>speculation</em>: the basis is NVIDIA's specification, and delivery at that bandwidth is unverified).</p>
+<h2 id="memory-tiering-and-its-limits">Memory tiering and its limits</h2>
+<p>A second tier adds capacity at lower bandwidth. Table 9.7 gives the ratios from specifications.</p>
+<p><strong>Table 9.7: Capacity and peak bandwidth of the first and second tier (specifications, E3)</strong></p>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>First tier</th>
+<th>Second tier</th>
+<th>Bandwidth ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GH200</td>
+<td>96 GB HBM3 at up to 4 TB/s, or 144 GB HBM3e at up to 4.9 TB/s (<a href="../29_references/#source-519">519, NVIDIA Corporation, 2025</a>)</td>
+<td>Up to 480 GB LPDDR5X at up to 500 GB/s (<a href="../29_references/#source-519">519, NVIDIA Corporation, 2025</a>)</td>
+<td>8 : 1 (9.8 : 1 for the HBM3e variant)</td>
+</tr>
+<tr>
+<td>GB200 superchip</td>
+<td>372 GB HBM3E at 16 TB/s (two GPUs) (<a href="../29_references/#source-47">47, NVIDIA, n.d.</a>)</td>
+<td>Up to 480 GB LPDDR5X at up to 512 GB/s (<a href="../29_references/#source-47">47, NVIDIA, n.d.</a>)</td>
+<td>31 : 1 (derived)</td>
+</tr>
+<tr>
+<td>GB200 NVL72 rack</td>
+<td>13.4 TB HBM3E at 576 TB/s (<a href="../29_references/#source-47">47, NVIDIA, n.d.</a>)</td>
+<td>17 TB LPDDR5X at 14 TB/s (<a href="../29_references/#source-47">47, NVIDIA, n.d.</a>)</td>
+<td>41 : 1</td>
+</tr>
+</tbody>
+</table>
+<p>The coherent link is NVLink-C2C, specified at up to 900 GB/s total, 7 times PCIe Gen5 (<a href="../29_references/#source-519">519, NVIDIA Corporation, 2025</a>) (E3, a peak figure for both directions together). The second tier holds 1.3 to 5 times the bytes of the first (480 against 96 GB, 480 against 372 GB, 17 against 13.4 TB) at one eighth to one forty-first of the bandwidth (derived). One 128K sequence of the 70B model is 42.95 GB: a single read takes 10.7 ms from HBM3 at 4 TB/s and 85.9 ms from LPDDR5X at 500 GB/s (derived, peak). The rack ratio of 41 : 1 uses 389 GB/s per Grace CPU (14 TB/s over the 36 Grace CPUs the page lists, derived), below the 512 GB/s of the superchip line; the page does not say why. At 85.9 ms, about 12 tokens per second per sequence, a tier at that speed cannot serve interactive decode at 128K from a per-token read, though it can serve non-interactive work. Overlapped prefetch, layer-wise offload, and eviction or sparse reads would change this: H2O reports up to 29 times the throughput of baselines on OPT models by discarding cache entries, which can change outputs (<a href="../29_references/#source-511">511, Zhang et al., 2023</a>) (E4, small models only). Without such methods a lower tier serves what is read once or rarely, which is prefix reuse in W2 Prefill: reading a stored cache instead of recomputing it.</p>
+<p>The evidence for reuse is mostly self-reported. LMCache with vLLM is reported to reach up to 15 times higher throughput on multi-round question answering and document analysis (<a href="../29_references/#source-512">512, Cheng et al., 2025</a>) (E4, workloads with high prefix reuse). Mooncake pools the CPU, DRAM, and SSD of a GPU cluster into a disaggregated cache, and its authors report 59 to 498 per cent more effective request capacity under service-level objectives and 115 per cent (A800) and 107 per cent (H800) more requests handled by Kimi (<a href="../29_references/#source-513">513, Qin et al., 2025</a>) (E4, operator-reported, partly simulated).</p>
+<p><strong>CXL.</strong> Pond, a Microsoft design for pooling memory over Compute Express Link, rests on Azure traces in which up to 25 per cent of DRAM becomes stranded as more cores are allocated to virtual machines (<a href="../29_references/#source-518">518, Li et al., 2023</a>) (E2, ASPLOS 2023). Pond reports 7 per cent lower DRAM cost within 1 to 5 per cent of same-node performance (E4); latency was emulated and the workloads were general-purpose, so it is not evidence about GPU inference. The CXL Consortium released CXL 3.0 on 2022-08-02 at 64 GT/s (<a href="../29_references/#source-520">520, CXL Consortium, 2022</a>) (E2) and CXL 4.0 on 2025-11-18 at 128 GT/s (<a href="../29_references/#source-499">499, CXL Consortium, 2025</a>) (E2). Its white paper illustrates 768 GB/s in each direction for a bundled port of x16 links at 128 GT/s (<a href="../29_references/#source-521">521, Benavides &amp; Wagh, 2025</a>) (E2); one x16 link at 128 GT/s is 16 × 128 / 8 = 256 GB/s raw per direction (derived), a raw link rate and not a measured memory bandwidth. A released specification is not a product, and no CXL 4.0 device was found. Samsung lists the CMM-D MD220 as CXL 2.0 on PCIe 5.0 with 128 and 256 GB (<a href="../29_references/#source-523">523, Samsung Semiconductor, 2026</a>) (E3, availability not stated). Its June 2026 white paper reports that a CXL switch pool used as an LMCache backend reached about 92 per cent of DRAM performance at tensor-parallel 8 (<a href="../29_references/#source-522">522, Samsung Electronics, 2026</a>) (E4); the test used eight RTX PRO 6000 GPUs, not HBM-class accelerators, and a memory vendor with a commercial interest reported it.</p>
+<p><strong>NVMe.</strong> FlexGen reports 1 token per second for OPT-175B on a single 16 GB GPU using GPU, CPU, and disk memory, 4-bit compression and an effective batch of 144 (<a href="../29_references/#source-516">516, Sheng et al., 2023</a>) (E4). That is aggregate throughput for latency-insensitive batch work. ZeRO-Infinity reports fine-tuning of trillion-parameter models on one DGX-2 node by offloading to CPU and NVMe (<a href="../29_references/#source-517">517, Rajbhandari et al., 2021</a>) (E4, training). Neither shows that NVMe serves interactive decode.</p>
+<p>Tiering therefore relieves capacity for work that tolerates slow reads; the evidence is graded E4 apart from Pond's emulated result and the Moonshot traces.</p>
+<h2 id="packaging-and-concentration">Packaging and concentration</h2>
+<p>Chapter 20 owns the supply detail; this section records only what bears on T5. TrendForce reports Q3 2026 DRAM revenue shares of 37.8 per cent for Samsung, 28.7 for SK hynix and 20.6 for Micron, 87.1 per cent together (<a href="../29_references/#source-496">496, TrendForce, 2026</a>) (E5). These are shares of all DRAM, not of HBM. The only HBM share in the evidence is a target: TrendForce reports Samsung aiming at about 38 per cent of HBM by year-end (<a href="../29_references/#source-497">497, TrendForce, 2026</a>) (E5, a target, not a share achieved). Micron states agreements for the vast majority of its calendar 2027 HBM bit supply, with significant price increases (<a href="../29_references/#source-491">491, Micron Technology, 2026</a>) (E4, a statement about itself). The only link between HBM and packaging in the sources is JEDEC's relaxed HBM4 package thickness, above. </p>
+<h2 id="trends-hbm4-hbm4e-and-cxl">Trends: HBM4, HBM4E and CXL</h2>
+<p>The labels are those of <em>AI Governance</em>, Chapter 22 (<a href="../29_references/#source-2">2, Nordqvist, 2026</a>). <em>Observable</em>: the HBM4 standard exists (2025-04); Samsung announced mass production on 2026-02-12 (<a href="../29_references/#source-489">489, TrendForce, 2026</a>) (E4); Micron's undated product page states high-volume production (<a href="../29_references/#source-486">486, Micron Technology, n.d.</a>) (E3); a press report of 2026-08-24 has SK hynix saying at Hot Chips, so on or before that date, that 12-layer HBM4 is in mass production (<a href="../29_references/#source-488">488, Herald Business, 2026</a>) (E5). NVIDIA's statements on Rubin are dated in the products section; the MI455X was reported by press on 2026-08-03 as shipping from the end of Q3 2026, with volume into 2027 (<a href="../29_references/#source-494">494, Network World, 2026</a>) (E5). Samsung has supplied HBM4E samples since late May 2026 (<a href="../29_references/#source-490">490, TrendForce, 2026</a>) (E4), not production. <em>Expected</em>, basis named: 16-high HBM4, which SK hynix describes as in qualification (<a href="../29_references/#source-488">488, Herald Business, 2026</a>) and Samsung as planned (<a href="../29_references/#source-489">489, TrendForce, 2026</a>); HBM4E in production, for which Samsung gives no date and a trade report relays a Micron statement that its first HBM4E ramp is targeted for 2027 (<a href="../29_references/#source-490">490, TrendForce, 2026</a>) (E5, relayed); Micron's expectation of initial output from its Singapore HBM packaging facility in early calendar 2027 (<a href="../29_references/#source-491">491, Micron Technology, 2026</a>). <em>Speculation</em>, because the evidence does not support a date: any successor beyond HBM4E, and CXL 4.0 devices in service (none found).</p>
+<h2 id="europe-pilot-lines-a-measurement-and-a-system">Europe: pilot lines, a measurement and a system</h2>
+<p>The Chips Act, Regulation (EU) 2023/1781, has three measures: the Chips for Europe Initiative, criteria for first-of-a-kind production facilities and open EU foundries (Articles 13 and 14), and a mechanism for monitoring and crisis response (Article 1(1)). Article 5, on the content of the Initiative, names, under operational objective 1, "new types of memory, processors, accelerators or low power chips" among the developments that extend design capabilities (Article 5(a)(ii)) and, under operational objective 2, the preparation of future technology nodes such as "heterogeneous systems integration and advanced module assembly and packaging" (Article 5(b)(i)) (<a href="../29_references/#source-500">500, European Union, 2023</a>) (E2, read through the Publications Office's Cellar service). The Initiative is a research, design and pilot-line instrument; the articles read (1, 5, 13 and 14) name no DRAM or HBM production capacity. The Commission adopted a proposal for a Chips Act 2.0 on 2026-06-03, procedure 2026/0139(COD) (<a href="../29_references/#source-101">101, European Commission, 2026</a>) (<a href="../29_references/#source-501">501, European Parliament, 2026</a>) (E2). As of 2026-12-04 it is a proposal, not law, and neither the Commission page nor the Parliament summary mentions memory or advanced packaging; the full proposal text was not opened. This is an implication for an architect, not legal advice.</p>
+<p>The programmes that touch memory are research and pilot lines. The imec-led NanoIC pilot line (CORDIS project 101183277, 2024 to 2028; total cost EUR 551.8 million, EU contribution EUR 448.0 million) targets advanced memory options (SOT-MRAM, embedded DRAM, and 3D-DRAM) and die-to-wafer hybrid bonding (<a href="../29_references/#source-502">502, European Commission, 2024</a>) (E2, objectives at award, not output). CEA-Leti's FAMES pilot line was inaugurated, per CEA on 2026-01-30, with embedded non-volatile memories and 3D integration among five technologies and EUR 830 million of investment (<a href="../29_references/#source-503">503, CEA, 2026</a>) (E4, institutional figures); CEA-Leti and Fraunhofer ISIT plan to extend work on novel memories (OxRAM, FeRAM, MRAM, FeFETs) (<a href="../29_references/#source-504">504, Fraunhofer ISIT, 2024</a>) (E4, research stage). None replaces HBM in accelerators. No European HBM or DRAM maker appears in the evidence, a negative the research did not verify, and the packaging expansion Micron names is in Singapore (<a href="../29_references/#source-491">491, Micron Technology, 2026</a>).</p>
+<p>One European system bears on practice. JUPITER, the EuroHPC system at Jülich, has a Booster of 5,884 nodes with four GH200 superchips each; every Hopper GPU has 96 GB of HBM3 at 4 TB/s and every Grace CPU accesses 120 GB of LPDDR5X at 500 GB/s (<a href="../29_references/#source-524">524, Forschungszentrum Jülich &amp; Jülich Supercomputing Centre, 2026</a>) (E3, operator specification, peak; an HPC system, not an AI-serving system). It is the tiered topology of Table 9.7 in public hands, at an 8 : 1 bandwidth ratio. In the book's reading, memory sourcing is a dependency to record under T5, with Chapters 20 and 24 carrying the decision.</p>
+<h2 id="from-sizing-to-practice">From sizing to practice</h2>
+<h3 id="practical-guide-size-memory-for-a-serving-deployment">Practical guide: size memory for a serving deployment</h3>
+<p><strong>Purpose.</strong> Establish, before a hardware choice, how many concurrent sequences a deployment needs, how much memory they take and which limit binds, so that a vendor's tokens-per-second claim can be compared at the buyer's own context and batch.</p>
+<p><strong>Roles.</strong> The solution architect owns the model and the budget, the inference platform lead supplies the measured overhead, and the procurement lead puts the stated context and batch into the request for proposals.</p>
+<ol>
+<li>Fix the workload from logs: model and version, 95th-percentile context length, target concurrent sequences and per-user latency target.</li>
+<li>Read the model configuration and compute bytes per token with the formula above, stating the cache precision.</li>
+<li>Compute weight memory at the serving precision. Reserve 10 to 20 per cent of node memory for activations, fragmentation, and runtime, and replace it with the serving engine's measured figure.</li>
+<li>Compute the sequences that fit per node. If the target exceeds it, choose more accelerators (Chapter 11), a smaller cache precision (Chapter 10), a model with a smaller cache, or a tier for reused prefixes.</li>
+<li>Compute the step-time lower bound: (weights + sequences × cache per sequence) / aggregate peak bandwidth. Treat it as a floor, and ask the vendor for a measured step time at the same model, precision, context and batch, with the method.</li>
+<li>Tier only where the measured prefix hit rate justifies it, and not for the per-token attention read unless a measured result at the same context and batch shows it meets the latency target.</li>
+<li>Record the budget and the choice in an AI Decision Record and set the review point at the next accelerator generation.</li>
+</ol>
+<p><strong>Definition of done.</strong> The budget file parses and is under version control; the sequences per node and the step floor are reproducible from it; every vendor figure has a grade, a date, and a source; the vendor's measured result, or its absence, is recorded; the review point is dated.</p>
+<h3 id="artefact-the-memory-budget-model">Artefact: the memory budget model</h3>
+<pre><code class="language-yaml"># Chapter 9: memory budget model for one serving node (illustrative)
+# kv_bytes_per_token = 2 x layers x kv_heads x head_dim x bytes_per_element
+record: HWD-NR-0901              # illustrative hardware demand profile
+as_of: 2026-12-04
+model:
+  name: Llama 3.1 70B
+  parameters: 70000000000        # nominal, assumption
+  layers: 80
+  kv_heads: 8
+  head_dim: 128                  # derived: 8192 / 64
+  weight_bytes_per_param: 2      # BF16, assumption
+  kv_bytes_per_element: 2        # BF16 cache, assumption
+workload:
+  context_tokens: 131072
+  concurrent_sequences: 10
+node:
+  accelerators: 8
+  hbm_gb_each: 80                # specification, E3
+  peak_bw_tb_s_each: 3.35        # specification, peak, E3
+  reserve_fraction: 0.10         # low end of the guide's 0.10 to 0.20; 0.0 would be a ceiling
+derived:                         # recompute with Appendix A
+  kv_bytes_per_token: 327680
+  kv_gb_per_sequence: 42.95
+  weights_gb: 140.0
+  free_gb: 436.0                 # 640 x (1 - 0.10) - 140
+  sequences_that_fit: 10
+  step_floor_ms: 21.25           # (weights + sequences x kv) / aggregate peak bandwidth
+  tokens_per_s_per_sequence_max: 47.1
+checks:
+  - rule: concurrent_sequences &lt;= sequences_that_fit
+    result: pass
+  - rule: vendor_result_at_same_context_and_batch
+    result: missing              # an open item until the vendor supplies it
+decision:
+  binds: both                    # capacity sets the batch, bandwidth sets the step
+  tiering: prefix reuse only
+  review: next accelerator generation
+</code></pre>
+<p>The long version, with three models and a script that recomputes the table, is in Appendix A.</p>
+<h3 id="across-the-usage-modes">Across the usage modes</h3>
+<p>The modes set context length, concurrency and reuse, and so the operating point of Table 9.6. Both right-hand columns are the book's assumptions, with no source.</p>
+<p><strong>Table 9.8: Assumed memory pattern and likely binding limit by usage mode (the book's assumptions)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Usage mode</th>
+<th>Assumed memory pattern</th>
+<th>Likely binding limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mode 0 Ambient AI</td>
+<td>Small models, short contexts, mostly on the device or in shared capacity</td>
+<td>Device memory capacity; Chapter 7</td>
+</tr>
+<tr>
+<td>Mode 1 Conversational assistants</td>
+<td>Many short sessions, large batches</td>
+<td>Bandwidth sets step time; capacity allows the batch</td>
+</tr>
+<tr>
+<td>Mode 2 Embedded workplace assistants</td>
+<td>Document-length prompts, shared instructions</td>
+<td>Prefill compute and cache size; prefix reuse helps</td>
+</tr>
+<tr>
+<td>Mode 3 Agentic work tools</td>
+<td>Long, growing contexts re-read at every tool call</td>
+<td>Capacity of the cache and its reuse across calls</td>
+</tr>
+<tr>
+<td>Mode 4 Built AI applications</td>
+<td>Fixed system prompts, retrieval, defined latency</td>
+<td>Prefix reuse; both limits, set by the application's context</td>
+</tr>
+<tr>
+<td>Mode 5 Autonomous production agents</td>
+<td>Long-running sessions with large persistent context, latency less critical</td>
+<td>Capacity of a cache tier; the tier's bandwidth</td>
+</tr>
+</tbody>
+</table>
+<h3 id="nordvik-region-and-hansa-mutual">Nordvik Region and Hansa Mutual</h3>
+<p><em>Illustrative; this section adds no fact to the profiles in <code>docs/EXAMPLE_ORGANISATIONS.md</code>.</em> Nordvik Region has no data centre of its own and runs on a regional shared-services platform and a public cloud contract, so it chooses a service and a tender wording, not HBM. Consider a case-handling assistant (W2 Prefill and W3 Decode at interactive latency) that must hold an assumed 40 concurrent sessions of 32K tokens on a 70B-class model with grouped-query attention. The cache is 40 × 10.74 GB = 429.5 GB and the weights 140 GB, 569.5 GB in total. On the 640 GB node of the worked example that fits only if the runtime reserve is 10 per cent or less (436 GB free, 40 sessions); at 15 or 20 per cent the node holds 37 or 34, so the tender must size for the measured reserve. The step floor is 569.5 GB / 26.8 TB/s = 21.25 ms. The tender should ask each bidder for the memory per accelerator, the context and batch at which its per-user and per-node tokens-per-second figures were measured, and the grade of each figure (TKL-NR-0901, an illustrative token-ledger target for this case-handling assistant; it is not the citizen-facing assistant, whose ledger target is TKL-NR-2501 in Chapter 25).</p>
+<p>Hansa Mutual runs a fixed-size inference estate in German colocation for regulated workloads, beside cloud capacity for its claims and underwriting agents. A fixed estate cannot add memory as contexts grow, so the budget is sized for peak concurrent contexts, not the average. A cache at 1 byte per element instead of 2 would double the sequences per node before any evaluation of quality (Chapter 10) and changes the cost per claim handled (Chapter 21) (HWD-HM-0901, an illustrative hardware demand profile).</p>
+<h2 id="summary">Summary</h2>
+<p>L2 Memory is where the binding constraint of decode sits at small batch. Peak arithmetic outgrew DRAM bandwidth over about twenty years in two analyses whose gaps differ about fivefold, and an independent measurement on an H100 found large-batch decode of small models still memory-bound. T0 is supported at small batch and open at long context: the trend rests on peak figures, the measurement covers small models, and no 70B-class long-context measurement was found.</p>
+<p>The counter-position, that capacity and not bandwidth constrains long-context serving, is conceded for feasibility and node throughput and rejected for per-user token rate; no cost per token is computed. In the worked sizing of Llama 3.1 70B on eight H100 SXM with a 10 per cent reserve, capacity limits the node to 10 sequences at 128K tokens against 162 at 8K, while the step floor stays near 21 ms because the policy fills the memory in both cases. T1 is open here, not supported: one model and one node family are sized, and the result is an upper bound on per-user rate at peak bandwidth, the book's own estimate (E5).</p>
+<p>On HBM4, Samsung and Micron state production and SK hynix is reported at 12-layer production. NVIDIA states that it has shipped Vera Rubin NVL72 (results release of 2026-11-17); no delivery count is public, and NVIDIA's own pages disagree on bandwidth. Tiering is supported for prefix reuse on mostly author-reported evidence, not for the interactive per-token read at long context. T5 is open here: vendors and analysts document DRAM concentration and forward sales, no measured effect on delivery or cost was found, no European HBM producer appears in the evidence, and Europe's memory work is in pilot lines. Chapter 20 carries the supply evidence.</p>
+<p>Open items are the energy per bit of HBM, audited decode measurements at long context, and independent confirmation of HBM4 delivery. Chapter 10 treats numerical formats.</p>
+<h2 id="sources">Sources</h2>
+<ol>
+<li><strong>Nordqvist, G. (2026).</strong> <em>AI Governance: Governing Artificial Intelligence in European Enterprises and Public Authorities.</em> The Transformed Architecture, Book 2, published at aig.geon.se. Available at: <a href="https://aig.geon.se/">https://aig.geon.se/</a> (accessed 2026-11-14). (<a href="../29_references/#source-2">2, Nordqvist, 2026</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>NVIDIA Vera Rubin Driving Performance Per Watt, Lower Token Costs for Partners Worldwide.</em> NVIDIA Blog, page dated 21 July 2026. Available at: <a href="https://blogs.nvidia.com/blog/vera-rubin/">https://blogs.nvidia.com/blog/vera-rubin/</a> (accessed 2026-12-04). (<a href="../29_references/#source-454">454, NVIDIA, 2026</a>)</li>
+<li><strong>Horowitz, M. (2014).</strong> <em>Computing's energy problem (and what we can do about it).</em> 2014 IEEE International Solid-State Circuits Conference (ISSCC) Digest of Technical Papers, pp. 10-14. IEEE. Available at: <a href="https://www.gwern.net/doc/cs/hardware/2014-horowitz-2.pdf">https://www.gwern.net/doc/cs/hardware/2014-horowitz-2.pdf</a> (accessed 2026-12-04). (<a href="../29_references/#source-69">69, Horowitz, 2014</a>)</li>
+<li><strong>Gholami, A., Yao, Z., Kim, S., Hooper, C., Mahoney, M. W. and Keutzer, K. (2024).</strong> <em>AI and memory wall.</em> IEEE Micro (arXiv:2403.14123). Available at: <a href="https://arxiv.org/abs/2403.14123">https://arxiv.org/abs/2403.14123</a> (accessed 2026-12-04). (<a href="../29_references/#source-322">322, Gholami et al., 2024</a>)</li>
+<li><strong>ServeTheHome (2022).</strong> <em>JEDEC publishes JESD238 HBM3 spec for next-gen accelerators.</em> ServeTheHome (reproduces JEDEC press release of 2022-01-27). Available at: <a href="https://www.servethehome.com/jedec-publishes-jesd238-hbm3-spec-for-next-gen-accelerators/">https://www.servethehome.com/jedec-publishes-jesd238-hbm3-spec-for-next-gen-accelerators/</a> (accessed 2026-12-04). (<a href="../29_references/#source-479">479, ServeTheHome, 2022</a>)</li>
+<li><strong>JEDEC Solid State Technology Association (2025).</strong> <em>JEDEC and industry leaders collaborate to release JESD270-4 HBM4 standard.</em> Press release as reproduced by StorageNewsletter, 2025-04-17. Available at: <a href="https://www.storagenewsletter.com/2025/04/17/jedec-and-industry-leaders-collaborate-to-release-jesd270-4-hbm4-standard/">https://www.storagenewsletter.com/2025/04/17/jedec-and-industry-leaders-collaborate-to-release-jesd270-4-hbm4-standard/</a> (accessed 2026-12-04). (<a href="../29_references/#source-480">480, JEDEC Solid State Technology Association, 2025</a>)</li>
+<li><strong>ServeTheHome (2024).</strong> <em>JEDEC published the GDDR7 spec paving the way for more memory bandwidth.</em> ServeTheHome (quotes JEDEC release of March 2024). Available at: <a href="https://www.servethehome.com/jedec-published-the-gddr7-spec-paving-the-way-for-more-memory-bandwidth/">https://www.servethehome.com/jedec-published-the-gddr7-spec-paving-the-way-for-more-memory-bandwidth/</a> (accessed 2026-12-04). (<a href="../29_references/#source-481">481, ServeTheHome, 2024</a>)</li>
+<li><strong>JEDEC Solid State Technology Association (2025).</strong> <em>JEDEC releases new LPDDR6 standard to enhance mobile and AI memory performance.</em> Press release as reproduced by EE Journal, 2025-07-10. Available at: <a href="https://www.eejournal.com/industry_news/jedec-releases-new-lpddr6-standard-to-enhance-mobile-and-ai-memory-performance">https://www.eejournal.com/industry_news/jedec-releases-new-lpddr6-standard-to-enhance-mobile-and-ai-memory-performance</a> (accessed 2026-12-04). (<a href="../29_references/#source-482">482, JEDEC Solid State Technology Association, 2025</a>)</li>
+<li><strong>TrendForce (2025).</strong> <em>JEDEC finalizes HBM4 standard, potentially easing pressure on hybrid bonding adoption.</em> TrendForce News, 2025-04-21. Available at: <a href="https://www.trendforce.com/news/2025/04/21/news-jedec-finalizes-hbm4-standard-potentially-easing-pressure-on-hybrid-bonding-adoption/">https://www.trendforce.com/news/2025/04/21/news-jedec-finalizes-hbm4-standard-potentially-easing-pressure-on-hybrid-bonding-adoption/</a> (accessed 2026-12-04). (<a href="../29_references/#source-483">483, TrendForce, 2025</a>)</li>
+<li><strong>NVIDIA (n.d.).</strong> <em>NVIDIA H100 Tensor Core GPU.</em> NVIDIA Corporation, product page. Available at: <a href="https://www.nvidia.com/en-us/data-center/h100/">https://www.nvidia.com/en-us/data-center/h100/</a> (accessed 2026-12-04). (<a href="../29_references/#source-43">43, NVIDIA, n.d.</a>)</li>
+<li><strong>NVIDIA (n.d.).</strong> <em>NVIDIA H200 Tensor Core GPU.</em> NVIDIA Corporation, product page. Available at: <a href="https://www.nvidia.com/en-us/data-center/h200/">https://www.nvidia.com/en-us/data-center/h200/</a> (accessed 2026-12-04). (<a href="../29_references/#source-148">148, NVIDIA Corporation (undated &amp; page current at retrieval), n.d.</a>)</li>
+<li><strong>NVIDIA (n.d.).</strong> <em>NVIDIA DGX B200.</em> NVIDIA Corporation, product page. Available at: <a href="https://www.nvidia.com/en-us/data-center/dgx-b200/">https://www.nvidia.com/en-us/data-center/dgx-b200/</a> (accessed 2026-12-04). (<a href="../29_references/#source-45">45, NVIDIA, n.d.</a>)</li>
+<li><strong>NVIDIA (n.d.).</strong> <em>NVIDIA GB200 NVL72.</em> NVIDIA Corporation, product page. Available at: <a href="https://www.nvidia.com/en-us/data-center/gb200-nvl72/">https://www.nvidia.com/en-us/data-center/gb200-nvl72/</a> (accessed 2026-12-04). (<a href="../29_references/#source-47">47, NVIDIA, n.d.</a>)</li>
+<li><strong>NVIDIA (2025).</strong> <em>Inside NVIDIA Blackwell Ultra: the chip powering the AI factory era.</em> NVIDIA Technical Blog, published 2025-08-22, updated 2025-09-24. Available at: <a href="https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era/">https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era/</a> (accessed 2026-12-04). (<a href="../29_references/#source-150">150, Aubrey &amp; K. and Stam, 2025</a>)</li>
+<li><strong>NVIDIA (n.d.).</strong> <em>NVIDIA GB300 NVL72.</em> NVIDIA Corporation, product page. Available at: <a href="https://www.nvidia.com/en-us/data-center/gb300-nvl72/">https://www.nvidia.com/en-us/data-center/gb300-nvl72/</a> (accessed 2026-12-04). (<a href="../29_references/#source-151">151, NVIDIA Corporation (undated &amp; page current at retrieval), n.d.</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>NVIDIA Vera Rubin NVL72.</em> NVIDIA Corporation, product page (page copyright 2026, undated). Available at: <a href="https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/">https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/</a> (accessed 2026-12-04). (<a href="../29_references/#source-153">153, NVIDIA Corporation (undated &amp; page current at retrieval), n.d.</a>)</li>
+<li><strong>NVIDIA (n.d.).</strong> <em>NVIDIA HGX platform.</em> NVIDIA Corporation, product page. Available at: <a href="https://www.nvidia.com/en-us/data-center/hgx/">https://www.nvidia.com/en-us/data-center/hgx/</a> (accessed 2026-12-04). (<a href="../29_references/#source-44">44, NVIDIA, n.d.</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>NVIDIA Vera Rubin ramps into full production to power agentic AI factories worldwide.</em> NVIDIA Newsroom, press release of 2026-05-31. Available at: <a href="https://nvidianews.nvidia.com/news/vera-rubin-full-production-agentic-ai-factory">https://nvidianews.nvidia.com/news/vera-rubin-full-production-agentic-ai-factory</a> (accessed 2026-12-04). (<a href="../29_references/#source-484">484, NVIDIA, 2026</a>)</li>
+<li><strong>NVIDIA (n.d.).</strong> <em>NVIDIA RTX PRO 6000 Blackwell Server Edition.</em> NVIDIA Corporation, product page. Available at: <a href="https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/">https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/</a> (accessed 2026-12-04). (<a href="../29_references/#source-485">485, NVIDIA, n.d.</a>)</li>
+<li><strong>Micron Technology (n.d.).</strong> <em>High bandwidth memory (HBM).</em> Micron Technology, Inc., product page. Available at: <a href="https://www.micron.com/products/memory/hbm">https://www.micron.com/products/memory/hbm</a> (accessed 2026-12-04). (<a href="../29_references/#source-486">486, Micron Technology, n.d.</a>)</li>
+<li><strong>SK hynix (n.d.).</strong> <em>HBM.</em> SK hynix Inc., product page. Available at: <a href="https://product.skhynix.com/products/dram/hbm.go">https://product.skhynix.com/products/dram/hbm.go</a> (accessed 2026-12-04). (<a href="../29_references/#source-487">487, SK hynix, n.d.</a>)</li>
+<li><strong>Herald Business (2026).</strong> <em>SK hynix says HBM4 12-layer chips in mass production, 16-layer in qualification</em> (article of 2026-08-24). Herald Corp. Available at: <a href="https://biz.heraldcorp.com/article/10849578">https://biz.heraldcorp.com/article/10849578</a> (accessed 2026-12-04). (<a href="../29_references/#source-488">488, Herald Business, 2026</a>)</li>
+<li><strong>TrendForce (2026).</strong> <em>Samsung delivers first-ever commercial HBM4, boosting speeds from 11.7 Gbps to 13 Gbps.</em> TrendForce News, 2026-02-12. Available at: <a href="https://www.trendforce.com/news/2026/02/12/news-samsung-delivers-first-ever-commercial-hbm4-boosting-speeds-from-11-7%E2%80%AFgbps-to-13%E2%80%AFgbps/">https://www.trendforce.com/news/2026/02/12/news-samsung-delivers-first-ever-commercial-hbm4-boosting-speeds-from-11-7%E2%80%AFgbps-to-13%E2%80%AFgbps/</a> (accessed 2026-12-04). (<a href="../29_references/#source-489">489, TrendForce, 2026</a>)</li>
+<li><strong>TrendForce (2026).</strong> <em>Samsung Starts Shipping Industry-First HBM4E Samples 3 Months After HBM4 Ramp; Performance Up 20%+.</em> TrendForce News, 2026-05-29. Available at: <a href="https://www.trendforce.com/news/2026/05/29/news-samsung-starts-shipping-industry-first-hbm4e-samples-three-months-after-hbm4-mass-production-performance-up-over-20/">https://www.trendforce.com/news/2026/05/29/news-samsung-starts-shipping-industry-first-hbm4e-samples-three-months-after-hbm4-mass-production-performance-up-over-20/</a> (accessed 2026-12-04). (<a href="../29_references/#source-490">490, TrendForce, 2026</a>)</li>
+<li><strong>Micron Technology (2026).</strong> <em>Fiscal Q4 2026 earnings call prepared remarks.</em> Micron Technology, Inc., investor document (file dated 2026-09-30). Available at: <a href="https://s25.q4cdn.com/621799436/files/doc_financials/2026/q4/Q4-FY26-Prepared-Remarks.pdf">https://s25.q4cdn.com/621799436/files/doc_financials/2026/q4/Q4-FY26-Prepared-Remarks.pdf</a> (accessed 2026-12-04). (<a href="../29_references/#source-491">491, Micron Technology, 2026</a>)</li>
+<li><strong>Google Cloud (n.d.).</strong> <em>TPU7x (Ironwood).</em> Google Cloud TPU documentation. Available at: <a href="https://docs.cloud.google.com/tpu/docs/tpu7x">https://docs.cloud.google.com/tpu/docs/tpu7x</a> (accessed 2026-12-04). (<a href="../29_references/#source-216">216, Google Cloud, 2026</a>)</li>
+<li><strong>Google Cloud (n.d.).</strong> <em>Cloud TPU release notes.</em> Google Cloud TPU documentation. Available at: <a href="https://docs.cloud.google.com/tpu/docs/release-notes">https://docs.cloud.google.com/tpu/docs/release-notes</a> (accessed 2026-12-04). (<a href="../29_references/#source-128">128, Google Cloud, 2026</a>)</li>
+<li><strong>Cerebras Systems (2024).</strong> <em>Cerebras announces third generation wafer scale engine.</em> Cerebras Systems, press release of 2024-03-13. Available at: <a href="https://www.cerebras.ai/press-release/cerebras-announces-third-generation-wafer-scale-engine">https://www.cerebras.ai/press-release/cerebras-announces-third-generation-wafer-scale-engine</a> (accessed 2026-12-04). (<a href="../29_references/#source-492">492, Cerebras Systems, 2024</a>)</li>
+<li><strong>TechRadar (2024).</strong> <em>AMD releases details of 288GB MI355X accelerator: 80% faster than MI325X, 8TB/s memory bandwidth.</em> TechRadar, 2024-10-10. Available at: <a href="https://techradar.com/pro/amd-releases-details-of-288gb-mi355x-accelerator-80-percent-faster-than-mi325x-8tb-s-memory-bandwidth">https://techradar.com/pro/amd-releases-details-of-288gb-mi355x-accelerator-80-percent-faster-than-mi325x-8tb-s-memory-bandwidth</a> (accessed 2026-12-04). (<a href="../29_references/#source-493">493, TechRadar, 2024</a>)</li>
+<li><strong>AMD (2025).</strong> <em>AMD unveils vision for an open AI ecosystem, detailing new silicon, software and systems at Advancing AI 2025.</em> Advanced Micro Devices, Inc., press release of 2025-06-12. Available at: <a href="https://ir.amd.com/news-events/press-releases/detail/1255/amd-delivers-leadership-ai-performance-with-amd-instinct-mi350-series-gpus">https://ir.amd.com/news-events/press-releases/detail/1255/amd-delivers-leadership-ai-performance-with-amd-instinct-mi350-series-gpus</a> (accessed 2026-12-04). (<a href="../29_references/#source-137">137, AMD, 2025</a>)</li>
+<li><strong>Network World (2026).</strong> <em>AMD unveils AI GPU to challenge Nvidia's Rubin.</em> Network World, 2026-08-03. Available at: <a href="https://www.networkworld.com/article/4204533/amd-unveils-ai-gpu-to-challenge-nvidias-rubin.html">https://www.networkworld.com/article/4204533/amd-unveils-ai-gpu-to-challenge-nvidias-rubin.html</a> (accessed 2026-12-04). (<a href="../29_references/#source-494">494, Network World, 2026</a>)</li>
+<li><strong>Patel, D. &amp; Ahmad, A. (2022).</strong> <em>TSMC's 3nm conundrum, does it even make sense?</em> SemiAnalysis, 2022-12-21. Available at: <a href="https://newsletter.semianalysis.com/p/tsmcs-3nm-conundrum-does-it-even">https://newsletter.semianalysis.com/p/tsmcs-3nm-conundrum-does-it-even</a> (accessed 2026-12-04). (<a href="../29_references/#source-495">495, Patel &amp; Ahmad, 2022</a>)</li>
+<li><strong>Moore, S. K. (2025).</strong> <em>Intel, Synopsys, TSMC all unveil record memory densities.</em> IEEE Spectrum, 2025-02-26. Available at: <a href="https://spectrum.ieee.org/sram-intel-tsmc">https://spectrum.ieee.org/sram-intel-tsmc</a> (accessed 2026-12-04). (<a href="../29_references/#source-323">323, Moore, 2025</a>)</li>
+<li><strong>TrendForce (2026).</strong> <em>Global DRAM industry revenue rises 24.5% QoQ in 3Q26, driven by additional orders from North American CSPs, says TrendForce.</em> TrendForce Press Center, 2026-12-01. Available at: <a href="https://www.trendforce.com/presscenter/news/20261201-13333.html">https://www.trendforce.com/presscenter/news/20261201-13333.html</a> (accessed 2026-12-04). (<a href="../29_references/#source-496">496, TrendForce, 2026</a>)</li>
+<li><strong>TrendForce (2026).</strong> <em>Samsung's HBM4 Yield Reportedly Hits 80% as HBM Race Heats Up, SK hynix Labor Talks Add a Twist.</em> TrendForce News, 2026-08-10. Available at: <a href="https://www.trendforce.com/news/2026/08/10/news-samsungs-hbm4-yield-reportedly-hits-80-as-race-to-supply-vera-rubin-heats-up-sk-hynix-labor-talks-add-a-twist/">https://www.trendforce.com/news/2026/08/10/news-samsungs-hbm4-yield-reportedly-hits-80-as-race-to-supply-vera-rubin-heats-up-sk-hynix-labor-talks-add-a-twist/</a> (accessed 2026-12-04). (<a href="../29_references/#source-497">497, TrendForce, 2026</a>)</li>
+<li><strong>Somala, V. (2026).</strong> <em>Memory has grown to nearly two-thirds of AI chip component costs.</em> Epoch AI, data insight of 2026-05-21. Available at: <a href="https://epoch.ai/data-insights/ai-chip-component-cost-shares">https://epoch.ai/data-insights/ai-chip-component-cost-shares</a> (accessed 2026-12-04). (<a href="../29_references/#source-498">498, Somala, 2026</a>)</li>
+<li><strong>CXL Consortium (2025).</strong> <em>CXL Consortium releases the Compute Express Link 4.0 specification increasing speed and bandwidth.</em> CXL Consortium, press release of 2025-11-18. Available at: <a href="https://computeexpresslink.org/wp-content/uploads/2025/11/CXL_4.0-Specification-Release_FINAL_Website-Copy.pdf">https://computeexpresslink.org/wp-content/uploads/2025/11/CXL_4.0-Specification-Release_FINAL_Website-Copy.pdf</a> (accessed 2026-12-04). (<a href="../29_references/#source-499">499, CXL Consortium, 2025</a>)</li>
+<li><strong>European Union (2023).</strong> <em>Regulation (EU) 2023/1781 of the European Parliament and of the Council of 13 September 2023 establishing a framework of measures for strengthening Europe's semiconductor ecosystem (Chips Act).</em> Official Journal of the European Union. Available at: <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R1781">https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R1781</a> (accessed 2026-12-04; text read through <code>fetch_eu_law</code> from the Publications Office's Cellar service). (<a href="../29_references/#source-500">500, European Union, 2023</a>)</li>
+<li><strong>European Commission (2026).</strong> <em>Proposal for the Chips Act 2.0.</em> Shaping Europe's digital future, 2026-06-03. Available at: <a href="https://digital-strategy.ec.europa.eu/en/library/proposal-chips-act-20">https://digital-strategy.ec.europa.eu/en/library/proposal-chips-act-20</a> (accessed 2026-12-04). (<a href="../29_references/#source-101">101, European Commission, 2026</a>)</li>
+<li><strong>European Parliament (2026).</strong> <em>Chips Act 2.0: summary of the Commission proposal, procedure 2026/0139(COD).</em> Legislative Observatory (OEIL). Available at: <a href="https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1903660">https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1903660</a> (accessed 2026-12-04). (<a href="../29_references/#source-501">501, European Parliament, 2026</a>)</li>
+<li><strong>European Commission, CORDIS (2024).</strong> <em>NanoIC: European pilot line for beyond 2nm leading edge System-on-Chip leadership (project 101183277).</em> CORDIS EU research results, project record. Available at: <a href="https://cordis.europa.eu/project/id/101183277">https://cordis.europa.eu/project/id/101183277</a> (accessed 2026-12-04). (<a href="../29_references/#source-502">502, European Commission, 2024</a>)</li>
+<li><strong>CEA (2026).</strong> <em>FAMES, a strategic pilot line serving Europe's technological sovereignty.</em> CEA (Commissariat à l'énergie atomique et aux énergies alternatives), news, published 2026-01-30. Available at: <a href="https://www.cea.fr/english/Pages/News/FAMES-pilot-line-Europe.aspx">https://www.cea.fr/english/Pages/News/FAMES-pilot-line-Europe.aspx</a> (accessed 2026-12-04). (<a href="../29_references/#source-503">503, CEA, 2026</a>)</li>
+<li><strong>Fraunhofer ISIT (2024).</strong> <em>Extended cooperation: CEA-Leti and Fraunhofer advance memory technologies for EU Chips Act.</em> Fraunhofer Institute for Silicon Technology, press release of 2024-06-24. Available at: <a href="https://www.isit.fraunhofer.de/en/news/eu-chips-act.html">https://www.isit.fraunhofer.de/en/news/eu-chips-act.html</a> (accessed 2026-12-04). (<a href="../29_references/#source-504">504, Fraunhofer ISIT, 2024</a>)</li>
+<li><strong>Rojas, H. (2026).</strong> <em>NVIDIA Vera Rubin chips begin shipping to cloud providers as AI factory buildout accelerates.</em> GCN, 2026-08-04. Available at: <a href="https://gcn.com/nvidia-vera-rubin-chips-begin-shipping/20421/">https://gcn.com/nvidia-vera-rubin-chips-begin-shipping/20421/</a> (accessed 2026-12-04). (<a href="../29_references/#source-505">505, Rojas, 2026</a>)</li>
+<li><strong>Pope, R., Douglas, S., Chowdhery, A., Devlin, J., Bradbury, J., Heek, J., Xiao, K., Agrawal, S. and Dean, J. (2023).</strong> <em>Efficiently Scaling Transformer Inference.</em> Proceedings of Machine Learning and Systems 5 (MLSys 2023); arXiv:2211.05102. Available at: <a href="https://arxiv.org/abs/2211.05102">https://arxiv.org/abs/2211.05102</a> (accessed 2026-12-04). (<a href="../29_references/#source-12">12, Pope et al., 2022</a>)</li>
+<li><strong>Kwon, W., Li, Z., Zhuang, S., Sheng, Y., Zheng, L., Yu, C. H., Gonzalez, J. E., Zhang, H. and Stoica, I. (2023).</strong> <em>Efficient Memory Management for Large Language Model Serving with PagedAttention.</em> Proceedings of the 29th Symposium on Operating Systems Principles (SOSP '23), pp. 611-626; arXiv:2309.06180. Available at: <a href="https://arxiv.org/abs/2309.06180">https://arxiv.org/abs/2309.06180</a> (accessed 2026-12-04). (<a href="../29_references/#source-14">14, Kwon et al., 2023</a>)</li>
+<li><strong>Llama Team, AI @ Meta (2024).</strong> <em>The Llama 3 Herd of Models.</em> arXiv:2407.21783 (v3, 23 November 2024). Available at: <a href="https://arxiv.org/abs/2407.21783">https://arxiv.org/abs/2407.21783</a> (accessed 2026-12-04). (<a href="../29_references/#source-15">15, Llama Team, 2024</a>)</li>
+<li><strong>Meta Platforms (2024).</strong> <em>Meta-Llama-3.1-70B, config.json</em> (copy published by unsloth on Hugging Face; the Meta repository is gated). Hugging Face. Available at: <a href="https://huggingface.co/unsloth/Meta-Llama-3.1-70B/raw/main/config.json">https://huggingface.co/unsloth/Meta-Llama-3.1-70B/raw/main/config.json</a> (accessed 2026-12-04). (<a href="../29_references/#source-506">506, Meta, 2024</a>)</li>
+<li><strong>DeepSeek-AI (2024).</strong> <em>DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model.</em> arXiv:2405.04434. Available at: <a href="https://arxiv.org/abs/2405.04434">https://arxiv.org/abs/2405.04434</a> (accessed 2026-12-04). (<a href="../29_references/#source-507">507, DeepSeek-AI, 2024</a>)</li>
+<li><strong>DeepSeek-AI (2024).</strong> <em>DeepSeek-V2, config.json.</em> Hugging Face. Available at: <a href="https://huggingface.co/deepseek-ai/DeepSeek-V2/raw/main/config.json">https://huggingface.co/deepseek-ai/DeepSeek-V2/raw/main/config.json</a> (accessed 2026-12-04). (<a href="../29_references/#source-508">508, DeepSeek-AI, 2024</a>)</li>
+<li><strong>Ainslie, J., Lee-Thorp, J., de Jong, M., Zemlyanskiy, Y., Lebron, F. and Sanghai, S. (2023).</strong> <em>GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints.</em> Proceedings of EMNLP 2023, pp. 4895-4901; arXiv:2305.13245. Available at: <a href="https://arxiv.org/abs/2305.13245">https://arxiv.org/abs/2305.13245</a> (accessed 2026-12-04). (<a href="../29_references/#source-16">16, Ainslie et al., 2023</a>)</li>
+<li><strong>Shazeer, N. (2019).</strong> <em>Fast Transformer Decoding: One Write-Head is All You Need.</em> arXiv:1911.02150. Available at: <a href="https://arxiv.org/abs/1911.02150">https://arxiv.org/abs/1911.02150</a> (accessed 2026-12-04). (<a href="../29_references/#source-509">509, Shazeer, 2019</a>)</li>
+<li><strong>Liu, Z., Yuan, J., Jin, H., Zhong, S., Xu, Z., Braverman, V., Chen, B. and Hu, X. (2024).</strong> <em>KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache.</em> arXiv:2402.02750 (v2, 25 July 2024). Available at: <a href="https://arxiv.org/abs/2402.02750">https://arxiv.org/abs/2402.02750</a> (accessed 2026-12-04). (<a href="../29_references/#source-510">510, Liu et al., 2024</a>)</li>
+<li><strong>Zhang, Z., Sheng, Y., Zhou, T., Chen, T., Zheng, L., Cai, R., Song, Z., Tian, Y., Re, C., Barrett, C., Wang, Z. and Chen, B. (2023).</strong> <em>H2O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models.</em> arXiv:2306.14048 (v3, 18 December 2023). Available at: <a href="https://arxiv.org/abs/2306.14048">https://arxiv.org/abs/2306.14048</a> (accessed 2026-12-04). (<a href="../29_references/#source-511">511, Zhang et al., 2023</a>)</li>
+<li><strong>Cheng, Y., Liu, Y., Yao, J. et al. (2025).</strong> <em>LMCache: An Efficient KV Cache Layer for Enterprise-Scale LLM Inference.</em> arXiv:2510.09665. Available at: <a href="https://arxiv.org/abs/2510.09665">https://arxiv.org/abs/2510.09665</a> (accessed 2026-12-04). (<a href="../29_references/#source-512">512, Cheng et al., 2025</a>)</li>
+<li><strong>Qin, R., Li, Z., He, W., Cui, J., Ren, F., Zhang, M., Wu, Y., Zheng, W. and Xu, X. (2025).</strong> <em>Mooncake: Trading More Storage for Less Computation, A KVCache-centric Architecture for Serving LLM Chatbot.</em> 23rd USENIX Conference on File and Storage Technologies (FAST '25), Santa Clara, CA, 25-27 February 2025. USENIX Association. Available at: <a href="https://www.usenix.org/conference/fast25/presentation/qin">https://www.usenix.org/conference/fast25/presentation/qin</a> (accessed 2026-12-04). (<a href="../29_references/#source-513">513, Qin et al., 2025</a>)</li>
+<li><strong>Ma, X. &amp; Patterson, D. (2026).</strong> <em>Challenges and Research Directions for Large Language Model Inference Hardware.</em> Computer, 59(5), pp. 55-64 (text read in arXiv:2601.05047 v3). Available at: <a href="https://arxiv.org/abs/2601.05047">https://arxiv.org/abs/2601.05047</a> (accessed 2026-12-04). (<a href="../29_references/#source-514">514, Ma &amp; Patterson, 2026</a>)</li>
+<li><strong>Recasens, P. G., Agullo, F., Zhu, Y., Wang, C., Lee, E. K., Tardieu, O., Torres, J. and Berral, J. Ll. (2025).</strong> <em>Mind the Memory Gap: Unveiling GPU Bottlenecks in Large-Batch LLM Inference.</em> arXiv:2503.08311 (v2, 11 July 2025). Available at: <a href="https://arxiv.org/abs/2503.08311">https://arxiv.org/abs/2503.08311</a> (accessed 2026-12-04). (<a href="../29_references/#source-26">26, Recasens et al., 2025</a>)</li>
+<li><strong>Yuan, Z., Shang, Y., Zhou, Y. et al. (2024).</strong> <em>LLM Inference Unveiled: Survey and Roofline Model Insights.</em> arXiv:2402.16363 (v6, 1 May 2024). Available at: <a href="https://arxiv.org/abs/2402.16363">https://arxiv.org/abs/2402.16363</a> (accessed 2026-12-04). (<a href="../29_references/#source-211">211, Yuan et al., 2024</a>)</li>
+<li><strong>Sheng, Y., Zheng, L., Yuan, B. et al. (2023).</strong> <em>FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU.</em> arXiv:2303.06865 (v2, 12 June 2023). Available at: <a href="https://arxiv.org/abs/2303.06865">https://arxiv.org/abs/2303.06865</a> (accessed 2026-12-04). (<a href="../29_references/#source-516">516, Sheng et al., 2023</a>)</li>
+<li><strong>Rajbhandari, S., Ruwase, O., Rasley, J., Smith, S. and He, Y. (2021).</strong> <em>ZeRO-Infinity: Breaking the GPU Memory Wall for Extreme Scale Deep Learning.</em> Proceedings of SC21; arXiv:2104.07857. Available at: <a href="https://arxiv.org/abs/2104.07857">https://arxiv.org/abs/2104.07857</a> (accessed 2026-12-04). (<a href="../29_references/#source-517">517, Rajbhandari et al., 2021</a>)</li>
+<li><strong>Li, H., Berger, D. S., Novakovic, S. et al. (2023).</strong> <em>Pond: CXL-Based Memory Pooling Systems for Cloud Platforms.</em> Proceedings of ASPLOS 2023, Volume 2, pp. 574-587; arXiv:2203.00241. Available at: <a href="https://arxiv.org/abs/2203.00241">https://arxiv.org/abs/2203.00241</a> (accessed 2026-12-04). (<a href="../29_references/#source-518">518, Li et al., 2023</a>)</li>
+<li><strong>NVIDIA Corporation (2025).</strong> <em>NVIDIA GH200 Grace Hopper Superchip Datasheet.</em> NVIDIA. Available at: <a href="https://dam-cdn.nvd.orangelogic.com/AssetLink/tkno03fa645gb7f33w60rf200d330420.pdf">https://dam-cdn.nvd.orangelogic.com/AssetLink/tkno03fa645gb7f33w60rf200d330420.pdf</a> (accessed 2026-12-04). (<a href="../29_references/#source-519">519, NVIDIA Corporation, 2025</a>)</li>
+<li><strong>CXL Consortium (2022).</strong> <em>CXL Consortium releases Compute Express Link 3.0 specification to expand fabric capabilities and management</em> (press release, 2 August 2022). CXL Consortium. Available at: <a href="https://computeexpresslink.org/wp-content/uploads/2023/12/CXL_3.0-Specification-Release_FINAL.pdf">https://computeexpresslink.org/wp-content/uploads/2023/12/CXL_3.0-Specification-Release_FINAL.pdf</a> (accessed 2026-12-04). (<a href="../29_references/#source-520">520, CXL Consortium, 2022</a>)</li>
+<li><strong>Benavides, T. &amp; Wagh, M. (2025).</strong> <em>Introducing Compute Express Link (CXL) 4.0: Significant Improvements in Bandwidth, Connectivity, Memory Maintenance, and Security</em> (white paper). CXL Consortium. Available at: <a href="https://computeexpresslink.org/wp-content/uploads/2025/11/CXL_4.0-White-Paper_FINAL.pdf">https://computeexpresslink.org/wp-content/uploads/2025/11/CXL_4.0-White-Paper_FINAL.pdf</a> (accessed 2026-12-04). (<a href="../29_references/#source-521">521, Benavides &amp; Wagh, 2025</a>)</li>
+<li><strong>Samsung Electronics (2026).</strong> <em>Optimizing KV Cache Offloading to CMM-D in a CXL Switch-based Memory Pool</em> (white paper, June 2026). Samsung Semiconductor. Available at: <a href="https://download.semiconductor.samsung.com/resources/white-paper/Optimizing_KV_Cache_Offloading_to_CMM-D_in_a_CXL_Switch-based_Memory_Pool.pdf">https://download.semiconductor.samsung.com/resources/white-paper/Optimizing_KV_Cache_Offloading_to_CMM-D_in_a_CXL_Switch-based_Memory_Pool.pdf</a> (accessed 2026-12-04). (<a href="../29_references/#source-522">522, Samsung Electronics, 2026</a>)</li>
+<li><strong>Samsung Semiconductor (2026).</strong> <em>CMM-D | CXL Memory</em> (product page, as retrieved). Samsung Electronics. Available at: <a href="https://semiconductor.samsung.com/cxl-memory/cmm-d/">https://semiconductor.samsung.com/cxl-memory/cmm-d/</a> (accessed 2026-12-04). (<a href="../29_references/#source-523">523, Samsung Semiconductor, 2026</a>)</li>
+<li><strong>Forschungszentrum Jülich, Jülich Supercomputing Centre (2026).</strong> <em>JUPITER Technical Overview</em> (last updated 26 June 2026). Forschungszentrum Jülich. Available at: <a href="https://www.fz-juelich.de/en/ias/jsc/jupiter/tech">https://www.fz-juelich.de/en/ias/jsc/jupiter/tech</a> (accessed 2026-12-04). (<a href="../29_references/#source-524">524, Forschungszentrum Jülich &amp; Jülich Supercomputing Centre, 2026</a>)</li>
+</ol>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../part_iii_memory_numbers_networks/" class="btn btn-neutral float-left" title="index"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../10_numerical_formats/" class="btn btn-neutral float-right" title="Numerical formats, quantisation and sparsity">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Geonitab/ai-hardware" class="fa fa-code-fork" style="color: #fcfcfc"> ai-hardware</a>
+        </span>
+    
+    
+      <span><a href="../part_iii_memory_numbers_networks/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../10_numerical_formats/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mermaid-init.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

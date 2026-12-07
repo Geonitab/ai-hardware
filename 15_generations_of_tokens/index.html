@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://aihardware.geon.se/15_generations_of_tokens/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Generations of tokens: throughput, energy and cost per token - AI Hardware at aihardware.geon.se</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../stylesheets/code-dark.css" rel="stylesheet" />
+        <link href="../stylesheets/series-colours.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Generations of tokens: throughput, energy and cost per token";
+        var mkdocs_page_input_path = "15_generations_of_tokens.md";
+        var mkdocs_page_url = "/15_generations_of_tokens/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> AI Hardware at aihardware.geon.se
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">Overview</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="..">Welcome</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../book_structure/">Book Structure</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../BOOK_BLUEPRINT/">Book Blueprint and Chapter Briefs</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation_workflow/">Documentation and Architecture Contribution Workflow</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part I – The question</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_i_the_question/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../01_introduction/">Introduction: the question and the thesis</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../02_foundations/">Foundations: what AI computes, and how to measure it</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part II – Silicon: the architectures</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_ii_silicon/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../03_from_cpu_to_accelerator/">From CPU to accelerator: how AI hardware came about</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../04_gpus/">GPUs: the general-purpose parallel engine</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../05_tpus_and_custom_asics/">TPUs and custom ASICs: systolic arrays at hyperscale</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../06_dataflow_wafer_scale_and_fpgas/">Dataflow, wafer-scale and reconfigurable chips</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../07_cpus_npus_and_the_edge/">CPUs, NPUs and the edge</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../08_beyond_digital_silicon/">Beyond digital silicon: in-memory, analogue, photonic, neuromorphic and quantum</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part III – Memory, numbers and networks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_iii_memory_numbers_networks/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../09_memory/">Memory: bandwidth, capacity and the memory wall</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../10_numerical_formats/">Numerical formats, quantisation and sparsity</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../11_interconnect/">Interconnect: scale-up, scale-out and the fabric</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../12_systems_and_software/">Systems and software: servers, racks, compilers and lock-in</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part IV – Tokens</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../part_iv_tokens/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../13_training_hardware/">Training hardware: what building a model demands</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../14_inference_hardware/">Inference hardware: prefill, decode and serving</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Generations of tokens: throughput, energy and cost per token</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#what-the-chapter-claims-and-what-it-does-not">What the chapter claims and what it does not</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#the-terms-of-the-ledger-and-their-boundaries">The terms of the ledger and their boundaries</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#what-the-vendors-specify-the-generation-record">What the vendors specify: the generation record</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#what-audited-measurement-shows-e1">What audited measurement shows (E1)</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#the-benchmark-and-its-rules">The benchmark and its rules</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#per-accelerator-throughput-by-generation">Per-accelerator throughput by generation</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#independent-continuous-benchmarks">Independent continuous benchmarks</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#software-on-fixed-hardware">Software on fixed hardware</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#the-decomposition-what-no-source-quantifies">The decomposition: what no source quantifies</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#joules-per-token-and-the-boundary-that-makes-them-comparable">Joules per token, and the boundary that makes them comparable</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#euro-per-million-tokens-a-derived-estimate">Euro per million tokens: a derived estimate</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#worked-example-euro-per-million-tokens-on-two-accelerators-illustrative-arithmetic">Worked example: euro per million tokens on two accelerators (illustrative arithmetic)</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#hosted-prices-per-token-a-separate-series">Hosted prices per token: a separate series</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#the-rebound-tokens-and-electricity">The rebound: tokens and electricity</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#the-counter-position-unit-cost-declines-are-misjudged-in-both-directions">The counter-position: unit-cost declines are misjudged in both directions</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#what-cannot-be-compared">What cannot be compared</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#practical-guide-reading-a-token-claim">Practical guide: reading a token claim</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#europe-what-the-reporting-rule-asks-for">Europe: what the reporting rule asks for</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#consequences-for-the-ledger-and-for-the-two-organisations">Consequences for the ledger and for the two organisations</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#conclusions-for-the-token-ledger">Conclusions for the token ledger</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#across-the-usage-modes">Across the usage modes</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#nordvik-region-and-hansa-mutual">Nordvik Region and Hansa Mutual</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#summary">Summary</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#sources">Sources</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part V – Infrastructure</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_v_infrastructure/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../16_power_and_cooling/">Power and cooling: from air to liquid</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../17_establishing_a_data_centre/">Establishing a data centre: site, grid, permits and time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../18_energy_supply/">Energy supply: grid, contracts, generation and flexibility</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../19_heat_reuse_and_efficiency/">Heat reuse and efficiency: PUE, ERE and district heating</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../20_supply_chain_and_geopolitics/">Supply chain and geopolitics: foundries, packaging, memory and controls</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part VI – Decisions</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_vi_decisions/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../21_economics/">Economics: total cost, utilisation and cost per token</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../22_law_regulation_and_reporting/">Law, regulation and reporting in Europe</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../23_operating_securing_and_retiring/">Operating, securing and retiring AI hardware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../24_choosing_hardware/">Choosing hardware: from workload to architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../25_practice_nordvik_and_hansa/">Practice: Nordvik Region and Hansa Mutual choose and build compute</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part VII – Conclusions</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_vii_conclusions/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../26_conclusions/">Conclusions: what follows for European organisations</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Appendices</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_appendices/">Appendices and Reference Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../27_glossary/">Glossary</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../28_appendix_a_code_examples/">Appendix A – Code examples</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../appendix_templates_and_tools/">Appendix B – Templates and tools</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../29_references/">References and Sources</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../30_about_the_author/">About the author</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://aihardware.geon.se/downloads/">Download</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">AI Hardware at aihardware.geon.se</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Part IV – Tokens</li>
+      <li class="breadcrumb-item active">Generations of tokens: throughput, energy and cost per token</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Geonitab/ai-hardware/edit/master/docs/15_generations_of_tokens.md">Edit on ai-hardware</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="generations-of-tokens">Generations of tokens: throughput, energy and cost per token</h1>
+<p>Each new accelerator generation arrives with a ratio. This chapter keeps the ratios that survive a check and says what each one leaves out. It is the numeric record of the <strong>token ledger</strong> of Chapter 2: tokens per second per user, per accelerator and per rack, joules per token at the wall and at the meter, and euro per million tokens, each at a stated model, precision, context length and latency target, and each graded <strong>E1</strong> to <strong>E5</strong>. It concerns <strong>W2 Prefill</strong> and <strong>W3 Decode</strong> as served (Chapter 14 gives the mechanisms), the layers <strong>L1 Silicon</strong> to <strong>L5 Energy</strong> as they show in a measured figure, and the <strong>binding constraint</strong> only indirectly. It tests T2, the claim that the token ledger and not the peak figure or the list price is the unit of comparison, and the part of T0 which says that each generation lowers the energy and cost of a token at constant quality while total demand grows faster.</p>
+<blockquote>
+<p><em>Research question: How far have throughput, energy and cost per token changed from one generation of AI hardware to the next, how much of that change can be assigned to which factor, and how much of the evidence is independent of the vendors, as of 4 December 2026?</em></p>
+<p><em>Answer in brief: Audited measurement on one model at a fixed accuracy target puts the B200 at about 3.2 times the H100 per accelerator in the same round, with FP4 weights against FP8 inside that ratio. Software moved one fixed chip, the H100, by tens of per cent and two others by a few per cent. No source separates the gain into silicon, memory, precision, interconnect, software and batching, so the book gives no split. A joule per token means something only with its boundary and workload. Derived euro per million tokens at December 2026 list prices is set by the hourly price and by utilisation, not by electricity; the B200 comes out 24 per cent below the H100 at AWS list, 41 per cent below at Nebius list, 16 per cent below against an index price for the H100 and 77 per cent above against its three-year reserved price, so sign and size depend on the channel. Reported tokens and modelled electricity grew meanwhile. T2 is supported in the size of the step and its dependence on utilisation and price basis, not in direction, since a peak ranking at the precision used also gets the sign; it rests on one pair of products and one model. The unit-cost part of T0 is supported in direction and open in magnitude.</em></p>
+</blockquote>
+<p><img alt="Boundaries around one token, from the accelerator to the grid meter, and the measurement in this chapter that sits at each" src="../images/diagram_15_token_ledger.png" /></p>
+<p><em>Figure 15.1: Nested measurement boundaries of a joule per token, from the accelerator to the grid meter, and the figures of this chapter that sit at each. Source: the boundary statements of the sources in Table 15.6; the arrangement is the book's own.</em></p>
+<h2 id="what-the-chapter-claims-and-what-it-does-not">What the chapter claims and what it does not</h2>
+<p>Each section reports evidence and then states what follows. The seven propositions are the book's own conclusions, not findings of any source, and each stands at the end of the section that supports it.</p>
+<p>The record is dated 4 December 2026. "Constant quality" in T0 is shown here only as the 99.9 per cent ROUGE target of one OpenOrca task; FP4 against FP8 on reasoning or long context is not tested. The chapter does not rank products or serve as a price list. "Available" means the Availability field of the MLPerf results table or a vendor's statement that a product ships; announced is not available. A per-accelerator throughput is the book's division of system tokens per second by the accelerator count, a derived metric that MLCommons says must not be presented as official (<a href="../29_references/#source-181">181, MLCommons, 2026</a>).</p>
+<h2 id="the-terms-of-the-ledger-and-their-boundaries">The terms of the ledger and their boundaries</h2>
+<p>Table 15.1 restates the terms of the ledger of Chapter 2 with the unit and boundary this chapter holds them to. A "token" in the audited benchmarks is an output token; hosted models bill input and output tokens at different prices.</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Unit</th>
+<th>Boundary the chapter requires</th>
+<th>What the term hides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tokens per second per user</td>
+<td>tokens/s per stream</td>
+<td>At a stated time to first token (TTFT) and time per output token (TPOT)</td>
+<td>Tail latency, context length</td>
+</tr>
+<tr>
+<td>Tokens per second per accelerator</td>
+<td>tokens/s divided by accelerators in the system (derived)</td>
+<td>System under test, counted by accelerators</td>
+<td>System scale, host, interconnect</td>
+</tr>
+<tr>
+<td>Tokens per second per rack</td>
+<td>tokens/s per rack</td>
+<td>Only rack-scale submissions (72 accelerators) exist in the audited tables</td>
+<td>Rack power, cooling</td>
+</tr>
+<tr>
+<td>Joules per token at the wall</td>
+<td>J per token, power in watts divided by tokens per second</td>
+<td>AC power of the system under test during the performance run</td>
+<td>Cooling plant, storage, idle time</td>
+</tr>
+<tr>
+<td>Joules per token at the meter</td>
+<td>J per token</td>
+<td>Grid connection of the facility</td>
+<td>No per-token figure found</td>
+</tr>
+<tr>
+<td>Euro per million tokens</td>
+<td>EUR per 10^6 output tokens, derived</td>
+<td>Price of an accelerator-hour, utilisation, throughput, electricity</td>
+<td>Price is not cost; items outside the model</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 15.1: The terms of the token ledger with the unit and boundary used in this chapter. Source: the book's own arrangement of the ledger of Chapter 2.</em></p>
+<h2 id="what-the-vendors-specify-the-generation-record">What the vendors specify: the generation record</h2>
+<p>A specification is E3: a peak figure for a stated precision, not a result. Table 15.2 gives the record for the products the audited tables cover, with the year of first availability or sale reported. The dense FP8 figure is the vendor's sparse figure halved where the vendor lists only the sparse one (<a href="../29_references/#source-43">43, NVIDIA, n.d.</a>), and per-GPU values for rack and node products are the book's division of the vendor's totals.</p>
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Year of first availability or sale reported</th>
+<th>Memory, bandwidth</th>
+<th>Peak dense FP8 (TFLOPS)</th>
+<th>Grade, source</th>
+<th>Limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NVIDIA H100 SXM</td>
+<td>2022</td>
+<td>80 GB, 3.35 TB/s</td>
+<td>1,979</td>
+<td>E3 (<a href="../29_references/#source-43">43, NVIDIA, n.d.</a>)</td>
+<td>Dense is the book's halving; up to 700 W. The year rests on NVIDIA's statement of September 2022 that partners planned to roll out products and services in October (<a href="../29_references/#source-541">541, NVIDIA, 2022</a>).</td>
+</tr>
+<tr>
+<td>NVIDIA H200 SXM</td>
+<td>2024</td>
+<td>141 GB, 4.8 TB/s</td>
+<td>1,979</td>
+<td>E3 (<a href="../29_references/#source-148">148, NVIDIA Corporation (undated &amp; page current at retrieval), n.d.</a>)</td>
+<td>Same compute as H100; the page calls its specifications preliminary. Shipping was expected in the second quarter of 2024 (<a href="../29_references/#source-119">119, NVIDIA, 2023</a>) and one cloud listed it by August 2024 (<a href="../29_references/#source-124">124, NVIDIA, 2024</a>).</td>
+</tr>
+<tr>
+<td>NVIDIA B200, per GPU</td>
+<td>2025</td>
+<td>180 GB, 8 TB/s</td>
+<td>4,500; FP4 dense 9,000</td>
+<td>E3 (<a href="../29_references/#source-44">44, NVIDIA, n.d.</a>)</td>
+<td>Per-GPU values divide 8-GPU totals; no per-GPU power stated, the 8-GPU DGX system about 14.3 kW (<a href="../29_references/#source-45">45, NVIDIA, n.d.</a>). Year from NVIDIA's report of Blackwell sales in its first quarter (<a href="../29_references/#source-152">152, NVIDIA Corporation, 2025</a>).</td>
+</tr>
+<tr>
+<td>NVIDIA GB200 NVL72, per GPU</td>
+<td>2025</td>
+<td>186 GB, 8 TB/s</td>
+<td>5,000; FP4 dense 10,000</td>
+<td>E3 (<a href="../29_references/#source-47">47, NVIDIA, n.d.</a>)</td>
+<td>Year as for the B200: the quarter ended 26 January 2025, the release naming Blackwell and not this rack. Rack totals divided by 72. The DGX guide gives the GB200 rack as "approximately" 120 kW, a nominal value (<a href="../29_references/#source-149">149, NVIDIA Corporation, 2026</a>); the rack power of the GB200, GB300 and Vera Rubin racks is held in Chapter 16.</td>
+</tr>
+<tr>
+<td>NVIDIA B300 and GB300 NVL72</td>
+<td>2025</td>
+<td>2.1 TB per 8 GPUs; 20 TB per 72 GPUs</td>
+<td>4,500; 5,000</td>
+<td>E3 (<a href="../29_references/#source-44">44, NVIDIA, n.d.</a>), (<a href="../29_references/#source-151">151, NVIDIA Corporation (undated &amp; page current at retrieval), n.d.</a>)</td>
+<td>FP4 dense 13,500 and 15,000 per GPU. Per-GPU memory not stated. Year from "production of Blackwell Ultra is ramping" (<a href="../29_references/#source-633">633, NVIDIA, 2025</a>).</td>
+</tr>
+<tr>
+<td>AMD Instinct MI300X</td>
+<td>2023</td>
+<td>192 GB, 5.3 TB/s</td>
+<td>2,615</td>
+<td>E3 (<a href="../29_references/#source-49">49, AMD, 2025</a>)</td>
+<td>Peak theoretical, dense; 750 W; no FP4. Availability announced on 6 December 2023 (<a href="../29_references/#source-778">778, Advanced Micro Devices, 2023</a>).</td>
+</tr>
+<tr>
+<td>AMD Instinct MI325X</td>
+<td>2025</td>
+<td>256 GB, 6.0 TB/s</td>
+<td>2,615</td>
+<td>E3 (<a href="../29_references/#source-160">160, AMD, 2025</a>)</td>
+<td>Same compute as MI300X; 1,000 W. The year rests on an "on track" statement of October 2024 (<a href="../29_references/#source-779">779, Advanced Micro Devices, 2024</a>).</td>
+</tr>
+<tr>
+<td>AMD Instinct MI355X</td>
+<td>2025</td>
+<td>288 GB, 8 TB/s</td>
+<td>5,033; MXFP4 10,066</td>
+<td>E3 (<a href="../29_references/#source-48">48, AMD, 2026</a>)</td>
+<td>1,400 W. "Rolling out" at hyperscalers in June 2025 (<a href="../29_references/#source-137">137, AMD, 2025</a>).</td>
+</tr>
+<tr>
+<td>Google TPU v6e (Trillium)</td>
+<td>2024</td>
+<td>32 GiB, 1.64 TB/s</td>
+<td>No FP8 row; BF16 918, INT8 1,836 TOPS</td>
+<td>E3 (<a href="../29_references/#source-544">544, Google Cloud, n.d.</a>)</td>
+<td>Generally available 16 December 2024 (<a href="../29_references/#source-545">545, Google Cloud, n.d.</a>). No chip power stated.</td>
+</tr>
+<tr>
+<td>Google TPU7x (Ironwood)</td>
+<td>2026</td>
+<td>192 GiB, 7.38 TB/s</td>
+<td>4,614</td>
+<td>E3 (<a href="../29_references/#source-544">544, Google Cloud, n.d.</a>)</td>
+<td>Announced 9 April 2025 (<a href="../29_references/#source-546">546, Google, 2025</a>); preview 24 November 2025; generally available 31 March 2026 (<a href="../29_references/#source-545">545, Google Cloud, n.d.</a>). No chip power stated.</td>
+</tr>
+<tr>
+<td>NVIDIA Vera Rubin NVL72, per GPU</td>
+<td>2026</td>
+<td>288 GB HBM4, 19.2 TB/s</td>
+<td>Not entered</td>
+<td>E3 (<a href="../29_references/#source-153">153, NVIDIA Corporation (undated &amp; page current at retrieval), n.d.</a>)</td>
+<td>NVIDIA states that it has shipped; no delivery count is public (<a href="../29_references/#source-125">125, NVIDIA, 2026</a>) (statement of 17 November 2026). The page reads "Available Now"; its 50 PFLOPS NVFP4 inference figure carries the footnote "Sparse specification" and the 35 PFLOPS training figure "Dense specification".</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 15.2: Specification record (E3) of the accelerators with audited results, by year of first availability or sale reported, as read on 4 December 2026.</em></p>
+<p>Three things follow from the specifications before any measurement. Compute and memory did not move together: the H200 has the H100's arithmetic with 1.43 times the bandwidth and 1.76 times the capacity, and the MI325X has the MI300X's arithmetic with more memory. The B200 more than doubles the H100's dense FP8 peak and its bandwidth and adds an FP4 path at 4.55 times the H100's FP8 peak, so a ratio of peaks changes by a factor of two with the precision it uses. And the long-run trend is slower than the product steps: Epoch AI finds the peak FP32 of ML accelerators doubling every 2.3 years and their peak FP32 per watt every 3.0 years over 2010 to 2023 (<a href="../29_references/#source-780">780, Hobbhahn et al., 2023</a>), E2 fits on specifications that stop before the H200 and Blackwell.</p>
+<h2 id="what-audited-measurement-shows-e1">What audited measurement shows (E1)</h2>
+<h3 id="the-benchmark-and-its-rules">The benchmark and its rules</h3>
+<p>The series in this section uses MLPerf Inference, closed division, datacentre suite, only results whose Availability field reads available, and one model: Llama 2 70B at the 99.9 per cent accuracy target. It is the one LLM benchmark with the same definition in every round from v4.0 (27 March 2024) to v6.1 (16 September 2026); v3.1 used GPT-J (<a href="../29_references/#source-781">781, MLCommons, 2023</a>). The task is an OpenOrca subset with inputs and outputs of at most 1,024 tokens, scored against 99.9 per cent of the FP32 reference ROUGE (<a href="../29_references/#source-782">782, MLCommons, 2024</a>). The conversational limits are a TTFT of 2,000 ms and a TPOT of 200 ms; the Interactive category added in v5.0 tightens them to 450 ms and 40 ms (<a href="../29_references/#source-29">29, MLCommons, 2026</a>).</p>
+<p>MLCommons allows comparison only between results of the same benchmark and scenario in compatible versions, with differences in version, division, category, verified status, scenario or chip count stated (<a href="../29_references/#source-181">181, MLCommons, 2026</a>). Its compatibility table marks Llama 2 70B compatible for v4.0 to v6.0 and has no v6.1 column (<a href="../29_references/#source-783">783, MLCommons, 2026</a>). The accuracy target, token limits and conversational latency limits did not change from v4.0 to v6.1 (<a href="../29_references/#source-29">29, MLCommons, 2026</a>), but a harness option (LoadGen++, v6.0) and speculative decoding in interactive scenarios changed what submitters may do (<a href="../29_references/#source-179">179, MLCommons, 2026</a>), (<a href="../29_references/#source-34">34, MLCommons, 2026</a>). Two selection effects follow. The book takes the best submission per accelerator family, round and scenario, so every cell is a maximum and not a typical result. And the v6.1 announcement states that MLPerf Endpoints will replace Inference for the datacentre, so v6.1 may be the last round of this series (<em>expected</em>, on the strength of an announcement and not of a recorded rule) (<a href="../29_references/#source-34">34, MLCommons, 2026</a>). Every figure below that uses v6.1 lies outside the compatibility table and is flagged where it is used.</p>
+<h3 id="per-accelerator-throughput-by-generation">Per-accelerator throughput by generation</h3>
+<p>Figure 15.2 and Table 15.3 give the derived per-accelerator throughput, Offline and Server kept apart because their latency constraints differ: Offline has none, and Server reports the highest Poisson arrival rate that meets the TTFT and TPOT limits (<a href="../29_references/#source-29">29, MLCommons, 2026</a>).</p>
+<p><img alt="Llama 2 70B throughput per accelerator in audited MLPerf Inference rounds, by accelerator, scenario and weight precision" src="../images/chart_llama2_70b_per_accelerator.png" /></p>
+<p><em>Figure 15.2: Llama 2 70B (99.9 per cent accuracy target) throughput per accelerator, derived as system tokens per second divided by accelerators, for NVIDIA (upper panels) and AMD (lower panels) systems, Offline (left) and Server (right), by MLPerf Inference round. What is compared: the best Available closed-division submission per accelerator and round, 8-accelerator nodes and 72-accelerator racks. What differs: weight precision (marker shape), software stack, submitter and system scale. v6.1 lies outside the compatibility table (Table 15.10). Source: MLCommons result repositories, v4.0 to v6.1, read 2026-12-04, derived by the book.</em></p>
+<table>
+<thead>
+<tr>
+<th>Product, system</th>
+<th>Offline / Server, tokens/s per accelerator (derived), by round</th>
+<th>Weights</th>
+<th>Limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H100 SXM, 8x</td>
+<td>2,786 / 2,688 (v4.0); 3,066 / 2,963 (v4.1); 3,913 / 3,888 (v5.0)</td>
+<td>Not stated (v4.x); FP8 (v5.0)</td>
+<td>No 8-accelerator SXM Server result after v5.0 in the tables read.</td>
+</tr>
+<tr>
+<td>H200 SXM, 8x</td>
+<td>4,358 / 4,099 (v4.1); 4,432 / 4,134 (v5.0); 4,415 / 4,254 (v5.1)</td>
+<td>Not stated (v4.1); FP8</td>
+<td>The v4.1 system is NVIDIA's variant with a custom thermal solution.</td>
+</tr>
+<tr>
+<td>MI300X, 8x</td>
+<td>2,939 / 2,629 (v4.1); 3,482 / 3,108 (v5.1); 3,450 / 3,183 (v6.0)</td>
+<td>FP8</td>
+<td>Submitters and software stacks differ by round (AMD, then MangoBoost).</td>
+</tr>
+<tr>
+<td>MI325X, 8x</td>
+<td>4,241 / 3,841 (v5.0); 4,319 / 4,017 (v5.1); 4,235 / 3,986 (v6.0)</td>
+<td>FP8</td>
+<td>The v6.0 entry is from MangoBoost.</td>
+</tr>
+<tr>
+<td>B200 SXM, 8x</td>
+<td>12,357 / 12,305 (v5.0); 12,864 / 12,701 (v5.1); 13,072 / 12,953 (v6.0); 12,838 / 12,800 (v6.1)</td>
+<td>FP4</td>
+<td>A single-GPU Preview result in v4.1 (11,264 Offline) is not in the series.</td>
+</tr>
+<tr>
+<td>B300 SXM, 8x</td>
+<td>14,119 / 13,549 (v6.0); 14,441 / 14,354 (v6.1)</td>
+<td>FP4</td>
+<td>Three submissions in v6.0, thirteen in v6.1 at 8 accelerators.</td>
+</tr>
+<tr>
+<td>GB200 NVL72, 72 accelerators</td>
+<td>12,334 / 11,251 (v6.0); 12,417 / 12,648 (v6.1)</td>
+<td>FP4</td>
+<td>Rack-scale; one submission per round.</td>
+</tr>
+<tr>
+<td>GB300 NVL72, 72 accelerators</td>
+<td>15,651 / 12,059 (v6.0); 15,779 / 13,123 (v6.1, CoreWeave)</td>
+<td>FP4</td>
+<td>One rack submission per round. v6.1 also holds 4- and 8-accelerator GB300 entries with higher per-accelerator values (up to 16,532 / 15,998).</td>
+</tr>
+<tr>
+<td>MI355X, 8x</td>
+<td>12,935 / 12,535 (v6.0); 13,315 / 13,068 (v6.1)</td>
+<td>FP4</td>
+<td>Six submissions in v6.1.</td>
+</tr>
+<tr>
+<td>Intel Gaudi 2, 8x</td>
+<td>1,004 / 786 (v4.0)</td>
+<td>Not stated</td>
+<td>No later Gaudi LLM result in v5.0 to v6.1.</td>
+</tr>
+<tr>
+<td>Google TPU</td>
+<td>None</td>
+<td>None</td>
+<td>The only TPU entry in v5.0 to v6.1 is a tpu-v6e-4 on an image-generation benchmark.</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 15.3: Audited Llama 2 70B (99.9 per cent) throughput per accelerator (E1; the per-accelerator division is a derived metric), best Available closed-division result per cell. Sources: MLPerf Inference repositories, v4.0 (<a href="../29_references/#source-784">784, MLCommons, 2024</a>), v4.1 (<a href="../29_references/#source-785">785, MLCommons, 2024</a>), v5.0 (<a href="../29_references/#source-776">776, MLCommons, 2025</a>), v5.1 (<a href="../29_references/#source-786">786, MLCommons, 2025</a>), v6.0 (<a href="../29_references/#source-787">787, MLCommons, 2026</a>), v6.1 (<a href="../29_references/#source-353">353, MLCommons, 2026</a>).</em></p>
+<p>Six observations carry weight. First, in the same round (v5.0) the 8x B200 gives 12,305 tokens per second per accelerator in Server against 3,888 for the 8x H100 SXM, a ratio of 3.16 (Offline 12,357 against 3,913, 3.16), and 2.79 against the H200 Offline. It is a system result, not a silicon one: the B200 submissions use FP4 weights and the Hopper submissions FP8, with the accuracy target held (<a href="../29_references/#source-776">776, MLCommons, 2025</a>). Second, the B200 moved little after launch (+3.9 and +4.0 per cent, Offline and Server, v5.0 to v6.1), while the B300 is 12.5 and 12.1 per cent above it in v6.1. Third, the MI355X, also at FP4, is 3.7 and 2.1 per cent above the B200 and 7.8 and 9.0 per cent below the B300 in v6.1 (Offline, Server); AMD's own comparisons are E4 and are not used (<a href="../29_references/#source-137">137, AMD, 2025</a>). Fourth, on this benchmark a rack did not raise per-accelerator throughput (on Llama 3.1 405B, below, it did under tight latency): the GB200 NVL72 gave 0.87 of the best 8x B200 in Server and 0.94 Offline in v6.0, and 0.99 and 0.97 in v6.1; the GB300 NVL72 gave 1.11 and 0.89 of the 8x B300 in v6.0 and 1.09 and 0.91 in v6.1. MLCommons states no cause and the book attributes none (<a href="../29_references/#source-787">787, MLCommons, 2026</a>). Fifth, the latency target is a ledger term: at the Interactive limits the v5.0 B200 delivers 0.63 of its Offline figure (7,783), the H200 0.57 (2,529) and the v6.1 MI355X 0.70 (9,298), in the three cells read. Sixth, the category matters: an RDI-category submission of six B200 reached 21,821 per accelerator Offline in v6.1, 1.7 times the best Available eight-accelerator result, a gap between categories and not a hardware advance (<a href="../29_references/#source-353">353, MLCommons, 2026</a>).</p>
+<p>Other benchmarks carry the same cautions. On Llama 3.1 405B (v5.0, Offline) the 8x B200 gives 192.3 tokens per second per accelerator, the H200 71.7 and the H100 54.5, ratios of 2.7 and 3.5 that again mix FP4 with FP8 (<a href="../29_references/#source-776">776, MLCommons, 2025</a>). On that model the rack's position depends on the latency target: the GB200 NVL72 equalled the 8x B200 Offline in v5.0 (192.9 against 192.3) and the GB300 NVL72 was 1.10 times the 8x B300 in v6.0 (271.0 against 246.4), 1.39 times in Server (258.7 against 185.6) and 2.67 times in Interactive (255.1 against 95.6), all from single NVIDIA submissions (<a href="../29_references/#source-776">776, MLCommons, 2025</a>), (<a href="../29_references/#source-787">787, MLCommons, 2026</a>). This is consistent with a larger NVLink domain mattering most for a large model under tight latency, but MLCommons states no cause and memory and software also differ, so the reading is the book's own (E5). The only audited figure for the Rubin generation is a Preview result in v6.1: the Vera Rubin NVL72 reached 16,435 per accelerator on DeepSeek-R1 Offline, 2.2 times the GB200 NVL72 and 1.8 times the 8x B300 node of the same round (a rack against a node; precision not captured) (<a href="../29_references/#source-353">353, MLCommons, 2026</a>). NVIDIA's claim of up to ten times more tokens per megawatt than the GB200 NVL72 is a vendor statement (E4) on a Kimi-K2-Thinking workload (<a href="../29_references/#source-153">153, NVIDIA Corporation (undated &amp; page current at retrieval), n.d.</a>); the audited result carries no power measurement, so the claim cannot be checked against it.</p>
+<h3 id="independent-continuous-benchmarks">Independent continuous benchmarks</h3>
+<p>Two continuous benchmarks add model coverage and run more often than MLPerf, with different boundaries. SemiAnalysis's InferenceMAX, now InferenceX, is open source and runs nightly on public runners; it reports tokens per second per GPU against per user, cost per million tokens and tokens per provisioned megawatt, and its first version uses thermal design power and not measured power (<a href="../29_references/#source-36">36, Chen et al., 2025</a>). AMD and NVIDIA supplied hardware and configurations and the funding is not stated, so "independent" and "vendor-supplied" both apply. Its GPT-OSS 120B figures are 900,000 tokens per second per megawatt for the H100 and 2.8 million for the B200 (interactivity not captured), and about 750,000 for the MI300X and 2.55 million for the MI355X at 90 tokens per second per user (<a href="../29_references/#source-36">36, Chen et al., 2025</a>). Artificial Analysis's AA-AgentPerf reports agents per megawatt on replayed coding-agent trajectories (mean input about 27,000 tokens), with accelerator power measured under load; NVIDIA submitted its own configurations while Artificial Analysis built the H200 and MI355X in-house (<a href="../29_references/#source-788">788, Artificial Analysis, 2026</a>), (<a href="../29_references/#source-789">789, Artificial Analysis, 2026</a>). Both are E1 for their published method only; their ratios of about three do not corroborate the MLPerf 3.2, since metric, model and TDP basis differ.</p>
+<p><strong>Proposition 1</strong> follows. At a fixed model and accuracy target, audited per-accelerator throughput in the same round is about 3.2 times higher for the B200 than for the H100 (E1, derived). The figure is a system result at a stated precision and not a property of the silicon, and it holds for one model, so it cannot be carried to another without a measurement; a rack's effect on it depends on the model (observation four).</p>
+<h2 id="software-on-fixed-hardware">Software on fixed hardware</h2>
+<p>A same-chip comparison at fixed precision leaves software and batching. The H100 SXM rose from 2,786 to 3,913 tokens per second per accelerator Offline between v4.0 and v5.0, +40 per cent, and from 2,688 to 3,888 in Server, +45 per cent. The v4.x files do not state the precision, so a change of numeric settings cannot be excluded (<a href="../29_references/#source-784">784, MLCommons, 2024</a>), (<a href="../29_references/#source-776">776, MLCommons, 2025</a>). NVIDIA reports "up to 1.5x in the last year" (E4) (<a href="../29_references/#source-790">790, NVIDIA, 2025</a>). The H200 moved 1.3 per cent Offline and 3.8 per cent in Server between v4.1 and v5.1 and the B200 4 per cent over four rounds, so on those chips the series is flat after the first round. The MI300X rose 18 per cent Offline between v4.1 and v5.1, with a change of submitter and stack, then fell 0.9 per cent to v6.0 (<a href="../29_references/#source-785">785, MLCommons, 2024</a>), (<a href="../29_references/#source-786">786, MLCommons, 2025</a>), (<a href="../29_references/#source-787">787, MLCommons, 2026</a>).</p>
+<p>The vendor-reported cases give the same shape. NVIDIA reports that the GB300 NVL72 on DeepSeek-R1 reached "up to 2.7x" the throughput of its debut submissions six months earlier in Server, and 1.68 times Offline (E4) (<a href="../29_references/#source-791">791, NVIDIA, 2026</a>). The Offline values equal the book's data for a 72-accelerator entry in v5.1 and an 8-accelerator entry in v6.0, so system size changed too and the ratio is not a software effect alone. On Llama 2 70B it reported +12 per cent Offline and +5 per cent Server for the H100 from v4.0 to v4.1 (<a href="../29_references/#source-793">793, NVIDIA, 2024</a>). For serving method it reports "nearly 1.5x" per GPU for a disaggregated 72-GPU GB200 NVL72 against in-flight batching on an 8-GPU DGX B200 on Llama 3.1 405B Interactive, so rack and serving method are mixed (<a href="../29_references/#source-777">777, NVIDIA, 2025</a>).</p>
+<p><strong>Proposition 2</strong> follows. Software gains were large for the H100 between v4.0 and v5.0, up to 40 to 45 per cent with a change of numeric settings not excluded and v4.0 the benchmark's first LLM round, and small for the H200 and B200 from their first entry (E1, derived); the vendors' own reports show large gains (E4). A ledger entry for a chip is a time series with a software version.</p>
+<h2 id="the-decomposition-what-no-source-quantifies">The decomposition: what no source quantifies</h2>
+<p>The split of the generational gain into silicon, memory, precision, interconnect, software and batching is not given by any source read. The vendors give composite ratios, and the independent series give composite ratios at one precision pair. Table 15.4 collects what each factor is shown to contribute, with its grade and limit.</p>
+<table>
+<thead>
+<tr>
+<th>Factor</th>
+<th>What a source shows</th>
+<th>Grade</th>
+<th>Limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Silicon, L1</td>
+<td>Dense FP8 peak per GPU 1,979 (H100) to 4,500 (B200), 2.3 times; H200 equals H100, MI325X equals MI300X</td>
+<td>E3</td>
+<td>Peak, not delivered</td>
+</tr>
+<tr>
+<td>Memory, L2</td>
+<td>Bandwidth 3.35 to 8 TB/s (2.4 times), capacity 80 to 180 GB; H200 against H100 in v5.0 measured +13 per cent Offline and +6 per cent Server with 1.43 times the bandwidth</td>
+<td>E3; E1 derived</td>
+<td>Cause not isolated; the sources give none</td>
+</tr>
+<tr>
+<td>Precision</td>
+<td>FP4 dense peak is twice FP8 on Blackwell; on one GPU Epoch's peak ratios over FP32 are 5, 8, 13 and 18 times for TF32, tensor-FP16, tensor-INT8 and tensor-INT4</td>
+<td>E3; E2</td>
+<td>Peaks, 2023 data; no audited run varies precision with hardware fixed</td>
+</tr>
+<tr>
+<td>Interconnect, L3</td>
+<td>NVLink 900 to 1,800 GB/s per GPU; NVL72 per accelerator 0.87 to 0.99 of 8x on Llama 2 70B, and 1.0 to 2.7 times on Llama 3.1 405B by scenario</td>
+<td>E3; E1 derived</td>
+<td>Model size dominates; one submission per cell</td>
+</tr>
+<tr>
+<td>Software</td>
+<td>+40 to +45 per cent (H100), +1 to +4 per cent (H200, B200), about 1.5 times for a disaggregated 72-GPU rack against an 8-GPU node</td>
+<td>E1 derived; E4</td>
+<td>Submitter, round, system scale and product confounded</td>
+</tr>
+<tr>
+<td>Batching</td>
+<td>NVIDIA's 1.9 times for H200 against H100 compares a batch of 32 with a batch of 8, which the larger memory permits</td>
+<td>E4</td>
+<td>Part of that ratio is batching, not silicon</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 15.4: What each factor of the generational improvement is shown to contribute, with its grade. No row is a share of a total. Sources: (<a href="../29_references/#source-43">43, NVIDIA, n.d.</a>), (<a href="../29_references/#source-148">148, NVIDIA Corporation (undated &amp; page current at retrieval), n.d.</a>), (<a href="../29_references/#source-44">44, NVIDIA, n.d.</a>), (<a href="../29_references/#source-780">780, Hobbhahn et al., 2023</a>), (<a href="../29_references/#source-776">776, MLCommons, 2025</a>), (<a href="../29_references/#source-787">787, MLCommons, 2026</a>), (<a href="../29_references/#source-777">777, NVIDIA, 2025</a>).</em></p>
+<p>The vendor composites explain why no split can be taken from them. Table 15.5 sets six of them against what differs.</p>
+<table>
+<thead>
+<tr>
+<th>Vendor claim</th>
+<th>Baseline</th>
+<th>Precision</th>
+<th>Workload and latency</th>
+<th>Scale and status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NVIDIA: 30 times LLM inference, 25 times energy efficiency, GB200 NVL72 (<a href="../29_references/#source-47">47, NVIDIA, n.d.</a>)</td>
+<td>HGX H100 scaled over InfiniBand</td>
+<td>FP8 not stated on the baseline</td>
+<td>TTL 50 ms, first token 5 s, 32,768 in and 1,024 out; no model named</td>
+<td>72 GPUs against 8-GPU systems; projected</td>
+</tr>
+<tr>
+<td>NVIDIA: 15 times per GPU, DGX B200 (<a href="../29_references/#source-45">45, NVIDIA, n.d.</a>)</td>
+<td>DGX H100</td>
+<td>Not stated</td>
+<td>TTL 50 ms, first token 5 s; no model named</td>
+<td>8-GPU systems; projected</td>
+</tr>
+<tr>
+<td>NVIDIA: up to 50 times AI factory output, GB300 NVL72 (<a href="../29_references/#source-151">151, NVIDIA Corporation (undated &amp; page current at retrieval), n.d.</a>)</td>
+<td>H100</td>
+<td>FP4 with disaggregation against FP8 with in-flight batching</td>
+<td>DeepSeek-R1, 32K in, 8K out; product of 10 times per user and 5 times per megawatt</td>
+<td>Rack against H100; projected</td>
+</tr>
+<tr>
+<td>NVIDIA: up to 50 times throughput per megawatt, 35 times lower cost per token (<a href="../29_references/#source-624">624, NVIDIA, n.d.</a>)</td>
+<td>Hopper</td>
+<td>Not stated</td>
+<td>Cites SemiAnalysis InferenceX, Q1 2026; model and boundary not stated</td>
+<td>Not stated</td>
+</tr>
+<tr>
+<td>AMD: 35 times, MI355X (<a href="../29_references/#source-137">137, AMD, 2025</a>)</td>
+<td>MI300X</td>
+<td>FP4 against FP8</td>
+<td>Llama 3.1 405B, 32,768 in, 1,024 out; footnote prints different latencies for the two</td>
+<td>8 GPUs each; AMD internal test</td>
+</tr>
+<tr>
+<td>NVIDIA: up to 10 times tokens per megawatt, one-tenth cost per million tokens, Vera Rubin NVL72 (<a href="../29_references/#source-153">153, NVIDIA Corporation (undated &amp; page current at retrieval), n.d.</a>)</td>
+<td>GB200 NVL72</td>
+<td>Not stated in the claim</td>
+<td>Kimi-K2-Thinking, 32K in, 8K out</td>
+<td>Vendor statement, not checkable against a power measurement; the NVL8 comparison is projected, sparse against dense NVFP4 (<a href="../29_references/#source-44">44, NVIDIA, n.d.</a>)</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 15.5: Vendor-reported generational ratios (E4) and what differs between each ratio's two sides. Sources: as cited in the rows.</em></p>
+<p>None of the six shares a model, a precision, a latency target and a system size with another, and several are projections; they are claims and not results. The measured B200-to-H100 ratio of 3.2 lies between the equal-precision peak ratio of 2.3 and the FP4-to-FP8 peak ratio of 4.5, but a peak is neither a floor nor a ceiling on a delivered ratio, and the coincidence of three numbers has no inferential weight (E5). The precision step is one-off: the products read stop at FP4 in the vendors' tables, and whether a further numerical step follows is <em>speculation</em>. The roughly 1.9 times a year of fixed-model throughput between the first-round H100 (2,688 in Server) and the v6.1 B200 (12,800), 4.8 times over 2.47 years (derived, E5; 2.2 times a year to the v6.0 round, which is inside the compatibility table), includes the one-off FP8 to FP4 step, is an upper bound for the hardware part and must not be extrapolated.</p>
+<p><strong>Proposition 3</strong> follows. The generational improvement at fixed model is real and measured (E1), its composition is not known, and vendor ratios cannot stand in for it. The ledger therefore records the system result and the precision beside it, never a share attributed to silicon.</p>
+<h2 id="joules-per-token-and-the-boundary-that-makes-them-comparable">Joules per token, and the boundary that makes them comparable</h2>
+<p>A joule per token is power divided by throughput, and the boundary of the power measurement changes the number more than the chip does. Figure 15.1 nests the boundaries. The audited tables hold the only energy figures at a defined boundary and a stated workload. MLPerf Power measures AC power at the wall of the whole system under test, host processor, accelerators, memory and fans included, with an external analyser, during the performance run only (<a href="../29_references/#source-794">794, MLCommons, 2026</a>). Cooling plant and storage are outside it ("remains future work" for the working group) (<a href="../29_references/#source-28">28, Tschand et al., 2025</a>). Datacentre LLM power submissions exist in only two rounds, v5.0 (Fujitsu, eight H100 NVL) and v5.1 (Lenovo, eight B200 SXM); v6.0 and v6.1 have none (<a href="../29_references/#source-776">776, MLCommons, 2025</a>), (<a href="../29_references/#source-786">786, MLCommons, 2025</a>). MLCommons publishes watts; the joules per token below are the book's division of watts by tokens per second (E1 inputs, derived output).</p>
+<p>On Llama 2 70B the Fujitsu H100 NVL system drew 4,994 W for 16,849 tokens per second in Server, 0.296 J per token (Offline 4,952 W, 18,085, 0.274 J). The Lenovo B200 system drew 10,435 W for 99,204 in Server, 0.105 J (Offline 10,401 W, 102,909, 0.101 J). The ratio is 2.8 in Server and 2.7 Offline (<a href="../29_references/#source-776">776, MLCommons, 2025</a>), (<a href="../29_references/#source-786">786, MLCommons, 2025</a>). It is two systems and not a sample: the accelerators are different products (H100 NVL against B200 SXM), the weights FP8 against FP4, and the hosts, rounds and software differ; there is no H100 SXM power run in the tables read. On two Lenovo 8x B200 systems the model alone moves the result by about ninety times: 0.064 J per token on Llama 3.1 8B, 0.101 on Llama 2 70B and 6.04 on Llama 3.1 405B, all Offline. On the Fujitsu system the Interactive limits raise Llama 2 70B from 0.296 to 0.449 J per token, 1.5 times (<a href="../29_references/#source-776">776, MLCommons, 2025</a>). The eight B200 draw 10.4 kW at the wall, about 1.30 kW per accelerator (derived).</p>
+<p>Studies that measure the accelerator alone give a different kind of number. ML.ENERGY measures GPU energy in software and finds, for Qwen 3 32B on one B200, 0.209 J per token for text conversation (95 J per response) and 0.312 J per token for problem solving (2,192 J per response): energy per response differs 23 times while energy per token differs 1.5 times (<a href="../29_references/#source-795">795, Chung et al., 2026</a>). Samsi and colleagues measured 3 to 4 J per output token for LLaMA 65B on V100 and A100 GPUs in 2023, GPU only (<a href="../29_references/#source-796">796, Samsi et al., 2023</a>); the two sit an order of magnitude apart and the difference cannot be assigned.</p>
+<p>Per-prompt figures at fleet scale are a third kind. Google reports that the median Gemini Apps text prompt consumed 0.24 Wh in May 2025 on a full-stack boundary (58 per cent in active accelerators; fleet PUE 1.09) and 0.10 Wh, 2.4 times lower, on a narrower approach, active accelerators only in the most efficient sites (<a href="../29_references/#source-50">50, Elsworth et al., 2025</a>). The figure is vendor-reported (E4), a median, and gives no token count, so it cannot be converted into joules per token. Epoch AI's estimate of about 0.3 Wh per GPT-4o query rests on assumed 500 output tokens and an H100 at 10 per cent utilisation (E5) (<a href="../29_references/#source-51">51, You, 2025</a>); inverting InferenceMAX's tokens per megawatt gives 1.1 J (H100) and 0.36 J (B200) of provisioned power per token (derived, TDP basis) (<a href="../29_references/#source-36">36, Chen et al., 2025</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Figure</th>
+<th>Boundary</th>
+<th>Workload</th>
+<th>Grade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MLPerf Power, Fujitsu 8x H100 NVL (<a href="../29_references/#source-776">776, MLCommons, 2025</a>)</td>
+<td>0.296 J per token (Server)</td>
+<td>AC at the wall of the system under test</td>
+<td>Llama 2 70B, FP8</td>
+<td>E1, derived</td>
+</tr>
+<tr>
+<td>MLPerf Power, Lenovo 8x B200 SXM (<a href="../29_references/#source-786">786, MLCommons, 2025</a>)</td>
+<td>0.105 J per token (Server)</td>
+<td>Same</td>
+<td>Llama 2 70B, FP4</td>
+<td>E1, derived</td>
+</tr>
+<tr>
+<td>ML.ENERGY, one B200 (<a href="../29_references/#source-795">795, Chung et al., 2026</a>)</td>
+<td>0.209 J per token</td>
+<td>GPU energy, software-measured</td>
+<td>Qwen 3 32B, conversation, batch 128</td>
+<td>E2 (preprint)</td>
+</tr>
+<tr>
+<td>Samsi et al., V100 and A100 (<a href="../29_references/#source-796">796, Samsi et al., 2023</a>)</td>
+<td>3 to 4 J per output token</td>
+<td>GPU only, nvidia-smi and DCGM</td>
+<td>LLaMA 65B, 2023</td>
+<td>E2 (preprint)</td>
+</tr>
+<tr>
+<td>InferenceMAX, inverted (<a href="../29_references/#source-36">36, Chen et al., 2025</a>)</td>
+<td>1.1 J (H100), 0.36 J (B200), provisioned</td>
+<td>TDP, scaled to utility MW</td>
+<td>GPT-OSS 120B</td>
+<td>E1 method; derived</td>
+</tr>
+<tr>
+<td>AA-AgentPerf (<a href="../29_references/#source-789">789, Artificial Analysis, 2026</a>)</td>
+<td>Agents per megawatt</td>
+<td>Accelerator die and HBM, measured under load</td>
+<td>Coding-agent trajectories</td>
+<td>E1 method</td>
+</tr>
+<tr>
+<td>Google, full stack (<a href="../29_references/#source-50">50, Elsworth et al., 2025</a>)</td>
+<td>0.24 Wh per median prompt</td>
+<td>Accelerators, host, idle machines, overhead</td>
+<td>Production Gemini Apps text</td>
+<td>E4</td>
+</tr>
+<tr>
+<td>Google, narrow (<a href="../29_references/#source-50">50, Elsworth et al., 2025</a>)</td>
+<td>0.10 Wh per median prompt</td>
+<td>Active accelerators, efficient sites</td>
+<td>Same</td>
+<td>E4</td>
+</tr>
+<tr>
+<td>Epoch AI (<a href="../29_references/#source-51">51, You, 2025</a>)</td>
+<td>About 0.3 Wh per query</td>
+<td>Assumed 1,500 W per GPU incl. server and overhead</td>
+<td>GPT-4o, 500 output tokens assumed</td>
+<td>E5</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 15.6: Energy figures for LLM inference, their boundaries and workloads. The figures are not comparable with one another; Figure 15.1 nests the boundaries. Sources: as cited in the rows.</em></p>
+<p><strong>Proposition 4</strong> follows. Joules per token differ by 2.7 between the two audited systems, by about 90 between models on two Lenovo B200 systems, by 1.5 between latency categories and by 2.4 between two boundaries of one vendor's fleet; independent studies sit an order of magnitude apart. The factors are not like with like. A joule per token is an entry in the ledger only with its boundary, model, precision and latency limit. Only two audited power runs exist, none after v5.1, so the energy half of T0 rests on a thin base: the direction is supported only as a derivation from two points (E5; the watts and tokens are E1), and the size is not established.</p>
+<h2 id="euro-per-million-tokens-a-derived-estimate">Euro per million tokens: a derived estimate</h2>
+<p>No source in the ledger reports a cost per token that a reader can recompute from the ledger's inputs. The vendors' figures (Table 15.5) are claims, and one example shows how far bases differ: NVIDIA's H100 page cites SemiAnalysis for about USD 0.09 per million tokens on an H100 and USD 0.02 on a B200, "roughly 4.5x cheaper", with different software stacks (vLLM against TensorRT-LLM) and different per-user rates (66 against 55 tokens per second), and without a stated cost basis (E4) (<a href="../29_references/#source-43">43, NVIDIA, n.d.</a>). The book therefore derives an estimate (E5) from inputs that a reader can replace: a price per accelerator-hour divided by audited throughput, every assumption marked.</p>
+<h3 id="worked-example-euro-per-million-tokens-on-two-accelerators-illustrative-arithmetic">Worked example: euro per million tokens on two accelerators (illustrative arithmetic)</h3>
+<p>The workload is MLPerf Llama 2 70B in the Server scenario (TTFT 2,000 ms, TPOT 200 ms). The H100 row is the best 8x H100 SXM result of v5.0, 3,888.3 tokens per second per accelerator at FP8. The B200 row is the Lenovo v5.1 Server run, 99,203.9 tokens per second over eight accelerators, 12,400.5 each at FP4, the one audited B200 run with a power measurement (the best v5.0 B200 result, 12,305.4, differs by under one per cent). Prices are list prices per accelerator-hour: AWS on-demand in Stockholm (eu-north-1), where an instance price is divided by eight (<a href="../29_references/#source-797">797, AWS, 2026</a>), and Nebius on-demand, a neocloud (<a href="../29_references/#source-798">798, Nebius, 2026</a>). No price in the file is negotiated. The estimate is for short-context output tokens (at most 1,024 in and out); prefill is not costed and real contexts, such as AA-AgentPerf's 27,000 tokens, are far longer.</p>
+<pre><code class="language-yaml"># Cost per million output tokens: assumptions (Chapter 15). Derived estimate, not a price.
+# Each value is cited [source number] or marked ASSUMPTION.
+workload: MLPerf Inference Llama 2 70B 99.9%, Server scenario (TTFT 2000 ms, TPOT 200 ms), closed, Available; output tokens only, inputs and outputs up to 1,024 tokens
+fx_usd_per_eur: 1.0801            # ECB euro reference rate, 2026-12-04, read from the ECB XML file [799]
+utilisation_base: 0.5             # ASSUMPTION: share of MLPerf Server capacity actually served, equal for both chips
+utilisation_sweep: [1.0, 0.75, 0.5, 0.3, 0.1]
+pue: 1.3                          # ASSUMPTION; Google reports 1.09 for its own fleet [50]
+electricity_eur_per_kwh:          # Eurostat nrg_pc_205, band IG, 2026-S1, excl. VAT [803]
+  SE: 0.0881
+  DE: 0.1267
+depreciation_years: 6             # Alphabet Form 10-K 2025 [141]; Amazon 5 to 6 [1145]
+capex_eur_per_accelerator: null   # no purchase price in the ledger: supply a quote (whole 8-GPU system / 8); the text's EUR 10,000 is a unit step, not a price
+sweep_bases: [aws_stockholm_on_demand, nebius_on_demand]
+accelerators:
+  h100_sxm:
+    label: H100 SXM 80GB, 8x, FP8 weights
+    tokens_per_s: 3888.3          # v5.0 best 8x Server, 31,106.3 / 8 [776]
+    price_usd_per_hour:           # per accelerator-hour, list prices, USD
+      aws_stockholm_on_demand: 7.3616   # p5.48xlarge 58.8928 / 8, eu-north-1 [797]
+      nebius_on_demand: 4.50            # [798]
+      aws_capacity_block: 5.9696        # p5.48xlarge 47.757 / 8 [234]
+      aws_reserved_3y_no_upfront: 3.1802  # p5.48xlarge 25.44169 / 8, 3-year standard [797]
+  b200_sxm:
+    label: B200 SXM 180GB, 8x, FP4 weights
+    tokens_per_s: 12400.5         # v5.1 Lenovo Server run, 99,203.9 / 8 [786]
+    wall_w_per_accelerator: 1304.3  # same run, 10,434.7 W / 8, AC at the wall [786]
+    price_usd_per_hour:
+      aws_stockholm_on_demand: 17.9053  # p6-b200.48xlarge 143.24201 / 8 [797]
+      nebius_on_demand: 8.50            # [798]
+      aws_capacity_block: 14.2083       # p6-b200.48xlarge 113.666 / 8 [234]
+</code></pre>
+<p>The arithmetic for the B200 on AWS at 50 per cent utilisation:</p>
+<ol>
+<li>Price per accelerator-hour: 143.24201 / 8 = USD 17.9053; divided by 1.0801 USD per EUR, EUR 16.577.</li>
+<li>Tokens served per accelerator-hour: 12,400.5 tokens/s × 3,600 s × 0.5 = 22,320,900.</li>
+<li>Cost: 16.577 / 22,320,900 × 10^6 = EUR 0.743 per million output tokens.</li>
+</ol>
+<pre><code class="language-python">&quot;&quot;&quot;Cost per million output tokens from the assumptions file (Chapter 15). Derived estimate.&quot;&quot;&quot;
+import sys
+import yaml
+
+a = yaml.safe_load(open(sys.argv[1] if len(sys.argv) &gt; 1 else &quot;cost_model_15.yaml&quot;))
+fx, pue, life, u0 = a[&quot;fx_usd_per_eur&quot;], a[&quot;pue&quot;], a[&quot;depreciation_years&quot;], a[&quot;utilisation_base&quot;]
+HOURS_PER_YEAR = 8760
+H100, B200 = a[&quot;accelerators&quot;][&quot;h100_sxm&quot;], a[&quot;accelerators&quot;][&quot;b200_sxm&quot;]
+
+
+def tokens_per_hour(acc, u):
+    &quot;&quot;&quot;Tokens served per accelerator-hour at utilisation u (share of the MLPerf Server rate).&quot;&quot;&quot;
+    return acc[&quot;tokens_per_s&quot;] * 3600 * u
+
+
+def rented_eur_per_mtok(acc, basis, u):
+    &quot;&quot;&quot;List price per accelerator-hour (USD) / tokens per hour, in EUR per million tokens.&quot;&quot;&quot;
+    return acc[&quot;price_usd_per_hour&quot;][basis] / fx / tokens_per_hour(acc, u) * 1e6
+
+
+def power_eur_per_hour(acc, country, pue_=None):
+    &quot;&quot;&quot;Electricity at the wall of the system under test per accelerator-hour, constant draw.&quot;&quot;&quot;
+    return acc[&quot;wall_w_per_accelerator&quot;] / 1000 * (pue_ or pue) * a[&quot;electricity_eur_per_kwh&quot;][country]
+
+
+def breakeven_capex(acc, country):
+    &quot;&quot;&quot;System capex per accelerator at which straight-line capital per hour equals electricity per hour.&quot;&quot;&quot;
+    return power_eur_per_hour(acc, country) * life * HOURS_PER_YEAR
+
+
+def owned_eur_per_mtok(acc, country, u):
+    &quot;&quot;&quot;Straight-line capex plus electricity; needs a quote in capex_eur_per_accelerator.&quot;&quot;&quot;
+    capex_h = a[&quot;capex_eur_per_accelerator&quot;] / (life * HOURS_PER_YEAR)
+    return (capex_h + power_eur_per_hour(acc, country)) / tokens_per_hour(acc, u) * 1e6
+
+
+if __name__ == &quot;__main__&quot;:
+    for u in a[&quot;utilisation_sweep&quot;]:
+        row = [f&quot;{u:4.0%}&quot;]
+        for name, acc in a[&quot;accelerators&quot;].items():
+            row += [f&quot;{name}/{b}: {rented_eur_per_mtok(acc, b, u):.3f}&quot; for b in a[&quot;sweep_bases&quot;]]
+        print(&quot;  &quot;.join(row))
+    print(&quot;B200 cost against H100 cost, equal utilisation (rows: H100 basis, columns: B200 basis)&quot;)
+    for hb in H100[&quot;price_usd_per_hour&quot;]:
+        print(f&quot;{hb:28s}&quot;, *[f&quot;{bb}: {rented_eur_per_mtok(B200, bb, u0) / rented_eur_per_mtok(H100, hb, u0):.2f}&quot; for bb in B200[&quot;price_usd_per_hour&quot;]])
+    for c in a[&quot;electricity_eur_per_kwh&quot;]:
+        print(f&quot;{c}: electricity per accelerator-hour {power_eur_per_hour(B200, c):.4f} EUR; at PUE 1.0 and 1.6: &quot;
+              f&quot;{power_eur_per_hour(B200, c, 1.0):.4f}, {power_eur_per_hour(B200, c, 1.6):.4f}; break-even capex {breakeven_capex(B200, c):,.0f} EUR&quot;)
+    if a[&quot;capex_eur_per_accelerator&quot;]:
+        print(&quot;owned B200 SE:&quot;, round(owned_eur_per_mtok(B200, &quot;SE&quot;, u0), 4))
+</code></pre>
+<p><em>Run: <code>python3 charts/cost_model_15.py charts/cost_model_15.yaml</code>. The files are in <code>charts/</code>. The ECB reference rate of 4 December 2026 (1.0801 USD per EUR) was read from the ECB's published XML file (<a href="../29_references/#source-799">799, ECB, 2026</a>).</em></p>
+<p>Table 15.7 gives the sweep over utilisation, the variable the model is most sensitive to.</p>
+<table>
+<thead>
+<tr>
+<th>Utilisation</th>
+<th>H100, AWS list</th>
+<th>B200, AWS list</th>
+<th>H100, Nebius list</th>
+<th>B200, Nebius list</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100%</td>
+<td>0.487</td>
+<td>0.371</td>
+<td>0.298</td>
+<td>0.176</td>
+</tr>
+<tr>
+<td>75%</td>
+<td>0.649</td>
+<td>0.495</td>
+<td>0.397</td>
+<td>0.235</td>
+</tr>
+<tr>
+<td>50%</td>
+<td>0.974</td>
+<td>0.743</td>
+<td>0.595</td>
+<td>0.353</td>
+</tr>
+<tr>
+<td>30%</td>
+<td>1.623</td>
+<td>1.238</td>
+<td>0.992</td>
+<td>0.588</td>
+</tr>
+<tr>
+<td>10%</td>
+<td>4.869</td>
+<td>3.713</td>
+<td>2.976</td>
+<td>1.763</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 15.7: Derived cost in EUR per million output tokens (E5) by utilisation, for the two accelerators and two list-price bases, MLPerf Llama 2 70B Server throughput. Utilisation is the share of the audited Server rate actually served, not model FLOPs utilisation.</em></p>
+<p><img alt="Derived cost per million output tokens against utilisation for the H100 and the B200 at list-price bases" src="../images/chart_cost_per_mtok_utilisation.png" /></p>
+<p><em>Figure 15.3: Derived cost per million output tokens against utilisation (a model output, E5). What is compared: an 8x H100 SXM at FP8 and an 8x B200 SXM at FP4 on MLPerf Llama 2 70B Server throughput, priced at AWS Stockholm on-demand and Nebius list prices and, for the H100, the AWS Stockholm three-year reserved price. What differs: precision, hourly price and price basis. Source: MLCommons v5.0 and v5.1 results, AWS and Nebius price lists, ECB reference rate of 4 December 2026; arithmetic of the book, charts/cost_model_15.py.</em></p>
+<p>Five results follow, each with its limit.</p>
+<p><strong>Utilisation dominates.</strong> Cost is inversely proportional to utilisation: the B200 at AWS list costs EUR 0.37 at full load and EUR 3.71 at 10 per cent. A cost per million tokens with no utilisation is not a ledger entry.</p>
+<p><strong>The generation lowered cost by less than it raised throughput.</strong> The B200 serves 3.19 times the tokens of the H100 per accelerator-hour, but its hourly price is 2.43 times the H100's at AWS and 1.89 times at Nebius. The derived cost per token falls by 24 per cent at AWS list (0.743 against 0.974 at 50 per cent) and by 41 per cent at Nebius list (0.353 against 0.595). A renter captures part of the throughput gain, and how much depends on the provider.</p>
+<p><strong>Price is not cost, and the same chip has several prices.</strong> For the H100 the file holds, per accelerator-hour, USD 7.36 on demand in Stockholm, 6.88 in N. Virginia, 5.97 as an AWS Capacity Block, 3.18 for a three-year standard Reserved Instance with no upfront payment, 4.50 at Nebius and 3.19 on Silicon Data's neocloud index on 4 December 2026 (<a href="../29_references/#source-234">234, AWS, 2026</a>), (<a href="../29_references/#source-797">797, AWS, 2026</a>), (<a href="../29_references/#source-798">798, Nebius, 2026</a>), (<a href="../29_references/#source-800">800, Silicon Data, 2026</a>). SemiAnalysis's rental index stayed at 2.79 to 2.83 from July 2025 to March 2026 while its one-year contract survey rose almost 40 per cent, from 1.70 to 2.35 (both E5) (<a href="../29_references/#source-801">801, SemiAnalysis, 2026</a>), (<a href="../29_references/#source-802">802, SemiAnalysis, 2026</a>). The hourly price of one chip spans a factor of about three across channels and commitments, and so does the cost of a token on it. The sign of the generational step therefore depends on the channel: an H100 on the three-year reserved price (USD 3.18) costs EUR 0.421 per million tokens at 50 per cent utilisation, so the B200 on demand at EUR 0.743 is 77 per cent dearer. The 24 and 41 per cent hold within one channel and date each, and 16 per cent is the B200 at Nebius list against the H100 at the index price (the book's arithmetic across two sources).</p>
+<p><strong>Electricity is small in the rental price.</strong> At the wall a B200 accelerator draws 1.30 kW. At a PUE of 1.3 (an assumption) and the Swedish large-consumer price of EUR 0.0881 per kWh (Eurostat, band IG, first half of 2026, excluding VAT), electricity costs EUR 0.149 per accelerator-hour: 0.9 per cent of the AWS list price and 1.9 per cent of the Nebius list price. At the German price of EUR 0.1267 it costs EUR 0.215; per million tokens at the audited load EUR 0.0033 in Sweden and 0.0048 in Germany (<a href="../29_references/#source-803">803, Eurostat, 2026</a>). The Swedish price rose 55 per cent in a year, from 0.0567; for a renter the effect is below one per cent, and region matters more than electricity: the Stockholm list price of the B200 instance is 26 per cent above N. Virginia in the file, and of the H100 instance 7 per cent (<a href="../29_references/#source-797">797, AWS, 2026</a>).</p>
+<p><strong>The owner's case needs a price the ledger does not hold.</strong> The owner's model replaces the hourly price with straight-line capex over a depreciation life plus electricity. The filings give the life: Alphabet depreciates servers and network equipment over six years (<a href="../29_references/#source-141">141, Alphabet, 2026</a>), Microsoft over two to six (<a href="../29_references/#source-142">142, Microsoft, 2026</a>) and Amazon over five to six, having shortened a subset from six to five from 1 January 2025 because of "an increased pace of technology development" (<a href="../29_references/#source-1144">1144, Amazon, 2025</a>). These are accounting lives, not economic ones, and say nothing about buildings; a six-year life spans two generations in Table 15.2, and Amazon's shortening points to a faster pace. The chip half of T3 (buildings are slower than the vendor cadence of chips) is that cadence: NVIDIA's first-sale years in Table 15.2 run 2022, 2024, 2025 and 2026, about a year apart from 2024 (<em>observable</em>, NVIDIA only; the AMD and Google rows are slower or irregular), and the next generations are <em>expected</em> to follow at about that rate. The building half, and the claim that the site and the power are decided before the chip, belong to Chapter 16. The file's capex entry is empty, since the ledger holds no purchase price. As arithmetic, a step of EUR 10,000 of capex per accelerator adds EUR 0.190 per accelerator-hour over six years, against EUR 0.149 for electricity in Sweden, and the two are equal at about EUR 7,850 in Sweden and EUR 11,300 in Germany (script output). The EUR 10,000 is a unit step, not a price, and is not comparable with the about EUR 43,500 per accelerator of Chapter 21 (USD 400,000 for an 8x B200 server, divided by eight, at that chapter's 1.15 USD per EUR). This chapter uses 1.0801 USD per EUR (ECB, 4 December 2026), a six-year life and the Eurostat band IG price for the first half of 2026; Chapter 21 uses an illustrative 1.15 USD per EUR (not an ECB rate), a five-year life and band IF for the second half of 2025, because it models a purchased server with staff, network, building and financing. The two answer different questions and are not recomputed here.</p>
+<p><strong>A test of T2 against the peak figure.</strong> Rank the pair by hourly price per peak operation. On dense FP8 peaks (ratio 2.27) and the hourly price ratios of Table 15.7 (2.43 at AWS, 1.89 at Nebius) the B200 would cost 1.07 times (AWS) and 0.83 times (Nebius) the H100; on the FP4 peak (ratio 4.55) 0.53 and 0.42 times. The derived ledger ratios are 0.76 and 0.59. The FP8 ranking is a straw comparison, because the B200 result was submitted at FP4 and a buyer would rank at the precision the result uses; at FP4 the peak ranking gets the sign right and overstates the fall (47 and 58 per cent against the ledger's 24 and 41). What the peak does not give is the size of the step or its dependence on utilisation and price basis, which the ledger records. This is one pair of products, one model and one latency target, with equal utilisation assumed and FP4 against FP8 under one accuracy target (E5).</p>
+<p><strong>Proposition 5</strong> follows. At December 2026 list prices the derived cost of a million tokens is set by the hourly price and by utilisation. Electricity at the wall is below two per cent of a renter's list price (a share of a price, not of cost), and the B200 costs 24 and 41 per cent less per token than the H100 at the two list prices (AWS and Nebius) while throughput rose 3.2 times, 16 per cent less against the index price of the H100 and 77 per cent more against its three-year reserved price: the data span 41 per cent lower to 77 per cent higher, and across channels the sign is not fixed. The estimate is E5 and moves with every input, which is why the inputs are in a file.</p>
+<h2 id="hosted-prices-per-token-a-separate-series">Hosted prices per token: a separate series</h2>
+<p>A public price per million tokens is what a provider charges, not what a token costs to produce. It is E3 and not corrected for capability, tokenizer, caching, batch discounts, rate limits or the reasoning tokens a model generates. Figure 15.4 plots the list price per million output tokens of named models at their announcement dates, for rows whose date was verified; the cheapest-at-threshold series of Epoch and a16z are not named models.</p>
+<p><img alt="List price per million output tokens of named hosted models by announcement date, three providers" src="../images/chart_hosted_model_output_price.png" /></p>
+<p><em>Figure 15.4: List price per million output tokens, USD, of named hosted models by announcement date (E3; price is not cost). What is compared: provider list prices at announcement or at the date of a stated price change. What differs: model capability, context tier, tokenizer, billing of reasoning tokens and provider. Source: provider announcement and pricing pages read 2026-12-04, listed in the Sources section; USD, not converted. Rows are those with a verified day-precise date and a cited source; the unlabelled point at the date of Claude 3 Opus is Claude 3 Sonnet; the marked Opus 5.5 point applies the approximate 30 per cent tokenizer factor stated in the text.</em></p>
+<p>The flagship points are not monotone. OpenAI's GPT-4 listed at USD 30 input and 60 output per million tokens on 14 March 2023 (<a href="../29_references/#source-804">804, OpenAI, 2023</a>), GPT-4 Turbo at 10 and 30 in November 2023 (<a href="../29_references/#source-805">805, OpenAI, 2023</a>), GPT-4o at a derived 5 and 15 in May 2024 and 2.50 and 10 from August (<a href="../29_references/#source-806">806, OpenAI, 2024</a>), GPT-5 at 1.25 and 10 on 7 August 2025 (<a href="../29_references/#source-807">807, OpenAI, 2025</a>) and GPT-5.5 at 5 and 30 on 23 April 2026 (<a href="../29_references/#source-808">808, OpenAI, 2026</a>). Anthropic's top tier listed at 15 and 75 for Claude 3 Opus in March 2024 (<a href="../29_references/#source-809">809, Anthropic, 2024</a>), 5 and 25 for Opus 4.5 in November 2025 (<a href="../29_references/#source-810">810, Anthropic, 2025</a>) and 4 and 20 for Opus 5.5 in September 2026 (<a href="../29_references/#source-811">811, Anthropic, 2026</a>); its pricing page of 4 December 2026 also lists Fable 5 and 5.1 at 10 and 50 and Fable 5.2 at 8 and 40, undated (<a href="../29_references/#source-59">59, Anthropic, n.d.</a>). Opus 5.5 uses the newer tokenizer, so its 20 per million output tokens is about 26 for the same text as Opus 4.5 (derived, approximate), a rise from 25 and not a fall; Figure 15.4 marks this point. The cheapest tier fell by an order of magnitude: Gemini 1.5 Flash was cut to USD 0.075 and 0.30 in August 2024 from a derived 0.34 and 1.03 (<a href="../29_references/#source-812">812, Google, 2024</a>), GPT-4o mini at 0.15 and 0.60 in July 2024 (<a href="../29_references/#source-813">813, OpenAI, 2024</a>) and GPT-5 nano at 0.05 and 0.40 (<a href="../29_references/#source-807">807, OpenAI, 2025</a>). Prices also rose: Gemini 2.5 Flash raised input from 0.15 to 0.30 at general availability (<a href="../29_references/#source-814">814, Google, 2025</a>), and two Flash models double on 1 January 2027, <em>expected</em> on the strength of Google's pricing page (<a href="../29_references/#source-815">815, Google, 2026</a>).</p>
+<p>Two properties of the unit break the series further. Anthropic states that Claude 4.7 and later models use a tokenizer that produces approximately 30 per cent more tokens for the same text, so an equal price per token is a higher price for the same text (<a href="../29_references/#source-59">59, Anthropic, n.d.</a>). Reasoning tokens are billed as output at OpenAI and Anthropic, and Google's output prices include thinking tokens (<a href="../29_references/#source-56">56, OpenAI, n.d.</a>), (<a href="../29_references/#source-57">57, Anthropic, n.d.</a>), (<a href="../29_references/#source-815">815, Google, 2026</a>). Artificial Analysis, as reported in a secondary source, found seven benchmarks on o1 generating over 44 million tokens at USD 2,767 against about 5.5 million at USD 109 on GPT-4o, eight times the tokens and 25 times the bill (E5) (<a href="../29_references/#source-816">816, DeepLearning.AI, 2025</a>).</p>
+<p>The fitted declines in the literature measure a different object from either series. Table 15.8 sets them beside the audited hardware rate.</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>What is fitted</th>
+<th>Rate</th>
+<th>Grade</th>
+<th>Limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a16z, Nov 2024 (<a href="../29_references/#source-817">817, Appenzeller, 2024</a>)</td>
+<td>Cost of an LLM of equivalent performance (MMLU 42, GPT-3 to Llama 3.2 3B)</td>
+<td>10 times a year</td>
+<td>E5</td>
+<td>MMLU only; frontier did not follow the curve</td>
+</tr>
+<tr>
+<td>Epoch AI, Mar 2025 (<a href="../29_references/#source-818">818, Cottier et al., 2025</a>)</td>
+<td>Price to reach GPT-4's performance on GPQA Diamond; range over thresholds</td>
+<td>40 times a year; 9 to 900 times</td>
+<td>E5</td>
+<td>Cheapest listed model at the threshold, not a fixed model</td>
+</tr>
+<tr>
+<td>Epoch AI, Sep 2026 (<a href="../29_references/#source-819">819, Epoch AI, 2026</a>)</td>
+<td>Cost of a given level of performance</td>
+<td>47 per cent a quarter, 13 times a year</td>
+<td>E5</td>
+<td>Five benchmarks; the authors call the data incomplete and noisy</td>
+</tr>
+<tr>
+<td>Gundlach et al. (<a href="../29_references/#source-820">820, Gundlach et al., 2025</a>)</td>
+<td>Price of fixed performance; algorithmic efficiency; cost of running the most advanced models</td>
+<td>5 to 10 times a year; about 3 times a year; rose 3 to 18 times a year</td>
+<td>E5, preprint</td>
+<td>Abstract only read</td>
+</tr>
+<tr>
+<td>MLPerf, this chapter</td>
+<td>Per-accelerator throughput, Llama 2 70B Server, first-round H100 to v6.1 B200</td>
+<td>About 1.9 times a year</td>
+<td>E1 derived</td>
+<td>Throughput, not cost; one model; includes a FP8 to FP4 step, so an upper bound for hardware</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 15.8: Fitted rates of decline (E5) beside the audited hardware rate. They fit different quantities and are not merged. Sources: as cited in the rows.</em></p>
+<p><strong>Proposition 6</strong> follows. The price of reaching a fixed capability fell by roughly an order of magnitude a year, the audited throughput of an accelerator at a fixed model by about 1.9 times a year including a one-off precision step, and the list price of the flagship tier did not fall steadily. Throughput is not cost per token, and hourly prices rose with it, so the comparison is indicative. Hardware throughput cannot account for more than about 1.9 times a year of a decline of 10 or more times a year; the remainder is not apportioned, and the sources do not say how it divides between model efficiency, serving software, competition and pricing below cost.</p>
+<h2 id="the-rebound-tokens-and-electricity">The rebound: tokens and electricity</h2>
+<p>When unit cost falls, total use can rise by more than the saving, so that total energy rises while energy per unit falls. <em>AI Environment</em>, Chapter 10 treats this rebound; this chapter supplies only the hardware-side figures and does not use that chapter as evidence (<a href="../29_references/#source-7">7, Nordqvist, 2026</a>). T0 claims that total demand has so far grown faster than unit cost fell. Two kinds of evidence bear on it, and they must not be merged.</p>
+<p>Table 15.9 gives the token statements. All are vendor-reported (E4), unaudited, lower bounds where the source says "over", and they use different scopes.</p>
+<table>
+<thead>
+<tr>
+<th>Entity</th>
+<th>Statement</th>
+<th>Date</th>
+<th>Scope as worded</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google</td>
+<td>9.7 trillion tokens a month (<a href="../29_references/#source-821">821, Pichai, 2025</a>)</td>
+<td>About May 2024</td>
+<td>"across our products and APIs" (I/O 2025); "across our surfaces" (I/O 2026)</td>
+</tr>
+<tr>
+<td>Google</td>
+<td>Over 480 trillion a month (<a href="../29_references/#source-821">821, Pichai, 2025</a>)</td>
+<td>20 May 2025</td>
+<td>No phrase at I/O 2025; "across our surfaces" in the Q2 2025 post</td>
+</tr>
+<tr>
+<td>Google</td>
+<td>Over 980 trillion a month (<a href="../29_references/#source-822">822, Pichai, 2025</a>)</td>
+<td>23 July 2025</td>
+<td>"monthly tokens", no scope phrase</td>
+</tr>
+<tr>
+<td>Google</td>
+<td>Over 1.3 quadrillion a month (<a href="../29_references/#source-823">823, Pichai, 2025</a>)</td>
+<td>29 October 2025</td>
+<td>"monthly tokens"</td>
+</tr>
+<tr>
+<td>Google</td>
+<td>Over 3.2 quadrillion a month (<a href="../29_references/#source-824">824, Pichai, 2026</a>)</td>
+<td>19 May 2026</td>
+<td>No scope phrase</td>
+</tr>
+<tr>
+<td>Google, direct API use</td>
+<td>7 billion tokens a minute (<a href="../29_references/#source-823">823, Pichai, 2025</a>); about 19 billion (<a href="../29_references/#source-824">824, Pichai, 2026</a>); nearly 32 billion (<a href="../29_references/#source-825">825, Pichai, 2026</a>)</td>
+<td>October 2025; May 2026; 28 October 2026</td>
+<td>First-party models by customers; "model APIs"</td>
+</tr>
+<tr>
+<td>Microsoft</td>
+<td>Over 500 trillion in fiscal 2025, Foundry APIs only (<a href="../29_references/#source-826">826, Microsoft, 2025</a>)</td>
+<td>30 July 2025</td>
+<td>Annual total, deliberately narrow</td>
+</tr>
+<tr>
+<td>OpenAI</td>
+<td>6 billion tokens a minute on the API platform (<a href="../29_references/#source-827">827, OpenAI, 2025</a>)</td>
+<td>About October 2025</td>
+<td>Excludes ChatGPT</td>
+</tr>
+<tr>
+<td>OpenRouter</td>
+<td>Over 100 trillion tokens analysed; reasoning-optimised models over half of tokens (<a href="../29_references/#source-828">828, Aubakirova et al., 2026</a>)</td>
+<td>Window to November 2025</td>
+<td>One routing platform</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 15.9: Vendor-reported token volumes (E4) with the scope wording of each statement. Sources: as cited in the rows.</em></p>
+<p>Google's monthly figure rose from 9.7 trillion to over 3.2 quadrillion in two years, a factor of about 330 (derived, E5), and by about seven times in the twelve months to May 2026 on the vendor's own account. The scope wording moved from "products and APIs" to "surfaces" for the same 9.7 trillion without a stated change of definition, and the October 2025 statement of "more than 20x growth in a year" does not match the other figures, the base not being stated (<a href="../29_references/#source-823">823, Pichai, 2025</a>), (<a href="../29_references/#source-824">824, Pichai, 2026</a>).</p>
+<p><img alt="Left: Google's reported tokens per month. Right: modelled data-centre electricity, observed estimates and 2030 scenarios" src="../images/chart_rebound_tokens_electricity.png" /></p>
+<p><em>Figure 15.5: Left, Google's reported tokens per month (vendor-reported, lower bounds, logarithmic axis). Right, estimates of data-centre electricity (agency and laboratory models, linear axis), observed estimates as filled marks and 2030 scenarios as open marks. What differs: unit, scope, definition, source type and axis, so the panels must not be read against each other. Source: Google I/O and earnings remarks 2025 and 2026; IEA, Energy and AI (2025); LBNL data-centre reports (2024, 2026); read 2026-12-04.</em></p>
+<p>The energy side is E2 and modelled. The IEA estimates that data centres used about 415 TWh in 2024, 1.5 per cent of world electricity (Europe, in the IEA's regional sense and not the EU-27, about 70 TWh), and that accelerated servers were 15 per cent of the demand (<a href="../29_references/#source-829">829, IEA, 2025</a>). An IEA presentation of 11 June 2026 gives 2025 growth as +17 per cent in a chart and "almost 20 per cent" in text (<a href="../29_references/#source-830">830, IEA, 2026</a>). For the United States, Lawrence Berkeley National Laboratory's models give 76 TWh in 2018, 176 TWh in 2023 and, in the 2025 update, 192 TWh in 2024, 4.7 per cent of US electricity (<a href="../29_references/#source-831">831, Shehabi et al., 2024</a>), (<a href="../29_references/#source-832">832, Smith et al., 2026</a>). All are model estimates, not meter readings, and no measured EU-27 total was found.</p>
+<p>The projections are scenarios. The IEA's Base Case, <em>expected</em> as the agency's central case, has data-centre electricity more than doubling to about 945 TWh by 2030, just under 3 per cent of world electricity, with accelerated servers growing 30 per cent a year; its Lift-Off, High Efficiency and Headwinds cases give over 1,260, about 800 and about 670 TWh (<em>speculation</em>) (<a href="../29_references/#source-829">829, IEA, 2025</a>). LBNL's Reference Case for the United States is 649 TWh in 2030 (range 521 to 843), and LBNL places the IEA's figure for the United States at about 430 TWh, so the level depends on GPU shipment assumptions (<a href="../29_references/#source-832">832, Smith et al., 2026</a>).</p>
+<p>Together the two kinds of evidence support a direction and no more. The vendor figure rose about seven times in the year to May 2026 and the agency estimate of data-centre electricity rose 17 to 20 per cent in calendar 2025, so the figures are consistent with a fall in energy per token while the total rose (the book's inference, E5: scopes, windows and definitions differ, the token figure is a lower bound, and tokens per task rose with reasoning and agents, so a token count is not useful work). No source read documents a fall in total use after a fall in unit cost, the observation that would weaken T0; that is a bounded reading and not a proof.</p>
+<p><strong>Proposition 7</strong> follows. The tokens reported in Table 15.9 and modelled data-centre electricity have grown while the derived cost per token on rented capacity and the audited energy per token (two systems) were lower for the newer generation. The direction is supported for tokens and open for work done, the elasticity is not measured, and the disconfirming observation (a fall in total use after a fall in unit cost) was not found because the series is not audited; no source links the two series causally, and the token series cannot be audited.</p>
+<h2 id="the-counter-position-unit-cost-declines-are-misjudged-in-both-directions">The counter-position: unit-cost declines are misjudged in both directions</h2>
+<p>The strongest form of the objection has two halves. The first says the declines are overstated as hardware progress. A decline in "the price of a capability" compares the cheapest model that clears a threshold at two dates, so a smaller or distilled model replaces a larger one. Epoch states that its series follows the cheapest model on the frontier and not a fixed one, and calls its data "incomplete and noisy" (<a href="../29_references/#source-819">819, Epoch AI, 2026</a>). Ho and colleagues find that the compute needed for a set language-model performance halved about every eight months over 2012 to 2023, but they study pre-training and not serving (<a href="../29_references/#source-73">73, Ho et al., 2024</a>). The second half says that read per task the picture reverses. Prices fall per token, but reasoning models multiply the tokens per task: one used eight times the tokens of GPT-4o on one suite, and reasoning-optimised models carry over half of the tokens on OpenRouter. Gundlach and colleagues report that the cost of running the most advanced models rose 3 to 18 times a year while the price of fixed performance fell (<a href="../29_references/#source-816">816, DeepLearning.AI, 2025</a>), (<a href="../29_references/#source-828">828, Aubakirova et al., 2026</a>), (<a href="../29_references/#source-820">820, Gundlach et al., 2025</a>). Anthropic puts Opus 5.5 at about 40 per cent lower cost per task on typical workloads, against a 20 per cent lower token price (E4) (<a href="../29_references/#source-811">811, Anthropic, 2026</a>).</p>
+<p>The answer is that each half is right about a different unit, and the ledger separates them. At a fixed model and accuracy target the audited throughput rose about 1.9 times a year, including the one-off precision step; that is throughput and not cost, and it bounds from above what hardware can account for in fitted declines of an order of magnitude a year in the price of a capability. The remainder is not apportioned among models, software, competition and pricing. For the buyer's bill the unit is the task, so the ledger needs a line the plan of Chapter 2 does not list, tokens per task at a stated workload (the conclusion drawn below); without it a falling unit price and a rising bill are both true. A third objection comes from the operator whose binding limit is the grid connection: its unit is tokens per provisioned megawatt, the vendors' own unit in Table 15.5, and the small share of electricity in a renter's price says nothing about it. It is right about a different constraint; the ledger carries it as joules per token at the boundary of the facility, which this chapter could not fill (Table 15.1), and Chapter 16 turns to the power limit.</p>
+<h2 id="what-cannot-be-compared">What cannot be compared</h2>
+<p>Table 15.10 lists pairs that readers often set side by side and what differs; the verdicts are the book's.</p>
+<table>
+<thead>
+<tr>
+<th>Pair</th>
+<th>What differs</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B200 against H100 in MLPerf</td>
+<td>FP4 against FP8 weights, software, same accuracy target</td>
+<td>A system result; not a silicon ratio</td>
+</tr>
+<tr>
+<td>Offline, Server and Interactive</td>
+<td>Latency limits; Interactive is 0.57 to 0.70 of Offline in the three cells read</td>
+<td>Not interchangeable</td>
+</tr>
+<tr>
+<td>8-accelerator node, 72-accelerator rack, 512 accelerators</td>
+<td>System scale; per-accelerator is derived</td>
+<td>Not comparable per accelerator without saying so</td>
+</tr>
+<tr>
+<td>Rounds v4.0 to v6.0, and v6.1</td>
+<td>Compatibility table has no v6.1 column; harness options changed</td>
+<td>Compatible v4.0 to v6.0 only; v6.1 figures flagged</td>
+</tr>
+<tr>
+<td>Joules at the wall, per accelerator, per fleet prompt</td>
+<td>Boundary, workload, unit</td>
+<td>Not comparable</td>
+</tr>
+<tr>
+<td>Tokens per MW of InferenceMAX and of Artificial Analysis</td>
+<td>TDP against measured power; output tokens against input plus output with cache hits</td>
+<td>Not comparable (<a href="../29_references/#source-833">833, Artificial Analysis, 2026</a>)</td>
+</tr>
+<tr>
+<td>Vendor ratios of 10 to 50 times</td>
+<td>Baseline, precision, latency, scale, projection</td>
+<td>Not comparable even among themselves</td>
+</tr>
+<tr>
+<td>List price per token across vendors and years</td>
+<td>Tokenizer, reasoning tokens, context tier, capability</td>
+<td>Not a price of the same work</td>
+</tr>
+<tr>
+<td>Derived euro per million tokens and a vendor's dollars per million</td>
+<td>Cost basis, model, price basis</td>
+<td>Not comparable</td>
+</tr>
+<tr>
+<td>Token counts of different vendors</td>
+<td>Scope: surfaces, API, platform; lower bounds</td>
+<td>Not additive</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 15.10: Comparisons the evidence does not support. Source: the book's own reading of the evidence above.</em></p>
+<h3 id="practical-guide-reading-a-token-claim">Practical guide: reading a token claim</h3>
+<p><em>Purpose:</em> decide whether a claimed gain per token can enter a ledger. <em>Roles:</em> the architect, procurement and the platform owner.</p>
+<ol>
+<li>Name the model and the accuracy or quality target; a claim with no model is not a ledger entry.</li>
+<li>Name the precision of each side; FP4 against FP8 is a system result, not a chip ratio.</li>
+<li>Name the scenario, the latency limits (TTFT, TPOT) and the batch where stated.</li>
+<li>Name the scale of each side: one node, a rack, several hundred accelerators.</li>
+<li>Name the baseline product, the software version and the date; a software gain is not a hardware gain.</li>
+<li>Name the boundary of any energy figure and the basis of any cost figure (price, owned cost, TDP).</li>
+<li>Check the status: audited, vendor-reported, projected, preview or available.</li>
+</ol>
+<p><em>Definition of done:</em> each of the seven fields is filled in, or the claim is recorded as unusable with the missing field named.</p>
+<h2 id="europe-what-the-reporting-rule-asks-for">Europe: what the reporting rule asks for</h2>
+<p>The AI Act's duty on providers of general-purpose AI models to keep technical documentation (Article 53(1), point (a)) points to Annex XI, whose Section 1, point 2(e) lists "known or estimated energy consumption of the model" and adds that where it is unknown it "may be based on information about computational resources used" (Regulation (EU) 2024/1689, consolidated version of 27 July 2026) (<a href="../29_references/#source-140">140, European Union, 2024</a>). The text names the energy of the model, not inference, a token or a boundary. A provider's figure is only as comparable as the boundary it states; a deployer should ask for boundary, precision and workload in the terms of Table 15.6. This is an organisational reading and not legal advice; Chapter 22 treats the reporting instruments.</p>
+<p>Where tokens are served also enters the ledger as a price. In the file the Stockholm list price of the B200 instance is 26 per cent above N. Virginia, so a residency requirement that excludes the cheaper region raises euro per million tokens by that margin at equal utilisation. The choice between a Union region, a sovereign provider and own colocation is the sovereignty question of Chapter 14 and is costed in Chapter 21; this chapter holds no price for those routes.</p>
+<h2 id="consequences-for-the-ledger-and-for-the-two-organisations">Consequences for the ledger and for the two organisations</h2>
+<h3 id="conclusions-for-the-token-ledger">Conclusions for the token ledger</h3>
+<p>The ledger of Chapter 2 needs five additions, the book's own conclusions. A throughput line carries the software version and the date, because it is a time series. A precision field sits beside every ratio between generations. Every joule carries its boundary from Figure 15.1. Every euro per million tokens carries the utilisation and the price basis. And a tokens-per-task line sits beside the euro per million tokens for reasoning and agentic work.</p>
+<h3 id="across-the-usage-modes">Across the usage modes</h3>
+<p>The table gives the book's reading of which ledger terms govern each usage mode, the demand side of the hardware.</p>
+<table>
+<thead>
+<tr>
+<th>Usage mode</th>
+<th>Dominant ledger terms</th>
+<th>Workload and evidence in this chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mode 0 Ambient AI</strong></td>
+<td>Joules per event; small models</td>
+<td>Short, frequent calls; the audited Llama 3.1 8B run on an 8-GPU data-centre system draws 0.064 J per token at the wall</td>
+</tr>
+<tr>
+<td><strong>Mode 1 Conversational assistants</strong></td>
+<td>Tokens per second per user at a stated TTFT and TPOT; cost at utilisation</td>
+<td>Conversational (2,000 ms, 200 ms) and Interactive (450 ms, 40 ms) limits; Interactive is 0.57 to 0.70 of Offline in the three cells read</td>
+</tr>
+<tr>
+<td><strong>Mode 2 Embedded workplace assistants</strong></td>
+<td>Prefill cost on long inputs; cache hits</td>
+<td>8,192-token inputs in the summarisation workload of InferenceMAX; input tokens are billed separately</td>
+</tr>
+<tr>
+<td><strong>Mode 3 Agentic work tools</strong></td>
+<td>Tokens per task; context length</td>
+<td>AA-AgentPerf mean input about 27,000 tokens; reasoning billed as output</td>
+</tr>
+<tr>
+<td><strong>Mode 4 Built AI applications</strong></td>
+<td>Utilisation the organisation can control</td>
+<td>Cost per million tokens varies tenfold between 100 and 10 per cent utilisation</td>
+</tr>
+<tr>
+<td><strong>Mode 5 Autonomous production agents</strong></td>
+<td>Total tokens and energy; budget per task</td>
+<td>Reasoning-optimised models carry over half of the tokens routed through OpenRouter; the rebound</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 15.11: Ledger terms by usage mode (the book's reading; the figures are cited above). Source: the book's own arrangement.</em></p>
+<h3 id="nordvik-region-and-hansa-mutual">Nordvik Region and Hansa Mutual</h3>
+<p><em>Illustrative; consistent with <code>docs/EXAMPLE_ORGANISATIONS.md</code>, with no new fact about either organisation.</em> Nordvik Region has no data centre today and runs on a shared-services platform and a public cloud contract, with a modest demand and a data-residency constraint on health and social-care records. For it the swing variable is utilisation (Table 15.7 and Figure 15.3): a modest demand on dedicated capacity sits at the left of the curve, and pooling demand or buying tokens moves it right. Its one ledger target for the citizen-facing assistant is TKL-NR-2501 in Chapter 25 (usage mode Mode 1 Conversational assistants); the record below is an illustrative record, superseded for the worked case by TKL-NR-2501 in Chapter 25, kept to show the fields.</p>
+<pre><code class="language-yaml"># Illustrative record, superseded for the worked case by TKL-NR-2501 in Chapter 25.
+# TKL-NR-1501: token ledger target, Nordvik Region citizen-facing assistant.
+id: TKL-NR-1501
+workload: [W2 Prefill, W3 Decode]
+usage_mode: Mode 1 Conversational assistants
+residency: EU region of the public cloud contract
+model: record the model and its accuracy target
+weights_precision: record FP8 or FP4 as offered
+latency: {ttft_ms_max: 2000, tpot_ms_max: 200}   # MLPerf conversational limits as reference
+utilisation_assumed: 0.3                         # illustrative
+cost_basis: list price per accelerator-hour in the contract region
+eur_per_mtok_ceiling: 1.5                        # illustrative; the model gives 1.24 at 0.3 for B200 at AWS list
+tokens_per_task: record per assistant task
+</code></pre>
+<p>Hansa Mutual runs a fixed-size inference estate in colocation in Germany for regulated workloads, and commercial cloud inside the Union for claims and underwriting agents. For the estate the owner's case applies: capex, life and utilisation set the cost, electricity at the German price equals the capital charge at about EUR 11,300 of capex per accelerator (a step, not a price), and the constraint is cost per claim handled, which makes tokens per task the line that matters.</p>
+<pre><code class="language-yaml"># Illustrative record, superseded for the worked case by TKL-HM-2501 in Chapter 25.
+# TKL-HM-1501: token ledger target, Hansa Mutual colocation inference estate (the estate that Chapter 14 sizes as TKL-HM-1401).
+id: TKL-HM-1501
+workload: [W2 Prefill, W3 Decode]
+usage_mode: Mode 4 Built AI applications
+site: colocation, Germany
+utilisation_target: 0.6                          # illustrative
+energy_boundary: wall power per MLPerf Power method, times facility PUE
+depreciation_years: 6                            # accounting life; review at each hardware generation
+tokens_per_claim_handled: record per claims workflow
+eur_per_claim_ceiling: record in the cost-per-claim target
+</code></pre>
+<h2 id="summary">Summary</h2>
+<p>The record of the token ledger is narrower than the claims made about it. At a fixed model and accuracy target a B200 gives about 3.2 times the tokens per accelerator of an H100, with FP4 weights against FP8 inside the ratio; software moved the H100 by up to 40 to 45 per cent and the H200 and B200 by a few per cent. No source splits the gain, and the vendor ratios of 10 to 50 times cannot be set beside one another or the audited ratio. A joule per token needs its boundary and workload. Derived euro per million tokens is set by the hourly price and by utilisation: the generational step cut it by 24 and 41 per cent at the two list prices, by 16 per cent against an index price and raised it by 77 per cent against a three-year reserved price, because the hourly price rose with the throughput.</p>
+<p>For T2, the claim that the token ledger and not the peak figure or list price is the unit, the chapter finds support in size and channel dependence, not in direction. Peak ratios do not predict the measured ratio (2.3 at equal precision, 4.5 across FP4 and FP8, 3.2 measured), a ranking by peak per euro at FP8 gets the sign wrong at AWS list prices (a straw comparison) while at FP4 it gets the sign and overstates the fall, and every vendor ratio read lost its comparability once its model, precision, latency, scale and boundary were written beside it. The support rests on one pair of products, one model and one latency target (E1 for the throughput series, E5 for the cost model). For T0 the direction is supported and the magnitude open: throughput at a fixed model is measured, energy rests on two audited systems (direction E5, inputs E1), a rack's effect on throughput depends on the model (none on Llama 2 70B, up to 2.67 times on Llama 3.1 405B at Interactive limits), cost depends on prices that moved, and the growth of demand rests on vendor-reported token counts and modelled electricity with no causal link and no audit. The movement of the binding constraint is not tested here.</p>
+<p>Two limits carry forward. The audited series may end, since MLCommons announces that MLPerf Endpoints will replace Inference for the datacentre (<em>expected</em>), and it covers one model, so the record needs successor benchmarks and a tokens-per-task line; and every euro here is the book's derived estimate from list prices and an assumed utilisation. Chapter 16 turns from the token to the rack that produces it; Chapter 21 develops the cost model with the items this one omits.</p>
+<h2 id="sources">Sources</h2>
+<ol>
+<li><strong>MLCommons (2026).</strong> <em>MLPerf Results Messaging Guidelines (MLPerf_Results_Messaging_Guidelines.adoc), policies repository, master branch.</em> MLCommons, GitHub. (<a href="../29_references/#source-181">181, MLCommons, 2026</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>H100 GPU (product page and specifications).</em> NVIDIA Corporation. (<a href="../29_references/#source-43">43, NVIDIA, n.d.</a>)</li>
+<li><strong>NVIDIA (2022).</strong> <em>NVIDIA Hopper in Full Production (press release, 20 September 2022).</em> NVIDIA Corporation. (<a href="../29_references/#source-541">541, NVIDIA, 2022</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>H200 GPU (product page and specifications).</em> NVIDIA Corporation. (<a href="../29_references/#source-148">148, NVIDIA Corporation (undated &amp; page current at retrieval), n.d.</a>)</li>
+<li><strong>NVIDIA (2023).</strong> <em>NVIDIA Supercharges Hopper, the World's Leading AI Computing Platform (press release, 13 November 2023).</em> NVIDIA Corporation. (<a href="../29_references/#source-119">119, NVIDIA, 2023</a>)</li>
+<li><strong>NVIDIA (2024).</strong> <em>NVIDIA Announces Financial Results for Second Quarter Fiscal 2025 (press release, August 2024).</em> NVIDIA Corporation. (<a href="../29_references/#source-124">124, NVIDIA, 2024</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>NVIDIA HGX Platform (HGX B200 and HGX B300 specifications).</em> NVIDIA Corporation. (<a href="../29_references/#source-44">44, NVIDIA, n.d.</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>DGX B200: The Foundation for Your AI Factory (product page).</em> NVIDIA Corporation. (<a href="../29_references/#source-45">45, NVIDIA, n.d.</a>)</li>
+<li><strong>NVIDIA (2025).</strong> <em>NVIDIA Announces Financial Results for Fourth Quarter and Fiscal 2025 (press release, February 2025).</em> NVIDIA Corporation. (<a href="../29_references/#source-152">152, NVIDIA Corporation, 2025</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>GB200 NVL72 (product page and specifications).</em> NVIDIA Corporation. (<a href="../29_references/#source-47">47, NVIDIA, n.d.</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>Hardware, NVIDIA DGX GB Rack Scale Systems User Guide.</em> NVIDIA Corporation. (<a href="../29_references/#source-149">149, NVIDIA Corporation, 2026</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>NVIDIA GB300 NVL72 (product page and specifications).</em> NVIDIA Corporation. (<a href="../29_references/#source-151">151, NVIDIA Corporation (undated &amp; page current at retrieval), n.d.</a>)</li>
+<li><strong>NVIDIA (2025).</strong> <em>NVIDIA Announces Financial Results for Second Quarter Fiscal 2026 (press release, August 2025).</em> NVIDIA Corporation. (<a href="../29_references/#source-633">633, NVIDIA, 2025</a>)</li>
+<li><strong>Advanced Micro Devices (2025).</strong> <em>AMD Instinct MI300X Accelerator (data sheet).</em> Advanced Micro Devices, Inc. (<a href="../29_references/#source-49">49, AMD, 2025</a>)</li>
+<li><strong>Advanced Micro Devices (2023).</strong> <em>AMD Delivers Leadership Portfolio of Data Center AI Solutions with AMD Instinct MI300 Series (press release, 6 December 2023).</em> Advanced Micro Devices, Inc. (<a href="../29_references/#source-778">778, Advanced Micro Devices, 2023</a>)</li>
+<li><strong>Advanced Micro Devices (2025).</strong> <em>AMD Instinct MI325X Accelerator (data sheet).</em> Advanced Micro Devices, Inc. (<a href="../29_references/#source-160">160, AMD, 2025</a>)</li>
+<li><strong>Advanced Micro Devices (2024).</strong> <em>AMD Delivers Leadership AI Performance with AMD Instinct MI325X Accelerators (press release, 10 October 2024).</em> Advanced Micro Devices, Inc. (<a href="../29_references/#source-779">779, Advanced Micro Devices, 2024</a>)</li>
+<li><strong>Advanced Micro Devices (2026).</strong> <em>AMD Instinct MI355X GPU (datasheet).</em> Advanced Micro Devices, Inc. (<a href="../29_references/#source-48">48, AMD, 2026</a>)</li>
+<li><strong>Advanced Micro Devices (2025).</strong> <em>AMD Unveils Vision for an Open AI Ecosystem, Detailing New Silicon, Software and Systems at Advancing AI 2025 (press release, 12 June 2025).</em> Advanced Micro Devices, Inc. (<a href="../29_references/#source-137">137, AMD, 2025</a>)</li>
+<li><strong>Google Cloud (2026).</strong> <em>TPU7x (Ironwood), Cloud TPU documentation.</em> Google LLC. (<a href="../29_references/#source-544">544, Google Cloud, n.d.</a>)</li>
+<li><strong>Google Cloud (2026).</strong> <em>Cloud TPU release notes.</em> Google LLC. (<a href="../29_references/#source-545">545, Google Cloud, n.d.</a>)</li>
+<li><strong>Google (2025).</strong> <em>Ironwood: The first Google TPU for the age of inference (blog post, 9 April 2025).</em> Google LLC. (<a href="../29_references/#source-546">546, Google, 2025</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>Rack-Scale Agentic AI Supercomputer, NVIDIA Vera Rubin NVL72 (product page).</em> NVIDIA Corporation. (<a href="../29_references/#source-153">153, NVIDIA Corporation (undated &amp; page current at retrieval), n.d.</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>NVIDIA Announces Financial Results for Third Quarter Fiscal 2027.</em> NVIDIA Newsroom, press release, 17 November 2026. (<a href="../29_references/#source-125">125, NVIDIA, 2026</a>)</li>
+<li><strong>Hobbhahn, M., Heim, L. and Aydos, G. (2023).</strong> <em>Trends in machine learning hardware.</em> Epoch AI. (<a href="../29_references/#source-780">780, Hobbhahn et al., 2023</a>)</li>
+<li><strong>MLCommons (2023).</strong> <em>MLPerf Results Highlight Growing Importance of Generative AI and Storage.</em> MLCommons, 11 September 2023. (<a href="../29_references/#source-781">781, MLCommons, 2023</a>)</li>
+<li><strong>MLCommons (2024).</strong> <em>Llama 2 70B: An MLPerf Inference Benchmark for Large Language Models.</em> MLCommons, 27 March 2024. (<a href="../29_references/#source-782">782, MLCommons, 2024</a>)</li>
+<li><strong>MLCommons (2026).</strong> <em>MLPerf Inference rules (inference_rules.adoc), inference_policies repository, master branch.</em> MLCommons, GitHub. (<a href="../29_references/#source-29">29, MLCommons, 2026</a>)</li>
+<li><strong>MLCommons (2026).</strong> <em>MLPerf Compatibility Table (MLPerf_Compatibility_Table.adoc), policies repository, master branch.</em> MLCommons, GitHub. (<a href="../29_references/#source-783">783, MLCommons, 2026</a>)</li>
+<li><strong>MLCommons (2026).</strong> <em>MLCommons Releases New MLPerf Inference v6.0 Benchmark Results.</em> MLCommons, 1 April 2026. (<a href="../29_references/#source-179">179, MLCommons, 2026</a>)</li>
+<li><strong>MLCommons (2026).</strong> <em>MLCommons Sets Participation Record with New MLPerf Inference v6.1 Benchmark Results.</em> MLCommons, 16 September 2026. (<a href="../29_references/#source-34">34, MLCommons, 2026</a>)</li>
+<li><strong>MLCommons (2024).</strong> <em>MLPerf Inference v4.0 results repository (inference_results_v4.0), closed and open divisions.</em> MLCommons, GitHub. (<a href="../29_references/#source-784">784, MLCommons, 2024</a>)</li>
+<li><strong>MLCommons (2024).</strong> <em>MLPerf Inference v4.1 results repository (inference_results_v4.1), closed and open divisions.</em> MLCommons, GitHub. (<a href="../29_references/#source-785">785, MLCommons, 2024</a>)</li>
+<li><strong>MLCommons (2025).</strong> <em>MLPerf Inference v5.0 results repository (inference_results_v5.0), including summary_results.json.</em> MLCommons, GitHub. (<a href="../29_references/#source-776">776, MLCommons, 2025</a>)</li>
+<li><strong>MLCommons (2025).</strong> <em>MLPerf Inference v5.1 results repository (inference_results_v5.1), including summary_results.json.</em> MLCommons, GitHub. (<a href="../29_references/#source-786">786, MLCommons, 2025</a>)</li>
+<li><strong>MLCommons (2026).</strong> <em>MLPerf Inference v6.0 results repository (inference_results_v6.0), including summary_results.json.</em> MLCommons, GitHub. (<a href="../29_references/#source-787">787, MLCommons, 2026</a>)</li>
+<li><strong>MLCommons (2026).</strong> <em>MLPerf Inference v6.1 results repository (inference_results_v6.1), including summary.csv, summary.json and summary.xlsx.</em> MLCommons, GitHub. (<a href="../29_references/#source-353">353, MLCommons, 2026</a>)</li>
+<li><strong>Chen, K., Patel, D., Nishball, D. et al. (2025).</strong> <em>InferenceMAX™: Open Source Inference Benchmarking.</em> SemiAnalysis (newsletter), 9 October 2025. (<a href="../29_references/#source-36">36, Chen et al., 2025</a>)</li>
+<li><strong>Artificial Analysis (2026).</strong> <em>First results from AA-AgentPerf: the hardware benchmark for the agent era.</em> Artificial Analysis, 12 June 2026. (<a href="../29_references/#source-788">788, Artificial Analysis, 2026</a>)</li>
+<li><strong>Artificial Analysis (2026).</strong> <em>AA-AgentPerf methodology.</em> Artificial Analysis. (<a href="../29_references/#source-789">789, Artificial Analysis, 2026</a>)</li>
+<li><strong>NVIDIA (2025).</strong> <em>NVIDIA Blackwell Delivers Massive Performance Leaps in MLPerf Inference v5.0 (technical blog, April 2025).</em> NVIDIA Corporation. (<a href="../29_references/#source-790">790, NVIDIA, 2025</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>NVIDIA Platform Delivers Lowest Token Cost Enabled by Extreme Co-Design (technical blog, 1 April 2026).</em> NVIDIA Corporation. (<a href="../29_references/#source-791">791, NVIDIA, 2026</a>)</li>
+<li><strong>NVIDIA (2024).</strong> <em>NVIDIA H200 Tensor Core GPUs and NVIDIA TensorRT-LLM Set MLPerf LLM Inference Records (technical blog, MLPerf Inference v4.0).</em> NVIDIA Corporation. (<a href="../29_references/#source-792">792, NVIDIA, 2024</a>)</li>
+<li><strong>NVIDIA (2024).</strong> <em>NVIDIA Blackwell Platform Sets New LLM Inference Records in MLPerf Inference v4.1 (technical blog, August 2024).</em> NVIDIA Corporation. (<a href="../29_references/#source-793">793, NVIDIA, 2024</a>)</li>
+<li><strong>NVIDIA (2025).</strong> <em>NVIDIA Blackwell Ultra Sets New Inference Records in MLPerf Debut (technical blog, September 2025).</em> NVIDIA Corporation. (<a href="../29_references/#source-777">777, NVIDIA, 2025</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>An AI Factory for AI Reasoning, NVIDIA DGX B300 (product page).</em> NVIDIA Corporation. (<a href="../29_references/#source-624">624, NVIDIA, n.d.</a>)</li>
+<li><strong>MLCommons (2026).</strong> <em>MLPerf Inference Power Measurement Rules (power_measurement.adoc), inference_policies repository, master branch.</em> MLCommons, GitHub. (<a href="../29_references/#source-794">794, MLCommons, 2026</a>)</li>
+<li><strong>Tschand, A., Rajan, A. T. R., Idgunji, S. et al. (2024).</strong> <em>MLPerf Power: Benchmarking the Energy Efficiency of Machine Learning Systems from Microwatts to Megawatts for Sustainable AI.</em> arXiv:2410.12032 (v1 15 October 2024, v2 6 February 2025). (<a href="../29_references/#source-28">28, Tschand et al., 2025</a>)</li>
+<li><strong>Chung, J.-W., Wu, R., Ma, J. J. and Chowdhury, M. (2026).</strong> <em>Where Do the Joules Go? Diagnosing Inference Energy Consumption.</em> arXiv:2601.22076. (<a href="../29_references/#source-795">795, Chung et al., 2026</a>)</li>
+<li><strong>Samsi, S., Zhao, D., McDonald, J., Li, B., Michaleas, A., Jones, M., Bergeron, W., Kepner, J., Tiwari, D. and Gadepally, V. (2023).</strong> <em>From Words to Watts: Benchmarking the Energy Costs of Large Language Model Inference.</em> arXiv:2310.03003. (<a href="../29_references/#source-796">796, Samsi et al., 2023</a>)</li>
+<li><strong>Elsworth, C., Huang, K., Patterson, D., Schneider, I., Sedivy, R., Goodman, S., Townsend, B., Ranganathan, P., Dean, J., Vahdat, A., Gomes, B. and Manyika, J. (2025).</strong> <em>Measuring the environmental impact of delivering AI at Google Scale.</em> arXiv:2508.15734. (<a href="../29_references/#source-50">50, Elsworth et al., 2025</a>)</li>
+<li><strong>You, J. (2025).</strong> <em>How much energy does ChatGPT use?</em> Epoch AI, Gradient Updates, 7 February 2025. (<a href="../29_references/#source-51">51, You, 2025</a>)</li>
+<li><strong>Amazon Web Services (2026).</strong> <em>Amazon EC2 public price list (offer file AmazonEC2, version 20261203190139, regions eu-north-1 and us-east-1).</em> Amazon Web Services. (<a href="../29_references/#source-797">797, AWS, 2026</a>)</li>
+<li><strong>Nebius (2026).</strong> <em>NVIDIA GPU pricing, Nebius AI Cloud.</em> Nebius. (<a href="../29_references/#source-798">798, Nebius, 2026</a>)</li>
+<li><strong>European Central Bank (2026).</strong> <em>Euro foreign exchange reference rates: US dollar</em>. European Central Bank. (<a href="../29_references/#source-799">799, ECB, 2026</a>)</li>
+<li><strong>Amazon Web Services (2026).</strong> <em>Amazon EC2 Capacity Blocks for ML: reservation prices.</em> Amazon Web Services. (<a href="../29_references/#source-234">234, AWS, 2026</a>)</li>
+<li><strong>Silicon Data (2026).</strong> <em>Silicon Index: H100 rental price.</em> Silicon Data. (<a href="../29_references/#source-800">800, Silicon Data, 2026</a>)</li>
+<li><strong>SemiAnalysis (2026).</strong> <em>GPU Spot-Contract Composite Index methodology.</em> SemiAnalysis. (<a href="../29_references/#source-801">801, SemiAnalysis, 2026</a>)</li>
+<li><strong>SemiAnalysis (2026).</strong> <em>The Great GPU Shortage: rental capacity and the H100 1 year rental price index.</em> SemiAnalysis newsletter. (<a href="../29_references/#source-802">802, SemiAnalysis, 2026</a>)</li>
+<li><strong>Eurostat (2026).</strong> <em>Electricity prices for non-household consumers, bi-annual data (nrg_pc_205).</em> Luxembourg: Eurostat. (<a href="../29_references/#source-803">803, Eurostat, 2026</a>)</li>
+<li><strong>Alphabet Inc. (2026).</strong> <em>Form 10-K for the fiscal year ended December 31, 2025</em> (filed 5 February 2026). U.S. Securities and Exchange Commission. (<a href="../29_references/#source-141">141, Alphabet, 2026</a>)</li>
+<li><strong>Microsoft Corporation (2026).</strong> <em>Form 10-K for the fiscal year ended June 30, 2026</em> (filed 29 July 2026). U.S. Securities and Exchange Commission. (<a href="../29_references/#source-142">142, Microsoft, 2026</a>)</li>
+<li><strong>Amazon.com, Inc. (2025).</strong> <em>Annual Report on Form 10-K for the fiscal year ended December 31, 2024.</em> U.S. Securities and Exchange Commission. (<a href="../29_references/#source-1144">1144, Amazon, 2025</a>)</li>
+<li><strong>OpenAI (2023).</strong> <em>GPT-4</em> (research page, dated 14 March 2023). OpenAI. (<a href="../29_references/#source-804">804, OpenAI, 2023</a>)</li>
+<li><strong>OpenAI (2023).</strong> <em>New models and developer products announced at DevDay</em> (6 November 2023). OpenAI. (<a href="../29_references/#source-805">805, OpenAI, 2023</a>)</li>
+<li><strong>OpenAI (2024).</strong> <em>Introducing Structured Outputs in the API</em> (6 August 2024). OpenAI. (<a href="../29_references/#source-806">806, OpenAI, 2024</a>)</li>
+<li><strong>OpenAI (2025).</strong> <em>Introducing GPT-5 for developers</em> (7 August 2025). OpenAI. (<a href="../29_references/#source-807">807, OpenAI, 2025</a>)</li>
+<li><strong>OpenAI (2026).</strong> <em>Introducing GPT-5.5</em> (23 April 2026). OpenAI. (<a href="../29_references/#source-808">808, OpenAI, 2026</a>)</li>
+<li><strong>Anthropic (2024).</strong> <em>Introducing the next generation of Claude</em> (4 March 2024). Anthropic. (<a href="../29_references/#source-809">809, Anthropic, 2024</a>)</li>
+<li><strong>Anthropic (2025).</strong> <em>Introducing Claude Opus 4.5</em> (24 November 2025). Anthropic. (<a href="../29_references/#source-810">810, Anthropic, 2025</a>)</li>
+<li><strong>Anthropic (2026).</strong> <em>Claude Opus 5.5</em> (22 September 2026). Anthropic. (<a href="../29_references/#source-811">811, Anthropic, 2026</a>)</li>
+<li><strong>Anthropic (2026).</strong> <em>Pricing</em> (Claude Developer Platform documentation, as read 2026-12-04). Anthropic. (<a href="../29_references/#source-59">59, Anthropic, n.d.</a>)</li>
+<li><strong>Google (2024).</strong> <em>Gemini 1.5 Flash price drop with tuning rollout complete, and more</em> (Google for Developers blog, 8 August 2024). Google. (<a href="../29_references/#source-812">812, Google, 2024</a>)</li>
+<li><strong>OpenAI (2024).</strong> <em>GPT-4o mini: advancing cost-efficient intelligence</em> (18 July 2024). OpenAI. (<a href="../29_references/#source-813">813, OpenAI, 2024</a>)</li>
+<li><strong>Google (2025).</strong> <em>Gemini 2.5: Updates to our family of thinking models</em> (Google for Developers blog, 17 June 2025). Google. (<a href="../29_references/#source-814">814, Google, 2025</a>)</li>
+<li><strong>Google (2026).</strong> <em>Gemini Developer API pricing</em> (as read 2026-12-04). Google. (<a href="../29_references/#source-815">815, Google, 2026</a>)</li>
+<li><strong>OpenAI (2026).</strong> <em>Reasoning models</em> (OpenAI developer documentation guide, as read 2026-12-04). OpenAI. (<a href="../29_references/#source-56">56, OpenAI, n.d.</a>)</li>
+<li><strong>Anthropic (2026).</strong> <em>Steering thinking</em> (Claude Developer Platform documentation, as read 2026-12-04). Anthropic. (<a href="../29_references/#source-57">57, Anthropic, n.d.</a>)</li>
+<li><strong>DeepLearning.AI (2025).</strong> <em>Benchmarking costs climb: reasoning LLMs are pricey to test</em> (The Batch, 11 June 2025). DeepLearning.AI. (<a href="../29_references/#source-816">816, DeepLearning.AI, 2025</a>)</li>
+<li><strong>Appenzeller, G. (2024).</strong> <em>Welcome to LLMflation: LLM inference cost is going down fast</em> (12 November 2024). Andreessen Horowitz. (<a href="../29_references/#source-817">817, Appenzeller, 2024</a>)</li>
+<li><strong>Cottier, B., Snodin, B., Owen, D. and Adamczewski, T. (2025).</strong> <em>LLM inference prices have fallen rapidly but unequally across tasks</em> (Data Insight, 12 March 2025). Epoch AI. (<a href="../29_references/#source-818">818, Cottier et al., 2025</a>)</li>
+<li><strong>Epoch AI (2026).</strong> <em>The plunging price of thought</em> (Emberson, L. and Roodman, D.; 22 September 2026, updated 23 September 2026). Epoch AI. (<a href="../29_references/#source-819">819, Epoch AI, 2026</a>)</li>
+<li><strong>Gundlach, H., Lynch, J., Mertens, M. and Thompson, N. (2025).</strong> <em>The Price of Progress: Price Performance and the Future of AI</em> (arXiv:2511.23455, v1 28 November 2025, v2 23 March 2026). arXiv. (<a href="../29_references/#source-820">820, Gundlach et al., 2025</a>)</li>
+<li><strong>Pichai, S. (2025).</strong> <em>Google I/O 2025: From research to reality.</em> Google (The Keyword). (<a href="../29_references/#source-821">821, Pichai, 2025</a>)</li>
+<li><strong>Pichai, S. (2025).</strong> <em>Q2 earnings call: CEO's remarks.</em> Google (Alphabet). (<a href="../29_references/#source-822">822, Pichai, 2025</a>)</li>
+<li><strong>Pichai, S. (2025).</strong> <em>Q3 earnings call: Remarks from our CEO.</em> Google (Alphabet). (<a href="../29_references/#source-823">823, Pichai, 2025</a>)</li>
+<li><strong>Pichai, S. (2026).</strong> <em>I/O 2026: Welcome to the agentic Gemini era.</em> Google (The Keyword). (<a href="../29_references/#source-824">824, Pichai, 2026</a>)</li>
+<li><strong>Pichai, S. (2026).</strong> <em>Q3 2026 earnings call: Remarks from our CEO.</em> Google (Alphabet). (<a href="../29_references/#source-825">825, Pichai, 2026</a>)</li>
+<li><strong>Microsoft Corporation (2025).</strong> <em>Microsoft FY25 Fourth Quarter Earnings Conference Call</em> (transcript, 30 July 2025). Microsoft Investor Relations. (<a href="../29_references/#source-826">826, Microsoft, 2025</a>)</li>
+<li><strong>OpenAI (2025).</strong> <em>OpenAI DevDay 2025.</em> OpenAI. (<a href="../29_references/#source-827">827, OpenAI, 2025</a>)</li>
+<li><strong>Aubakirova, M., Atallah, A., Clark, C., Summerville, J. and Midha, A. (2026).</strong> <em>State of AI: An empirical 100 trillion token study with OpenRouter.</em> arXiv:2601.10088. (<a href="../29_references/#source-828">828, Aubakirova et al., 2026</a>)</li>
+<li><strong>International Energy Agency (2025).</strong> <em>Energy and AI.</em> World Energy Outlook Special Report. Paris: IEA. (<a href="../29_references/#source-829">829, IEA, 2025</a>)</li>
+<li><strong>International Energy Agency (2026).</strong> <em>Key questions on energy and AI</em> (presentation by N. Kauf, 11 June 2026). Paris: IEA. (<a href="../29_references/#source-830">830, IEA, 2026</a>)</li>
+<li><strong>Shehabi, A., Newkirk, A., Smith, S.J. et al. (2024).</strong> <em>2024 United States Data Center Energy Usage Report.</em> LBNL-2001637. Berkeley, CA: Lawrence Berkeley National Laboratory. (<a href="../29_references/#source-831">831, Shehabi et al., 2024</a>)</li>
+<li><strong>Smith, S.J., Hubbard, A., Newkirk, A., Ganeshalingam, M., Holecek, B., Sartor, D., Mills, M. and Shehabi, A. (2026).</strong> <em>United States Data Center Energy Usage Report: 2025 Update.</em> Berkeley, CA: Lawrence Berkeley National Laboratory. (<a href="../29_references/#source-832">832, Smith et al., 2026</a>)</li>
+<li><strong>Ho, A., Besiroglu, T., Erdil, E., Owen, D., Rahman, R., Guo, Z. C., Atkinson, D., Thompson, N. and Sevilla, J. (2024).</strong> <em>Algorithmic progress in language models.</em> arXiv:2403.05812. (<a href="../29_references/#source-73">73, Ho et al., 2024</a>)</li>
+<li><strong>Artificial Analysis (2026).</strong> <em>AA-AgentPerf: The Hardware Benchmark for the Agent Era (datacenter systems).</em> Artificial Analysis. (<a href="../29_references/#source-833">833, Artificial Analysis, 2026</a>)</li>
+<li><strong>European Union (2024).</strong> <em>Regulation (EU) 2024/1689 of the European Parliament and of the Council of 13 June 2024 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act), consolidated version of 27 July 2026.</em> Official Journal of the European Union, L, 2024/1689. (<a href="../29_references/#source-140">140, European Union, 2024</a>)</li>
+</ol>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../14_inference_hardware/" class="btn btn-neutral float-left" title="Inference hardware: prefill, decode and serving"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../part_v_infrastructure/" class="btn btn-neutral float-right" title="index">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Geonitab/ai-hardware" class="fa fa-code-fork" style="color: #fcfcfc"> ai-hardware</a>
+        </span>
+    
+    
+      <span><a href="../14_inference_hardware/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../part_v_infrastructure/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mermaid-init.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

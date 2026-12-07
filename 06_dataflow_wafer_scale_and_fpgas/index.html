@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://aihardware.geon.se/06_dataflow_wafer_scale_and_fpgas/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Dataflow, wafer-scale and reconfigurable chips - AI Hardware at aihardware.geon.se</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../stylesheets/code-dark.css" rel="stylesheet" />
+        <link href="../stylesheets/series-colours.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Dataflow, wafer-scale and reconfigurable chips";
+        var mkdocs_page_input_path = "06_dataflow_wafer_scale_and_fpgas.md";
+        var mkdocs_page_url = "/06_dataflow_wafer_scale_and_fpgas/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> AI Hardware at aihardware.geon.se
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">Overview</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="..">Welcome</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../book_structure/">Book Structure</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../BOOK_BLUEPRINT/">Book Blueprint and Chapter Briefs</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation_workflow/">Documentation and Architecture Contribution Workflow</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part I – The question</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_i_the_question/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../01_introduction/">Introduction: the question and the thesis</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../02_foundations/">Foundations: what AI computes, and how to measure it</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part II – Silicon: the architectures</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../part_ii_silicon/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../03_from_cpu_to_accelerator/">From CPU to accelerator: how AI hardware came about</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../04_gpus/">GPUs: the general-purpose parallel engine</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../05_tpus_and_custom_asics/">TPUs and custom ASICs: systolic arrays at hyperscale</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Dataflow, wafer-scale and reconfigurable chips</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#propositions-and-scope">Propositions and scope</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#the-architectures-in-outline">The architectures in outline</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#proposition-1-sram-lifts-the-bandwidth-ceiling-for-decode-at-small-batch">Proposition 1: SRAM lifts the bandwidth ceiling for decode at small batch</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#the-bandwidth-ceiling-and-what-it-does-and-does-not-bound">The bandwidth ceiling, and what it does and does not bound</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#open-question-what-limits-the-reported-speeds-on-the-wafer">Open question: what limits the reported speeds on the wafer?</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#proposition-2-the-price-is-capacity">Proposition 2: the price is capacity</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#worked-example-chips-and-wafers-needed-to-hold-a-70b-class-model">Worked example: chips and wafers needed to hold a 70B-class model</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#proposition-3-independent-evidence-is-thin">Proposition 3: independent evidence is thin</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#the-dated-record">The dated record</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#proposition-4-the-commercial-record-points-both-ways-with-hybrids-prominent">Proposition 4: the commercial record points both ways, with hybrids prominent</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#proposition-5-fpgas-win-at-batch-1-and-in-niches-and-trail-per-card-on-bandwidth">Proposition 5: FPGAs win at batch 1 and in niches, and trail per card on bandwidth</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#proposition-6-europe-in-this-class">Proposition 6: Europe in this class</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#the-counter-position-at-its-best-and-what-this-book-concludes">The counter-position at its best, and what this book concludes</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#across-the-usage-modes">Across the usage modes</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#nordvik-region-and-hansa-mutual">Nordvik Region and Hansa Mutual</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#summary">Summary</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#sources">Sources</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../07_cpus_npus_and_the_edge/">CPUs, NPUs and the edge</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../08_beyond_digital_silicon/">Beyond digital silicon: in-memory, analogue, photonic, neuromorphic and quantum</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part III – Memory, numbers and networks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_iii_memory_numbers_networks/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../09_memory/">Memory: bandwidth, capacity and the memory wall</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../10_numerical_formats/">Numerical formats, quantisation and sparsity</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../11_interconnect/">Interconnect: scale-up, scale-out and the fabric</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../12_systems_and_software/">Systems and software: servers, racks, compilers and lock-in</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part IV – Tokens</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_iv_tokens/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../13_training_hardware/">Training hardware: what building a model demands</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../14_inference_hardware/">Inference hardware: prefill, decode and serving</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../15_generations_of_tokens/">Generations of tokens: throughput, energy and cost per token</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part V – Infrastructure</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_v_infrastructure/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../16_power_and_cooling/">Power and cooling: from air to liquid</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../17_establishing_a_data_centre/">Establishing a data centre: site, grid, permits and time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../18_energy_supply/">Energy supply: grid, contracts, generation and flexibility</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../19_heat_reuse_and_efficiency/">Heat reuse and efficiency: PUE, ERE and district heating</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../20_supply_chain_and_geopolitics/">Supply chain and geopolitics: foundries, packaging, memory and controls</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part VI – Decisions</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_vi_decisions/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../21_economics/">Economics: total cost, utilisation and cost per token</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../22_law_regulation_and_reporting/">Law, regulation and reporting in Europe</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../23_operating_securing_and_retiring/">Operating, securing and retiring AI hardware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../24_choosing_hardware/">Choosing hardware: from workload to architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../25_practice_nordvik_and_hansa/">Practice: Nordvik Region and Hansa Mutual choose and build compute</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part VII – Conclusions</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_vii_conclusions/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../26_conclusions/">Conclusions: what follows for European organisations</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Appendices</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_appendices/">Appendices and Reference Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../27_glossary/">Glossary</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../28_appendix_a_code_examples/">Appendix A – Code examples</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../appendix_templates_and_tools/">Appendix B – Templates and tools</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../29_references/">References and Sources</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../30_about_the_author/">About the author</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://aihardware.geon.se/downloads/">Download</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">AI Hardware at aihardware.geon.se</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Part II – Silicon: the architectures</li>
+      <li class="breadcrumb-item active">Dataflow, wafer-scale and reconfigurable chips</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Geonitab/ai-hardware/edit/master/docs/06_dataflow_wafer_scale_and_fpgas.md">Edit on ai-hardware</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="dataflow-wafer-scale-and-reconfigurable-chips">Dataflow, wafer-scale and reconfigurable chips</h1>
+<p>This chapter concerns <strong>L1 Silicon</strong> and <strong>L2 Memory</strong>, and <strong>L3 Interconnect</strong> wherever a model is larger than one chip, for the workload classes <strong>W3 Decode</strong> and, at its edges, <strong>W2 Prefill</strong>. It asks what happens to the <strong>binding constraint</strong> of decode when the weights of a model move from off-chip memory into on-chip SRAM, or when the compute is rebuilt from reconfigurable logic. The term is used in the sense of Chapter 2: the layer that limits the speed of a given system now; capacity, the number of chips needed to hold a model, limits deployable size and cost and is not called the binding constraint. The chapter tests two parts of the thesis: T1 (fit beats rank) and T0 (the binding constraint moves). Every figure carries its evidence grade (E1 to E5). The <strong>token ledger</strong> (Chapter 2) is only partly fillable: joules per token at the wall and euro per million tokens cannot be derived from any source opened. Numbers the chapter derives itself are E5.</p>
+<p><em>Research question: What does the evidence of December 2026 show about single-stream decode speed and time to finish a task on architectures that keep weights in on-chip SRAM, stream them across a fabric or implement them in reconfigurable logic, what do they cost in capacity and price, and does it support the view that SRAM-centric designs are the end state for decode?</em></p>
+<p><em>Answer in brief: Partly, and one half stays open. SRAM-centric designs lift the off-chip bandwidth ceiling of single-stream decode by orders of magnitude (the book's arithmetic and the vendors' statements), and one provider of the class finished a reasoning task 3.7 to 37 times faster than 13 others on one independent snapshot (E1). That snapshot measures providers, not chips, and two other providers of the class sit close to GPU-based ones. No independent tokens per second per user for one model against a like-for-like GPU baseline was found, so the first half of the question is not answered. The price is capacity: 2 to 4 wafers or 140 to 600 SRAM chips for the weights of a 70B model. The commercial record points both ways; FPGAs hold niches and trail per card on bandwidth. T1 is supported by argument and open on evidence; T0 is supported in part.</em></p>
+<p><img alt="Diagram of how the limit on single-stream decode moves when weights move from off-chip memory into on-chip SRAM, as the book reads the evidence" src="../images/diagram_06_dataflow_memory_wall.png" /></p>
+<p><em>Figure 6.1: How the limit on single-stream decode moves as weights move on chip. Every box after the first two is the book's reading of this chapter, not a measured result. Illustrative: the book's own arrangement of sources cited in the text.</em></p>
+<h2 id="propositions-and-scope">Propositions and scope</h2>
+<p>The chapter argues six propositions, each graded as the evidence allows: (1) SRAM-centric and wafer-scale designs lift the off-chip bandwidth ceiling for decode at small batch; (2) the price is capacity; (3) independent evidence is thin, so most figures are E3 or E4; (4) the commercial record points both ways, with hybrids prominent; (5) FPGAs win at batch 1 and in latency niches and trail per card on bandwidth; (6) Europe is mainly a buyer, host and funder, with Graphcore and a funded in-memory chiplet as the European supply side.</p>
+<p>The open question: whether a physical limit or an operating choice explains why reported speeds sit far below the bandwidth ceiling (end of Proposition 1).</p>
+<p>Not covered: Chinese designs (insufficient evidence), in-memory, analogue and photonic compute (Chapter 8), edge parts (Chapter 7), and the GPUs and ASICs of Chapters 4 and 5, which appear only as the baseline.</p>
+<h2 id="the-architectures-in-outline">The architectures in outline</h2>
+<p>The designs share one idea: put the memory next to the arithmetic so that the arithmetic does not wait. They differ in how far they take it.</p>
+<p><strong>Wafer-scale.</strong> Cerebras builds one processor from a whole 5 nm wafer. Its datasheet specifies 46,225 mm² of silicon, 900,000 cores, 44 GB of on-chip SRAM and an aggregate memory bandwidth of 21 PB/s (<a href="../29_references/#source-282">282, Cerebras Systems, n.d.</a>). The bandwidth is the sum over 900,000 cores' memories, not a single bus, and applies only to data resident in SRAM. The peak AI figure of 125 PFLOPS at FP16 is a sparse figure, so it cannot be set against dense GPU figures without saying so. A CS-3 system is rated at 27 kW maximum. The company's white paper argues that GPU data paths can consume about 100 times what DRAM supplies, so that GPUs depend on operand reuse, and names the price of its own choice: the most significant trade-off of SRAM against DRAM is capacity (<a href="../29_references/#source-283">283, Lie, 2025</a>). For training, weights are held outside the wafer and streamed to it layer by layer. Cerebras's documents do not describe how the hosted inference service spreads a model across wafers; an analyst report (E5) describes layer-wise pipeline sharding with activations passed between wafers (<a href="../29_references/#source-286">286, Xie et al., 2026</a>).</p>
+<p><strong>Tensor streaming.</strong> Groq's first-generation processor is deterministic by design: the 2020 paper states that it eliminates reactive elements such as arbiters and caches, so that the compiler schedules every operation (<a href="../29_references/#source-298">298, Abts et al., 2020</a>). The 2022 system paper gives 220 MiB of SRAM per chip, pooled into a global memory across a network of up to 10,440 chips with more than 2 TB reachable in under 3 microseconds (<a href="../29_references/#source-297">297, Abts et al., 2022</a>); that is a design maximum, not a deployment. The successor, marketed by NVIDIA as Groq 3 LPX after the licence in Table 6.5, has 500 MB of SRAM and 150 TB/s of on-chip bandwidth per chip, and a rack of 256 chips holds 128 GB of SRAM (vendor specifications, E3) (<a href="../29_references/#source-299">299, NVIDIA, 2026</a>). NVIDIA pairs the LPX with GPUs: the LPX takes the feed-forward and expert layers of the decode loop, Rubin GPUs prefill and decode attention, and "because on-chip SRAM capacity is finite, larger models are scaled across many interconnected LPU accelerators".</p>
+<p><strong>Reconfigurable dataflow, with tiers.</strong> SambaNova's SN40L is described in a peer-reviewed paper by its own engineers. Each socket has three memory tiers: 520 MiB of SRAM, 64 GiB of co-packaged HBM and up to 1.5 TiB of DDR, and a peak of 638 BF16 TFLOPS (<a href="../29_references/#source-321">321, Prabhakar et al., 2024</a>). Graphcore's second-generation IPU (GC200) held 900 MB of SRAM and 1,472 cores on the processor (<a href="../29_references/#source-309">309, Graphcore, 2020</a>); the company's later history is in Table 6.5.</p>
+<p><strong>Many-core RISC-V and capacity-memory cards.</strong> Tenstorrent's Blackhole cards combine 120 Tensix cores with 16 RISC-V cores, 32 GB of GDDR6 at 512 GB/s, 300 W and 664 TFLOPS peak at an 8-bit block floating-point format (<a href="../29_references/#source-312">312, Tenstorrent, 2026</a>); the card's weights sit in GDDR6, so it is not an SRAM-first design, and its Galaxy server pairs 6.2 GB of SRAM with 1 TB of DRAM across 32 chips (<a href="../29_references/#source-314">314, Tenstorrent, 2026</a>). d-Matrix's Corsair card pairs 2 GB of what the vendor calls performance memory with up to 256 GB of off-chip capacity memory and specifies 2,400 TFLOPS at 8 bits (peak) (<a href="../29_references/#source-317">317, d-Matrix, 2024</a>); the sources do not state that the 2 GB is SRAM.</p>
+<p>Etched's undated banner claims racks shipping "this summer" and more than USD 1 billion in contracts (<a href="../29_references/#source-319">319, Etched, 2026</a>); this is announced, not shipped.</p>
+<h2 id="proposition-1-sram-lifts-the-bandwidth-ceiling-for-decode-at-small-batch">Proposition 1: SRAM lifts the bandwidth ceiling for decode at small batch</h2>
+<p>Decode at small batch reads every weight once per token and does about two operations per weight; its arithmetic intensity is low, so the roofline model (proposed by Williams, Waterman and Patterson in 2008; Chapter 2 develops it) (<a href="../29_references/#source-339">339, Williams et al., 2008</a>) places it under the bandwidth slope. Over 20 years peak server FLOPS grew about 3.0 times every two years, DRAM bandwidth about 1.6 times and interconnect bandwidth about 1.4 times, and the authors conclude that memory bandwidth can become the dominant bottleneck for decoder models (<a href="../29_references/#source-322">322, Gholami et al., 2024</a>). A preprint survey reads the mechanism the same way (<a href="../29_references/#source-211">211, Yuan et al., 2024</a>); neither tests any one chip.</p>
+<p>First, a peer-reviewed system on wafer-scale hardware. WaferLLM, from the University of Edinburgh and Microsoft Research, ran LLM inference on a Cerebras WSE-2 and reports 10 to 20 times speedups over A100 GPU clusters running SGLang and vLLM (<a href="../29_references/#source-287">287, He et al., 2025</a>). The result is E2, limited by the previous wafer generation, an older GPU and baselines built by the authors.</p>
+<p>Second, vendor-reported speeds, all E4. At the launch of its hosted service on 27 August 2024 Cerebras reported 450 output tokens per second for Llama 3.1 70B at 16-bit weights and 1,800 for the 8B model (<a href="../29_references/#source-285">285, Cerebras Systems, 2024</a>). NVIDIA reports 3,431 output tokens per second at a 100K context for Gemma 4 31B on an LPX system it stood up in its own data centres, measured by Artificial Analysis, and describes the speed as per user (<a href="../29_references/#source-300">300, Weidman et al., 2026</a>); the measurement is third-party but the system and the report are the vendor's, so it stays at E4. The Cerebras source does not say whether its figures are per user; neither it nor the SambaNova slide states batch or concurrency. They are not throughput per chip, rack or watt. The independent snapshot is in Proposition 3.</p>
+<p>SambaNova's Hot Chips 2024 figure of 114 tokens per second for Llama 3.1 405B at BF16 weights on 16 SN40L chips (<a href="../29_references/#source-305">305, Prabhakar, 2024</a>) is not evidence for the SRAM claim. The weights are 810 GB and the 16 sockets hold about 8.7 GB of SRAM and 1,100 GB of HBM, so the weights sit in HBM (the book's inference). It is an HBM-tier result and is examined below.</p>
+<h3 id="the-bandwidth-ceiling-and-what-it-does-and-does-not-bound">The bandwidth ceiling, and what it does and does not bound</h3>
+<p>The derivation is the book's own (E5), with cited specifications as inputs. For non-speculative decoding of one stream of a dense model, with the weights as the only traffic and read once per token, tokens per second cannot exceed aggregate memory bandwidth divided by the bytes of weights. The bound does not hold for a mixture-of-experts model, which reads only its active parameters, nor under speculative decoding or multi-token prediction, which yield more than one token per read of the weights (Chapter 14); under batching it bounds each stream, not the total. A vendor speed may include such techniques. Table 6.1 applies the bound to a 70-billion-parameter dense model, with an H100 SXM at a stated 3.35 TB/s and 80 GB (<a href="../29_references/#source-43">43, NVIDIA, n.d.</a>), and to the SambaNova case.</p>
+<table>
+<thead>
+<tr>
+<th>Configuration</th>
+<th>Weights</th>
+<th>Aggregate bandwidth</th>
+<th>Single-stream ceiling (tokens/s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 H100 SXM, 8-bit</td>
+<td>70 GB (10 GB spare)</td>
+<td>3.35 TB/s</td>
+<td>47.9</td>
+</tr>
+<tr>
+<td>2 H100, 16-bit</td>
+<td>140 GB (20 GB spare)</td>
+<td>6.7 TB/s</td>
+<td>47.9</td>
+</tr>
+<tr>
+<td>4 H100, 16-bit</td>
+<td>140 GB</td>
+<td>13.4 TB/s</td>
+<td>95.7</td>
+</tr>
+<tr>
+<td>8 H100, 16-bit</td>
+<td>140 GB</td>
+<td>26.8 TB/s</td>
+<td>191.4</td>
+</tr>
+<tr>
+<td>4 WSE-3, 16-bit, wafers read in parallel</td>
+<td>140 GB (35 GB per wafer)</td>
+<td>84 PB/s</td>
+<td>600,000</td>
+</tr>
+<tr>
+<td>4 WSE-3, 16-bit, token passes wafer by wafer</td>
+<td>140 GB</td>
+<td>21 PB/s per stage</td>
+<td>150,000</td>
+</tr>
+<tr>
+<td>16 SN40L, 405B at BF16 (HBM)</td>
+<td>810 GB</td>
+<td>28.8 TB/s at 1.8 TB/s per socket (32 TB/s at about 2 TB/s)</td>
+<td>35.6 (39.5 at about 2 TB/s)</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 6.1: Single-stream decode ceilings, bandwidth divided by weight bytes (derived, E5). Perfect parallel reads and no communication are assumed, so real GPU speeds are lower. Reported for comparison: Cerebras 450 tokens/s for the 70B model at 16 bits (E4) and SambaNova 114 for 405B (E4).</em></p>
+<p>Three readings follow. First, the like-for-like GPU baseline for a 16-bit 70B model is not 48 tokens per second. A tensor-parallel deployment of four or eight H100 has a ceiling of 96 to 191, so the reported 450 is 2.4 to 4.7 times above that ceiling (and above any GPU speed that stays below it). The 330 to 1,300 times by which the reported speed falls below the wafer ceilings (150,000 and 600,000 divided by 450) is a gap between a report and a specification. Against a like-for-like baseline the table supports an advantage of a few times, and only if speculative decoding does not lift the GPU figure.</p>
+<p>Second, the SambaNova figure fails the bound. At 16 sockets and 1.8 to 2 TB/s each, the ceiling for 810 GB is 35.6 to 39.5 tokens per second, and the reported 114 is 2.9 to 3.2 times above it. The SambaNova release of September 2024 itself advertises 132 tokens per second for the same model (<a href="../29_references/#source-306">306, SambaNova Systems, 2024</a>). The slide does not state whether speculative decoding, another batch or another configuration produced the figure; a vendor figure that cannot be reproduced from the specification is treated as such.</p>
+<p>Third, compute does not explain the wafer gap: 140 GFLOP per token at 450 tokens per second is about 63 TFLOP/s, 0.013 per cent of the sparse peak of four wafers (500 PFLOPS).</p>
+<h3 id="open-question-what-limits-the-reported-speeds-on-the-wafer">Open question: what limits the reported speeds on the wafer?</h3>
+<p>The reported 450 tokens per second sits 330 to 1,300 times below the wafer ceilings of Table 6.1. The sources cannot separate two readings.</p>
+<p>The first is a physical limit. The SemiAnalysis report states that Cerebras "shards Llama3 70B across 4x WSE-3" and describes pipeline parallelism that "slices the model layer-wise across wafers and only transfers activations between stages". It argues that the fixed I/O latency of each wafer hop adds to the time per output token, that N stages need N microbatches in flight, each with its own KV cache, and that the KV cache competes for the same 44 GB (E5) (<a href="../29_references/#source-286">286, Xie et al., 2026</a>). On this reading pipeline depth, per-hop latency or cache pressure sets the speed. The reading rests on two premises the sources do not establish: that the hosted service keeps the 70B weights in SRAM across four wafers (a 2026 analyst statement set against a vendor speed of August 2024) and that 450 tokens per second is what one stream receives at the service's limit.</p>
+<p>The second is an operating choice. A provider serving many concurrent streams per wafer shows per-stream speeds far below a batch-1 ceiling by design, and the pipeline needs several microbatches in flight. The Cerebras source does not state concurrency, so the gap may be an operating point and not a limit.</p>
+<p>Neither reading can be excluded. On either, for T0, off-chip bandwidth is not the layer the reported speeds approach, and the chapter cannot name the layer that is.</p>
+<h2 id="proposition-2-the-price-is-capacity">Proposition 2: the price is capacity</h2>
+<p>SRAM is dense in bandwidth and thin in bytes. The SemiAnalysis report states that one WSE-3 holds 44 GB of SRAM, and that a 288 GB GPU or TPU package holds about 6.5 times as much (E5) (<a href="../29_references/#source-286">286, Xie et al., 2026</a>). SRAM growth is unsettled: the analyst infers that SRAM scaling beyond 5 nm has stalled (the analyst's inference), while IEEE Spectrum reports that chipmakers' scaling has slowed but "it's been particularly difficult to shrink SRAM" and records an SRAM block density of 38.1 Mb/mm² for TSMC N2 and Intel 18A (E5) (<a href="../29_references/#source-323">323, Moore, 2025</a>). That source gives no baseline density, so no rate of change is drawn.</p>
+<h3 id="worked-example-chips-and-wafers-needed-to-hold-a-70b-class-model">Worked example: chips and wafers needed to hold a 70B-class model</h3>
+<p>The aim is to count the units of each design that hold the weights of a stated model in the memory where it keeps them. Inputs: 70 billion parameters (assumption, standing for a 70B-class dense model); 1 byte per weight at 8-bit precision, giving 70 GB, and 2 bytes at 16-bit, giving 140 GB (decimal gigabytes); weights only, with no KV cache, activations or overhead, so every count is a minimum. Units needed are the weight bytes divided by the memory per unit, rounded up; 220 MiB is 230.7 MB and 64 GiB is 68.7 GB. All counts are derived (E5) from E2 to E4 inputs. Table 6.2 separates designs whose documents place the weights in on-chip SRAM from tiered designs whose weights sit in a larger tier.</p>
+<table>
+<thead>
+<tr>
+<th>Design</th>
+<th>Where the weights sit</th>
+<th>Source</th>
+<th>Units for 70 GB (8-bit)</th>
+<th>Units for 140 GB (16-bit)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cerebras WSE-3</td>
+<td>SRAM, 44 GB per wafer</td>
+<td>(<a href="../29_references/#source-282">282, Cerebras Systems, n.d.</a>)</td>
+<td>2 wafers</td>
+<td>4 wafers</td>
+</tr>
+<tr>
+<td>NVIDIA Groq 3 LP30</td>
+<td>SRAM, 500 MB per chip (256 chips, 128 GB per rack)</td>
+<td>(<a href="../29_references/#source-299">299, NVIDIA, 2026</a>)</td>
+<td>140 chips, one rack</td>
+<td>280 chips, two racks</td>
+</tr>
+<tr>
+<td>Groq first-generation chip</td>
+<td>SRAM, 220 MiB per chip</td>
+<td>(<a href="../29_references/#source-297">297, Abts et al., 2022</a>)</td>
+<td>304 chips</td>
+<td>607 chips</td>
+</tr>
+<tr>
+<td>Graphcore GC200</td>
+<td>SRAM-first, 900 MB per chip</td>
+<td>(<a href="../29_references/#source-309">309, Graphcore, 2020</a>)</td>
+<td>78 chips</td>
+<td>156 chips</td>
+</tr>
+<tr>
+<td>SambaNova SN40L</td>
+<td>HBM tier, 64 GiB per socket</td>
+<td>(<a href="../29_references/#source-321">321, Prabhakar et al., 2024</a>)</td>
+<td>2 sockets</td>
+<td>3 sockets</td>
+</tr>
+<tr>
+<td>Tenstorrent Blackhole p150</td>
+<td>GDDR6, 32 GB per card</td>
+<td>(<a href="../29_references/#source-312">312, Tenstorrent, 2026</a>)</td>
+<td>3 cards</td>
+<td>5 cards</td>
+</tr>
+<tr>
+<td>d-Matrix Corsair</td>
+<td>Capacity memory, up to 256 GB per card</td>
+<td>(<a href="../29_references/#source-317">317, d-Matrix, 2024</a>)</td>
+<td>1 card</td>
+<td>1 card</td>
+</tr>
+<tr>
+<td>H100 SXM, for comparison</td>
+<td>HBM, 80 GB</td>
+<td>(<a href="../29_references/#source-43">43, NVIDIA, n.d.</a>)</td>
+<td>1 GPU</td>
+<td>2 GPUs</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 6.2: Minimum units whose weight-holding memory holds a 70-billion-parameter model (derived, E5; weights only).</em></p>
+<p>Four readings follow. The 16-bit wafer count of 4 matches the analyst's statement for Llama 3 70B, a consistency check only, since the analyst excludes the KV cache. At 405 billion parameters and 16 bits the arithmetic gives 810 GB and at least 19 wafers (810 divided by 44 is 18.4), with no vendor figure to compare. The 8-bit counts are half the 16-bit counts because the arithmetic is linear; quality at 8 bits is a matter for Chapter 10, and NVIDIA states that testing confirmed no loss of precision or model quality for its own measurement (<a href="../29_references/#source-300">300, Weidman et al., 2026</a>). In power, four CS-3 systems at the datasheet's 27 kW maximum make 108 kW (the book's multiplication of rated maxima, not measured power, so joules per token cannot be stated); rack power is the subject of Chapter 16.</p>
+<p>For the tiered designs the table counts the tier that holds the weights. NVIDIA's LPX tray lists DRAM reachable through fabric expansion logic and the host CPU beside the SRAM (<a href="../29_references/#source-299">299, NVIDIA, 2026</a>), and the SN40L paper is titled <em>Scaling the AI Memory Wall with Dataflow and Composition of Experts</em>. For Tenstorrent and d-Matrix the sources document the tiers but state no design intent.</p>
+<p>The artefact below keeps the assumptions and derived ceilings in one place so that a buyer can change the model size, precision or target and re-run the screening. It is illustrative.</p>
+<pre><code class="language-yaml"># Illustrative screening record (HWD-NR-0602), Chapter 6; a chapter-local example. Inputs cited; derived values are E5.
+screening_record:
+  id: HWD-NR-0602              # screening record under hardware demand profile HWD-NR-0601
+  as_of: 2026-12-04
+  workload: {class: &quot;W3 Decode&quot;, model_parameters: 70000000000, bytes_per_weight: 1, kv_cache_included: false}
+  target: {tokens_per_second_per_user: 20}         # stretch target, stricter than the 12.5 tokens/s of TKL-NR-2501 (assumption)
+  candidates:
+    - {name: hbm_gpu_h100_sxm, memory_gb_per_unit: 80, bandwidth_gb_s_per_unit: 3350, source: 677}
+    - {name: wafer_scale_wse3, memory_gb_per_unit: 44, bandwidth_gb_s_per_unit: 21000000, source: 601}
+    - {name: sram_rack_lpx, memory_gb_per_unit: 128, bandwidth_gb_s_per_unit: 40000000, source: 624}
+    - {name: fpga_hbm_v80, memory_gb_per_unit: 32, bandwidth_gb_s_per_unit: 820, source: 665}
+  derived:                       # units = ceil(70 GB / memory); ceiling = units * bandwidth / 70 GB
+    hbm_gpu_h100_sxm:  {units: 1, ceiling_tokens_s: 47.9, margin_over_target: 2.4}
+    wafer_scale_wse3:  {units: 2, ceiling_tokens_s: 600000, margin_over_target: 30000}
+    sram_rack_lpx:     {units: 1, ceiling_tokens_s: 571429, margin_over_target: 28571}
+    fpga_hbm_v80:      {units: 3, ceiling_tokens_s: 35.1, margin_over_target: 1.8}
+  decision_rule:
+    - &quot;A candidate whose ceiling is below the target is rejected for that target at the stated unit count.&quot;
+    - &quot;A ceiling above the target is an upper bound, not a prediction; ask for a measured result at stated model, precision, context and concurrency.&quot;
+    - &quot;If the model grows or precision doubles, recompute units; if units exceed one rack, ask what the fabric limits.&quot;
+  grade: E5
+  review_point: &quot;at the next generation of any candidate, or when a result is published under a stated method&quot;
+</code></pre>
+<p>The ceilings assume a single stream and a perfectly parallel read of the weights. They reject candidates at a stated unit count and do not rank the survivors: adding GPUs beyond the capacity minimum raises the ceiling (Table 6.1). The long version, with a script that recomputes the table, is in Appendix A.</p>
+<h2 id="proposition-3-independent-evidence-is-thin">Proposition 3: independent evidence is thin</h2>
+<p>What an outsider can check falls in five groups.</p>
+<p><strong>Provider-level benchmarks (E1).</strong> Artificial Analysis measures the speed and latency of API endpoints every 6 hours, under concurrent load, from a Google Cloud region in the United States, averaging run medians over 5 days; its workloads are of about 1,000, 10,000 and 100,000 input tokens and a multi-turn agentic case (<a href="../29_references/#source-38">38, Artificial Analysis, 2026</a>). Its output speed counts reasoning tokens over the request's full duration, so it is not decode-only speed. It measures providers, not chips: the pages opened do not say which hardware a provider uses, and the attribution to Cerebras, Groq and SambaNova hardware is the vendors' (E5). It measures from the United States, so says nothing about latency to a European user.</p>
+<p>On the page for gpt-oss-120b (high), captured on 4 December 2026, 14 providers are listed (<a href="../29_references/#source-337">337, Artificial Analysis, 2026</a>). Speed and latency are 5-day averages to the capture date; the cache-hit rate that enters cost per task was updated on 26 November 2026. Table 6.3 shows eight providers.</p>
+<table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Time per task (minutes)</th>
+<th>Cost per task (USD)</th>
+<th>Time to first answer token (s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cerebras</td>
+<td>0.9</td>
+<td>0.76</td>
+<td>1.55</td>
+</tr>
+<tr>
+<td>Groq</td>
+<td>3.3</td>
+<td>0.58</td>
+<td>5.81</td>
+</tr>
+<tr>
+<td>SambaNova</td>
+<td>3.3</td>
+<td>0.49</td>
+<td>4.56</td>
+</tr>
+<tr>
+<td>Azure</td>
+<td>4.2</td>
+<td>0.35</td>
+<td>4.83</td>
+</tr>
+<tr>
+<td>Baseten</td>
+<td>5.3</td>
+<td>0.24</td>
+<td>5.78</td>
+</tr>
+<tr>
+<td>Crusoe</td>
+<td>5.9</td>
+<td>0.12</td>
+<td>6.88</td>
+</tr>
+<tr>
+<td>CoreWeave</td>
+<td>14.3</td>
+<td>0.0727</td>
+<td>22.12</td>
+</tr>
+<tr>
+<td>DeepInfra</td>
+<td>32.9</td>
+<td>0.0868</td>
+<td>62.31</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 6.3: Artificial Analysis provider snapshot, gpt-oss-120b (high), captured 2026-12-04 (E1; a later re-read of the live page, a rolling average, gave 0.9, 3.2, 3.3, 4.0, 5.3, 5.7, 14.4 and 32.3 minutes, with the same ordering and ratios within about 10 per cent) (<a href="../29_references/#source-337">337, Artificial Analysis, 2026</a>). Time per task and cost per task refer to one Intelligence Index task; time to first answer token includes reasoning time. The eight rows are those for which all three columns were read. The other six providers have times per task of 5.4 (Google Vertex), 8.6 (Nebius), 9.5 (Parasail), 9.6 (Scaleway), 13.3 (Amazon Bedrock) and 16.0 minutes (Together); they leave every ratio below unchanged.</em></p>
+<p>The reading has four parts. Time per task on Cerebras is 3.7 times shorter than on Groq and SambaNova, 4.7 to 36.6 times shorter than on the other eleven, and 15.9 times shorter than on CoreWeave (book's arithmetic). The cost per task moves the other way: 0.76 against 0.0727 dollars is 10.5 times higher, and the three fastest providers are the three most expensive per task; this is a price, not the provider's cost (T2). Second, the snapshot separates one provider and not a class: Groq and SambaNova, the other two providers whose vendors sell SRAM-based hardware, finish a task in 3.3 minutes against 4.2 for Azure and 5.3 for Baseten, within 1.3 to 1.6 times of providers that are not described as SRAM-based. Third, Groq's time to first answer token of 5.81 s is worse than Azure's 4.83 s and Baseten's 5.78 s, and SambaNova's 4.56 s is only marginally better than Azure's, although the class is sold on latency; the metric includes reasoning time, so it reflects reasoning length as much as hardware. Fourth, provider, serving stack, quantisation, speculative decoding, capacity and network path cannot be separated from architecture in this snapshot. It is consistent with the architecture lowering time per task for one provider; it does not show that the architecture is the cause, and it covers one reasoning model in one rolling average. Tokens per second per provider could not be read.</p>
+<p><strong>Audited benchmarks (E1).</strong> MLPerf Inference had 27 submitting organisations in v5.1 (9 September 2025) (<a href="../29_references/#source-338">338, MLCommons, 2025</a>), 24 in v6.0 (1 April 2026) (<a href="../29_references/#source-179">179, MLCommons, 2026</a>) and 30 in v6.1 (16 September 2026, one an individual) (<a href="../29_references/#source-34">34, MLCommons, 2026</a>). None of the three press lists of submitters names Cerebras, Groq, SambaNova, Tenstorrent or d-Matrix, or any vendor whose business is wafer-scale, SRAM-first or FPGA inference; AMD and Intel appear on all three, with GPU and CPU systems, and no FPGA submission is named. The check covered the lists, not the results tables, the Open division or the Edge, Mobile and Tiny suites, and no source says why a vendor does not submit. The claim is only that no list of three rounds names these vendors and that no audited comparison of the class with GPUs was found there.</p>
+<p><strong>Peer-reviewed measurements (E2).</strong> WaferLLM (above) and the vendor-authored papers on Groq's chips (<a href="../29_references/#source-297">297, Abts et al., 2022</a>), (<a href="../29_references/#source-298">298, Abts et al., 2020</a>) and SambaNova's SN40L (<a href="../29_references/#source-321">321, Prabhakar et al., 2024</a>). The last three are not independent of the vendor.</p>
+<p><strong>Press tests (E5).</strong> The Register reviewed Tenstorrent's QuietBox in November 2025. On one P150 card, Llama 3.1 8B reached about half of the theoretical memory-bandwidth performance in batch-1 decode; Llama 3.3 70B, which does not fit one or two cards at 8-bit block floating point, reached about 41 per cent on four cards (a QuietBox), and four cards served 1.78 times the requests of one. The reviewer suspected kernels tuned for the earlier generation and called the software stack unpolished (<a href="../29_references/#source-316">316, The Register, 2025</a>). One reviewer, one date, no repeatable script: it shows only that the gap between specification and result can be large for a young software stack.</p>
+<p><strong>Everything else (E3 and E4).</strong> Specifications, announcements and vendor claims, including comparisons whose baselines are not named: "up to 30 times faster inference than GPU systems" for the CS-4 (<a href="../29_references/#source-288">288, Cerebras Systems, 2026</a>), "5X faster" and "3X lower total cost of ownership" for the SN50 (<a href="../29_references/#source-307">307, SambaNova Systems, 2026</a>) and "10x faster than leading GPU systems" for video generation on Tenstorrent's Galaxy (<a href="../29_references/#source-314">314, Tenstorrent, 2026</a>). They are not repeated as results.</p>
+<h2 id="the-dated-record">The dated record</h2>
+<p>Table 6.4 lists the products of the class with the figure, the grade, the source and what limits the figure. Only some rows document availability; the others are marked as announced or give the earliest documented date. Forward statements are <em>expected</em>, on the company's statement.</p>
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Year (available, or status)</th>
+<th>Figure</th>
+<th>Grade</th>
+<th>Source</th>
+<th>Limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Graphcore Colossus MK2 (GC200)</td>
+<td>2020 announced; shipments planned from Q4 2020</td>
+<td>900 MB SRAM, 1,472 cores</td>
+<td>E3</td>
+<td>(<a href="../29_references/#source-309">309, Graphcore, 2020</a>)</td>
+<td>Shipped volume not verified</td>
+</tr>
+<tr>
+<td>Groq first-generation chip</td>
+<td>2024 (GroqCloud, earliest documented, February); papers of 2020 and 2022</td>
+<td>220 MiB SRAM per chip; design maximum 10,440 chips</td>
+<td>E2</td>
+<td>(<a href="../29_references/#source-297">297, Abts et al., 2022</a>), (<a href="../29_references/#source-304">304, Groq, 2024</a>)</td>
+<td>Authors from Groq; maximum is a design, not a deployment</td>
+</tr>
+<tr>
+<td>Cerebras CS-3 (WSE-3)</td>
+<td>2024 (vendor: shipping from 12 March to select customers)</td>
+<td>44 GB SRAM, 21 PB/s, 125 PFLOPS FP16 sparse peak, 27 kW max per system</td>
+<td>E3</td>
+<td>(<a href="../29_references/#source-282">282, Cerebras Systems, n.d.</a>), (<a href="../29_references/#source-284">284, Cerebras Systems, 2024</a>)</td>
+<td>Peak with sparsity; shipping is the vendor's statement</td>
+</tr>
+<tr>
+<td>Cerebras Inference, Llama 3.1 70B, 16-bit</td>
+<td>2024 (service opened 27 August)</td>
+<td>450 output tokens/s</td>
+<td>E4</td>
+<td>(<a href="../29_references/#source-285">285, Cerebras Systems, 2024</a>)</td>
+<td>Vendor settings; no batch or concurrency; "per user" not stated</td>
+</tr>
+<tr>
+<td>Cerebras on gpt-oss-120b (high)</td>
+<td>Snapshot captured 2026-12-04</td>
+<td>0.9 min per task against 3.3 to 32.9 for 13 other providers</td>
+<td>E1</td>
+<td>(<a href="../29_references/#source-337">337, Artificial Analysis, 2026</a>), (<a href="../29_references/#source-38">38, Artificial Analysis, 2026</a>)</td>
+<td>One reasoning model; provider level; hardware not stated by the benchmarker</td>
+</tr>
+<tr>
+<td>SambaNova SN40L</td>
+<td>2024 (SambaNova Cloud opened 10 September)</td>
+<td>520 MiB SRAM, 64 GiB HBM, 1.5 TiB DDR; 638 BF16 TFLOPS peak; 405B at 114 tokens/s on 16 chips</td>
+<td>E2 (paper), E4 (speed)</td>
+<td>(<a href="../29_references/#source-321">321, Prabhakar et al., 2024</a>), (<a href="../29_references/#source-305">305, Prabhakar, 2024</a>), (<a href="../29_references/#source-306">306, SambaNova Systems, 2024</a>)</td>
+<td>Vendor-run; weights in HBM; speed above the bound of Table 6.1; HBM bandwidth 1.8 TB/s in the paper's table, about 2 TB/s in its text</td>
+</tr>
+<tr>
+<td>NVIDIA Groq 3 LPX</td>
+<td>Announced "in full production" 2026-08-24</td>
+<td>500 MB SRAM, 150 TB/s per chip; rack of 256 chips, 128 GB; 3,431 tokens/s on Gemma 4 31B at 100K context</td>
+<td>E3 (spec), E4 (speed)</td>
+<td>(<a href="../29_references/#source-299">299, NVIDIA, 2026</a>), (<a href="../29_references/#source-300">300, Weidman et al., 2026</a>), (<a href="../29_references/#source-301">301, NVIDIA, 2026</a>)</td>
+<td>Rack 315 PFLOPS against 16 trays of 19.2 PFLOPS (307), and 40 PB/s against 256 x 150 TB/s (38.4), in the same page; customer service not shown</td>
+</tr>
+<tr>
+<td>SambaNova SN50</td>
+<td>Announced 2026-02-24; shipping "later this year" is <em>expected</em> on SambaNova's statement</td>
+<td>"5X faster", "3X lower total cost of ownership" (vendor)</td>
+<td>E4</td>
+<td>(<a href="../29_references/#source-307">307, SambaNova Systems, 2026</a>)</td>
+<td>Baselines named only as "competitive chips" and "GPUs"; not shown as shipped</td>
+</tr>
+<tr>
+<td>Cerebras CS-4</td>
+<td>Announced 2026-08-18; first shipments "this quarter" and "full production" soon are <em>expected</em> on Cerebras's statements</td>
+<td>Up to 10 times throughput per watt of CS-3 (vendor)</td>
+<td>E4</td>
+<td>(<a href="../29_references/#source-288">288, Cerebras Systems, 2026</a>), (<a href="../29_references/#source-292">292, Cerebras Systems Inc, 2026</a>)</td>
+<td>No wattage or SRAM stated; shipment unconfirmed</td>
+</tr>
+<tr>
+<td>Tenstorrent Blackhole p150a</td>
+<td>On sale 2026-12-04</td>
+<td>32 GB GDDR6, 664 TFLOPS BLOCKFP8 peak, 300 W, USD 1,399 list</td>
+<td>E3</td>
+<td>(<a href="../29_references/#source-312">312, Tenstorrent, 2026</a>), (<a href="../29_references/#source-313">313, Tenstorrent, 2026</a>)</td>
+<td>Shop list price at one date; a press test on four cards (Llama 3.3 70B) reached 41 per cent of theoretical bandwidth performance (E5) (<a href="../29_references/#source-316">316, The Register, 2025</a>)</td>
+</tr>
+<tr>
+<td>d-Matrix Corsair</td>
+<td>Sampling from 2024; broad availability planned for Q2 2025; "full production" announced 2026-06-09</td>
+<td>2,400 TFLOPS 8-bit peak; 2 GB performance memory, up to 256 GB capacity memory</td>
+<td>E3, E4</td>
+<td>(<a href="../29_references/#source-317">317, d-Matrix, 2024</a>), (<a href="../29_references/#source-318">318, d-Matrix, 2026</a>)</td>
+<td>General availability not established; planned date missed. The release cites a Gimlet Labs study that mixes measured and modelled data, in which Corsair runs the speculative-decoding draft step beside GPUs and a request time of about 25 seconds falls to about 2 seconds (vendor-cited, E4)</td>
+</tr>
+<tr>
+<td>Etched (rack-scale product)</td>
+<td>"First racks ship this summer" (undated) is <em>expected</em> on Etched's statement</td>
+<td>None verified</td>
+<td>E4</td>
+<td>(<a href="../29_references/#source-319">319, Etched, 2026</a>)</td>
+<td>No dated delivery, no independent figure</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 6.4: Dated record of SRAM-centric, wafer-scale and dataflow products (as of 2026-12-04). The links in the source column are to the bibliography entries listed under Sources.</em></p>
+<h2 id="proposition-4-the-commercial-record-points-both-ways-with-hybrids-prominent">Proposition 4: the commercial record points both ways, with hybrids prominent</h2>
+<p>The record shows what buyers and investors did with the architecture; a company can fail with a sound design. Table 6.5 sets it out; products are in Table 6.4.</p>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Event</th>
+<th>Grade</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2020-07-15</td>
+<td>Graphcore announces the GC200 IPU and M2000</td>
+<td>E3</td>
+<td>(<a href="../29_references/#source-309">309, Graphcore, 2020</a>)</td>
+</tr>
+<tr>
+<td>2023-10-19</td>
+<td>Press reports Graphcore's 2022 accounts: revenue USD 2.7 million, pre-tax loss USD 204.6 million, a "material uncertainty" over going concern</td>
+<td>E5</td>
+<td>(<a href="../29_references/#source-311">311, Ganguly, 2023</a>)</td>
+</tr>
+<tr>
+<td>2024-07-11</td>
+<td>Graphcore announces its acquisition by SoftBank Group; it becomes a wholly owned subsidiary; price undisclosed</td>
+<td>E4</td>
+<td>(<a href="../29_references/#source-99">99, Graphcore, 2024</a>)</td>
+</tr>
+<tr>
+<td>2025-09-12</td>
+<td>Intel closes the sale of 51 per cent of Altera to Silver Lake (equity value of the 51 per cent about USD 3.3 billion)</td>
+<td>E2</td>
+<td>(<a href="../29_references/#source-330">330, Intel Corporation, 2025</a>)</td>
+</tr>
+<tr>
+<td>2025-12-24</td>
+<td>Groq announces a non-exclusive licence of its inference technology to NVIDIA; its founder, president and other staff join NVIDIA; Groq continues with a new chief executive</td>
+<td>E4</td>
+<td>(<a href="../29_references/#source-296">296, Groq, 2025</a>)</td>
+</tr>
+<tr>
+<td>2026-01-14</td>
+<td>OpenAI and Cerebras announce a multi-year agreement for 750 MW of Cerebras systems, rolled out in stages from 2026 (<em>expected</em>, on the announcement)</td>
+<td>E4</td>
+<td>(<a href="../29_references/#source-293">293, Cerebras Systems, 2026</a>)</td>
+</tr>
+<tr>
+<td>2026-02-24</td>
+<td>SambaNova announces a Series E of more than USD 350 million with Intel as an investor; Intel's reported acquisition talks (about USD 1.6 billion) had not produced an acquisition</td>
+<td>E4, E5</td>
+<td>(<a href="../29_references/#source-307">307, SambaNova Systems, 2026</a>), (<a href="../29_references/#source-320">320, CNBC, 2026</a>)</td>
+</tr>
+<tr>
+<td>2026-04-27</td>
+<td>AMD notice XCN26004 discontinues the Alveo U50, the VCK5000 and the Varium C1100 with no direct replacement</td>
+<td>E3</td>
+<td>(<a href="../29_references/#source-326">326, AMD, 2026</a>)</td>
+</tr>
+<tr>
+<td>2026-05-13</td>
+<td>Cerebras prices its initial public offering, after withdrawing an earlier filing in 2025</td>
+<td>E4, E5</td>
+<td>(<a href="../29_references/#source-289">289, Cerebras Systems, 2026</a>), (<a href="../29_references/#source-290">290, CNBC, 2026</a>)</td>
+</tr>
+<tr>
+<td>2026-07-08</td>
+<td>SambaNova announces the first close of a USD 1 billion Series F at USD 11 billion post-money</td>
+<td>E4</td>
+<td>(<a href="../29_references/#source-308">308, SambaNova Systems, 2026</a>)</td>
+</tr>
+<tr>
+<td>2026-08-17</td>
+<td>Groq announces that it raised USD 1 billion in summer 2026 (USD 650 million in June and a USD 350 million Series A subject to closing conditions)</td>
+<td>E4</td>
+<td>(<a href="../29_references/#source-302">302, Groq, 2026</a>)</td>
+</tr>
+<tr>
+<td>2026-10-19</td>
+<td>Tenstorrent announces a USD 1.5 billion Series E at USD 6.2 billion</td>
+<td>E4</td>
+<td>(<a href="../29_references/#source-315">315, Tenstorrent, 2026</a>)</td>
+</tr>
+<tr>
+<td>2026-11-12</td>
+<td>Cerebras reports Q3 revenue of USD 210.8 million and USD 26.1 billion of remaining performance obligations</td>
+<td>E4</td>
+<td>(<a href="../29_references/#source-292">292, Cerebras Systems Inc, 2026</a>)</td>
+</tr>
+<tr>
+<td>2027-05-31</td>
+<td>Microsoft retires the Azure NP-series FPGA virtual machines (<em>expected</em>, on Microsoft's schedule)</td>
+<td>E3</td>
+<td>(<a href="../29_references/#source-325">325, Microsoft, 2026</a>)</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 6.5: Dated commercial record of the class (as of 2026-12-04). Funding and valuation figures are company statements. Rule for filings: a regulated filing by a third party to a transaction (the Intel Form 8-K) and a public body's text are E2; a company's own results release, even when filed as an exhibit, is vendor-reported (E4).</em></p>
+<p><strong>Cerebras is the strongest commercial case, and its record is contracted, not delivered.</strong> The company reports USD 26.1 billion of contracted backlog and 700 gross megawatts of data-centre capacity secured for delivery by the end of 2027 (<em>expected</em>, on the company's results release), with signed contracts for additional capacity in Norway and Finland (<a href="../29_references/#source-292">292, Cerebras Systems Inc, 2026</a>). The filing for the quarter ended 30 September 2026 reports USD 72.4 million of revenue from OpenAI in the quarter, net of warrant amortisation, and 750 MW of inference capacity that OpenAI is contractually committed to purchase (<a href="../29_references/#source-291">291, Cerebras Systems Inc, 2026</a>). Backlog is not delivered capacity, the 750 MW is one customer's commitment, and the filings do not say how much has been delivered or how much of the backlog rests on that agreement; OpenAI's page on a research-preview model served on Cerebras hardware notes limited access and queuing while capacity ramps (<a href="../29_references/#source-294">294, OpenAI, 2026</a>).</p>
+<p><strong>The incumbent licensed the SRAM design and kept HBM beside it.</strong> The Groq transaction is a licence plus hiring, not a purchase of the company, on Groq's own wording (<a href="../29_references/#source-296">296, Groq, 2025</a>). Groq's release of August 2026 speaks of the prior company having exited to NVIDIA "for $17 billion" (<a href="../29_references/#source-302">302, Groq, 2026</a>); the figure is Groq's characterisation, and no primary statement from NVIDIA was found. The product pairs the SRAM chip with HBM-based GPUs (<a href="../29_references/#source-299">299, NVIDIA, 2026</a>). Groq's chief executive wrote on 2 December 2026 that the company, with about 54 MW of live capacity by its own count, will expand with LPX and Vera Rubin systems in 2027 (<a href="../29_references/#source-303">303, Gupta, 2026</a>); that is <em>expected</em>, on the letter, and "live capacity" is not defined.</p>
+<p><strong>The independent companies have raised capital, and the record reads two ways.</strong> One reading is dependence: Graphcore, after a reported going-concern warning, became a subsidiary of SoftBank and announced in October 2025 up to GBP 1 billion over ten years for a Bengaluru campus, naming no product (<a href="../29_references/#source-310">310, Graphcore, 2025</a>); SambaNova's acquisition by Intel was reported, not confirmed by either company, and did not happen, while Intel joined the Series E. The other reading is confidence: valuations of USD 11 billion (SambaNova) and USD 6.2 billion (Tenstorrent), a USD 1 billion raise by Groq and a USD 26.1 billion backlog are not what failing companies show. Raising capital is normal for chip companies, and the chapter holds no baseline of earlier entrants against which to call this class weaker or stronger.</p>
+<p>Read together, the record shows capital and demand flowing to the class, the SRAM design absorbed into a GPU vendor's system, and hybrids throughout (LPX, SambaNova's tiers, Corsair beside GPUs). It does not show that SRAM-only is unsound, since a licence can be taken because a design is valuable; the weight against SRAM-only rests on Proposition 2.</p>
+<h2 id="proposition-5-fpgas-win-at-batch-1-and-in-niches-and-trail-per-card-on-bandwidth">Proposition 5: FPGAs win at batch 1 and in niches, and trail per card on bandwidth</h2>
+<p>A field-programmable gate array is reconfigurable logic: the arithmetic and memory paths are wired to fit one model and can be changed after delivery. It gives low, predictable latency at batch 1 and freedom of numerical format, and gives up clock rate, area efficiency and, in current devices, bandwidth per card.</p>
+<p><strong>What the peer-reviewed evidence shows.</strong> Microsoft's Brainwave NPU on a Stratix 10 FPGA reported more than an order of magnitude lower latency than a Titan Xp GPU on large recurrent networks at batch 1, the largest GRU at 74.8 per cent of peak against 3.3 (<a href="../29_references/#source-324">324, Fowers et al., 2018</a>). It is peer-reviewed (E2), by the vendor, on pre-production silicon, on RNN layers and not transformers, with the FPGA in block floating point and the GPU in float32: not equal precision. FlightLLM (2024) is the nearest peer-reviewed study of LLM decode: on an Alveo U280 it reports 6.7, 4.6, 6.0 and 4.2 times the tokens per joule of V100S-naive, A100-naive, V100S-optimised and A100-optimised for OPT-6.7B at batch 1 (E2) (<a href="../29_references/#source-333">333, Zeng et al., 2024</a>). The FPGA ran a compressed model with 3.5-bit average weights, power came from a board utility against a GPU profiler so the boundaries differ, and the GPUs are of 2020 and earlier. The paper states that the advantage shrinks as batch grows; its Versal result is simulated. A preprint reports 727 tokens per second at 46 W for a ternary 2.7B model on an FPGA design (E4) (<a href="../29_references/#source-334">334, Yin et al., 2025</a>); the model differs from the baseline's, so it is not a like-for-like energy per token.</p>
+<p><strong>What the specifications say.</strong> The book's arithmetic from vendor specifications (E5) puts the gap in bandwidth per card. In the 75 W class the discontinued Alveo V70 has 76.8 GB/s of external memory bandwidth against 300 GB/s for the NVIDIA L4, a ratio of 3.9, at a peak of 404 against 485 INT8 TOPS, a ratio of 1.2, both with sparsity (<a href="../29_references/#source-327">327, AMD, n.d.</a>) and (<a href="../29_references/#source-335">335, NVIDIA, n.d.</a>). In the HBM class the Alveo V80 has 820 GB/s against 3,350 GB/s for the H100 SXM, a ratio of 4.1, at 190 W against 700 W (<a href="../29_references/#source-328">328, AMD, n.d.</a>) and (<a href="../29_references/#source-43">43, NVIDIA, n.d.</a>). Per watt the two are close: 4.3 against 4.8 GB/s per watt. For bandwidth-bound decode at rated power that suggests near parity in energy per token, so the claim that FPGAs lose holds per card and not per watt, and it is not shown in euros, since no verified list price was found for any of these cards. The V80 page positions it as a compute and networking card and gives no AI figure, so it is not an inference-tested part.</p>
+<p><strong>The strongest case for the FPGA, and the answer.</strong> A buyer can scale cards, the batch-1 latency market may be larger than assumed, and near parity per watt makes energy per token competitive. The answer is that matching one H100's bandwidth needs about four V80 cards and the fabric between them, that no measured LLM result on the V80 was found, and that the FPGA evidence for LLMs compares compressed models with GPUs of 2020 and earlier. The case is open, not refuted.</p>
+<p><strong>Where FPGAs are the right part.</strong> Latency in nanoseconds is a different market. Small neural networks built with hls4ml for particle-physics triggers reach latencies on the scale of 100 ns (<a href="../29_references/#source-331">331, Duarte et al., 2018</a>), and a CMS anomaly-detection model was tested in the FPGAs of the Global Trigger test crate during Run 3, where the decision has a 50 ns budget (<a href="../29_references/#source-336">336, Gandrakota, 2024</a>). In MLPerf Tiny-era work, FPGA designs reached latencies as low as 20 microseconds and energy as low as 30 microjoules per inference on microcontroller-class tasks (<a href="../29_references/#source-332">332, Borras et al., 2022</a>).</p>
+<p><strong>The toolchain and the vendor record.</strong> No quantitative source on development effort was found. AMD's Vitis AI 6.1 documentation states that its NPU "replaces the deprecated" earlier DPU architecture (<a href="../29_references/#source-329">329, AMD, n.d.</a>). The vendor record (Table 6.5) is a retreat from the data-centre accelerator card: AMD's notice XCN26004 sets last-time-buy at 30 October 2026 and last deliveries on 2 April 2027 (<em>expected</em>, on the notice) (<a href="../29_references/#source-326">326, AMD, 2026</a>); the V70 page says it is discontinued, without a date (<a href="../29_references/#source-327">327, AMD, n.d.</a>); Microsoft recommends GPU families in place of its retiring FPGA virtual machines and gives no reason (<a href="../29_references/#source-325">325, Microsoft, 2026</a>). No source opened says that Brainwave as a service was retired. These facts show a retreat from the FPGA accelerator card in the data centre, not that the FPGA lacks a future in the niches above.</p>
+<h2 id="proposition-6-europe-in-this-class">Proposition 6: Europe in this class</h2>
+<p><strong>IT4LIA at Cineca (Italy).</strong> On 22 April 2026 EuroHPC JU signed a procurement contract, within a co-funded total budget of EUR 290 million, with E4 Computer Engineering and Dell for an AI Factory system: an NVIDIA GB200 NVL4 system and a dedicated European inference partition with SiPearl CPUs and Axelera AI inference accelerators; EuroHPC funds 50 per cent (E2) (<a href="../29_references/#source-77">77, European High Performance Computing Joint Undertaking, 2026</a>). It is a public procurement of a non-GPU European accelerator in a minority role beside a GPU system, not a wafer-scale or SRAM-dataflow one; the release gives no number of accelerators, and a signature is not delivery.</p>
+<p><strong>EPCC and LRZ.</strong> The University of Edinburgh's EPCC runs four Cerebras CS-3 systems, in service from 8 April 2025, which it offers as a regional AI service for academia, public-sector bodies and companies and which the vendor says runs Cerebras Inference; the United Kingdom is in Europe but not in the European Union (E4) (<a href="../29_references/#source-342">342, Cerebras Systems, 2025</a>). The Leibniz Supercomputing Centre in Germany made a CS-2 available to researchers on 15 December 2022 by case-by-case assessment (E2) (<a href="../29_references/#source-343">343, Leibniz-Rechenzentrum, 2022</a>); its present status was not verified.</p>
+<p><strong>Hosted capacity in Europe.</strong> Groq announced in July 2025 a European footprint in Helsinki hosted by Equinix, without stating capacity (E4) (<a href="../29_references/#source-344">344, Groq, 2025</a>). Cerebras announced in March 2025 an unnamed European site for the fourth quarter of 2025 (<a href="../29_references/#source-295">295, Cerebras Systems, 2025</a>) and in November 2026 signed contracts for capacity in Norway and Finland (<a href="../29_references/#source-292">292, Cerebras Systems Inc, 2026</a>); whether European capacity operates was not verified. For a European buyer these items concern where a service runs and who controls it (T5), not chip architecture.</p>
+<p><strong>European silicon.</strong> The European supplier of an SRAM-first accelerator in the evidence is Graphcore, a United Kingdom company whose GC200 held 900 MB of SRAM per chip; it is now a subsidiary of SoftBank, and its present product status is not stated in the sources opened (Table 6.5). In the Union, DARE (Digital Autonomy with RISC-V in Europe) runs from 1 March 2025 to 28 February 2030 with a budget of EUR 240 million, is coordinated by the Barcelona Supercomputing Centre with 38 partners from 13 countries, and develops three chiplets, among them an AI processing unit for inference (E2) (<a href="../29_references/#source-264">264, EuroHPC JU, n.d.</a>). Axelera AI announced a grant of up to EUR 61.6 million under DARE for its Titania inference chiplet (<a href="../29_references/#source-340">340, Axelera AI, 2025</a>); in November 2026 it described Titania as a digital in-memory computing architecture with 128 GB of LPDDR6 per package, production start in Q3 2027 and customer commitments into early 2028 (E4) (<a href="../29_references/#source-341">341, Axelera AI, 2026</a>). Both dates are <em>expected</em> on the company's statements; the product is announced, not shipping, and is an in-memory design of the kind Chapter 8 treats.</p>
+<p>The search covered EuroHPC, the AI Factory procurements opened, DARE and vendor announcements, not Jülich, BSC, CSC, Swedish centres or Openchip. Within that scope Europe hosts and funds; Graphcore is the one European SRAM-first design found, and no European wafer-scale accelerator was found. For dependency (Chapter 20): a buyer who wants this class today buys it from non-European suppliers, and the sovereignty question is where the service runs, who operates it and what the exit is.</p>
+<h2 id="the-counter-position-at-its-best-and-what-this-book-concludes">The counter-position at its best, and what this book concludes</h2>
+<p>The strongest case for the view that SRAM-centric designs are the end state for decode runs as follows. Decode is where the tokens of reasoning and agentic workloads are spent, so per-user speed determines how long a task takes. The memory wall is a ratio that has widened for 20 years (<a href="../29_references/#source-322">322, Gholami et al., 2024</a>), and SRAM removes it at its source. One independent snapshot shows the Cerebras-served model finishing a task 3.7 to 37 times faster than 13 others (<a href="../29_references/#source-337">337, Artificial Analysis, 2026</a>). Cerebras is the strongest commercial case of the class, with a USD 26.1 billion backlog, an agreement for 750 MW with OpenAI and a public offering (<a href="../29_references/#source-292">292, Cerebras Systems Inc, 2026</a>) and (<a href="../29_references/#source-293">293, Cerebras Systems, 2026</a>). NVIDIA has licensed Groq's inference technology and built a product from it (<a href="../29_references/#source-296">296, Groq, 2025</a>) and (<a href="../29_references/#source-301">301, NVIDIA, 2026</a>). Capacity, the argument continues, is met by adding chips.</p>
+<p>The case is strong on speed and weaker as a statement about an end state, for three reasons. First, capacity is the vendors' own stated limit, from Cerebras's trade-off statement (<a href="../29_references/#source-283">283, Lie, 2025</a>) to NVIDIA's "capacity is finite" (<a href="../29_references/#source-299">299, NVIDIA, 2026</a>); the arithmetic of Table 6.2 puts a 70B-class model at 2 to 4 wafers or several hundred chips at 16 bits, before a KV cache that grows with context and users. Second, Table 6.3 shows speed bought at a higher price per task, so the choice depends on what a second of latency is worth; for bulk work the case is not made. Third, the one independent measurement separates one provider and not the class, and the Cerebras backlog is contracted, not delivered, and rests partly on one agreement. On the other side, the commercial evidence points both ways (Proposition 4), and whether SRAM capacity will grow enough to change the capacity argument is unsettled (Proposition 2). What the evidence supports is that SRAM has become the fast tier of decode for latency-sensitive work. The book's conclusion, drawn here and in the Summary, is that the end state for decode is more likely a hierarchy, with the proportion of SRAM set by the latency target and the model, and that for a given buyer fit determines the choice. That is the book's reading, held open until audited results exist.</p>
+<h3 id="across-the-usage-modes">Across the usage modes</h3>
+<p>The demand side of this class is the series' usage modes (<em>AI Governance</em>, Chapter 2) (<a href="../29_references/#source-2">2, Nordqvist, 2026</a>). The right-hand column is the book's reading, not a finding of a source.</p>
+<table>
+<thead>
+<tr>
+<th>Usage mode</th>
+<th>Relevance of this class (the book's reading)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mode 0 Ambient AI</td>
+<td>None. Small embedded models run on the parts of Chapter 7.</td>
+</tr>
+<tr>
+<td>Mode 1 Conversational assistants</td>
+<td>Possible, where interactive latency is a differentiator. Where a person reads the answer, speed beyond the reader's has bounded value.</td>
+</tr>
+<tr>
+<td>Mode 2 Embedded workplace assistants</td>
+<td>Low. Calls are short and the assistant is usually a service of a larger suite whose hardware the buyer does not choose.</td>
+</tr>
+<tr>
+<td>Mode 3 Agentic work tools</td>
+<td>Strong fit in principle: sequential calls and reasoning tokens make time per task the metric, which is the metric of Table 6.3.</td>
+</tr>
+<tr>
+<td>Mode 4 Built AI applications</td>
+<td>Depends on the application's latency target; screen with the record above, then test.</td>
+</tr>
+<tr>
+<td>Mode 5 Autonomous production agents</td>
+<td>Strong fit in principle for long chains with latency budgets, with the caution that a faster loop is also a faster failure and the stop path must still run outside the system it stops (<em>AI Governance</em>, Chapter 13).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="nordvik-region-and-hansa-mutual">Nordvik Region and Hansa Mutual</h3>
+<p><em>Illustrative; the figures are assumptions, and nothing below adds a fact to the profiles in <code>docs/EXAMPLE_ORGANISATIONS.md</code>.</em></p>
+<p><strong>Nordvik Region</strong> has no data centre of its own, and its citizen-facing assistant (Mode 1 Conversational assistants) is W2 Prefill and W3 Decode at interactive latency. The worked case of the series is TKL-NR-2501 in Chapter 25 (12.5 tokens per second per user); the chapter-local records here, HWD-NR-0601, TKL-NR-0601 and the screening record HWD-NR-0602, are illustrative and superseded for that case by it. They set the 70B-class model as a stretch case at 20 tokens per second per user at the 95th percentile (an assumption). At that target the screening rejects nothing on speed: the ceilings of the H100 (47.9) and the FPGA cards (35.1) are 2.4 and 1.8 times the target, a thin margin for upper bounds that a real stack will not reach, and the SRAM ceilings are more than four orders of magnitude above it. The decisive constraints are data residency for health and social-care records, and public procurement. European hosting is only announced or signed capacity (Helsinki, Norway, Finland), so Nordvik does not use it for records under residency rules until a European operating site, a procurement contract and an exit condition exist. It sets a review point at the next MLPerf Inference round whose submitter list includes a vendor of the class (none did in three rounds) and keeps the class as a candidate for latency-critical work only.</p>
+<p><strong>Hansa Mutual</strong> runs agents and assistants for claims and underwriting at volume in a commercial cloud inside the Union (W2 and W3), and a fixed-size inference estate in German colocation. Its illustrative records HWD-HM-0601 and TKL-HM-0601 take time per task and cost per task, not tokens per second, as the metric for agentic claims workloads, at stated model, precision and concurrency (targets to be set by the claims function). Table 6.2 shows what a wafer-scale or SRAM-rack design would demand of the colocation estate: two to four wafers, or one to two racks of 256 chips, per 70B-class replica before a KV cache, and rated power of the order of 100 kW for the wafers. On those inputs the class is a candidate for a latency tier bought as a service inside the Union, not for the fixed estate, and cost per claim handled, against the price per task of Table 6.3, settles whether it pays. The exit condition is this book's, not a quotation of the series: no workload may depend on a single hosted provider without a second route.</p>
+<h2 id="summary">Summary</h2>
+<p>This chapter tested T1 and T0 on the architectures that keep weights in on-chip SRAM, stream them across a fabric or implement them in reconfigurable logic. On <strong>L2 Memory</strong>, the evidence is consistent with SRAM-centric and wafer-scale designs lifting the off-chip bandwidth ceiling of <strong>W3 Decode</strong> at small batch: a peer-reviewed system on the previous wafer generation reports 10 to 20 times speedups over A100 clusters (E2), vendors report hundreds to thousands of tokens per second (E4), and one independent snapshot shows a Cerebras-served model finishing a task 3.7 to 37 times faster than 13 others, at the highest cost (E1). Against a like-for-like 16-bit baseline the reported Cerebras speed is 2.4 to 4.7 times the four- to eight-H100 ceiling, and the SambaNova 405B figure exceeds the bound set by its own HBM specification. The snapshot measures providers, not architectures.</p>
+<p>The price is capacity: weights alone of a 70-billion-parameter model need 2 to 4 wafers, 140 to 280 chips of the newest SRAM design or 300 to 600 of the first, and the designs of the class that sell today pair SRAM with a larger tier. Independent evidence is thin: no dedicated vendor is on the press lists of submitters of three MLPerf Inference rounds, and the rest of the record is E3 and E4. The commercial record points both ways: large contracted demand and a licence to NVIDIA on one side, continuing capital needs and discontinued FPGA cards on the other. FPGAs hold niches measured in nanoseconds and microseconds and trail per card on bandwidth, with near parity per watt on the specifications. Europe hosts, buys and funds; Graphcore is the European SRAM-first design found.</p>
+<p>For T1 the chapter's support is by argument and not by observation: fit in this class depends on batch, latency target and capacity, but no source states batch for any SRAM result, and the observation that would test T1, a batch sweep for one model on one system at stated latency, is missing. For T0 the chapter supports the thesis in part: in the Chapter 2 sense, off-chip bandwidth is no longer the layer that the reported speeds of this class approach, and what limits them is open, a physical limit of the wafer pipeline or an operating choice. Capacity limits deployable size and cost, and fabric or software may limit speed next (the book's reading). The <em>expected</em> developments, each on a company's statement, are Groq's LPX capacity in 2027, CS-4 shipments and the Titania production start in Q3 2027; the <em>observable</em> test is a published, audited result from a vendor of the class. Chapter 7 turns to CPUs, NPUs and the edge.</p>
+<h2 id="sources">Sources</h2>
+<ol>
+<li><strong>Nordqvist, G. (2026).</strong> <em>AI Governance: Governing Artificial Intelligence in European Enterprises and Public Authorities.</em> The Transformed Architecture, Book 2. (<a href="../29_references/#source-2">2, Nordqvist, 2026</a>)</li>
+<li><strong>Cerebras Systems (n.d.).</strong> <em>CS-3 and WSE-3 datasheet.</em> (<a href="../29_references/#source-282">282, Cerebras Systems, n.d.</a>)</li>
+<li><strong>Lie, S. (2025).</strong> <em>The Cerebras Wafer-Scale Architecture for Deep Learning.</em> Cerebras Systems. (<a href="../29_references/#source-283">283, Lie, 2025</a>)</li>
+<li><strong>Cerebras Systems (2024).</strong> <em>Cerebras CS-3.</em> (<a href="../29_references/#source-284">284, Cerebras Systems, 2024</a>)</li>
+<li><strong>Cerebras Systems (2024).</strong> <em>Cerebras Launches the World's Fastest AI Inference.</em> (<a href="../29_references/#source-285">285, Cerebras Systems, 2024</a>)</li>
+<li><strong>Xie, M. et al. (2026).</strong> <em>Cerebras: Faster Tokens Please.</em> SemiAnalysis. (<a href="../29_references/#source-286">286, Xie et al., 2026</a>)</li>
+<li><strong>He, C. et al. (2025).</strong> <em>WaferLLM: Large Language Model Inference at Wafer Scale.</em> OSDI 25. (<a href="../29_references/#source-287">287, He et al., 2025</a>)</li>
+<li><strong>Cerebras Systems (2026).</strong> <em>Introducing Cerebras CS-4.</em> (<a href="../29_references/#source-288">288, Cerebras Systems, 2026</a>)</li>
+<li><strong>Cerebras Systems (2026).</strong> <em>Cerebras Systems Announces Pricing of Initial Public Offering.</em> (<a href="../29_references/#source-289">289, Cerebras Systems, 2026</a>)</li>
+<li><strong>CNBC (2026).</strong> <em>AI chipmaker Cerebras files to go public after scrapping IPO plans last year.</em> (<a href="../29_references/#source-290">290, CNBC, 2026</a>)</li>
+<li><strong>Cerebras Systems Inc. (2026).</strong> <em>Form 10-Q for the quarterly period ended 30 September 2026.</em> SEC. (<a href="../29_references/#source-291">291, Cerebras Systems Inc, 2026</a>)</li>
+<li><strong>Cerebras Systems Inc. (2026).</strong> <em>Third quarter 2026 results.</em> SEC exhibit. (<a href="../29_references/#source-292">292, Cerebras Systems Inc, 2026</a>)</li>
+<li><strong>Cerebras Systems (2026).</strong> <em>OpenAI partners with Cerebras.</em> (<a href="../29_references/#source-293">293, Cerebras Systems, 2026</a>)</li>
+<li><strong>OpenAI (2026).</strong> <em>Introducing GPT-5.3-Codex-Spark.</em> (<a href="../29_references/#source-294">294, OpenAI, 2026</a>)</li>
+<li><strong>Cerebras Systems (2025).</strong> <em>Cerebras Announces Six New AI Datacenters.</em> (<a href="../29_references/#source-295">295, Cerebras Systems, 2025</a>)</li>
+<li><strong>Groq (2025).</strong> <em>Groq and Nvidia enter non-exclusive inference technology licensing agreement.</em> (<a href="../29_references/#source-296">296, Groq, 2025</a>)</li>
+<li><strong>Abts, D. et al. (2022).</strong> <em>A software-defined tensor streaming multiprocessor for large-scale machine learning.</em> ISCA 2022. (<a href="../29_references/#source-297">297, Abts et al., 2022</a>)</li>
+<li><strong>Abts, D. et al. (2020).</strong> <em>Think Fast: A Tensor Streaming Processor (TSP).</em> ISCA 2020. (<a href="../29_references/#source-298">298, Abts et al., 2020</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>Inside NVIDIA Groq 3 LPX.</em> (<a href="../29_references/#source-299">299, NVIDIA, 2026</a>)</li>
+<li><strong>Weidman, S. et al. (2026).</strong> <em>How NVIDIA Groq 3 LPX Unlocks Ultrafast Interactivity at Long Context.</em> (<a href="../29_references/#source-300">300, Weidman et al., 2026</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>NVIDIA Groq 3 LPX Now in Full Production.</em> (<a href="../29_references/#source-301">301, NVIDIA, 2026</a>)</li>
+<li><strong>Groq (2026).</strong> <em>Groq raises $1 billion.</em> (<a href="../29_references/#source-302">302, Groq, 2026</a>)</li>
+<li><strong>Gupta, S. (2026).</strong> <em>Letter from the CEO.</em> Groq. (<a href="../29_references/#source-303">303, Gupta, 2026</a>)</li>
+<li><strong>Groq (2024).</strong> <em>Groq LPU tops latency and throughput in benchmark.</em> (<a href="../29_references/#source-304">304, Groq, 2024</a>)</li>
+<li><strong>Prabhakar, R. (2024).</strong> <em>SN40L: SambaNova's New Language-Optimized RDU.</em> Hot Chips 2024. (<a href="../29_references/#source-305">305, Prabhakar, 2024</a>)</li>
+<li><strong>SambaNova Systems (2024).</strong> <em>SambaNova Launches The World's Fastest AI Platform.</em> (<a href="../29_references/#source-306">306, SambaNova Systems, 2024</a>)</li>
+<li><strong>SambaNova Systems (2026).</strong> <em>SambaNova Unveils Fastest Chip for Agentic AI.</em> (<a href="../29_references/#source-307">307, SambaNova Systems, 2026</a>)</li>
+<li><strong>SambaNova Systems (2026).</strong> <em>SambaNova Completes First Close of $1B Financing.</em> (<a href="../29_references/#source-308">308, SambaNova Systems, 2026</a>)</li>
+<li><strong>Graphcore (2020).</strong> <em>Introducing second generation IPU systems.</em> (<a href="../29_references/#source-309">309, Graphcore, 2020</a>)</li>
+<li><strong>Toon, N. (2024).</strong> <em>Graphcore joins SoftBank Group.</em> (<a href="../29_references/#source-99">99, Graphcore, 2024</a>)</li>
+<li><strong>Graphcore (2025).</strong> <em>Graphcore to invest £1bn in India.</em> (<a href="../29_references/#source-310">310, Graphcore, 2025</a>)</li>
+<li><strong>Ganguly, A. (2023).</strong> <em>Graphcore's Losses Put Its Quest To Rival Nvidia To The Test.</em> (<a href="../29_references/#source-311">311, Ganguly, 2023</a>)</li>
+<li><strong>Tenstorrent (2026).</strong> <em>Blackhole PCIe cards: specifications.</em> (<a href="../29_references/#source-312">312, Tenstorrent, 2026</a>)</li>
+<li><strong>Tenstorrent (2026).</strong> <em>Blackhole and Wormhole product listing.</em> (<a href="../29_references/#source-313">313, Tenstorrent, 2026</a>)</li>
+<li><strong>Tenstorrent (2026).</strong> <em>Tenstorrent Enables AI at Scale.</em> (<a href="../29_references/#source-314">314, Tenstorrent, 2026</a>)</li>
+<li><strong>Tenstorrent (2026).</strong> <em>Tenstorrent Announces a $1.5B Series E.</em> (<a href="../29_references/#source-315">315, Tenstorrent, 2026</a>)</li>
+<li><strong>The Register (2025).</strong> <em>Tenstorrent QuietBox tested.</em> (<a href="../29_references/#source-316">316, The Register, 2025</a>)</li>
+<li><strong>d-Matrix (2024).</strong> <em>d-Matrix Unveils Corsair.</em> (<a href="../29_references/#source-317">317, d-Matrix, 2024</a>)</li>
+<li><strong>d-Matrix (2026).</strong> <em>Corsair Enters Full Production.</em> (<a href="../29_references/#source-318">318, d-Matrix, 2026</a>)</li>
+<li><strong>Etched (2026).</strong> <em>Etched home page.</em> (<a href="../29_references/#source-319">319, Etched, 2026</a>)</li>
+<li><strong>CNBC (2026).</strong> <em>Intel partners with SambaNova after acquisition talks reportedly failed.</em> (<a href="../29_references/#source-320">320, CNBC, 2026</a>)</li>
+<li><strong>Prabhakar, R. et al. (2024).</strong> <em>SambaNova SN40L: Scaling the AI Memory Wall.</em> MICRO 2024. (<a href="../29_references/#source-321">321, Prabhakar et al., 2024</a>)</li>
+<li><strong>Gholami, A. et al. (2024).</strong> <em>AI and Memory Wall.</em> IEEE Micro. (<a href="../29_references/#source-322">322, Gholami et al., 2024</a>)</li>
+<li><strong>Moore, S. K. (2025).</strong> <em>Intel, Synopsys, TSMC All Unveil Record Memory Densities.</em> IEEE Spectrum. (<a href="../29_references/#source-323">323, Moore, 2025</a>)</li>
+<li><strong>Fowers, J. et al. (2018).</strong> <em>A Configurable Cloud-Scale DNN Processor for Real-Time AI.</em> ISCA 2018. (<a href="../29_references/#source-324">324, Fowers et al., 2018</a>)</li>
+<li><strong>Microsoft (2026).</strong> <em>NP size series retirement.</em> (<a href="../29_references/#source-325">325, Microsoft, 2026</a>)</li>
+<li><strong>AMD (2026).</strong> <em>Product Discontinuation Notice XCN26004.</em> (<a href="../29_references/#source-326">326, AMD, 2026</a>)</li>
+<li><strong>AMD (n.d.).</strong> <em>Alveo V70 product page.</em> (<a href="../29_references/#source-327">327, AMD, n.d.</a>)</li>
+<li><strong>AMD (n.d.).</strong> <em>Alveo V80 product page.</em> (<a href="../29_references/#source-328">328, AMD, n.d.</a>)</li>
+<li><strong>AMD (n.d.).</strong> <em>Vitis AI 6.1 documentation.</em> (<a href="../29_references/#source-329">329, AMD, n.d.</a>)</li>
+<li><strong>Intel Corporation (2025).</strong> <em>Form 8-K, completion of the Altera transaction.</em> (<a href="../29_references/#source-330">330, Intel Corporation, 2025</a>)</li>
+<li><strong>Duarte, J. et al. (2018).</strong> <em>Fast inference of deep neural networks in FPGAs for particle physics.</em> (<a href="../29_references/#source-331">331, Duarte et al., 2018</a>)</li>
+<li><strong>Borras, H. et al. (2022).</strong> <em>Open-source FPGA-ML codesign for the MLPerf Tiny Benchmark.</em> (<a href="../29_references/#source-332">332, Borras et al., 2022</a>)</li>
+<li><strong>Zeng, S. et al. (2024).</strong> <em>FlightLLM.</em> FPGA '24. (<a href="../29_references/#source-333">333, Zeng et al., 2024</a>)</li>
+<li><strong>Yin, C. et al. (2025).</strong> <em>TerEffic.</em> (<a href="../29_references/#source-334">334, Yin et al., 2025</a>)</li>
+<li><strong>NVIDIA (n.d.).</strong> <em>H100 Tensor Core GPU.</em> (<a href="../29_references/#source-43">43, NVIDIA, n.d.</a>)</li>
+<li><strong>NVIDIA (n.d.).</strong> <em>L4 Tensor Core GPU.</em> (<a href="../29_references/#source-335">335, NVIDIA, n.d.</a>)</li>
+<li><strong>Gandrakota, A. (2024).</strong> <em>Real-time Anomaly Detection at the L1 Trigger of CMS.</em> (<a href="../29_references/#source-336">336, Gandrakota, 2024</a>)</li>
+<li><strong>Artificial Analysis (2026).</strong> <em>Performance benchmarking methodology.</em> (<a href="../29_references/#source-38">38, Artificial Analysis, 2026</a>)</li>
+<li><strong>Artificial Analysis (2026).</strong> <em>gpt-oss-120B (high): API provider performance.</em> (<a href="../29_references/#source-337">337, Artificial Analysis, 2026</a>)</li>
+<li><strong>MLCommons (2025).</strong> <em>MLPerf Inference v5.1 results.</em> (<a href="../29_references/#source-338">338, MLCommons, 2025</a>)</li>
+<li><strong>MLCommons (2026).</strong> <em>MLPerf Inference v6.0 results.</em> (<a href="../29_references/#source-179">179, MLCommons, 2026</a>)</li>
+<li><strong>MLCommons (2026).</strong> <em>MLPerf Inference v6.1 results.</em> (<a href="../29_references/#source-34">34, MLCommons, 2026</a>)</li>
+<li><strong>Yuan, Z. et al. (2024).</strong> <em>LLM Inference Unveiled: Survey and Roofline Model Insights.</em> (<a href="../29_references/#source-211">211, Yuan et al., 2024</a>)</li>
+<li><strong>Williams, S., Waterman, A. and Patterson, D. (2008).</strong> <em>Roofline.</em> UCB/EECS-2008-134. (<a href="../29_references/#source-339">339, Williams et al., 2008</a>)</li>
+<li><strong>EuroHPC Joint Undertaking (2025).</strong> <em>DARE.</em> (<a href="../29_references/#source-264">264, EuroHPC JU, n.d.</a>)</li>
+<li><strong>Axelera AI (2025).</strong> <em>Grant of up to EUR 61.6 Million.</em> (<a href="../29_references/#source-340">340, Axelera AI, 2025</a>)</li>
+<li><strong>Axelera AI (2026).</strong> <em>Axelera AI Unveils Titania Architecture.</em> (<a href="../29_references/#source-341">341, Axelera AI, 2026</a>)</li>
+<li><strong>EuroHPC Joint Undertaking (2026).</strong> <em>IT4LIA AI Factory contract.</em> (<a href="../29_references/#source-77">77, European High Performance Computing Joint Undertaking, 2026</a>)</li>
+<li><strong>Cerebras Systems (2025).</strong> <em>Cerebras Expands Cluster at the University of Edinburgh.</em> (<a href="../29_references/#source-342">342, Cerebras Systems, 2025</a>)</li>
+<li><strong>Leibniz-Rechenzentrum (2022).</strong> <em>Cerebras system at LRZ.</em> (<a href="../29_references/#source-343">343, Leibniz-Rechenzentrum, 2022</a>)</li>
+<li><strong>Groq (2025).</strong> <em>Groq launches European data center footprint in Helsinki.</em> (<a href="../29_references/#source-344">344, Groq, 2025</a>)</li>
+</ol>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../05_tpus_and_custom_asics/" class="btn btn-neutral float-left" title="TPUs and custom ASICs: systolic arrays at hyperscale"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../07_cpus_npus_and_the_edge/" class="btn btn-neutral float-right" title="CPUs, NPUs and the edge">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Geonitab/ai-hardware" class="fa fa-code-fork" style="color: #fcfcfc"> ai-hardware</a>
+        </span>
+    
+    
+      <span><a href="../05_tpus_and_custom_asics/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../07_cpus_npus_and_the_edge/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mermaid-init.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

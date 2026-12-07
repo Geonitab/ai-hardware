@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://aihardware.geon.se/12_systems_and_software/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Systems and software: servers, racks, compilers and lock-in - AI Hardware at aihardware.geon.se</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../stylesheets/code-dark.css" rel="stylesheet" />
+        <link href="../stylesheets/series-colours.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Systems and software: servers, racks, compilers and lock-in";
+        var mkdocs_page_input_path = "12_systems_and_software.md";
+        var mkdocs_page_url = "/12_systems_and_software/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> AI Hardware at aihardware.geon.se
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">Overview</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="..">Welcome</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../book_structure/">Book Structure</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../BOOK_BLUEPRINT/">Book Blueprint and Chapter Briefs</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation_workflow/">Documentation and Architecture Contribution Workflow</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part I – The question</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_i_the_question/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../01_introduction/">Introduction: the question and the thesis</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../02_foundations/">Foundations: what AI computes, and how to measure it</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part II – Silicon: the architectures</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_ii_silicon/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../03_from_cpu_to_accelerator/">From CPU to accelerator: how AI hardware came about</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../04_gpus/">GPUs: the general-purpose parallel engine</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../05_tpus_and_custom_asics/">TPUs and custom ASICs: systolic arrays at hyperscale</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../06_dataflow_wafer_scale_and_fpgas/">Dataflow, wafer-scale and reconfigurable chips</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../07_cpus_npus_and_the_edge/">CPUs, NPUs and the edge</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../08_beyond_digital_silicon/">Beyond digital silicon: in-memory, analogue, photonic, neuromorphic and quantum</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part III – Memory, numbers and networks</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../part_iii_memory_numbers_networks/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../09_memory/">Memory: bandwidth, capacity and the memory wall</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../10_numerical_formats/">Numerical formats, quantisation and sparsity</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../11_interconnect/">Interconnect: scale-up, scale-out and the fabric</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Systems and software: servers, racks, compilers and lock-in</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#the-argument-in-eight-propositions">The argument in eight propositions</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#nvidias-reference-architectures-state-the-envelope-of-its-own-systems-proposition-1">NVIDIA's reference architectures state the envelope of its own systems (proposition 1)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#the-software-stack-has-four-tiers-and-a-portability-claim-does-not-carry-between-them-proposition-2">The software stack has four tiers, and a portability claim does not carry between them (proposition 2)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#api-coverage-is-not-efficiency-parity-and-the-dated-measurements-are-few-proposition-3">API coverage is not efficiency parity, and the dated measurements are few (proposition 3)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#below-the-framework-vendor-specific-items-are-documented-and-the-cost-of-leaving-is-not-measured-proposition-4">Below the framework vendor-specific items are documented, and the cost of leaving is not measured (proposition 4)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#orchestration-documentation-states-mechanisms-and-gives-no-utilisation-numbers-proposition-5">Orchestration documentation states mechanisms and gives no utilisation numbers (proposition 5)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#an-open-licence-permits-a-second-path-and-does-not-remove-its-cost-proposition-6">An open licence permits a second path and does not remove its cost (proposition 6)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#the-counter-position-lock-in-is-overstated-because-frameworks-abstract-the-hardware">The counter-position: lock-in is overstated because frameworks abstract the hardware</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#europe-article-42-lets-a-buyer-specify-by-function-and-the-sovereignty-instruments-assess-cloud-services-propositions-7-and-8">Europe: Article 42 lets a buyer specify by function, and the sovereignty instruments assess cloud services (propositions 7 and 8)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#what-this-means-for-a-buyer">What this means for a buyer</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#planning-a-portability-test-in-practice">Planning a portability test in practice</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#practical-guide-a-portability-test-a-buyer-can-run">Practical guide: a portability test a buyer can run</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#across-the-usage-modes">Across the usage modes</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#nordvik-region-and-hansa-mutual">Nordvik Region and Hansa Mutual</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#summary">Summary</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#sources">Sources</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part IV – Tokens</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_iv_tokens/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../13_training_hardware/">Training hardware: what building a model demands</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../14_inference_hardware/">Inference hardware: prefill, decode and serving</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../15_generations_of_tokens/">Generations of tokens: throughput, energy and cost per token</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part V – Infrastructure</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_v_infrastructure/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../16_power_and_cooling/">Power and cooling: from air to liquid</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../17_establishing_a_data_centre/">Establishing a data centre: site, grid, permits and time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../18_energy_supply/">Energy supply: grid, contracts, generation and flexibility</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../19_heat_reuse_and_efficiency/">Heat reuse and efficiency: PUE, ERE and district heating</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../20_supply_chain_and_geopolitics/">Supply chain and geopolitics: foundries, packaging, memory and controls</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part VI – Decisions</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_vi_decisions/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../21_economics/">Economics: total cost, utilisation and cost per token</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../22_law_regulation_and_reporting/">Law, regulation and reporting in Europe</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../23_operating_securing_and_retiring/">Operating, securing and retiring AI hardware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../24_choosing_hardware/">Choosing hardware: from workload to architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../25_practice_nordvik_and_hansa/">Practice: Nordvik Region and Hansa Mutual choose and build compute</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part VII – Conclusions</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_vii_conclusions/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../26_conclusions/">Conclusions: what follows for European organisations</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Appendices</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_appendices/">Appendices and Reference Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../27_glossary/">Glossary</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../28_appendix_a_code_examples/">Appendix A – Code examples</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../appendix_templates_and_tools/">Appendix B – Templates and tools</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../29_references/">References and Sources</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../30_about_the_author/">About the author</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://aihardware.geon.se/downloads/">Download</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">AI Hardware at aihardware.geon.se</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Part III – Memory, numbers and networks</li>
+      <li class="breadcrumb-item active">Systems and software: servers, racks, compilers and lock-in</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Geonitab/ai-hardware/edit/master/docs/12_systems_and_software.md">Edit on ai-hardware</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="systems-and-software">Systems and software: servers, racks, compilers and lock-in</h1>
+<p>This chapter follows the accelerator out of its package and into what a buyer signs for: the server, the rack, the scalable unit and the software that makes them usable. It concerns <strong>L1 Silicon</strong>, <strong>L2 Memory</strong> and <strong>L3 Interconnect</strong> as they arrive packaged in a system, <strong>L4 Facility</strong> where a reference architecture states what the building must supply. It concerns <strong>W1 Train</strong>, <strong>W2 Prefill</strong> and <strong>W3 Decode</strong> as the work the software must run, and the token ledger as the test any portability claim must pass, with an evidence grade (<strong>E1</strong> to <strong>E5</strong>) on every product figure. It tests T1 (fit beats rank) and T5 (dependency is an architectural risk), and records one input to T3 (buildings are slower than the vendor cadence of chips: the site and the power are decided before the chip) without testing it; Chapters 16 and 17 do. The state of the market is as of 2026-12-04. Chip internals (Chapters 4 to 8), the fabric (Chapter 11), cooling (Chapter 16) and the cost model (Chapter 21) are not covered here, and the chapter gives no legal opinion.</p>
+<blockquote>
+<p><em>Research question: Where in the software of a system does a buyer's dependence on one vendor sit, and what evidence exists on the cost of leaving it?</em></p>
+<p><em>Answer in brief: Vendor-specific items are documented below the framework: kernels, closed components inside open engines, translation-tool limits and a licence clause. Whether any has no equivalent on a second platform was not established (two sources assert unnamed gaps, and the buyer must enumerate them), and no source measures what leaving costs. Support is documented at every tier and does not carry from one tier to the next. The buyer of an API, or of an open-weight model on an open engine, meets few of these tiers, though model, prompt and data portability remain; for that buyer the ledger and the contract are the test. Most evidence on software is written by the vendors it describes.</em></p>
+</blockquote>
+<p><img alt="The software tiers between a workload and the rack-scale system, with the points where API coverage stops being a measure of support and efficiency parity is not established" src="../images/diagram_12_systems_software.png" /></p>
+<p><em>Figure 12.1: The software tiers from the serving and training engine to the rack-scale system and its facility envelope, with two markers: where API coverage stops being a measure of support, and where efficiency parity has not been established. Illustrative. Source: the book's own arrangement of sources cited in the text.</em></p>
+<h2 id="the-argument-in-eight-propositions">The argument in eight propositions</h2>
+<p>Four terms are used in one sense each. A <strong>dependence</strong> is a component of a buyer's stack for which no equivalent runs on a second platform. <strong>Lock-in</strong> is the switching cost of a dependence: the extra engineering time, the loss of performance or the contractual barrier met when a stated workload moves to another platform. <strong>Portability</strong> means that a workload executes on a second platform; <strong>efficiency parity</strong> is the stronger condition that token-ledger terms are comparable at stated model, precision, context length and latency target. The chapter documents vendor-specific items, not all of which meet the definition of a dependence, and does not measure lock-in. The book's L1 to L5 are hardware and site layers, so the software is described in <strong>tiers</strong>.</p>
+<ol>
+<li>NVIDIA's two DGX SuperPOD reference architectures state the facility envelope and a validated storage partner of NVIDIA's own system; Table 12.1 records that no reference architecture or facility envelope was opened for Helios, Gaudi 3, Ironwood or Trainium3.</li>
+<li>The software stack has four tiers, and a portability claim at one tier does not carry to the next.</li>
+<li>API coverage is not efficiency parity, and the dated measurements of parity are few and not comparable with one another.</li>
+<li>Below the framework vendor-specific components, tool limits and a licence clause are documented; two sources assert that some libraries or instructions have no equivalent without naming them, and no source measures the cost of leaving.</li>
+<li>Documentation of orchestration states mechanisms tied to the topology of the system and gives no utilisation numbers.</li>
+<li>An open licence permits a second path; the cost of keeping it is not measured, and a fork is documented in one analyst's account.</li>
+<li>Article 42 of Directive 2014/24/EU lets a contracting authority specify by function (3(a)), where under paragraph 6 the tenderer proves in its tender that a standard-compliant offer meets the requirements, or by standard (3(b)), where under paragraph 5 it proves equivalence.</li>
+<li>The European sovereignty instruments assess cloud services; accelerators and software ecosystems enter as one criterion (SOV-6) and, in Parliament's description of a proposal, an objective for AI-optimised servers, and no text opened sets a requirement on an accelerator purchase or an open software stack.</li>
+</ol>
+<p>The strongest opposing view has its own section. Three limits apply throughout. Most product and porting statements are written by the vendor or project they describe (E3 and E4), and the E1 efficiency evidence comes from one publisher. The MLPerf figures reach the book through AMD's account of audited results (E4), the official result tables having returned an access error, and no conclusion rests on them.</p>
+<h2 id="nvidias-reference-architectures-state-the-envelope-of-its-own-systems-proposition-1">NVIDIA's reference architectures state the envelope of its own systems (proposition 1)</h2>
+<p>A token-ledger figure is comparable only within one scope (Chapter 2). Five scopes recur in vendor documents: the board or module; the node; the rack-scale system, in which many nodes form one scale-up domain inside a rack; the scalable unit (SU), NVIDIA's term for several racks joined by a scale-out fabric; and the cluster. Google's and AWS's larger domains (superpod, UltraServer) are cloud services and are called cloud scale-up domains in Table 12.1.</p>
+<table>
+<thead>
+<tr>
+<th>System (scope)</th>
+<th>Status (date of source)</th>
+<th>Stated figures</th>
+<th>Grade and source</th>
+<th>Limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GB200 NVL72 (rack-scale system)</td>
+<td>CoreWeave announced general availability on 2025-02-04 and claimed to be first</td>
+<td>36 Grace CPUs and 72 Blackwell GPUs in one NVLink domain; 13.4 TB HBM3E; DGX rack about 120 kW</td>
+<td>E3 (<a href="../29_references/#source-47">47, NVIDIA, n.d.</a>) (<a href="../29_references/#source-149">149, NVIDIA Corporation, 2026</a>); E4 (<a href="../29_references/#source-628">628, CoreWeave, 2025</a>)</td>
+<td>Peak figures. 120 kW is NVIDIA's own DGX rack, boundary undefined; OEM racks were not opened and may differ</td>
+</tr>
+<tr>
+<td>GB300 NVL72 (rack-scale system)</td>
+<td>"Available Now" on NVIDIA's page, no date; NVIDIA stated on 2025-08-27 that Blackwell Ultra production was ramping</td>
+<td>72 Blackwell Ultra GPUs, 36 Grace CPUs; 20 TB GPU memory; 17 TB LPDDR5X</td>
+<td>E3 (<a href="../29_references/#source-151">151, NVIDIA Corporation (undated &amp; page current at retrieval), n.d.</a>); E4 (<a href="../29_references/#source-633">633, NVIDIA, 2025</a>)</td>
+<td>Rack power: Chapter 16. No first-delivery date</td>
+</tr>
+<tr>
+<td>Vera Rubin NVL72 (rack-scale system)</td>
+<td>NVIDIA states that it has shipped (statement of 2026-11-17, quarter ended 25 October 2026), with racks running at partners including five named cloud providers; no delivery count is public</td>
+<td>72 Rubin GPUs; up to 288 GB HBM4 per GPU</td>
+<td>E3 (<a href="../29_references/#source-154">154, Aubrey, 2026</a>) (<a href="../29_references/#source-626">626, NVIDIA, 2026</a>); E4 (<a href="../29_references/#source-125">125, NVIDIA, 2026</a>)</td>
+<td>"Up to" figures from a pre-shipment blog. Rack power by profile: Chapter 16. On-premises enterprise deliveries not documented</td>
+</tr>
+<tr>
+<td>AMD Helios (rack-scale system)</td>
+<td>AMD reported on 2026-11-03 that named customers were running models on the first racks</td>
+<td>72 MI455X GPUs; up to 31 TB HBM4; 2.9 EF peak MXFP4; GPU up to 2,500 W</td>
+<td>E3 (<a href="../29_references/#source-629">629, AMD, 2026</a>); E4 (<a href="../29_references/#source-138">138, AMD, 2026</a>)</td>
+<td>Peak, vendor-calculated. No rack power, no unit counts, no reference architecture or facility envelope opened</td>
+</tr>
+<tr>
+<td>DGX B300 (node)</td>
+<td>"Shipping now"</td>
+<td>8 GPUs; 2.1 TB GPU memory; about 14 kW; 10U</td>
+<td>E3 (<a href="../29_references/#source-624">624, NVIDIA, n.d.</a>)</td>
+<td>Cooling type not stated</td>
+</tr>
+<tr>
+<td>DGX B200 (node)</td>
+<td>Listed</td>
+<td>8 GPUs; 1,440 GB GPU memory; about 14.3 kW maximum</td>
+<td>E3 (<a href="../29_references/#source-45">45, NVIDIA, n.d.</a>)</td>
+<td>Air-cooled only by a performance footnote</td>
+</tr>
+<tr>
+<td>Ironwood, TPU7x (cloud scale-up domain)</td>
+<td>General availability announced 2025-11-06 for "the coming weeks"</td>
+<td>9,216 chips; 1.77 PB shared HBM (blog); 192 GiB HBM per chip (documentation)</td>
+<td>E4 (<a href="../29_references/#source-223">223, Google Cloud, 2025</a>); E3 (<a href="../29_references/#source-216">216, Google Cloud, 2026</a>)</td>
+<td>Cloud service in the sources opened. 9,216 x 192 GB is 1.77 PB, but the documentation writes GiB; the units are not reconciled. Exact availability date not found. No reference architecture or facility envelope opened</td>
+</tr>
+<tr>
+<td>Trainium3 UltraServer (cloud scale-up domain)</td>
+<td>General availability announced 2025-12-02</td>
+<td>Up to 144 chips; up to 20.7 TB HBM3e</td>
+<td>E3 (<a href="../29_references/#source-132">132, AWS, 2025</a>)</td>
+<td>Cloud service in the source opened. Rack power and cooling not stated. No reference architecture or facility envelope opened</td>
+</tr>
+<tr>
+<td>Gaudi 3 rack (conference slide)</td>
+<td>Rack-scale system shown on an OCP 2025 slide</td>
+<td>64 OAMs; 8.2 TB HBM2e; 120 kW rack power</td>
+<td>E3 (<a href="../29_references/#source-630">630, Kulkarni, 2025</a>)</td>
+<td>A slide: no ship date, customer or OEM. Shipping status not verified. No reference architecture or facility envelope opened</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 12.1: Systems as their vendors describe them, as of 2026-12-04. Figures are vendor peak or nominal specifications unless stated. Source: vendor documents and press releases cited in the rows (E3 and E4).</em></p>
+<p>The GB200 NVL72 is a rack-scale, liquid-cooled design in which 72 GPUs form one NVLink domain (<a href="../29_references/#source-47">47, NVIDIA, n.d.</a>); the DGX rack holds 18 compute trays, 9 NVLink switch trays, power shelves, a bus bar and liquid-cooling manifolds (<a href="../29_references/#source-149">149, NVIDIA Corporation, 2026</a>). A buyer of such a rack buys the scale-up fabric with it (Chapter 11).</p>
+<p><strong>What a reference architecture states.</strong> NVIDIA's DGX SuperPOD document for GB200, dated 3 September 2025, defines a scalable unit as eight racks, which is 576 GPUs by the book's arithmetic (8 x 72), states a thermal design power of 1.2 MW per SU, and asks that the data centre meet the Uptime Institute Tier 3 facility class, TIA-942-B Rated 3 or EN 50600 Availability Class 3 (<a href="../29_references/#source-625">625, NVIDIA, 2025</a>). The Vera Rubin document keeps the structure (eight NVL72 racks, 576 GPUs, a validated storage partner, the same facility classes) and states about 2 MW per SU (<a href="../29_references/#source-626">626, NVIDIA, 2026</a>). Two kinds of power figure appear and must not be mixed. The SU figures are thermal design power with the boundary not itemised: divided by eight they give 150 kW and 250 kW per rack including the rack's share of networking (the book's division, not a figure stated in either document), and eight GB200 racks at about 120 kW account for 960 kW of the 1.2 MW. The shelf figures are provisioned capacity: a DGX Vera Rubin NVL72 rack has four power shelves of up to 110 kW, three required for full rack power, which NVIDIA's document calls N+N redundancy in the data centre (by count, three needed of four is N+1) (<a href="../29_references/#source-626">626, NVIDIA, 2026</a>). That is 440 kW of installed conversion capacity against the 227 kW MaxP profile of the rack (Chapter 16), and not consumption; 330 kW is the capacity of the three shelves needed. Neither is the facility load at the wall; the documents give no power usage effectiveness, networking load or storage load. The ratio of the two SU figures (2.0 / 1.2 = 1.67) compares documents of different dates and boundaries and is not a trend. The documents say nothing about price, lead time or exit terms, and no lead time for any rack-scale system was found. OCP's Mt. Diablo specification, effective 8 October 2026, describes a different power design (Chapter 16) (<a href="../29_references/#source-631">631, Open Compute Project, 2026</a>).</p>
+<p>For T3 the chapter records one input and does not test the claim: a facility requirement written in a vendor's reference architecture, dated to a hardware generation, is higher in the later of two NVIDIA documents (about 2 MW against 1.2 MW per SU), with the boundary not itemised in either, so the two are not known to be comparable. It is a rise in required power per generation and is not evidence on lead times at all. Chapters 16 and 17 test whether buildings are slower than the vendor cadence of chips; this chapter found no building lead time.</p>
+<p><strong>Other routes.</strong> AMD reports that Anthropic, Meta, Microsoft, OpenAI and Oracle Cloud Infrastructure were running models on the first Helios racks by 3 November 2026 (<a href="../29_references/#source-138">138, AMD, 2026</a>), a vendor-reported early deployment. The sources opened for Google's TPUs and AWS's Trainium parts describe cloud services, and Google's documentation lists no capacity outside Google Cloud (<a href="../29_references/#source-216">216, Google Cloud, 2026</a>).</p>
+<p><strong>Counter-evidence: the node has not disappeared.</strong> NVIDIA lists the eight-GPU DGX B300 as shipping (<a href="../29_references/#source-624">624, NVIDIA, n.d.</a>), and its January 2026 Rubin announcement names the Vera Rubin NVL72 rack and the HGX Rubin NVL8 eight-GPU system (<a href="../29_references/#source-627">627, NVIDIA, 2026</a>); availability of the second is <em>expected</em> on NVIDIA's announcement. No primary source gives the share of eight-GPU nodes against rack-scale systems, so the book does not say that the rack has displaced the node. Dell reported on 24 November 2026 what it calls "a record $132.3 billion AI backlog" after booking $60.2 billion of orders in its fiscal third quarter of 2027, and said that it tests the complete rack before it ships (<a href="../29_references/#source-632">632, Dell Technologies, 2026</a>). The release does not say how many orders were AI orders; it shows that an OEM sells and tests the rack.</p>
+<h2 id="the-software-stack-has-four-tiers-and-a-portability-claim-does-not-carry-between-them-proposition-2">The software stack has four tiers, and a portability claim does not carry between them (proposition 2)</h2>
+<p>A framework such as PyTorch or JAX sits in the middle of a stack. This chapter reads the sources in four tiers, a taxonomy of the book and not a standard, and the tiers overlap: Triton is a kernel language and a compiler, XLA is a compiler and the backend of frameworks, and engines contain kernels. <strong>Kernels and libraries</strong> implement operations on one architecture. <strong>Compilers and intermediate representations</strong> lower a model graph or a kernel to a device. <strong>Frameworks</strong> express the model. <strong>Serving and training engines</strong> batch, schedule and manage memory. Table 12.2 is the dated record of what the projects and vendors state each tier supports.</p>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Item (version or date)</th>
+<th>What it states it supports</th>
+<th>Grade and source</th>
+<th>Limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kernels and libraries</td>
+<td>FlashAttention (README)</td>
+<td>FlashAttention-3 (beta) for Hopper; FlashAttention-4 (CuTeDSL) for Hopper and Blackwell; AMD paths for the FlashAttention-2 interface through Composable Kernel and Triton backends</td>
+<td>E3 (<a href="../29_references/#source-651">651, Dao-AILab, n.d.</a>)</td>
+<td>Speed of the AMD paths against the NVIDIA kernels not stated</td>
+</tr>
+<tr>
+<td>Kernels and libraries</td>
+<td>Triton (README), a kernel language and compiler</td>
+<td>NVIDIA GPUs (compute capability 8.0 and above) and AMD GPUs (ROCm 6.2 and above) on Linux; CPUs "under development"</td>
+<td>E3 (<a href="../29_references/#source-647">647, Triton, n.d.</a>)</td>
+<td>Compatibility is not parity</td>
+</tr>
+<tr>
+<td>Kernels and libraries</td>
+<td>RCCL (documentation)</td>
+<td>Collective primitives "optimized for AMD GPUs"</td>
+<td>E3 (<a href="../29_references/#source-660">660, AMD, n.d.</a>)</td>
+<td>Compatibility with NCCL and scaling not stated</td>
+</tr>
+<tr>
+<td>Kernels and libraries</td>
+<td>ROCm Core SDK 10.2.0, 2026-11-18</td>
+<td>PyTorch 2.15.0, JAX 0.11.2 and vLLM 0.32.0 on Linux</td>
+<td>E3 (<a href="../29_references/#source-650">650, AMD, 2026</a>)</td>
+<td>Vendor's support statement; the notes do not explain the change from 7.x numbering</td>
+</tr>
+<tr>
+<td>Compilers and IR</td>
+<td>OpenXLA</td>
+<td>StableHLO as "a portability layer between different ML frameworks and ML compilers"; PJRT as a hardware and framework independent interface</td>
+<td>E3 (<a href="../29_references/#source-636">636, OpenXLA, n.d.</a>)</td>
+<td>Self-description; a partner list is not evidence of backend quality</td>
+</tr>
+<tr>
+<td>Compilers and IR</td>
+<td>MLIR, Apache TVM, ONNX</td>
+<td>MLIR aims to "improve compilation for heterogeneous hardware"; TVM's new core names CUDA and host LLVM code generation; ONNX is an interchange format</td>
+<td>E3 (<a href="../29_references/#source-658">658, LLVM, n.d.</a>) (<a href="../29_references/#source-659">659, Apache Software Foundation, n.d.</a>) (<a href="../29_references/#source-657">657, ONNX, n.d.</a>)</td>
+<td>A compiler framework is not a portability guarantee; ONNX says nothing about speed</td>
+</tr>
+<tr>
+<td>Frameworks</td>
+<td>TorchTPU, October 2026</td>
+<td>Native PyTorch backend for TPUs; stated migration is a device-string change</td>
+<td>E4 (<a href="../29_references/#source-648">648, PyTorch Foundation, 2026</a>)</td>
+<td>Written by the vendors; "trivial" is the authors' word</td>
+</tr>
+<tr>
+<td>Frameworks</td>
+<td>PyTorch/XLA</td>
+<td>Deprecated and replaced by TorchTPU; repository "will be archived on November 15, 2026"</td>
+<td>E3 (<a href="../29_references/#source-649">649, PyTorch/XLA, n.d.</a>)</td>
+<td>Archival on 2026-11-15 not confirmed</td>
+</tr>
+<tr>
+<td>Frameworks</td>
+<td>AWS Neuron 2.34.0, 2026-11-30</td>
+<td>TorchNeuron (Beta on Trn2 and Trn3), JAX NeuronX (Beta), vLLM Neuron</td>
+<td>E4 (<a href="../29_references/#source-652">652, AWS, 2026</a>)</td>
+<td>"Few or no changes" is the vendor's statement</td>
+</tr>
+<tr>
+<td>Engines</td>
+<td>vLLM (documentation)</td>
+<td>Installation page: CUDA, ROCm, Intel XPU, Apple Silicon; home page adds TPU, AWS Neuron, Huawei Ascend and others</td>
+<td>E3 (<a href="../29_references/#source-637">637, vLLM, n.d.</a>) (<a href="../29_references/#source-639">639, vLLM, n.d.</a>)</td>
+<td>The two pages differ in scope; listed is not equally optimised</td>
+</tr>
+<tr>
+<td>Engines</td>
+<td>SGLang (README)</td>
+<td>NVIDIA, AMD MI300X to MI355X, Google TPU v6e and v7, Intel, Apple, Huawei Ascend; AWS Trainium "integrations in progress"</td>
+<td>E3 (<a href="../29_references/#source-654">654, SGLang, n.d.</a>)</td>
+<td>Per-row support not tested here</td>
+</tr>
+<tr>
+<td>Engines</td>
+<td>TensorRT-LLM (README, licence)</td>
+<td>Part of its kernels ship as binaries under the NVIDIA Software License Agreement, the rest under Apache 2.0</td>
+<td>E3 (<a href="../29_references/#source-655">655, NVIDIA, 2026</a>)</td>
+<td>A licence statement, not a restriction shown in practice</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 12.2: The software stack: what each tier states it supports, as of 2026-12-04. Rows state support. None is a measurement of efficiency. Source: project and vendor documentation cited in the rows (E3 and E4).</em></p>
+<p>Support is documented at every tier, and the table has no row that says what a port costs or yields. It also tests the proposition: the engines list ten and seven platform entries, while at the kernel tier the same README states Hopper and Blackwell kernels and AMD paths for the older FlashAttention-2 interface, with no speed given. Pages of one project can disagree: vLLM's installation page lists no TPU, AWS Neuron or Ascend backend and its home page does (<a href="../29_references/#source-637">637, vLLM, n.d.</a>) (<a href="../29_references/#source-638">638, vLLM, n.d.</a>) (<a href="../29_references/#source-639">639, vLLM, n.d.</a>). The paths also change: PyTorch/XLA, the earlier route for PyTorch on TPU, is replaced by a backend published in October 2026 (<a href="../29_references/#source-648">648, PyTorch Foundation, 2026</a>) (<a href="../29_references/#source-649">649, PyTorch/XLA, n.d.</a>).</p>
+<h2 id="api-coverage-is-not-efficiency-parity-and-the-dated-measurements-are-few-proposition-3">API coverage is not efficiency parity, and the dated measurements are few (proposition 3)</h2>
+<p>The frameworks and engines abstract the hardware at the level of the API (the platform counts above are not comparable), and the PyTorch Foundation, which accepted vLLM and DeepSpeed as its first hosted projects on 7 May 2025, states an aim of "reducing vendor lock-in" (<a href="../29_references/#source-634">634, PyTorch Foundation, 2025</a>). A stated aim is not an outcome. The token ledger needs one model, one precision, one context length and one latency target, and the sources that offer such a comparison are few. Table 12.3 sets them in date order with the scope of each.</p>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Source</th>
+<th>Scope</th>
+<th>Finding</th>
+<th>Grade</th>
+<th>Limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2024-12</td>
+<td>SemiAnalysis (<a href="../29_references/#source-190">190, Patel et al., 2024</a>)</td>
+<td>W1 Train; MI300X against H100 and H200; GEMM, single-node and two-node training; PyTorch 2.5.1 public stable builds</td>
+<td>Out-of-the-box AMD training not feasible without AMD engineers' help; "The CUDA moat has yet to be crossed by AMD due to AMD's weaker-than-expected software Quality Assurance (QA) culture"</td>
+<td>E1 (independence qualified by vendor support)</td>
+<td>Two years old; the conclusion is the authors' interpretation; AMD engineers supported the runs; part paywalled</td>
+</tr>
+<tr>
+<td>2025-10</td>
+<td>InferenceMAX v1, SemiAnalysis (<a href="../29_references/#source-36">36, Chen et al., 2025</a>)</td>
+<td>W3 Decode; MI355X against B200; three models; vLLM, SGLang and TensorRT-LLM</td>
+<td>Llama 70B at FP4: "B200 significantly outperforms MI355X across all three workload types"; gpt-oss 120B: MI355X "competitive with B200 vLLM after normalizing by TCO"; DeepSeek FP8 on SGLang: MI355X "lags significantly in both latency and interactivity"</td>
+<td>E1 (throughput); E5 (TCO normalisation)</td>
+<td>Commercial analyst, paid article; random inputs, no prefix-cache modelling, power estimated from thermal design power</td>
+</tr>
+<tr>
+<td>2026-02</td>
+<td>InferenceX v2, SemiAnalysis (<a href="../29_references/#source-187">187, Patel et al., 2026</a>)</td>
+<td>W3 Decode; MI355X against NVIDIA Blackwell; FP8 and FP4; SGLang</td>
+<td>AMD SGLang disaggregated prefill with wide expert parallelism at FP8 "is able to match NVIDIA's SGLang performance"; composing disaggregation, wide expert parallelism and FP4 "needs significant improvement"; the MI355X "literally still uses a fork of the vLLM 0.10.1 build", while the article also says AMD had deprecated its fork to move upstream</td>
+<td>E1 (match); E5 (fork statement)</td>
+<td>Some AMD runs on older or forked images; ROCm notes of 18 November 2026 list vLLM 0.32.0 (<a href="../29_references/#source-650">650, AMD, 2026</a>), so the position may have changed</td>
+</tr>
+<tr>
+<td>2026-04</td>
+<td>MLPerf Inference v6.0, AMD's account (<a href="../29_references/#source-186">186, AMD, 2026</a>)</td>
+<td>W3; single-node MI355X against B300 and B200 results chosen by AMD</td>
+<td>Llama 2 70B at 92 per cent (Offline), 93 per cent (Server), 104 per cent (Interactive) of an NVIDIA B300 result; gpt-oss-120b up to 115 per cent (Server) and 111 per cent (Offline) of the best of B200 and B300 results, with OEM partner results used where NVIDIA submitted no B200 score</td>
+<td>E4</td>
+<td>Entries audited, ratios and framing AMD's; official tables not opened; NVIDIA's entries not recorded; a single node, not a rack</td>
+</tr>
+<tr>
+<td>2026-09</td>
+<td>MLPerf Inference v6.1, AMD's account (<a href="../29_references/#source-178">178, AMD, 2026</a>)</td>
+<td>W3; eight MI355X GPUs between two rounds</td>
+<td>Software raised gpt-oss-120b throughput by 28 per cent (Offline) and 38 per cent (Server) in under six months; 72 GPUs in v6.1 delivered more gpt-oss-120b throughput than 94 GPUs in v6.0; Crusoe submitted 512 GPUs at 5.75 million Offline tokens per second</td>
+<td>E4</td>
+<td>As above</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 12.3: Dated evidence on efficiency between stacks, with scope. Source: benchmark reports, papers and vendor posts cited in the rows, graded in the rows.</em></p>
+<p>Read the table for what it is. The five rows are not comparable with one another. December 2024 measures training with AMD's help; October 2025 and February 2026 measure inference on a newer part with different engines and benchmark designs; the MLPerf rows are AMD's selection of single-node results. The book draws no trend and no ranking from them. Three rows come from one analyst (SemiAnalysis) and two are AMD's statements, so the E1 base is one publisher, and no NVIDIA, Google or AWS efficiency account of the same configurations was found. The rows show something narrower: in each analyst row a gap between stacks was found in at least one configuration, and in February 2026 one configuration matched and another needed improvement. On AMD's account, software alone changed throughput on unchanged hardware by 28 and 38 per cent between two MLPerf rounds under six months apart, which shows that a result belongs to a date and to software versions.</p>
+<p><strong>Porting experience.</strong> The evidence on the cost of moving is written by the parties selling the destination. TorchTPU, announced in October 2026 by Google with the PyTorch team at Meta, is a native PyTorch backend for TPUs. Its authors state that "existing PyTorch workloads run out of the box with trivial code changes"; they describe the PyTorch/XLA of 2020 as having "required intrusive source-code modifications to explicitly define compilable regions" (<a href="../29_references/#source-648">648, PyTorch Foundation, 2026</a>). Execution is not performance. Hugging Face's launch-day partner post reports that of the tests that run on TPU, 96.5 per cent pass, that 34 issues were reported to the TorchTPU repository (19 fixed), that running on TPU exposed bugs in Transformers, and that "It's not all green yet" (<a href="../29_references/#source-653">653, Moran et al., 2026</a>); the denominator is not given.</p>
+<p><strong>A peer-reviewed measurement, outside the workload.</strong> Davis et al., presented at ICS 2025, compare seven GPU programming models on five proxy applications on five systems (NVIDIA V100, A100 and H100; AMD MI50 and MI250X), which gives 25 application-and-system cases, with the Pennycook performance-portability metric, a harmonic mean of efficiencies and not parity with native code. SYCL "most consistently achieves performance portability for our tests, followed closely by RAJA and Kokkos". The one parity statement verified is that OpenMP reached rough parity with the native baseline "in twelve out of twenty-five cases", and the authors write: "Successfully building all of these applications across systems is not trivial" (<a href="../29_references/#source-644">644, Davis et al., 2025</a>). The applications are HPC proxies, not LLM workloads, and no peer-reviewed performance-portability study on LLM workloads was found.</p>
+<h2 id="below-the-framework-vendor-specific-items-are-documented-and-the-cost-of-leaving-is-not-measured-proposition-4">Below the framework vendor-specific items are documented, and the cost of leaving is not measured (proposition 4)</h2>
+<p>Four kinds of vendor-specific item are documented, and by the definition above few are shown to be dependences: the kernel point is generational, translation tools are mitigations with stated limits, the licence is a clause, and the closed components sit in one engine while vLLM and SGLang list a second platform. None carries a measured switching cost.</p>
+<p><strong>Kernels.</strong> FlashAttention-3 targets Hopper. On an H100 its authors report 740 TFLOPs per second in FP16 (75 per cent utilisation, against 35 per cent for FlashAttention-2) and close to 1.2 PFLOPs per second in FP8 (<a href="../29_references/#source-645">645, Shah et al., 2024</a>); the figures are the authors' own, read from a preprint abstract (E4). The comparison is between two kernel generations on one vendor's part. It shows that kernels are specific to an architecture generation, a cost that also falls on NVIDIA buyers when the generation changes, and not a penalty for leaving a vendor. On a TPU, custom kernels are written in Pallas or Helion and not in CUDA, and the actual TPU instruction set is "proprietary, subject to change, and not publicly available" (<a href="../29_references/#source-648">648, PyTorch Foundation, 2026</a>); that binds a kernel author, and a framework user only through the backend.</p>
+<p><strong>Closed components in open engines.</strong> TensorRT-LLM ships part of its kernels as binaries and a library under the NVIDIA Software License Agreement and the remainder under Apache 2.0 (<a href="../29_references/#source-655">655, NVIDIA, 2026</a>). An open engine is not necessarily open to its kernels.</p>
+<p><strong>Translation tools.</strong> AMD's HIPIFY states that it "does not automatically convert all CUDA code into HIP code seamlessly" and that libraries with no HIP equivalent "cannot be translated" (<a href="../29_references/#source-643">643, AMD, n.d.</a>); the tool vendor thus asserts a set of libraries with no equivalent, unnamed, and no measurement of the manual work was found. The set is for the buyer to enumerate; it is a measurement gap, not evidence of no dependence. ZLUDA and SCALE, which target CUDA code on non-NVIDIA GPUs, are the projects' own claims (E4), with no benchmark offered; whether the licence clause below affects them was not assessed (<a href="../29_references/#source-641">641, Vosen, n.d.</a>) (<a href="../29_references/#source-642">642, Spectral Compute, n.d.</a>).</p>
+<p><strong>Licence terms.</strong> The CUDA Toolkit licence, version 13.5, last updated 26 January 2026, contains this text: "You may not reverse engineer, decompile or disassemble any portion of the output generated using SDK elements for the purpose of translating such output artifacts to target a non-NVIDIA platform" (<a href="../29_references/#source-640">640, NVIDIA, 2026</a>). This chapter gives no legal reading of its effect on translation tools or compatibility layers, and earlier versions were not checked; the architectural point is only that a toolchain's licence is an input to the decision and belongs on the list that counsel reads.</p>
+<p><strong>Not shown: collectives.</strong> RCCL is documented as "optimized for AMD GPUs" (<a href="../29_references/#source-660">660, AMD, n.d.</a>), but the pages opened state no compatibility with NCCL and no independent scaling measurement was found (Chapter 11), so this is an item for a buyer's own test and not a documented dependence.</p>
+<p><strong>What a regulator has recorded.</strong> The French Autorité de la concurrence, in its opinion of 28 June 2024 on generative AI (Avis 24-A-05), records that CUDA is a proprietary environment exclusive to NVIDIA's chips and the most used in the sector (paragraph 128), that NVIDIA "semble avoir une position prépondérante" in computing components for training foundation models (paragraph 241), and that concerns about dependence on CUDA "ont été exprimées" (paragraph 242) (<a href="../29_references/#source-646">646, Autorité de la concurrence, 2024</a>). It is a sector opinion recording concerns raised by market actors, not a finding of infringement. For what export control covers in chips, systems, interconnect and software, see <em>AI Export Control</em>, Chapter 6 (<a href="../29_references/#source-8">8, Nordqvist, 2026</a>).</p>
+<h2 id="orchestration-documentation-states-mechanisms-and-gives-no-utilisation-numbers-proposition-5">Orchestration documentation states mechanisms and gives no utilisation numbers (proposition 5)</h2>
+<p>Scheduling determines how much of the purchased capacity does work, and Chapter 21 treats utilisation as a cost variable. This section read the project and vendor documentation of Table 12.4, for Kubernetes v1.37, the current minor on 2026-12-04 (<a href="../29_references/#source-664">664, Kubernetes, 2026</a>). Published studies of GPU-cluster scheduling, which may report measured utilisation, were not searched; that is a gap in this chapter's evidence and not a finding that no study exists.</p>
+<table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>State and stated function</th>
+<th>Stated limit</th>
+<th>Grade and source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kubernetes DRA</td>
+<td>Stable since v1.35, first available in v1.30; workloads request and share devices through device classes</td>
+<td>The page text has no mention of NVLink or of utilisation gain</td>
+<td>E3 (<a href="../29_references/#source-661">661, Kubernetes, 2026</a>)</td>
+</tr>
+<tr>
+<td>Device plugins</td>
+<td>Stable since v1.26; devices as extended resources</td>
+<td>Integer-only, cannot be overcommitted</td>
+<td>E3 (<a href="../29_references/#source-662">662, Kubernetes, 2026</a>)</td>
+</tr>
+<tr>
+<td>Kubernetes <code>Workload</code> API (gang scheduling)</td>
+<td>Beta since v1.37, disabled by default; all-or-nothing placement</td>
+<td>Multi-level gangs Alpha; not generally available</td>
+<td>E3 (<a href="../29_references/#source-663">663, Kubernetes, 2026</a>)</td>
+</tr>
+<tr>
+<td>Kueue</td>
+<td>Quotas, admission, preemption, fair sharing, timeout-based all-or-nothing admission</td>
+<td>Maturity differs per job integration</td>
+<td>E3 (<a href="../29_references/#source-665">665, Kueue, 2026</a>)</td>
+</tr>
+<tr>
+<td>Kueue topology-aware scheduling</td>
+<td>Beta since v0.14, on by default; places pods by an administrator-defined hierarchy of node labels (for example block and rack)</td>
+<td>One node hot-swap at a time, else eviction; slower scheduling, not quantified</td>
+<td>E3 (<a href="../29_references/#source-666">666, Kueue, 2026</a>)</td>
+</tr>
+<tr>
+<td>Slurm <code>topology/block</code></td>
+<td>Minimises fragmentation; successive block sizes "must be a power of two larger than the prior values" (read here as a power-of-two multiple of the previous size; page labelled 26.11, older releases may differ)</td>
+<td>Introduced in 23.11 on NVIDIA's account; the SchedMD pages give no date</td>
+<td>E3 (<a href="../29_references/#source-667">667, SchedMD, 2026</a>) (<a href="../29_references/#source-668">668, SchedMD, 2026</a>); E4 (<a href="../29_references/#source-674">674, Lakharia et al., 2026</a>)</td>
+</tr>
+<tr>
+<td>Slurm GRES</td>
+<td>NVIDIA (nvml) and AMD (rsmi) detection; MIG only if pre-partitioned</td>
+<td>By default, sharing does not fence processes or constrain device memory</td>
+<td>E3 (<a href="../29_references/#source-669">669, SchedMD, 2026</a>)</td>
+</tr>
+<tr>
+<td>NVIDIA GPU Operator, ComputeDomain, DRA driver</td>
+<td>Automate drivers and device plugin; form multi-node NVLink domains just in time; require Kubernetes v1.34.2 or later (NVIDIA's minimum; the Kubernetes page dates DRA stability to v1.35)</td>
+<td>The NVIDIA sources disagree as read on 2026-12-04: the driver's README says GPU allocation is "not yet officially supported", while NVIDIA's documentation (v0.5.1) marks ComputeDomains and full-GPU allocation Generally Available; some features alpha</td>
+<td>E4 (<a href="../29_references/#source-670">670, NVIDIA, 2026</a>) (<a href="../29_references/#source-671">671, Klues &amp; Gehrcke, 2025</a>) (<a href="../29_references/#source-672">672, NVIDIA, 2026</a>) (<a href="../29_references/#source-673">673, Kubernetes SIGs, 2026</a>)</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 12.4: Scheduling mechanisms as documented, as of 2026-12-04. Source: project documentation and vendor guides cited in the rows (E3 and E4).</em></p>
+<p>Two points follow. First, no document opened reports a measured utilisation effect of DRA, Kueue, topology-aware placement or gang scheduling, and the book claims none. Second, the Kubernetes core is vendor-neutral and the knowledge of a rack's NVLink domain enters it through the vendor's components: NVIDIA writes that without ComputeDomains, "multi-node NVLink setups would have to be manually defined and fixed in place" (<a href="../29_references/#source-671">671, Klues &amp; Gehrcke, 2025</a>). AMD and Intel counterparts were not examined, so the book does not state what a second platform needs.</p>
+<h2 id="an-open-licence-permits-a-second-path-and-does-not-remove-its-cost-proposition-6">An open licence permits a second path and does not remove its cost (proposition 6)</h2>
+<p>The open parts of the stack are licensed as follows: vLLM under Apache 2.0, SGLang with an Apache 2.0 badge, Triton under the MIT licence and FlashAttention under BSD-3-Clause (<a href="../29_references/#source-656">656, vLLM, n.d.</a>) (<a href="../29_references/#source-654">654, SGLang, n.d.</a>) (<a href="../29_references/#source-647">647, Triton, n.d.</a>) (<a href="../29_references/#source-651">651, Dao-AILab, n.d.</a>). The UXL Foundation describes itself as working on "a shared, open, vendor-neutral accelerator programming standard"; its home page shows member logos for Arm, Fujitsu, Google Cloud, Imagination, Intel, Qualcomm and Samsung, and NVIDIA is not among them (<a href="../29_references/#source-635">635, UXL Foundation, n.d.</a>). This is self-description; no adoption figures were found.</p>
+<p>An open licence lets a buyer or vendor fork the code. SemiAnalysis reported in February 2026 that MI355X runs still used a fork-based vLLM image, an E5 statement with the caveat in Table 12.3 (<a href="../29_references/#source-187">187, Patel et al., 2026</a>). A fork leaves the maintenance with whoever holds it, and the licence leaves the kernel, collective and toolchain terms untouched. The book infers that optionality has a price it can describe and cannot quantify: engineering time to port and keep a second path current (on AMD's account, software on one platform kept improving between two MLPerf rounds (<a href="../29_references/#source-178">178, AMD, 2026</a>)), test hardware for the second platform (the analyst notes that upstream vLLM needs more AMD machines for testing), and the loss of any vendor-tuned path. No source opened measured any of these costs, so Chapter 21 can enter them only as assumptions.</p>
+<h2 id="the-counter-position-lock-in-is-overstated-because-frameworks-abstract-the-hardware">The counter-position: lock-in is overstated because frameworks abstract the hardware</h2>
+<p>Stated at its best, the opposing view has two parts. The first is the developer's. Lock-in was real when model code called CUDA directly, and the abstraction has since moved up: vLLM and SGLang list NVIDIA, AMD, Google TPU, Intel and other backends, Triton compiles for NVIDIA and AMD, and OpenXLA offers StableHLO and PJRT (Table 12.2). TorchTPU and AWS Neuron state that PyTorch workloads move with a device-string change or few changes. Anthropic stated on 23 October 2025 that its compute strategy "focuses on a diversified approach that efficiently uses three chip platforms", Google TPUs, Amazon Trainium and NVIDIA GPUs (<a href="../29_references/#source-228">228, Anthropic, 2025</a>), and its statement is read here as any company's own. The open measurements show AMD matching NVIDIA in one FP8 configuration in February 2026, and a portable programming model reached rough parity with native code in twelve of twenty-five cases in the peer-reviewed study.</p>
+<p>The second part is the buyer's, and it is the stronger. A buyer who consumes tokens through an API, or who runs an open-weight model on vLLM or SGLang, never touches kernels, HIPIFY, the TensorRT-LLM binaries or the TPU kernel languages. Those tiers are the supplier's engineering. They reach the buyer as price, throughput and availability, which the token ledger already measures, and as the exit terms of a contract. Lock-in at the API tier remains in the model, the prompts, the safety behaviour and the data.</p>
+<p>Part of that case holds, and the book concedes it. At the level of the API, coverage is wide and documented, and one frontier developer states that it runs on three platforms. For the buyer of an API (Modes 1 to 3) and for a tenant running an open-weight model on an open engine in a cloud, the tiers below the framework are met only through the supplier, and the portability test reduces to the ledger and the contract: the rented variant of the practical guide. The documented dependence matters most to the two groups that meet all four tiers: the owner of a fixed estate (Modes 4 and 5) and the team that writes its own kernels.</p>
+<p>The counter-position does not carry the conclusion that lock-in is overstated for those two groups. First, coverage is not efficiency: the open data that show a match in one configuration show that composing disaggregation, wide expert parallelism and FP4 "needs significant improvement" on AMD (<a href="../29_references/#source-187">187, Patel et al., 2026</a>). Second, the statements of low migration cost are the destination vendors' own, and the one partner account of a port reports residual failures and bugs exposed in Transformers (<a href="../29_references/#source-653">653, Moran et al., 2026</a>). Third, Anthropic's statement is a plan: it does not say what the multi-platform practice costs or whether the same workloads run on each platform, and its stated "well over a gigawatt of capacity online in 2026" is <em>expected</em> on Anthropic's statement, not verified. Fourth, the peer-reviewed evidence measures HPC proxy applications, not LLM serving or training, which weakens both sides: it does not show the counter-position's parity for LLMs, and it does not show its absence.</p>
+<p>The sources therefore show that API coverage is wide and documented, that efficiency parity is shown in a few dated configurations, and that none measures a switching cost in either direction. The practical guide proposes a way to measure it.</p>
+<h2 id="europe-article-42-lets-a-buyer-specify-by-function-and-the-sovereignty-instruments-assess-cloud-services-propositions-7-and-8">Europe: Article 42 lets a buyer specify by function, and the sovereignty instruments assess cloud services (propositions 7 and 8)</h2>
+<p>Table 12.5 records the European instruments that bear on the choice. <em>AI Governance</em>, Chapter 7, treats procurement, vendor management and open models in general (<a href="../29_references/#source-2">2, Nordqvist, 2026</a>); this section adds the rules that bear on an accelerator.</p>
+<table>
+<thead>
+<tr>
+<th>Instrument</th>
+<th>Provision</th>
+<th>Status</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Directive 2014/24/EU, Article 42</td>
+<td>Technical specifications in performance or functional terms, by reference to standards each with "or equivalent", or a mixture; no reference to a make or source unless justified by the subject-matter, an exceptional reference with "or equivalent"; proof by the tenderer: equivalence (paragraph 5) or compliance (paragraph 6)</td>
+<td>In force; consolidated text of 2026-01-01</td>
+<td>Instrument text, E2 (<a href="../29_references/#source-675">675, European Union, 2014</a>)</td>
+</tr>
+<tr>
+<td>Directive 2014/24/EU, Articles 18, 67 and 68</td>
+<td>Equal treatment; award on the most economically advantageous tender, with price or cost assessed by a cost-effectiveness approach such as life-cycle costing; life-cycle costs include acquisition, use (including energy), maintenance, end of life and, where verifiable, environmental externalities</td>
+<td>In force</td>
+<td>Instrument text, E2 (<a href="../29_references/#source-675">675, European Union, 2014</a>)</td>
+</tr>
+<tr>
+<td>Data Act (Regulation (EU) 2023/2854), Articles 25 and 29</td>
+<td>Switching in 30 days after at most two months' notice; no switching charges from 2027-01-12</td>
+<td>In force; charge rule applies from 2027-01-12 by the instrument's terms</td>
+<td>Instrument text, E2 (<a href="../29_references/#source-676">676, European Union, 2023</a>)</td>
+</tr>
+<tr>
+<td>DORA (Regulation (EU) 2022/2554), Article 28(8)</td>
+<td>For ICT services supporting critical or important functions, financial entities put in place exit strategies; exit plans "sufficiently tested and reviewed periodically"</td>
+<td>In force; applies to financial entities in scope</td>
+<td>Instrument text, E2 (<a href="../29_references/#source-687">687, European Union, 2022</a>)</td>
+</tr>
+<tr>
+<td>Cloud and AI Development Act, COM(2026) 502</td>
+<td>A single assessment framework for cloud and AI sovereignty; four assurance levels</td>
+<td>Proposal; tabled, procedure 2026/0138(COD), awaiting committees as of 2026-11-20</td>
+<td>Commission page and Parliament tracker (<a href="../29_references/#source-677">677, European Commission, 2026</a>) (<a href="../29_references/#source-678">678, European Parliament, 2026</a>)</td>
+</tr>
+<tr>
+<td>Cloud Sovereignty Framework</td>
+<td>SEAL-2 to SEAL-4 levels; criteria SOV-4, SOV-5 and SOV-6</td>
+<td>Used in one Commission tender (April 2026); not law</td>
+<td>Commission news page and guidance (<a href="../29_references/#source-679">679, European Commission, 2026</a>) (<a href="../29_references/#source-680">680, European Commission, 2026</a>)</td>
+</tr>
+<tr>
+<td>EUCS</td>
+<td>Cloud certification scheme</td>
+<td>Not adopted; work "expected to resume" per the Commission, 2026-01-20 (<em>expected</em> on the Commission's statement)</td>
+<td>Commission Q and A (<a href="../29_references/#source-682">682, European Commission, 2026</a>)</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 12.5: European instruments and their status, as of 2026-12-04. Source: Union and EuroHPC documents and press releases cited in the rows.</em></p>
+<p><strong>Technical specifications.</strong> Under Article 42(2) of Directive 2014/24/EU technical specifications shall afford equal access and shall not create unjustified obstacles to competition. Article 42(3) lets them be formulated (a) in terms of performance or functional requirements, precise enough for tenderers to determine the subject-matter and for authorities to award; (b) by reference to standards, each with "or equivalent"; (c) functionally, with standards as a means of presuming conformity; or (d) by a mixture. Article 42(4) bars reference to a specific make or source, trade mark, patent or origin with the effect of favouring or eliminating undertakings, unless justified by the subject-matter; an exceptional reference, permitted only where a sufficiently precise description under paragraph 3 is not possible, must carry "or equivalent". Two paragraphs put the proof on the tenderer. Where the authority refers to standards under 3(b), paragraph 5 forbids rejecting a tender once the tenderer proves in its tender, by any appropriate means, that its solutions satisfy the requirements in an equivalent manner. Where the authority uses functional requirements under 3(a), paragraph 6 forbids rejecting a tender that complies with a national standard transposing a European standard, a European technical approval, a common technical specification, an international standard or a technical reference system of a European standardisation body, where it addresses those requirements; the tenderer proves in its tender that the compliant solution meets them. That is proof of compliance, not of equivalence (<a href="../29_references/#source-675">675, European Union, 2014</a>).</p>
+<p>The text has limits that matter to an accelerator tender. It contains no rule on open source or open standards. Paragraph 6 protects tenders that comply with the listed standards; the text does not say how a de facto vendor interface is treated, and no case law on accelerator tenders was examined. Whether a requirement written as "CUDA" would be justified under paragraph 4 is a question for counsel. The Swedish act (LOU 2016:1145) was not verified and no Swedish agency text on accelerator procurement was found; this chapter reads the Directive only.</p>
+<p><strong>Where a buyer's test fits.</strong> The following is the book's inference and not legal advice. The buyer's own portability test is not the proof under paragraph 5 or 6, which is the tenderer's, given in its tender. Before the tender the test is a way to write measurable functional requirements under 3(a): ledger terms at a stated model, precision, context length and latency target, with a quality tolerance, expressed as ledger terms and not as vendor names, which keeps the specification clear of paragraph 4.</p>
+<p><strong>Cost is not a technical specification.</strong> Article 67(2) bases the award on the most economically advantageous tender, identified on price or cost using a cost-effectiveness approach such as life-cycle costing under Article 68; Article 68(1) lists costs of acquisition, of use (such as energy consumption), of maintenance and of end of life, and verifiable environmental externalities such as greenhouse-gas emissions, and Article 68(2) requires the procurement documents to state the data tenderers provide and the method used (<a href="../29_references/#source-675">675, European Union, 2014</a>). On the book's reading, tokens per second at a latency target and the quality tolerance are candidates for technical requirements, while euro per million tokens, and joules per token where the tender asks for them, belong in the award criteria and life-cycle costing with data and method stated.</p>
+<p><strong>Switching.</strong> Article 25 of the Data Act requires that contracts for data processing services allow switching to another provider or to on-premises infrastructure within a maximum transitional period of 30 calendar days after a notice period of at most two months, with up to seven months where 30 days is technically unfeasible (Article 25(4)). Under Article 29, from 12 January 2027 providers "shall not impose any switching charges on the customer for the switching process", where until then charges may not exceed the costs directly linked to switching (<a href="../29_references/#source-676">676, European Union, 2023</a>). That date is 39 days after this chapter's as-of date, and the rule is <em>expected</em> to apply then because the instrument sets the date. Whether the provisions reach bare-metal GPU rental or colocation was not examined. Switching rights address the contract and the data and do not make the software portable. For financial entities in scope, DORA Article 28(8) requires exit strategies for ICT services supporting critical or important functions, with exit plans "sufficiently tested and reviewed periodically" (<a href="../29_references/#source-687">687, European Union, 2022</a>).</p>
+<p><strong>Sovereignty instruments.</strong> CADA is a proposal only. Parliament's tracker describes a four-level assurance scheme with operational objectives that include "AI-optimised servers" (<a href="../29_references/#source-678">678, European Parliament, 2026</a>); that is a secondary description of text that may change; the operative text was not read and no statement is made on adoption. The Cloud Sovereignty Framework was first presented in October 2025 (<a href="../29_references/#source-680">680, European Commission, 2026</a>) and used in an April 2026 contract of EUR 180 million to four providers (<a href="../29_references/#source-679">679, European Commission, 2026</a>). Its criterion SOV-6 assesses non-proprietary APIs, open-licence software and the "Degree of European independence in high-performance computing capabilities, including processors, accelerators, and software ecosystems" (<a href="../29_references/#source-680">680, European Commission, 2026</a>). That is one criterion of a cloud-service assessment; no text opened sets a requirement on an accelerator purchase or an open software stack. The guidance's lessons for that tender state that SEAL-4 is "not today relevant" given "existing dependence to specific supply chains (chips, hardware)" and suggest relaxing it, at least temporarily. That is the evaluators' lesson in a Commission document, not law or policy; it bears on T5 only as a record that evaluators found chip dependence a reason to relax a level. The Commission also stated on 3 June 2026 that it "will promote the use of open standards and models in public procurement", with nothing specific on compute (<a href="../29_references/#source-681">681, European Commission, 2026</a>); that is <em>expected</em> on the Commission's statement, and no adopted instrument was read.</p>
+<p><strong>EuroHPC.</strong> The systems documented each use one vendor in the accelerator partition: JUPITER has about 24,000 NVIDIA GH200 superchips (<a href="../29_references/#source-684">684, EuroHPC JU, 2025</a>), LUMI-G 11,912 AMD MI250X GPUs (<a href="../29_references/#source-685">685, LUMI consortium, 2021</a>), Leonardo and MareNostrum 5 NVIDIA GPUs (<a href="../29_references/#source-683">683, EuroHPC JU, 2026</a>), and Alice Recoque is planned with AMD MI430X (<a href="../29_references/#source-265">265, EuroHPC JU, 2025</a>). No documented portability policy and no EuroHPC tender text favouring an open-source stack was found. Chapter 13 treats Europe's training systems.</p>
+<p><em>AI Platform and Security</em>, Chapter 13, concluded that digital sovereignty is a set of properties and not a location, including that the organisation "can change provider without rewriting its estate", and that an exit strategy never exercised "is a document, not a capability" (<a href="../29_references/#source-686">686, Nordqvist, 2026</a>). Chapter 22 treats the AI Act.</p>
+<h2 id="what-this-means-for-a-buyer">What this means for a buyer</h2>
+<p>This section is the book's own reading of the evidence above.</p>
+<ol>
+<li><strong>Know which tiers you meet.</strong> A buyer of an API meets the ledger and the contract; a tenant running an open-weight model on an open engine meets the engine and framework tiers; an owner of a fixed estate meets all four. Test the tiers you meet.</li>
+<li><strong>Read the reference architecture as what the vendor says the facility must supply.</strong> Record the SU power and the facility class, dated to a generation, as inputs to L4 Facility.</li>
+<li><strong>Treat API coverage as necessary and not sufficient.</strong> Require the token-ledger terms at stated model, precision, context length and latency target, with a date and software versions.</li>
+<li><strong>Find the dependence below the framework.</strong> List the kernels, translation tools and licence terms, and ask the supplier to name each component that has no equivalent on a second platform. Assume no cost: none is measured.</li>
+<li><strong>Ask for orchestration mechanisms and measure utilisation yourself.</strong> The documentation gives no numbers, and the scheduling literature was not searched for this chapter.</li>
+<li><strong>Buy optionality as a test, a specification and a clause.</strong> Run the portability test before the purchase and at each generation. In a public tender write functional requirements under Article 42(3)(a), put cost in the award criteria and life-cycle costing under Articles 67 and 68, and ask each tenderer to show in its tender that its offer meets the functional requirements. Use the Data Act's switching rules for a data processing service and, for a financial entity, the exit rehearsal as evidence for the DORA Article 28(8) exit plan. Enter the price of optionality in the cost model as assumptions.</li>
+<li><strong>Date everything.</strong> A result older than the retest interval describes the stack of an earlier period.</li>
+<li><strong>Keep a sovereignty claim to what can be shown.</strong> One tender's evaluators recorded chip dependence as a reason to relax SEAL-4; one way to keep a requirement to what can be shown is to name the part of the stack it applies to.</li>
+</ol>
+<h2 id="planning-a-portability-test-in-practice">Planning a portability test in practice</h2>
+<h3 id="practical-guide-a-portability-test-a-buyer-can-run">Practical guide: a portability test a buyer can run</h3>
+<p><strong>Purpose.</strong> Establish, on the buyer's own workload and at stated model, precision, context length and latency target, how far a candidate platform is from the incumbent on the terms of the token ledger, what it cost to get there and how long it takes to leave. The result is evidence for the AI Decision Record and a method that a public tender can state as functional requirements.</p>
+<p><strong>Two variants.</strong> The <em>rented</em> variant suits a buyer on a cloud contract, such as Nordvik: it measures tokens per second per user and per accelerator at the latency target, the contract price as euro per million tokens, the porting record and the exit rehearsal, and records joules at the wall, the rack term and multi-node collectives as not available, because a tenant cannot meter them. The <em>owned</em> variant suits a fixed estate, such as Hansa's colocation, and adds joules per token at the wall with the boundary stated, the rack term where the scope allows, and the largest multi-node job the contract covers.</p>
+<p><strong>Roles.</strong> The platform architect owns the manifest, and the workload owner supplies the model, the evaluation set and the latency targets. An independent measurer runs the benchmark and is not an employee of either vendor: a run by the buyer's own staff with the method stated in the manifest meets the Chapter 2 definition of E1 only where the buyer is independent of every vendor under test, and a run by a vendor's staff is E4. The procurement lead carries the result into the tender, and legal counsel reads the licence list.</p>
+<p><strong>Steps.</strong></p>
+<ol>
+<li>Take the workloads from the hardware demand profile (W2 Prefill and W3 Decode at interactive latency for most buyers, W4 Retrieve and embed, and a small W1 Train job where the organisation fine-tunes) and write them into the manifest with the pinned model, precision, context length and a latency target per workload: inter-token for W3, time to first token for W2, request latency for W4.</li>
+<li>Pin the software on every platform (engine, framework, kernel library, collectives, driver, operating system) with versions, and record the date.</li>
+<li>Run the baseline on the incumbent with the buyer's own prompts and data, warm-up excluded, at least three repetitions. Open benchmarks use random inputs and switch prefix caching off (<a href="../29_references/#source-36">36, Chen et al., 2025</a>) (<a href="../29_references/#source-187">187, Patel et al., 2026</a>); the buyer's data restore those effects.</li>
+<li>Port to the candidate under a fixed engineer-day budget, recording lines changed, kernels replaced, libraries with no equivalent and patches needed upstream. A workload that exceeds the budget is recorded as not portable at that budget.</li>
+<li>Check correctness before speed: run the held-out evaluation set on the candidate within the stated tolerance.</li>
+<li>Measure the ledger terms of the variant on both platforms at each workload's latency target (the highest concurrency that meets it), with euro per million tokens from the cost model of Chapter 21.</li>
+<li>Rehearse the exit: restore the model and data on a third platform and record the hours until the first output on the held-out set that scores within the quality tolerance is served. List the licence terms of every toolchain component, including clauses on translating or redistributing output, for counsel.</li>
+<li>Decide against the thresholds, record the grades, store the report with the AI Decision Record and set the date of the next test.</li>
+</ol>
+<p><strong>Definition of done.</strong> A signed report holds, for each workload, the ledger terms on both platforms at the pinned configuration, the porting record, the correctness result, the exit rehearsal time, the licence list, the pass or fail against each threshold, the evidence grade of each result and the next test date. Another team can rerun the rented variant from this manifest alone.</p>
+<p><strong>Defaults and effort.</strong> Every number in the manifest is a default to adapt to the workload, the contract and the organisation's risk appetite; none comes from a source. The six-month retest interval is informed by one vendor report: on AMD's account, software alone changed throughput by 28 and 38 per cent between two MLPerf rounds under six months apart (<a href="../29_references/#source-178">178, AMD, 2026</a>). The tolerance bands are smaller than the documented drift, so the report must pin versions and dates, and a failed threshold on one date is not a ranking. The effort is the book's assumption: about one engineer-month for the rented variant, and longer for the owned variant. No source measures the cost of such a test.</p>
+<pre><code class="language-yaml"># portability-test.yaml  (reduced; illustrative values for Nordvik Region; defaults to adapt)
+as_of: 2026-12-04
+variant: rented                      # rented | owned; the owned-only terms are in Appendix A
+inputs: {hardware_demand_profile: HWD-NR-2501, token_ledger_target: TKL-NR-2501}  # defined in Chapter 25
+platforms:                           # rented instances, each read at node scope
+  incumbent: {name: platform-a, role: baseline, scope: node}
+  candidate: {name: platform-b, role: portability candidate, scope: node}
+  exit_target: {name: platform-c, role: exit rehearsal, scope: node}
+pinned:                              # software is recorded per platform at run time
+  model: open-weight-model-m
+  model_hash: to-be-recorded
+  precision: fp8
+  context_tokens: 8192               # input plus output tokens of every workload must fit
+  software:                          # each entry is a name and a version
+    platform-a: {engine: to-be-recorded, framework: to-be-recorded, kernel_library: to-be-recorded, collectives: to-be-recorded, driver: to-be-recorded, os: to-be-recorded}
+    platform-b: {engine: to-be-recorded, framework: to-be-recorded, kernel_library: to-be-recorded, collectives: to-be-recorded, driver: to-be-recorded, os: to-be-recorded}
+    platform-c: {engine: to-be-recorded, framework: to-be-recorded, kernel_library: to-be-recorded, collectives: to-be-recorded, driver: to-be-recorded, os: to-be-recorded}
+workloads:
+  - {id: w2-prefill, class: W2, input_tokens: 8000, output_tokens: 1, concurrency: [1, 8, 32], latency: {p95_time_to_first_token_ms: 1500}}
+  - {id: w3-decode, class: W3, input_tokens: 1024, output_tokens: 512, concurrency: [1, 8, 32, 128], latency: {p95_inter_token_ms: 50}}
+  - {id: w4-embed, class: W4, input_tokens: 512, output_tokens: 0, concurrency: [32, 128], latency: {p95_request_ms: 200}}
+  - {id: w1-finetune-small, class: W1, steps: 200, optional: true}   # porting and correctness only; no throughput threshold
+measure:
+  data: buyer-own
+  repetitions: 3
+  warm_up_excluded: true
+  ledger_terms:                      # only what a tenant can meter
+    tokens_per_second_per_user: {required: true}
+    tokens_per_second_per_accelerator: {required: true}
+    euro_per_million_tokens: {source: cost model of Chapter 21, basis: contract_price_over_measured_tokens, boundary: instance_only, same_basis_on_all_platforms: true}
+porting: {budget_engineer_days: 10, record: [lines_changed, kernels_replaced, libraries_without_equivalent, upstream_patches, translation_tools_used], over_budget_outcome: not-portable-at-this-budget}
+correctness: {evaluation_set: held-out, checked_before_speed: true}
+thresholds:                          # candidate against incumbent
+  quality: {metric: held_out_task_score, direction: higher-is-better, max_relative_drop: 0.01}
+  throughput: {term: tokens_per_second_per_accelerator, direction: higher-is-better, ratio: candidate_over_incumbent, workloads: [W2, W3, W4], at: highest_concurrency_meeting_latency, viable_min: 0.70, equivalent_min: 0.90, equivalent_effect: label_in_report}
+  cost: {term: euro_per_million_tokens, direction: lower-is-better, ratio: candidate_over_incumbent, max: 1.25}
+  latency_target_met: required
+exit: {rehearsal_max_hours: 48, rehearsal_metric: hours_to_first_output_within_quality_tolerance, retest_interval_months: 6, next_test_date: 2027-06-04}
+licence_checklist: {to: legal_counsel, components: [driver, toolkit, kernel_library, collectives, serving_engine, container_images]}
+evidence: {run_by_buyer_with_stated_method: E1, run_by_vendor: E4, measurer: {independent_of_vendors: true}}
+fail_if: [quality_drop_above_max, throughput_below_viable, cost_ratio_above_max, latency_target_not_met, porting_budget_exceeded, exit_rehearsal_over_max_hours]
+report:
+  contents: [ledger_terms_both_platforms, porting_record, correctness, exit_time, licence_list, pass_fail_per_threshold, grades, next_test_date]
+  signed_by: [platform architect, workload owner, independent measurer]
+</code></pre>
+<p>The records HWD-NR-2501 and TKL-NR-2501 are those of Nordvik's citizen-facing assistant, Mode 1 Conversational assistants, defined once in Chapter 25; this chapter defines no record of its own. This is the reduced manifest, a strict subset of the full one in Appendix A, which adds the owned-variant terms, the licence questions and the retest triggers.</p>
+<h3 id="across-the-usage-modes">Across the usage modes</h3>
+<p>The stack question reaches a buyer differently in each usage mode of <em>AI Governance</em>, Chapter 2 (<a href="../29_references/#source-2">2, Nordqvist, 2026</a>). The table is the book's reading and carries no product claim.</p>
+<table>
+<thead>
+<tr>
+<th>Usage mode</th>
+<th>Where the buyer meets the stack</th>
+<th>What the portability test needs to cover</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mode 0 Ambient AI</td>
+<td>Inside products already licensed; hardware and software are the supplier's</td>
+<td>The supplier contract, including exit and switching terms</td>
+</tr>
+<tr>
+<td>Mode 1 Conversational assistants</td>
+<td>A hosted service behind an API</td>
+<td>Portability of prompts and data, not of hardware</td>
+</tr>
+<tr>
+<td>Mode 2 Embedded workplace assistants</td>
+<td>The supplier's service inside a workplace tool</td>
+<td>Contract and data exit; no hardware choice</td>
+</tr>
+<tr>
+<td>Mode 3 Agentic work tools</td>
+<td>Models called through an API; the exposure is the provider's</td>
+<td>API compatibility of the model provider and the exit terms</td>
+</tr>
+<tr>
+<td>Mode 4 Built AI applications</td>
+<td>The organisation chooses the serving engine and, where it hosts, the hardware</td>
+<td>The rented or owned variant, up to engine, kernels, collectives and exit rehearsal</td>
+</tr>
+<tr>
+<td>Mode 5 Autonomous production agents</td>
+<td>Sustained W3 Decode volume on a fixed estate or reserved service</td>
+<td>Exit rehearsal and a tested second platform, because continuity is the requirement</td>
+</tr>
+</tbody>
+</table>
+<h3 id="nordvik-region-and-hansa-mutual">Nordvik Region and Hansa Mutual</h3>
+<p><em>Illustrative; consistent with <code>docs/EXAMPLE_ORGANISATIONS.md</code>.</em></p>
+<p><strong>Nordvik Region.</strong> Nordvik has no data centre of its own and runs most workloads on a regional shared-services platform and a public cloud contract. Its demand is mixed and modest: assistants (W2 Prefill and W3 Decode), retrieval (W4 Retrieve and embed), hospital imaging (W5 Perceive at the edge) and small fine-tuning jobs (W1 Train). Nordvik rents capacity, so the rack is the provider's unit and the rented variant applies. The test runs the demand profile HWD-NR-2501 and the ledger target TKL-NR-2501 (Chapter 25) with its serving engine on each accelerator platform that its cloud contract offers, and on a third for the exit rehearsal; the pinned model is assumed to be open-weight. Nordvik is read as a contracting authority (a reading, not a finding; the Swedish act was not verified here). Its tender for the hosted service states functional requirements for throughput at the latency target and for quality, places euro per million tokens in the award criteria with data and method stated, and asks each tenderer to show in its tender that its offer meets the functional requirements. The decision is recorded in an AI Decision Record in the AIDR-1700 range, whose full case Chapter 25 sets out.</p>
+<p><strong>Hansa Mutual.</strong> Hansa runs a hybrid: commercial cloud inside the Union for claims and underwriting assistants (W2 and W3 at volume), colocation in Germany for a fixed-size inference estate serving regulated workloads, and a research cluster for training (W1) and catastrophe-model work. The colocation estate is where hardware optionality is bought once for the life of the estate, so the owned variant runs before purchase. On the series' profile Hansa is in scope of DORA as an insurer (unless Article 2(3) removes it), and where the estate supports a critical or important function the exit rehearsal can serve as evidence that the exit plan required by Article 28(8) is tested (<a href="../29_references/#source-687">687, European Union, 2022</a>). The cloud use depends on the switching terms of the service contract. The research cluster is where in-house kernel code is likeliest to be written, so the licence list and the translation-tool findings matter most there.</p>
+<h2 id="summary">Summary</h2>
+<p>The chapter tested T1 and T5, and recorded one input to T3, on <strong>L1 Silicon</strong>, <strong>L2 Memory</strong>, <strong>L3 Interconnect</strong> and <strong>L4 Facility</strong>, for <strong>W1 Train</strong>, <strong>W2 Prefill</strong> and <strong>W3 Decode</strong>, in the terms of the token ledger and with evidence grades <strong>E1</strong> to <strong>E5</strong>. Two NVIDIA reference architectures for an eight-rack unit of 576 GPUs state 1.2 MW and about 2 MW, with facility classes and a validated storage partner attached, so the requirement on the building is written by the vendor and dated to a generation; none was opened for the other vendors. T3 is open for this chapter: the requirement is higher in the later document, boundaries not itemised in either, which is not evidence on lead times, and Chapters 16 and 17 test whether buildings are slower than the vendor cadence of chips. Eight-GPU nodes of about 14 kW remain on sale; no market share and no lead time was found.</p>
+<p>On T5 the chapter documents presence and not cost. The Chapter 1 falsifier is supply, controls and software lock-in having no measurable effect on delivery times or cost. Vendor-specific items below the framework are documented: Hopper-specific kernels, a TPU kernel language and closed kernels inside an open engine, with translation tools that stop at libraries and a licence clause on translating output (legal effect not assessed) as limits on leaving. Whether any has no equivalent on a second platform was not established, and no source measures what leaving costs, so the falsifier is neither met nor ruled out and T5 is open: its premise is partly documented and its size is not. The strongest opposing view, that a buyer of an API or of an open-weight model on an open engine never meets these tiers, holds for that buyer, for whom the ledger and the contract are the test, with model, prompt and data portability remaining.</p>
+<p>For T1, the Chapter 1 falsifier is one architecture matching the best of the others on cost and energy per token across W1 to W4, independently measured. AMD's match with NVIDIA in February 2026 is one W3 configuration measured by an analyst, with no cost or energy result, and the same article reports a configuration needing significant improvement, so the falsifier is not met and T1 is open on this evidence. The dated rows (B200 ahead on Llama 70B, MI355X competitive after TCO on gpt-oss, a lag on DeepSeek FP8) are consistent with fit mattering by workload, but come from one analyst and one vendor and are not independent evidence for T1. Orchestration documentation states mechanisms and no utilisation numbers.</p>
+<p>The practical guide turns this into a portability test in a rented and an owned variant, with a six-month default retest interval, an exit rehearsal and thresholds a buyer adapts. Article 42 of Directive 2014/24/EU lets a contracting authority specify by function, with the tenderer showing in its tender that its offer meets the requirements (paragraph 6), or by standard, with proof of equivalence (paragraph 5), a reading that is the book's inference; cost belongs in the award criteria and life-cycle costing under Articles 67 and 68. The sovereignty instruments assess cloud services; accelerators enter as one criterion (SOV-6), and no text opened sets a requirement on an accelerator purchase. The Data Act switching rules address the contract, not software portability, and do not obviously reach bare-metal GPU rental. Chapter 13 turns to training hardware.</p>
+<h2 id="sources">Sources</h2>
+<ol>
+<li><strong>NVIDIA.</strong> <em>NVIDIA GB200 NVL72</em> (product page and specifications). NVIDIA Corporation. (<a href="../29_references/#source-47">47, NVIDIA, n.d.</a>)</li>
+<li><strong>NVIDIA.</strong> <em>NVIDIA DGX GB Rack Scale Systems User Guide: Hardware.</em> NVIDIA Corporation. (<a href="../29_references/#source-149">149, NVIDIA Corporation, 2026</a>)</li>
+<li><strong>CoreWeave (2025).</strong> <em>CoreWeave First Cloud Provider to Announce General Availability of NVIDIA GB200 NVL72 Instances.</em> CoreWeave, Inc., 4 February 2025. (<a href="../29_references/#source-628">628, CoreWeave, 2025</a>)</li>
+<li><strong>NVIDIA.</strong> <em>NVIDIA GB300 NVL72</em> (product page and specifications). NVIDIA Corporation. (<a href="../29_references/#source-151">151, NVIDIA Corporation (undated &amp; page current at retrieval), n.d.</a>)</li>
+<li><strong>NVIDIA (2025).</strong> <em>NVIDIA Announces Financial Results for Second Quarter Fiscal 2026.</em> NVIDIA Newsroom, 27 August 2025. (<a href="../29_references/#source-633">633, NVIDIA, 2025</a>)</li>
+<li><strong>Aubrey (2026).</strong> <em>Inside the NVIDIA Vera Rubin Platform: Six New Chips, One AI Supercomputer.</em> NVIDIA Technical Blog, 5 January 2026. (<a href="../29_references/#source-154">154, Aubrey, 2026</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>NVIDIA DGX SuperPOD: Next Generation Scalable Infrastructure for AI Factories, Reference Architecture Featuring NVIDIA DGX Vera Rubin NVL72 Systems.</em> NVIDIA Corporation. (<a href="../29_references/#source-626">626, NVIDIA, 2026</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>NVIDIA Announces Financial Results for Third Quarter Fiscal 2027.</em> NVIDIA Newsroom, 17 November 2026. (<a href="../29_references/#source-125">125, NVIDIA, 2026</a>)</li>
+<li><strong>AMD (2026).</strong> <em>AMD Helios Rackscale Solution Powered by AMD Instinct MI455X GPUs</em> (datasheet, July 2026). Advanced Micro Devices, Inc. (<a href="../29_references/#source-629">629, AMD, 2026</a>)</li>
+<li><strong>AMD (2026).</strong> <em>AMD Reports Third Quarter 2026 Financial Results.</em> Advanced Micro Devices, Inc., 3 November 2026. (<a href="../29_references/#source-138">138, AMD, 2026</a>)</li>
+<li><strong>NVIDIA.</strong> <em>NVIDIA DGX B300</em> (product page and specifications). NVIDIA Corporation. (<a href="../29_references/#source-624">624, NVIDIA, n.d.</a>)</li>
+<li><strong>NVIDIA.</strong> <em>NVIDIA DGX B200</em> (product page and specifications). NVIDIA Corporation. (<a href="../29_references/#source-45">45, NVIDIA, n.d.</a>)</li>
+<li><strong>Vahdat &amp; Lohmeyer (2025).</strong> <em>Announcing Ironwood TPUs General Availability and new Axion VMs to power the age of inference.</em> Google Cloud Blog, 6 November 2025. (<a href="../29_references/#source-223">223, Google Cloud, 2025</a>)</li>
+<li><strong>Google Cloud.</strong> <em>TPU7x (Ironwood).</em> Cloud TPU documentation. Google LLC. (<a href="../29_references/#source-216">216, Google Cloud, 2026</a>)</li>
+<li><strong>AWS (2025).</strong> <em>Announcing Amazon EC2 Trn3 UltraServers for faster, lower-cost generative AI training.</em> Amazon Web Services, What's New, 2 December 2025. (<a href="../29_references/#source-132">132, AWS, 2025</a>)</li>
+<li><strong>Kulkarni (2025).</strong> <em>Deploying Heterogeneous Hardware in the Era of Agentic AI</em> (executive session slides). Intel Corporation, OCP Global Summit 2025. (<a href="../29_references/#source-630">630, Kulkarni, 2025</a>)</li>
+<li><strong>NVIDIA (2025).</strong> <em>NVIDIA DGX SuperPOD: Next Generation Scalable Infrastructure for AI Leadership, Reference Architecture Featuring NVIDIA DGX GB200.</em> NVIDIA Corporation, 3 September 2025. (<a href="../29_references/#source-625">625, NVIDIA, 2025</a>)</li>
+<li><strong>Open Compute Project (2026).</strong> <em>Mt. Diablo Disaggregated Power Rack Specification, Version 1.0.0, Base Specification.</em> Authors: Microsoft, Meta and Google; effective 8 October 2026. (<a href="../29_references/#source-631">631, Open Compute Project, 2026</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>NVIDIA Kicks Off the Next Generation of AI With Rubin: Six New Chips, One Incredible AI Supercomputer.</em> NVIDIA Newsroom, 5 January 2026. (<a href="../29_references/#source-627">627, NVIDIA, 2026</a>)</li>
+<li><strong>Dell Technologies (2026).</strong> <em>Dell Technologies Delivers Third Quarter Fiscal 2027 Financial Results.</em> Business Wire, 24 November 2026 (copy at finviz.com). (<a href="../29_references/#source-632">632, Dell Technologies, 2026</a>)</li>
+<li><strong>Dao-AILab.</strong> <em>FlashAttention (README).</em> GitHub. (<a href="../29_references/#source-651">651, Dao-AILab, n.d.</a>)</li>
+<li><strong>Triton.</strong> <em>Triton (README).</em> GitHub, triton-lang. (<a href="../29_references/#source-647">647, Triton, n.d.</a>)</li>
+<li><strong>AMD.</strong> <em>What is RCCL?</em> ROCm documentation, Advanced Micro Devices. (<a href="../29_references/#source-660">660, AMD, n.d.</a>)</li>
+<li><strong>AMD (2026).</strong> <em>ROCm Core SDK 10.2.0 release notes</em> (18 November 2026). ROCm documentation, Advanced Micro Devices. (<a href="../29_references/#source-650">650, AMD, 2026</a>)</li>
+<li><strong>OpenXLA.</strong> <em>OpenXLA project (home page).</em> OpenXLA. (<a href="../29_references/#source-636">636, OpenXLA, n.d.</a>)</li>
+<li><strong>LLVM.</strong> <em>MLIR: Multi-Level Intermediate Representation overview.</em> LLVM. (<a href="../29_references/#source-658">658, LLVM, n.d.</a>)</li>
+<li><strong>Apache Software Foundation.</strong> <em>Apache TVM (home page).</em> Apache Software Foundation. (<a href="../29_references/#source-659">659, Apache Software Foundation, n.d.</a>)</li>
+<li><strong>ONNX.</strong> <em>ONNX: the open standard for machine learning interoperability (home page).</em> LF AI &amp; Data. (<a href="../29_references/#source-657">657, ONNX, n.d.</a>)</li>
+<li><strong>PyTorch Foundation (2026).</strong> <em>Introducing TorchTPU</em> (PyTorch blog, Google and Meta, October 2026). PyTorch Foundation. (<a href="../29_references/#source-648">648, PyTorch Foundation, 2026</a>)</li>
+<li><strong>PyTorch/XLA.</strong> <em>PyTorch/XLA documentation (deprecation notice).</em> PyTorch. (<a href="../29_references/#source-649">649, PyTorch/XLA, n.d.</a>)</li>
+<li><strong>AWS (2026).</strong> <em>AWS Neuron documentation (Neuron 2.34.0, released 30 November 2026).</em> Amazon Web Services. (<a href="../29_references/#source-652">652, AWS, 2026</a>)</li>
+<li><strong>vLLM.</strong> <em>Installation (getting started), vLLM documentation.</em> vLLM. (<a href="../29_references/#source-637">637, vLLM, n.d.</a>)</li>
+<li><strong>vLLM.</strong> <em>vLLM (home page, supported hardware).</em> vLLM. (<a href="../29_references/#source-639">639, vLLM, n.d.</a>)</li>
+<li><strong>SGLang.</strong> <em>SGLang (README, supported hardware).</em> GitHub, sgl-project. (<a href="../29_references/#source-654">654, SGLang, n.d.</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>TensorRT-LLM (README and LICENSE).</em> GitHub, NVIDIA. (<a href="../29_references/#source-655">655, NVIDIA, 2026</a>)</li>
+<li><strong>vLLM.</strong> <em>Plugin System, vLLM documentation.</em> vLLM. (<a href="../29_references/#source-638">638, vLLM, n.d.</a>)</li>
+<li><strong>PyTorch Foundation (2025).</strong> <em>PyTorch Foundation Expands to Umbrella Foundation and Welcomes vLLM and DeepSpeed Projects</em> (press release, Paris, 7 May 2025). The Linux Foundation. (<a href="../29_references/#source-634">634, PyTorch Foundation, 2025</a>)</li>
+<li><strong>Patel, et al. (2024).</strong> <em>MI300X vs H100 vs H200 Benchmark Part 1: Training - CUDA Moat Still Alive</em> (22 December 2024). SemiAnalysis. (<a href="../29_references/#source-190">190, Patel et al., 2024</a>)</li>
+<li><strong>Chen, et al. (2025).</strong> <em>InferenceMAX: Open Source Inference Benchmarking.</em> SemiAnalysis, 9 October 2025. (<a href="../29_references/#source-36">36, Chen et al., 2025</a>)</li>
+<li><strong>SemiAnalysis (2026).</strong> <em>InferenceX v2: NVIDIA Blackwell vs AMD vs Hopper</em> (successor to InferenceMAX), 16 February 2026. SemiAnalysis. (<a href="../29_references/#source-187">187, Patel et al., 2026</a>)</li>
+<li><strong>AMD (2026).</strong> <em>AMD Instinct GPUs MLPerf Inference v6.0 Submission</em> (ROCm blog, results released 1 April 2026). Advanced Micro Devices. (<a href="../29_references/#source-186">186, AMD, 2026</a>)</li>
+<li><strong>AMD (2026).</strong> <em>AMD Delivers Its Broadest MLPerf Inference 6.1 Submission</em> (16 September 2026). Advanced Micro Devices. (<a href="../29_references/#source-178">178, AMD, 2026</a>)</li>
+<li><strong>Moran, et al. (2026).</strong> <em>Hugging Face (heart) TorchTPU: TPUs, Natively</em> (20 October 2026). Hugging Face. (<a href="../29_references/#source-653">653, Moran et al., 2026</a>)</li>
+<li><strong>Davis, et al. (2025).</strong> <em>Taking GPU Programming Models to Task for Performance Portability.</em> Proceedings of the 2025 International Conference on Supercomputing (ICS '25), ACM; arXiv:2402.08950v4. (<a href="../29_references/#source-644">644, Davis et al., 2025</a>)</li>
+<li><strong>Shah, et al. (2024).</strong> <em>FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision.</em> arXiv:2407.08608. (<a href="../29_references/#source-645">645, Shah et al., 2024</a>)</li>
+<li><strong>AMD.</strong> <em>HIPIFY documentation.</em> ROCm documentation, Advanced Micro Devices. (<a href="../29_references/#source-643">643, AMD, n.d.</a>)</li>
+<li><strong>Vosen.</strong> <em>ZLUDA (README).</em> GitHub. (<a href="../29_references/#source-641">641, Vosen, n.d.</a>)</li>
+<li><strong>Spectral Compute.</strong> <em>SCALE documentation.</em> Spectral Compute. (<a href="../29_references/#source-642">642, Spectral Compute, n.d.</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>End User License Agreement, CUDA Toolkit documentation (v13.5, last updated 26 January 2026).</em> NVIDIA. (<a href="../29_references/#source-640">640, NVIDIA, 2026</a>)</li>
+<li><strong>Autorité de la concurrence (2024).</strong> <em>Avis n° 24-A-05 du 28 juin 2024 relatif au fonctionnement concurrentiel du secteur de l'intelligence artificielle générative.</em> Autorité de la concurrence. (<a href="../29_references/#source-646">646, Autorité de la concurrence, 2024</a>)</li>
+<li><strong>Nordqvist, G. (2026).</strong> <em>AI Export Control.</em> The Transformed Architecture, Book 15, published at exportcontrol.geon.se. (<a href="../29_references/#source-8">8, Nordqvist, 2026</a>)</li>
+<li><strong>Kubernetes (2026).</strong> <em>Kubernetes Releases.</em> The Kubernetes Authors. (<a href="../29_references/#source-664">664, Kubernetes, 2026</a>)</li>
+<li><strong>Kubernetes (2026).</strong> <em>Dynamic Resource Allocation.</em> Kubernetes Documentation, The Kubernetes Authors. (<a href="../29_references/#source-661">661, Kubernetes, 2026</a>)</li>
+<li><strong>Kubernetes (2026).</strong> <em>Device plugins.</em> Kubernetes Documentation, The Kubernetes Authors. (<a href="../29_references/#source-662">662, Kubernetes, 2026</a>)</li>
+<li><strong>Kubernetes (2026).</strong> <em>Workload API.</em> Kubernetes Documentation, The Kubernetes Authors. (<a href="../29_references/#source-663">663, Kubernetes, 2026</a>)</li>
+<li><strong>Kueue (2026).</strong> <em>Kueue overview.</em> Kueue Documentation, Kubernetes SIG Scheduling. (<a href="../29_references/#source-665">665, Kueue, 2026</a>)</li>
+<li><strong>Kueue (2026).</strong> <em>Topology Aware Scheduling.</em> Kueue Documentation, Kubernetes SIG Scheduling. (<a href="../29_references/#source-666">666, Kueue, 2026</a>)</li>
+<li><strong>SchedMD (2026).</strong> <em>Slurm Workload Manager: Network Topology Guide.</em> SchedMD. (<a href="../29_references/#source-667">667, SchedMD, 2026</a>)</li>
+<li><strong>SchedMD (2026).</strong> <em>Slurm Workload Manager: topology.conf.</em> SchedMD. (<a href="../29_references/#source-668">668, SchedMD, 2026</a>)</li>
+<li><strong>Lakharia, et al. (2026).</strong> <em>Unlock Exascale Performance on NVIDIA GB200 NVL72 with Slurm Topology-Aware Job Scheduling.</em> NVIDIA Technical Blog, 21 May 2026. (<a href="../29_references/#source-674">674, Lakharia et al., 2026</a>)</li>
+<li><strong>SchedMD (2026).</strong> <em>Slurm Workload Manager: Generic Resource (GRES) Scheduling.</em> SchedMD. (<a href="../29_references/#source-669">669, SchedMD, 2026</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>About the NVIDIA GPU Operator.</em> NVIDIA Cloud Native Technologies documentation. (<a href="../29_references/#source-670">670, NVIDIA, 2026</a>)</li>
+<li><strong>Klues &amp; Gehrcke (2025).</strong> <em>Enabling Multi-Node NVLink on Kubernetes for NVIDIA GB200 NVL72 and Beyond.</em> NVIDIA Technical Blog, 10 November 2025. (<a href="../29_references/#source-671">671, Klues &amp; Gehrcke, 2025</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>DRA Driver for NVIDIA GPUs.</em> NVIDIA GPU Operator documentation. (<a href="../29_references/#source-672">672, NVIDIA, 2026</a>)</li>
+<li><strong>Kubernetes SIGs (2026).</strong> <em>dra-driver-nvidia-gpu: DRA Driver for NVIDIA GPUs (repository README).</em> GitHub, kubernetes-sigs. (<a href="../29_references/#source-673">673, Kubernetes SIGs, 2026</a>)</li>
+<li><strong>vLLM.</strong> <em>vLLM LICENSE (Apache License 2.0).</em> GitHub. (<a href="../29_references/#source-656">656, vLLM, n.d.</a>)</li>
+<li><strong>UXL Foundation.</strong> <em>Unified Acceleration Foundation (home page).</em> Linux Foundation, Joint Development Foundation project. (<a href="../29_references/#source-635">635, UXL Foundation, n.d.</a>)</li>
+<li><strong>Anthropic (2025).</strong> <em>Expanding our use of Google Cloud TPUs and services</em> (23 October 2025). Anthropic. (<a href="../29_references/#source-228">228, Anthropic, 2025</a>)</li>
+<li><strong>Nordqvist, G. (2026).</strong> <em>AI Governance: Governing Artificial Intelligence in European Enterprises and Public Authorities.</em> The Transformed Architecture, Book 2, published at aig.geon.se. (<a href="../29_references/#source-2">2, Nordqvist, 2026</a>)</li>
+<li><strong>European Union (2014).</strong> <em>Directive 2014/24/EU of the European Parliament and of the Council of 26 February 2014 on public procurement (consolidated version of 2026-01-01).</em> Official Journal of the European Union, L 94. (<a href="../29_references/#source-675">675, European Union, 2014</a>)</li>
+<li><strong>European Union (2023).</strong> <em>Regulation (EU) 2023/2854 of the European Parliament and of the Council of 13 December 2023 on harmonised rules on fair access to and use of data (Data Act).</em> Official Journal of the European Union. (<a href="../29_references/#source-676">676, European Union, 2023</a>)</li>
+<li><strong>European Union (2022).</strong> <em>Regulation (EU) 2022/2554 of the European Parliament and of the Council of 14 December 2022 on digital operational resilience for the financial sector (DORA).</em> Official Journal of the European Union. (<a href="../29_references/#source-687">687, European Union, 2022</a>)</li>
+<li><strong>European Commission (2026).</strong> <em>Proposal for the Cloud and AI Development Act (CADA), COM(2026) 502.</em> Shaping Europe's digital future. (<a href="../29_references/#source-677">677, European Commission, 2026</a>)</li>
+<li><strong>European Parliament (2026).</strong> <em>Cloud and AI development act.</em> Legislative Train Schedule, information updated as of 20 November 2026. (<a href="../29_references/#source-678">678, European Parliament, 2026</a>)</li>
+<li><strong>European Commission (2026).</strong> <em>Sovereign Cloud Framework explained.</em> Commission news, 1 June 2026. (<a href="../29_references/#source-679">679, European Commission, 2026</a>)</li>
+<li><strong>European Commission (2026).</strong> <em>Cloud Sovereignty Framework: Implementation guidance.</em> Commission document download 2ad80a48-166f-4c77-a513-80c53ca2a128. (<a href="../29_references/#source-680">680, European Commission, 2026</a>)</li>
+<li><strong>European Commission (2026).</strong> <em>Cybersecurity package: questions and answers.</em> Shaping Europe's digital future, 20 January 2026. (<a href="../29_references/#source-682">682, European Commission, 2026</a>)</li>
+<li><strong>European Commission (2026).</strong> <em>Commission boosts open and interoperable digital ecosystems for public administrations.</em> Commission news, 3 June 2026. (<a href="../29_references/#source-681">681, European Commission, 2026</a>)</li>
+<li><strong>EuroHPC JU (2025).</strong> <em>JUPITER: launching Europe's exascale era.</em> EuroHPC JU news, 5 September 2025. (<a href="../29_references/#source-684">684, EuroHPC JU, 2025</a>)</li>
+<li><strong>LUMI consortium (2021).</strong> <em>LUMI's full system architecture revealed.</em> LUMI supercomputer, 22 November 2021 (list updated fall 2023). (<a href="../29_references/#source-685">685, LUMI consortium, 2021</a>)</li>
+<li><strong>EuroHPC JU (2026).</strong> <em>Our supercomputers.</em> European High Performance Computing Joint Undertaking. (<a href="../29_references/#source-683">683, EuroHPC JU, 2026</a>)</li>
+<li><strong>EuroHPC JU (2025).</strong> <em>Contract signed for Alice Recoque, Europe's new exascale supercomputer.</em> EuroHPC JU news, 18 November 2025. (<a href="../29_references/#source-265">265, EuroHPC JU, 2025</a>)</li>
+<li><strong>Nordqvist, G. (2026).</strong> <em>AI Platform and Security, Chapter 13: Infrastructure, Compute and European Digital Sovereignty.</em> The Transformed Architecture, Book 3, published at aips.geon.se. (<a href="../29_references/#source-686">686, Nordqvist, 2026</a>)</li>
+</ol>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../11_interconnect/" class="btn btn-neutral float-left" title="Interconnect: scale-up, scale-out and the fabric"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../part_iv_tokens/" class="btn btn-neutral float-right" title="index">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Geonitab/ai-hardware" class="fa fa-code-fork" style="color: #fcfcfc"> ai-hardware</a>
+        </span>
+    
+    
+      <span><a href="../11_interconnect/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../part_iv_tokens/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mermaid-init.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

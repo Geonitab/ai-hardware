@@ -1,0 +1,12 @@
+flowchart TD
+    W[Workload and operating point]:::geon-primary --> F[Fit test: weights and KV]:::geon-accent
+    F -->|No: cap batch| C[Capacity: L2 Memory]:::geon-pattern
+    F -->|Yes| K[Batch: largest meeting TPOT]:::geon-accent
+    C --> K
+    K --> R[Roofline: L1 or L2]:::geon-pattern
+    K --> X[Fabric if several: L3]:::geon-pattern
+    K --> S[Site: L4 and L5]:::geon-pattern
+    R --> N[Binding layer: lowest bound]:::geon-highlight
+    X --> N
+    S --> N
+    N --> T[Ledger line and grade]:::geon-primary

@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://aihardware.geon.se/20_supply_chain_and_geopolitics/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Supply chain and geopolitics: foundries, packaging, memory and controls - AI Hardware at aihardware.geon.se</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../stylesheets/code-dark.css" rel="stylesheet" />
+        <link href="../stylesheets/series-colours.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Supply chain and geopolitics: foundries, packaging, memory and controls";
+        var mkdocs_page_input_path = "20_supply_chain_and_geopolitics.md";
+        var mkdocs_page_url = "/20_supply_chain_and_geopolitics/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> AI Hardware at aihardware.geon.se
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">Overview</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="..">Welcome</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../book_structure/">Book Structure</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../BOOK_BLUEPRINT/">Book Blueprint and Chapter Briefs</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation_workflow/">Documentation and Architecture Contribution Workflow</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part I – The question</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_i_the_question/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../01_introduction/">Introduction: the question and the thesis</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../02_foundations/">Foundations: what AI computes, and how to measure it</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part II – Silicon: the architectures</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_ii_silicon/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../03_from_cpu_to_accelerator/">From CPU to accelerator: how AI hardware came about</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../04_gpus/">GPUs: the general-purpose parallel engine</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../05_tpus_and_custom_asics/">TPUs and custom ASICs: systolic arrays at hyperscale</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../06_dataflow_wafer_scale_and_fpgas/">Dataflow, wafer-scale and reconfigurable chips</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../07_cpus_npus_and_the_edge/">CPUs, NPUs and the edge</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../08_beyond_digital_silicon/">Beyond digital silicon: in-memory, analogue, photonic, neuromorphic and quantum</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part III – Memory, numbers and networks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_iii_memory_numbers_networks/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../09_memory/">Memory: bandwidth, capacity and the memory wall</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../10_numerical_formats/">Numerical formats, quantisation and sparsity</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../11_interconnect/">Interconnect: scale-up, scale-out and the fabric</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../12_systems_and_software/">Systems and software: servers, racks, compilers and lock-in</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part IV – Tokens</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_iv_tokens/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../13_training_hardware/">Training hardware: what building a model demands</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../14_inference_hardware/">Inference hardware: prefill, decode and serving</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../15_generations_of_tokens/">Generations of tokens: throughput, energy and cost per token</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part V – Infrastructure</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../part_v_infrastructure/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../16_power_and_cooling/">Power and cooling: from air to liquid</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../17_establishing_a_data_centre/">Establishing a data centre: site, grid, permits and time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../18_energy_supply/">Energy supply: grid, contracts, generation and flexibility</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../19_heat_reuse_and_efficiency/">Heat reuse and efficiency: PUE, ERE and district heating</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Supply chain and geopolitics: foundries, packaging, memory and controls</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#what-the-chapter-does-not-claim">What the chapter does not claim</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#proposition-1-one-firm-holds-most-of-foundry-revenue-and-on-one-study-of-lithography-while-three-makers-hold-hbm-revenue-two-of-them-korean-with-83-together-and-the-shares-shifted-within-a-year">Proposition 1: one firm holds most of foundry revenue and, on one study, of lithography, while three makers hold HBM revenue, two of them Korean with 83% together, and the shares shifted within a year</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#proposition-2-chip-side-companies-and-facility-side-builders-each-state-a-shortage-one-builder-ranks-facilities-and-no-chip-side-source-ranks-the-layers">Proposition 2: chip-side companies and facility-side builders each state a shortage; one builder ranks facilities and no chip-side source ranks the layers</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#proposition-3-the-stated-allocation-criteria-are-commitment-and-readiness-the-outcome-for-a-european-buyer-is-unmeasured">Proposition 3: the stated allocation criteria are commitment and readiness; the outcome for a European buyer is unmeasured</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#proposition-4-announced-capacity-outside-taiwan-is-dated-2027-to-2033-in-fabs-packaging-and-memory-has-no-date-or-volume-for-2-nm-class-wafers-and-little-of-it-is-installed">Proposition 4: announced capacity outside Taiwan is dated 2027 to 2033 in fabs, packaging and memory, has no date or volume for 2 nm-class wafers, and little of it is installed</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#the-strongest-counter-position-the-chain-is-diversifying-fast-and-nothing-has-failed">The strongest counter-position: the chain is diversifying fast, and nothing has failed</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#proposition-5-controls-change-what-can-be-bought-where-and-no-source-read-documents-an-effect-on-a-european-buyers-delivery-allocation-or-price">Proposition 5: controls change what can be bought where, and no source read documents an effect on a European buyer's delivery, allocation or price</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#proposition-6-europes-position-is-in-tools-and-specialty-fabs-not-in-leading-edge-accelerators-and-approvals-are-not-output">Proposition 6: Europe's position is in tools and specialty fabs, not in leading-edge accelerators, and approvals are not output</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#proposition-7-the-resilience-instruments-in-the-evidence-are-agreements-with-strategic-or-hyperscale-customers-and-the-evidence-is-silent-on-mid-size-and-public-buyers">Proposition 7: the resilience instruments in the evidence are agreements with strategic or hyperscale customers, and the evidence is silent on mid-size and public buyers</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#applying-the-evidence">Applying the evidence</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#practical-guide-a-supply-dependency-register">Practical guide: a supply-dependency register</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#across-the-usage-modes">Across the usage modes</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#nordvik-region-and-hansa-mutual">Nordvik Region and Hansa Mutual</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#what-this-means">What this means</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#summary">Summary</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#sources">Sources</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part VI – Decisions</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_vi_decisions/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../21_economics/">Economics: total cost, utilisation and cost per token</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../22_law_regulation_and_reporting/">Law, regulation and reporting in Europe</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../23_operating_securing_and_retiring/">Operating, securing and retiring AI hardware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../24_choosing_hardware/">Choosing hardware: from workload to architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../25_practice_nordvik_and_hansa/">Practice: Nordvik Region and Hansa Mutual choose and build compute</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part VII – Conclusions</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_vii_conclusions/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../26_conclusions/">Conclusions: what follows for European organisations</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Appendices</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_appendices/">Appendices and Reference Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../27_glossary/">Glossary</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../28_appendix_a_code_examples/">Appendix A – Code examples</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../appendix_templates_and_tools/">Appendix B – Templates and tools</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../29_references/">References and Sources</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../30_about_the_author/">About the author</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://aihardware.geon.se/downloads/">Download</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">AI Hardware at aihardware.geon.se</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Part V – Infrastructure</li>
+      <li class="breadcrumb-item active">Supply chain and geopolitics: foundries, packaging, memory and controls</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Geonitab/ai-hardware/edit/master/docs/20_supply_chain_and_geopolitics.md">Edit on ai-hardware</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="supply-chain-and-geopolitics">Supply chain and geopolitics: foundries, packaging, memory and controls</h1>
+<p>A rack of AI accelerators is the end of a chain that runs from design houses through a foundry, an advanced-packaging line, and memory makers to board and rack integrators, and that lands in a facility with equipment queues of its own. This chapter follows that chain as it stood on 4 December 2026; pages re-read on 5 December 2026 are marked as such. It concerns <strong>L1 Silicon</strong>, <strong>L2 Memory</strong> and the packaging between them. <strong>L4 Facility</strong> and <strong>L5 Energy</strong> appear only as far as system builders, the International Energy Agency and a US estimate state them; European facility lead times are the subject of Chapters 17 to 19. <strong>L3 Interconnect</strong> enters only through packaging and rack integration, and the chapter claims nothing about switch silicon or optics. It tests T5, that dependency is an architectural risk, and touches T3 and T0. T3 is worded: "Buildings are slower than the vendor cadence of chips: grid connection and construction take years and the buildings last decades, while vendors release a new generation about once a year (<em>expected</em>) and buyers keep accelerators for about five to six years (accounting life). The site and the power are decided before the chip." Its premises (a yearly vendor cadence, a five-to-six-year accounting life, years for grid connection and construction) are the book's own and are not tested in this chapter; Chapters 17 to 19 and 21 treat them. T0 is that the binding constraint moves.</p>
+<p>The chapter separates exposure from risk. Exposure is the share of a layer that one firm or one place supplies. Risk is the likelihood and consequence, for a buyer, of losing or delaying that layer. The book's thesis T5 is that dependency is an architectural risk: concentration, export controls, and a proprietary software stack are design inputs, and optionality is bought deliberately and has a price. The thesis would be wrong if supply, controls and software lock-in had no measurable effect on the delivery times or cost of a European buyer. Effects measured on vendors and operators, reported below (Micron's price rise, Supermicro's deferral, NVIDIA's H20 charge), fall on other parties and do not settle it. This is the book's own working conclusion, not a finding of any source. This chapter tests the supply and controls parts; Chapter 12 treats lock-in and Chapter 21 prices optionality. Grades are the book's evidence grades: filings and regulators' texts are E2, statements on calls and in releases are E4, and analyst and press estimates are E5.</p>
+<p><em>Research question: Where does the evidence show concentration in the supply chain for AI hardware, and what do the sources show limits what a European buyer can obtain in 2027?</em></p>
+<p><em>Answer in brief: Concentration is documented, layered, and measured against different denominators, so no single number describes it. Chip-side companies and facility-side builders each state a shortage; one builder ranks facilities among the binding constraints and no chip-side source ranks the layers. The stated allocation criteria are commitment and readiness; the outcome for a European buyer is unmeasured. Announced capacity outside Taiwan is dated 2027 to 2033 in packaging and memory and is mostly not yet installed; for 2 nm-class wafers the sources give no dated volume. Export controls are dated and changing, but no source read documents an effect on a European buyer. Europe holds tools and specialty fabs, not leading-edge accelerators. The resilience instruments in the evidence are agreements with strategic or hyperscale customers. T0 is not tested on this evidence: the sources hold no time series. T3, worded "Buildings are slower than the vendor cadence of chips: grid connection and construction take years and the buildings last decades, while vendors release a new generation about once a year (</em>expected<em>) and buyers keep accelerators for about five to six years (accounting life). The site and the power are decided before the chip.", is not tested here, for either sentence: the evidence base has no European lead-time figure and nothing on the cadence or the accounting life. T5 is open: exposure is supported, realised effect for a European buyer is not tested, because no source read gives a delivery time, allocation or price outcome for one. The measured effects are on vendors and operators: Micron's DRAM price rise (E4), the only measured price effect in the sources read, and company-reported deferrals, delays, and a charge (Supermicro, CoreWeave, NVIDIA's H20 charge).</em></p>
+<p><img alt="Diagram of the chain from design houses through a foundry, mostly in Taiwan, advanced packaging with HBM stacks, the accelerator package and board and rack makers to a rack; copper marks foundry and EUV tools and optics as measured concentrations, a dashed box shows facility power and cooling, and outlined boxes show export controls, the US import tariff and purchase commitments." src="../images/diagram_20_supply_chain.png" /></p>
+<p><em>Figure 20.1: The chain from design house to rack. Copper boxes mark the two layers with a measured concentration in Table 20.1 (foundry revenue; EUV tools and optics); graphite boxes mark stages not so measured, including HBM (three makers) and packaging (no share found); the dashed box is facility power and cooling; outlined boxes are controls (export controls and the US import tariff at the accelerator package, purchase commitments at packaging). Illustrative: the book's own arrangement of sources cited in the text.</em></p>
+<h2 id="what-the-chapter-does-not-claim">What the chapter does not claim</h2>
+<p>The chapter does not rank the layers by severity, because the sources differ and none is independent of the layer it names. It does not estimate the probability of a Taiwan contingency or of any other loss of a layer, and the sources read hold no dated episode of such a loss, so it says nothing about recovery times. It does not allege harmful intent by any state or company; filings and legal texts give national-security and commercial rationales, reported as stated. It does not restate <em>AI Export Control</em> (<a href="../29_references/#source-8">8, Nordqvist, 2026</a>), whose Chapters 6, 8, 14 and 24 treat classification, remote access, Europe's own controls, and the other side's law. Most sources here are statements by sellers, who have an interest in showing scarcity: a chip maker in showing demand, a builder in explaining deferred revenue. The quotations from the TSMC and NVIDIA call transcripts rest on the first reading of the edited transcripts and were not re-opened on 5 December 2026; they are spoken statements (E4) and their wording is not re-verified. Each proposition below states the observation that would refute it.</p>
+<h2 id="proposition-1-one-firm-holds-most-of-foundry-revenue-and-on-one-study-of-lithography-while-three-makers-hold-hbm-revenue-two-of-them-korean-with-83-together-and-the-shares-shifted-within-a-year">Proposition 1: one firm holds most of foundry revenue and, on one study, of lithography, while three makers hold HBM revenue, two of them Korean with 83% together, and the shares shifted within a year</h2>
+<p><em>Refuted if</em> a dated source with a defined denominator puts the largest foundry's share of foundry revenue, or the largest lithography vendor's share, at or below one half; or puts one HBM maker clearly above one half of revenue or bits (SK hynix at 50% sits on that line and does not cross it); or shows the HBM shares unchanged year on year.</p>
+<p>TrendForce ranked TSMC first in foundry revenue for the second quarter of 2026 at about US$40.2 billion and 72.5% share, against 5.9% for Samsung and 5.4% for SMIC (<a href="../29_references/#source-1099">1099, TrendForce, 2026</a>) (E5). TrendForce's top-ten total was US$53.49 billion, and 40.2 divided by 53.49 is 75.2%, so the 72.5% rests on a larger market total that the page does not state (this chapter's arithmetic). The share is of foundry revenue, not of wafers or of leading-edge nodes. TSMC's own reporting gives another cut: nodes of 7 nm and below were 79% of its third-quarter 2026 wafer revenue (2 nm 8%, 3 nm 33%, 5 nm 28%, 7 nm 10%) (<a href="../29_references/#source-1097">1097, Taiwan Semiconductor Manufacturing Company Limited, 2026</a>). That is TSMC's revenue share at 7 nm and below, not the market's and not where the wafers are made.</p>
+<p>AMD says it relies on TSMC for all wafers of microprocessor and GPU products at 7 nm or smaller nodes (<a href="../29_references/#source-1102">1102, Advanced Micro Devices &amp; Inc, 2026</a>). NVIDIA names TSMC and Samsung as foundries, uses CoWoS packaging, and lists among its risks the "limited number and geographic concentration" of suppliers (<a href="../29_references/#source-123">123, NVIDIA Corporation, 2026</a>). TSMC places most of its principal production facilities in Taiwan (<a href="../29_references/#source-1098">1098, Taiwan Semiconductor Manufacturing Company Limited, 2026</a>).</p>
+<p>Beneath the foundry sits lithography. ASML recognised 48 EUV systems in 2025, against 44 in 2024 (<a href="../29_references/#source-1100">1100, ASML Holding N.V, 2026</a>); "recognised" means revenue recognition, not shipment. Its annual report names Carl Zeiss SMT as the sole supplier of lenses, mirrors, illuminators, collectors, and other optics, under an exclusive arrangement, and says that losing that supplier would leave ASML unable "to conduct our business" (<a href="../29_references/#source-107">107, ASML, 2026</a>). A study by BCG for the Semiconductor Industry Association puts one European company at 87% of the lithography market (<a href="../29_references/#source-116">116, Varadarajan et al., 2024</a>) (E5). The measure is vendor revenue by headquarters region, and the study's exhibit shows about 89%.</p>
+<p>In packaging, TSMC's chief executive said on 15 October 2026 that TSMC is in real-world production at 5x reticle size and "I don't believe that anybody can do that today, except the TSMC" (<a href="../29_references/#source-1096">1096, Taiwan Semiconductor Manufacturing Company Limited, 2026</a>) (E4, a competitive claim in a spoken answer, not independently measured). No share of advanced packaging from a primary or dated named source was found. The one capacity estimate, about 130,000 wafers a month by the end of 2026, is third-hand (<a href="../29_references/#source-1113">1113, TrendForce, 2026</a>) (E5), and a wafer count is not a count of accelerators, because reticle size, interposer size, and yield intervene. In memory Counterpoint puts second-quarter 2026 HBM revenue shares at SK hynix 50%, Samsung 33%, and Micron 18%, against 64%, 15% and 21% a year earlier (<a href="../29_references/#source-1108">1108, Counterpoint Research, 2026</a>) (E5, by revenue not bits, rounded). SK hynix at 50% sits at the line used in the foundry test, and the shares changed within a year in one analyst's series, so the HBM half describes a market whose shares shifted within a year. Two of the three, both Korean, hold 83% together (this chapter's arithmetic): the shares shifted, and the market is not dispersed.</p>
+<p><strong>Table 20.1: Where concentration sits (as of 4 December 2026)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Who and what is measured</th>
+<th>As of</th>
+<th>Grade</th>
+<th>Source</th>
+<th>Limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Foundry revenue</td>
+<td>TSMC 72.5%, Samsung 5.9%, SMIC 5.4% of foundry revenue</td>
+<td>2Q26</td>
+<td>E5</td>
+<td>(<a href="../29_references/#source-1099">1099, TrendForce, 2026</a>)</td>
+<td>Denominator is a market total not stated on the page; not wafers, not by node</td>
+</tr>
+<tr>
+<td>Share of one foundry at 7 nm and below</td>
+<td>Nodes of 7 nm and below, 79% of TSMC wafer revenue</td>
+<td>3Q26</td>
+<td>E2</td>
+<td>(<a href="../29_references/#source-1097">1097, Taiwan Semiconductor Manufacturing Company Limited, 2026</a>)</td>
+<td>Share of TSMC's revenue, not of the market; says nothing on where wafers are made</td>
+</tr>
+<tr>
+<td>Designer reliance</td>
+<td>AMD: all 7 nm and smaller wafers at TSMC; NVIDIA: TSMC and Samsung named, concentration listed as a risk</td>
+<td>FY2025 and FY2026 filings</td>
+<td>E2</td>
+<td>(<a href="../29_references/#source-1102">1102, Advanced Micro Devices &amp; Inc, 2026</a>) (<a href="../29_references/#source-123">123, NVIDIA Corporation, 2026</a>)</td>
+<td>Statements of dependence, not of volume</td>
+</tr>
+<tr>
+<td>Location</td>
+<td>Majority of TSMC's principal production facilities in Taiwan</td>
+<td>FY2025</td>
+<td>E2</td>
+<td>(<a href="../29_references/#source-1098">1098, Taiwan Semiconductor Manufacturing Company Limited, 2026</a>)</td>
+<td>Company statement; no wafer starts by country</td>
+</tr>
+<tr>
+<td>EUV and optics</td>
+<td>48 EUV systems recognised in 2025; Zeiss SMT sole optics supplier; one European firm at 87% of lithography (study)</td>
+<td>FY2025; May 2024</td>
+<td>E2 (ASML); E5 (BCG and SIA)</td>
+<td>(<a href="../29_references/#source-1100">1100, ASML Holding N.V, 2026</a>) (<a href="../29_references/#source-107">107, ASML, 2026</a>); (<a href="../29_references/#source-116">116, Varadarajan et al., 2024</a>)</td>
+<td>Recognised is not shipped; the 87% is vendor revenue by headquarters region, and the study's exhibit shows about 89%</td>
+</tr>
+<tr>
+<td>Advanced packaging</td>
+<td>TSMC claims production at 5x reticle size and that no one else does; about 130,000 wafers a month by end-2026 (trade report)</td>
+<td>15 Oct 2026; 14 Sep 2026</td>
+<td>E4 (TSMC call); E5 (TrendForce)</td>
+<td>(<a href="../29_references/#source-1096">1096, Taiwan Semiconductor Manufacturing Company Limited, 2026</a>) (<a href="../29_references/#source-1113">1113, TrendForce, 2026</a>)</td>
+<td>No share of CoWoS-class packaging found; estimate is third-hand and is not an accelerator count</td>
+</tr>
+<tr>
+<td>HBM</td>
+<td>SK hynix 50%, Samsung 33%, Micron 18% of revenue</td>
+<td>2Q26</td>
+<td>E5</td>
+<td>(<a href="../29_references/#source-1108">1108, Counterpoint Research, 2026</a>)</td>
+<td>Revenue not bits; rounded; single analyst</td>
+</tr>
+<tr>
+<td>DRAM</td>
+<td>Samsung 38%, SK hynix 25%, Micron 24%, CXMT 10%, Nanya 2% of revenue</td>
+<td>2Q26</td>
+<td>E5</td>
+<td>(<a href="../29_references/#source-1108">1108, Counterpoint Research, 2026</a>)</td>
+<td>Differs from TrendForce's shares by method; do not mix sources</td>
+</tr>
+</tbody>
+</table>
+<p>The denominators differ: foundry revenue, one company's revenue, vendor revenue by memory type, a trade report of capacity. Adding them would mislead.</p>
+<h2 id="proposition-2-chip-side-companies-and-facility-side-builders-each-state-a-shortage-one-builder-ranks-facilities-and-no-chip-side-source-ranks-the-layers">Proposition 2: chip-side companies and facility-side builders each state a shortage; one builder ranks facilities and no chip-side source ranks the layers</h2>
+<p><em>Refuted if</em> a dated source in the evidence base of this chapter (the filings, transcripts, releases and presentations cited in Tables 20.1 to 20.3 and in this proposition) shows one of the two sides reporting no shortage, or an independent source ranks the two for a stated class of buyer.</p>
+<p>Chip-side companies say that supply is short. TSMC's chief executive said on 15 October 2026 that "we still think the demand is higher than the supply" and, on a silicon-interposer agreement with GlobalFoundries, that "we have a little bit shortage on the back end" (<a href="../29_references/#source-1096">1096, Taiwan Semiconductor Manufacturing Company Limited, 2026</a>) (E4). NVIDIA said on 17 November 2026 that demand continues to outpace supply and that it is working with partners to expand "wafers, substrates, and advanced packaging" (<a href="../29_references/#source-1104">1104, NVIDIA Corporation, 2026</a>) (E4). ASML expects its supply as planned for 2027 and 2028 not to fully meet customer demand (<a href="../29_references/#source-1101">1101, ASML Holding N.V, 2026</a>) (guidance, <em>expected</em>, on ASML's own statement).</p>
+<p>Facility-side companies say that the building is short. Supermicro reported first-quarter fiscal 2027 revenue of about US$19.9 billion, of which about US$2.3 billion was "deployments originally scheduled for earlier periods due to customer and data center readiness", and said that "the binding constraints on AI build-outs across this industry right now are land, power and datacenter shells" (<a href="../29_references/#source-1135">1135, Super Micro Computer &amp; Inc, 2026</a>) (E4, unaudited, and a builder's view of the industry). In the same passage Supermicro says what governs its guidance is the pace at which customer facilities become ready "and the availability of key components", and that growth is "gated by supply constraints and datacenter readiness". It is the only source in the sources read that ranks constraints for the industry, and it lists facilities among its own. The chip-side sources state shortages without ranking. CoreWeave's annual report records delays announced in November 2025 in the delivery of certain data centres (<a href="../29_references/#source-1139">1139, CoreWeave &amp; Inc, 2026</a>) (E2). The International Energy Agency's June 2026 presentation lists gas turbines, transformers, grid connection, new transmission lines, memory, and advanced packaging together as bottlenecks, and, as its own outlook, keeps its central data-centre demand to 2030 close to its 2025 trajectory (<em>expected</em>, on the Agency's outlook) "as bottlenecks in energy and technology supply chains constrain the near-term outlook" (<a href="../29_references/#source-830">830, IEA, 2026</a>) (E2, a staff presentation, with no lead time in years).</p>
+<p>NVIDIA's annual report says it has "previously experienced and may continue to experience extended lead times of more than 12 months", without naming a product (<a href="../29_references/#source-123">123, NVIDIA Corporation, 2026</a>) (E2, general risk language). Wood Mackenzie reported in October 2025, for the second quarter of 2025 and falling (power transformers down 10 weeks), average US lead times of 128 weeks (about 2.5 years) for power transformers, 143 weeks for generator step-up transformers and 44 weeks for switchgear (<a href="../29_references/#source-876">876, Wood Mackenzie, 2025</a>) (E5; the article concerns the US transmission and distribution sector, and the lead-time paragraph does not label its geography, so the figures are read as US estimates, not as evidence for Europe). No source found gives a lead time in weeks for an accelerator or for HBM, and none gives a European figure for transformers, switchgear or grid connection.</p>
+<p>Dell's management said on 24 November 2026 that demand is further ahead of supply in calendar 2027 than in 2026 (<em>expected</em>, on management's statement) and that no customer had rescheduled business (<a href="../29_references/#source-1134">1134, Dell Technologies Inc, 2026</a>) (E4); Dell also says its orders are vetted for "access to capital, land and power" (<a href="../29_references/#source-1133">1133, Dell Technologies Inc, 2026</a>) (E4). An analyst on NVIDIA's call put it that NVIDIA had been constrained largely by wafers with other constraints as well; that is the analyst's phrase in a question, not NVIDIA's (<a href="../29_references/#source-1104">1104, NVIDIA Corporation, 2026</a>). No filing says that packaging alone caps accelerator shipments, and no chip-side source ranks wafers, substrates, packaging, memory, and facilities against each other. Whether a buyer with a ready site and a purchase order meets a chip-side limit first, and one without them a facility limit, is a hypothesis no source tests.</p>
+<h2 id="proposition-3-the-stated-allocation-criteria-are-commitment-and-readiness-the-outcome-for-a-european-buyer-is-unmeasured">Proposition 3: the stated allocation criteria are commitment and readiness; the outcome for a European buyer is unmeasured</h2>
+<p><em>Refuted if</em> a seller states a different allocation criterion in a dated source, or a dated source documents allocation to a buyer that had neither committed nor shown readiness.</p>
+<p>NVIDIA's chief financial officer described its allocation as running to everyone, "particularly when there is already a PO available and we feel those means in terms of capital will happen", and said that all customers get the same pricing (<a href="../29_references/#source-1104">1104, NVIDIA Corporation, 2026</a>) (E4, one executive's description of criteria, not of outcomes). The call reported that purchase commitments had increased to US$390 billion by the end of the third quarter. The quarterly filing at 26 July 2026 reports supply commitments of US$279 billion, "primarily memory and manufacturing facilities", and notes that some agreements may be cancellable, rescheduled or adjusted before firm orders (<a href="../29_references/#source-1120">1120, NVIDIA Corporation, 2026</a>) (E2). Note 10 was re-read on 5 December 2026 for the US$279 billion, the rise from US$119 billion in the previous quarter and the phrase "primarily memory and manufacturing facilities"; the cancellation wording, the MD&amp;A and the risk factors were not re-read, so the figure stands and the qualifications rest on a machine extract. The call does not define its total, so the two are not one series. The annual report says NVIDIA has "paid premiums, provided deposits, and entered into long-term supply agreements and capacity commitments" (<a href="../29_references/#source-123">123, NVIDIA Corporation, 2026</a>) (E2). A commitment is not a delivery.</p>
+<p>Suppliers describe the same instruments. Micron reports 26 multi-year, take-or-pay strategic customer agreements, which it estimates at over 35% of its revenue through 2030, with customer financial commitments of US$32 billion, "the vast majority of which are cash deposits", and agreements completed for the vast majority of its calendar 2027 HBM bit supply (<a href="../29_references/#source-491">491, Micron Technology, 2026</a>) (E4). SK hynix has long-term agreements with 14 major customers covering more than 50% of its 2027 and 2028 production capacity within an agreed price range (<a href="../29_references/#source-1105">1105, SK hynix Inc, 2026</a>) (E4); the share covers all production. Samsung's release says "capacity constraints" and that 2027 AI-driven demand will "far exceed the industry supply" (<em>expected</em>, on Samsung's statement; (<a href="../29_references/#source-1103">1103, Samsung Electronics, 2026</a>); E4). Prepayment runs the same way at integrators: Supermicro's deferred revenue rose about US$3.1 billion in the quarter, "an overwhelming majority" of it customers paying ahead of delivery (<a href="../29_references/#source-1135">1135, Super Micro Computer &amp; Inc, 2026</a>) (E4).</p>
+<p>Component prices show tightness for those outside the agreements. Micron reported that DRAM prices rose in the "high-teens percentage range" quarter on quarter in its fiscal fourth quarter, which ended 3 September 2026 (<a href="../29_references/#source-491">491, Micron Technology, 2026</a>) (E4). TrendForce forecast conventional DRAM contract prices up 10 to 15% quarter on quarter in the fourth quarter of 2026 (<em>expected</em>, on TrendForce's forecast; (<a href="../29_references/#source-1106">1106, TrendForce, 2026</a>); E5) and a blended 2027 HBM average selling price up 121% year on year, a forecast that also moves with product mix (<em>expected</em>, on the same body's forecast; (<a href="../29_references/#source-1107">1107, TrendForce, 2026</a>); E5). These are component prices and stated criteria. No source read gives a delivery time, allocation or price that a European buyer obtained, and no public model contract text for hardware allocation, take-or-pay or export-control change was found in the sources read.</p>
+<h2 id="proposition-4-announced-capacity-outside-taiwan-is-dated-2027-to-2033-in-fabs-packaging-and-memory-has-no-date-or-volume-for-2-nm-class-wafers-and-little-of-it-is-installed">Proposition 4: announced capacity outside Taiwan is dated 2027 to 2033 in fabs, packaging and memory, has no date or volume for 2 nm-class wafers, and little of it is installed</h2>
+<p><em>Refuted if</em> a dated company report shows wafers of 2 nm class or more advanced, or packaging at 5x reticle size, in volume outside Taiwan during 2027, with a quantity or share stated.</p>
+<p>Leading edge in this proposition means 2 nm and more advanced (Table 20.1 names the 7 nm and below share as such), the phrase used for TSMC's most advanced capacity on its January 2026 call (<a href="../29_references/#source-1095">1095, Taiwan Semiconductor Manufacturing Company Limited, 2026</a>). The sources read do not say which node the accelerators on sale use, so the proposition concerns wafer capacity, not a product. Two installed sites are not counted: TSMC's Arizona fab 1, whose node the sources read do not state, and Intel's 18A, which no source read compares with N2 and whose foundry business is nearly all for Intel's own products (Table 20.2). A dated report placing external accelerator wafers of this class in volume on either site would refute the word "little".</p>
+<p>TSMC's first Arizona fab entered high-volume production in the fourth quarter of 2024, and its chief executive said in January 2026 that yield and defect density there were "almost equal to Taiwan" (<a href="../29_references/#source-1095">1095, Taiwan Semiconductor Manufacturing Company Limited, 2026</a>) (E4, a spoken answer in an edited transcript). The second Arizona fab has completed construction and is moving in tools, with volume production planned for the third quarter of 2027, "slightly ahead of our previous schedule" (<a href="../29_references/#source-1096">1096, Taiwan Semiconductor Manufacturing Company Limited, 2026</a>) (<em>expected</em>, on TSMC's statement). TSMC is building "13 leading edge and advanced packaging fabs in Taiwan over the next several years, and another five to six fabs overseas" (same source; <em>expected</em>, on TSMC's statement); the counts include packaging fabs and do not split "overseas" by country.</p>
+<p><strong>Table 20.2: What is installed against what is announced (as of 4 December 2026)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Installed, in production or granted</th>
+<th>Announced or planned (label and basis)</th>
+<th>Grade</th>
+<th>Source</th>
+<th>Limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TSMC Arizona</td>
+<td>Fab 1 in volume since 4Q24 (node not stated)</td>
+<td>Fab 2 volume 3Q27 (<em>expected</em>, TSMC statement); fab 3 under construction; fab 4 and first packaging fab awaiting permits (January 2026 status)</td>
+<td>E4</td>
+<td>(<a href="../29_references/#source-1095">1095, Taiwan Semiconductor Manufacturing Company Limited, 2026</a>) (<a href="../29_references/#source-1096">1096, Taiwan Semiconductor Manufacturing Company Limited, 2026</a>)</td>
+<td>Node mix of fab 1 not stated; fab 2 sits in TSMC's N3 expansion paragraph</td>
+</tr>
+<tr>
+<td>TSMC leading node</td>
+<td>N2 in volume since 4Q25 at Hsinchu and Kaohsiung; no overseas N2 production announced on the call</td>
+<td>A14 risk production 2027, volume 2028 (<em>expected</em>, TSMC statement)</td>
+<td>E4</td>
+<td>(<a href="../29_references/#source-1096">1096, Taiwan Semiconductor Manufacturing Company Limited, 2026</a>)</td>
+<td>Company statement; absence of an overseas N2 announcement is not a statement that none will follow</td>
+</tr>
+<tr>
+<td>TSMC Japan and Germany</td>
+<td>Kumamoto fab 1 (specialty) since late 2024; Dresden is a specialty fab</td>
+<td>Japan fab 2 on 3 nm, volume 2028 (<em>expected</em>, TSMC statement); Dresden ramp "based on our customers' needs"</td>
+<td>E4</td>
+<td>(<a href="../29_references/#source-1095">1095, Taiwan Semiconductor Manufacturing Company Limited, 2026</a>) (<a href="../29_references/#source-1096">1096, Taiwan Semiconductor Manufacturing Company Limited, 2026</a>)</td>
+<td>Neither is a leading-edge AI-accelerator site today</td>
+</tr>
+<tr>
+<td>Samsung foundry</td>
+<td>Not stated</td>
+<td>Taylor, Texas, operations to commence 2027 (<em>expected</em>, Samsung release); "order wins" for 2 nm HPC</td>
+<td>E4</td>
+<td>(<a href="../29_references/#source-1103">1103, Samsung Electronics, 2026</a>)</td>
+<td>Order wins are not shipments; no volume given; the release does not say which node Taylor makes</td>
+</tr>
+<tr>
+<td>Intel foundry</td>
+<td>18A in high-volume production in 2025; external revenue US$307 million in 2025</td>
+<td>14A may be paused or discontinued if Intel does not secure a significant external customer (<em>speculation</em>, on Intel's conditional 10-K risk statement, which gives no date or probability)</td>
+<td>E2</td>
+<td>(<a href="../29_references/#source-1300">1300, Intel Corporation, 2026</a>)</td>
+<td>Foundry operating loss US$10.3 billion in 2025; nearly all of Intel Foundry's business supports Intel's own products</td>
+</tr>
+<tr>
+<td>HBM packaging and memory fabs</td>
+<td>SK hynix HBM4 shipments began in earnest in 3Q26</td>
+<td>Micron Singapore HBM packaging early 2027, Idaho ID1 mid-2027, ID2 late 2028, New York 2030 (<em>expected</em>, Micron statement); SK hynix Indiana groundbreaking 27 Aug 2026, no production date</td>
+<td>E4 (SK hynix, Micron); E5 (Purdue)</td>
+<td>(<a href="../29_references/#source-1105">1105, SK hynix Inc, 2026</a>) (<a href="../29_references/#source-491">491, Micron Technology, 2026</a>); (<a href="../29_references/#source-1112">1112, Purdue University, 2026</a>)</td>
+<td>Company dates; Indiana is a university newsroom report of a groundbreaking</td>
+</tr>
+<tr>
+<td>Interposers and packaging in the US</td>
+<td>None found in production in the sources read</td>
+<td>GlobalFoundries silicon interposers for TSMC's CoWoS, New York, ramp 1H 2028 (<em>expected</em>, GlobalFoundries release); TSMC and Amkor 10-year agreement for Arizona, June 2026</td>
+<td>E2 (GlobalFoundries); E5 (Focus Taiwan)</td>
+<td>(<a href="../29_references/#source-1110">1110, GlobalFoundries Inc, 2026</a>) (<a href="../29_references/#source-1111">1111, Focus Taiwan (Central News Agency), 2026</a>)</td>
+<td>Both feed TSMC's own process; no capacity or start date in the Amkor report</td>
+</tr>
+<tr>
+<td>European packaging</td>
+<td>Open EU Foundry status granted to Silicon Box, Novara</td>
+<td>Full capacity 2033 (<em>expected</em>, Commission page)</td>
+<td>E2</td>
+<td>(<a href="../29_references/#source-1114">1114, European Commission, 2026</a>)</td>
+<td>Regulatory status, not output; page does not say it is CoWoS-class</td>
+</tr>
+<tr>
+<td>Rack integration</td>
+<td>Wiwynn capacity by country: Mexico 70%, Malaysia 20%, Europe 10%</td>
+<td>Bull and Foxconn plan to build NVIDIA racks for Europe in the Czech Republic and Angers (<em>expected</em>, on the companies' announced plan; no start date)</td>
+<td>E5</td>
+<td>(<a href="../29_references/#source-1136">1136, Taipei Times, 2026</a>) (<a href="../29_references/#source-1140">1140, IT Brief UK, 2026</a>)</td>
+<td>Press reports; capacity shares, not output</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-strongest-counter-position-the-chain-is-diversifying-fast-and-nothing-has-failed">The strongest counter-position: the chain is diversifying fast, and nothing has failed</h2>
+<p>At its best the argument is this. No buyer in the sources read reports a failed delivery attributable to supplier concentration, and Dell says no customer rescheduled. Announced capacity is growing. The trade report cited above has CoWoS capacity doubling from about 130,000 to 260,000 wafers a month by the end of 2028 (<em>expected</em>, on the report; (<a href="../29_references/#source-1113">1113, TrendForce, 2026</a>); E5). ASML plans to raise its 2026 low-NA EUV and DUV immersion capacity by 30% in 2027 (<em>expected</em>, on ASML's statement) (<a href="../29_references/#source-1101">1101, ASML Holding N.V, 2026</a>) and TSMC says it is adding three N3 fabs (<em>expected</em>, on TSMC's statement), which it does not itemise (<a href="../29_references/#source-1096">1096, Taiwan Semiconductor Manufacturing Company Limited, 2026</a>). More firms supply the package: NVIDIA announced agreements with Kinsus and Samsung Electro-Mechanics for substrates and SPIL for advanced packaging, after Amkor, IBIDEN, KYEC, and Unimicron (<a href="../29_references/#source-1104">1104, NVIDIA Corporation, 2026</a>) (E4, announced, without terms or volumes). HBM has three suppliers. Taiwanese server makers are moving assembly to Mexico, the United States, Malaysia, and Thailand (<a href="../29_references/#source-1137">1137, Taipei Times, 2026</a>) (E5). A 2024 BCG and SIA study projected more than 40% of advanced logic capacity outside Taiwan and Korea by 2032 (<em>expected</em>, on the study's own projection) (<a href="../29_references/#source-116">116, Varadarajan et al., 2024</a>).</p>
+<p>The sources report HBM's three suppliers and the spread of assembly at one named ODM (E5). For the rest, the sources state otherwise.</p>
+<p>On failure and delay. The absence of a documented failure is the point of the exposure and risk distinction: the sources hold exposure and stated shortage, not a test of loss, and the realised delays they record, Supermicro's US$2.3 billion and CoreWeave's, are facility-side. Mobileye's 10-Q says it buys all its EyeQ chips from a single supplier and is "substantially reliant" on STMicroelectronics shipments (<a href="../29_references/#source-402">402, Mobileye, 2026</a>) (E2): an edge-chip dependency with no loss measured.</p>
+<p>On packaging. In NVIDIA's own words the added suppliers make substrates and advanced packaging, and no source read says that any of them produces packaging at 5x reticle size in volume. Against that, the TSMC and Amkor agreement is reported to include CoWoS in Arizona, with no capacity or start date (<a href="../29_references/#source-1111">1111, Focus Taiwan (Central News Agency), 2026</a>) (E5), and ASE (of which SPIL is part) ran its assembly and test capacity at or near full utilisation in the third quarter of 2026; a machine-assisted summary line, not management's words, gives its full-process CoWoS revenue as US$300 million for 2026 and a target of over US$1 billion for 2027 (<a href="../29_references/#source-1109">1109, ASE Technology Holding Co. &amp; Ltd, 2026</a>) (E4 for the call, E5 for the summary line). The capacity figures are announced, third-hand, or dated 2028, while ASML says its own 2027 and 2028 supply will not meet demand.</p>
+<p>On foundries. Intel's and Samsung's external foundry results carry no volume (Table 20.2), and the study's 40% may count projects since cancelled (Proposition 6). For 2 nm-class wafers outside Taiwan the sources read give no dated volume, and the installed Arizona capacity is fab 1. On TSMC's January 2026 call its investor-relations director, restating an analyst's question, recalled that TSMC had said around 30% of its 2 nm and more advanced capacity would be in Arizona once the cluster is complete; no date or quantity is given, the original statement was not read (E4, a restated spoken statement), and its timing is <em>speculation</em>. Samsung gives a Taylor start in 2027 and 2 nm order wins, without saying which node Taylor makes.</p>
+<p>On cost. TSMC expects the overseas ramp to dilute its gross margin by about 2 percentage points in 2026 and by 3 to 4 percentage points "in the next few years" (<em>expected</em>, on TSMC's guidance) (<a href="../29_references/#source-1096">1096, Taiwan Semiconductor Manufacturing Company Limited, 2026</a>), the price of diversification on one supplier's account.</p>
+<h2 id="proposition-5-controls-change-what-can-be-bought-where-and-no-source-read-documents-an-effect-on-a-european-buyers-delivery-allocation-or-price">Proposition 5: controls change what can be bought where, and no source read documents an effect on a European buyer's delivery, allocation or price</h2>
+<p><em>Refuted if</em> a regulator's text, filing or operator disclosure dated before 4 December 2026 records a delivery delay, allocation or price change for a European buyer caused by these controls. The evidence base is the documents cited in this chapter: the BIS and Federal Register texts, the Official Journal acts, the MOFCOM announcements, and the company filings and remarks cited above.</p>
+<p>Table 20.3 lists the measures that change what a European buyer can obtain or that carry dates a register must track, with the date and the one test that bears on a European operator; the rules themselves and the other measures are read in <em>AI Export Control</em>, and this chapter does not restate them. The dates and thresholds were checked against the Federal Register text of the interim rule and of the proclamation on 5 December 2026.</p>
+<p><strong>Table 20.3: Controls and trade measures that bear on a European buyer (as of 4 December 2026)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Date</th>
+<th>What it does, in one line</th>
+<th>Status and label</th>
+<th>Grade</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>US interim final rule, "Addressing Remote Access to Advanced Semiconductors", 91 FR 74970</td>
+<td>Effective 19 Nov 2026; comments to 19 Jan 2027</td>
+<td>Formally rescinds the AI Diffusion Rule tiers and the Data Center Validated End User route; requires a licence for access above 12,000,000 aggregate TPP to companies headquartered in, or with an ultimate parent in, Macau or Country Group D:5; destination licence for five named countries, none an EU member state; data centres already serving such customers in significant volume must obtain a licence within 90 days of the effective date, 17 Feb 2027 (computed)</td>
+<td>In force (<em>observable</em>, Federal Register); text may change after comments (<em>expected</em>, BIS invited comments)</td>
+<td>E2</td>
+<td>(<a href="../29_references/#source-1115">1115, BIS, 2026</a>)</td>
+</tr>
+<tr>
+<td>US Section 232 duty, Proclamation 11002</td>
+<td>Effective 15 Jan 2026</td>
+<td>25% on two narrow performance bands (the Annex bands are page images and were not re-read on 5 December 2026), with an exemption for use in US data centres; a second phase is a stated possibility</td>
+<td>In force (<em>observable</em>); phase two <em>speculation</em>, on the proclamation's "may consider" wording</td>
+<td>E2</td>
+<td>(<a href="../29_references/#source-1116">1116, White House, 2026</a>)</td>
+</tr>
+<tr>
+<td>EU Annex I of Regulation (EU) 2021/821, replaced by Delegated Regulation (EU) 2026/2288</td>
+<td>Published 19 Nov 2026; in force 20 Nov 2026 (derived)</td>
+<td>Entry 3A501.a.16 for integrated circuits of TPP 6,000 or more, and a second band of 1,600 to below 6,000 with performance density of 5.92 or more for items designed for data centres (Annex re-read in the Cellar text on 5 December 2026)</td>
+<td>In force (<em>observable</em>); governs exports from the EU, not purchases within it</td>
+<td>E2</td>
+<td>(<a href="../29_references/#source-1124">1124, European Commission, 2026</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>What the sources show about effect is narrow. The interim rule's test is the headquarters of the customer or its ultimate parent, not the location of the data centre, so a European operator that serves such a customer above the aggregate threshold needs a licence; the route a European operator might once have used, the Data Center Validated End User authorisation, is revoked (<a href="../29_references/#source-1115">1115, BIS, 2026</a>). The text names no EU member state in its destination rule, and the interim rule states that the AI Diffusion Rule, whose tiers it revokes, "has never been enforced" and formally rescinds its regulations on 19 November 2026 (same source). NVIDIA lists Europe, with Latin America and Southeast Asia, among markets where export controls "have in the past and may in the future" reduce demand (<a href="../29_references/#source-123">123, NVIDIA Corporation, 2026</a>) (E2, risk language, no European figure). The measured effects are on China-bound products: NVIDIA recorded a US$4.5 billion charge for H20 excess inventory and purchase obligations in the first quarter of its fiscal 2026 (<a href="../29_references/#source-1119">1119, NVIDIA Corporation, 2025</a>) (E2). The 25% duty falls on goods imported into the United States; the proclamation speaks only of such imports, so on a reading of its text a shipment from Asia to Europe is outside it, and the chapter does not say that European buyers pay it (<a href="../29_references/#source-1116">1116, White House, 2026</a>).</p>
+<p>The counter-readings are both partial. For "small": no EU member state is named, the interim rule says the Diffusion tiers were never enforced, and the measured charges are on China-bound product. The US-EU Joint Statement of 21 August 2025 records intentions, an EU purchase of at least US$40 billion of US AI chips and a 15% cap on the combined Section 232 tariff on EU-origin semiconductors (<a href="../29_references/#source-1117">1117, White House, 2025</a>) (E2, with no date or mechanism; carrying out was not found). For "not small": the customer test reaches a European operator through its customers and owners, and the validated end-user route is gone. The nearest thing to a European report is the Commission's statement of 13 January 2025 that it was "concerned about the US measures adopted today restricting access to advanced AI chip exports for selected EU Member States and their companies" (<a href="../29_references/#source-1118">1118, European Commission, 2025</a>) (E2, a stated concern about a rule never enforced, not a documented effect). No source read gives a delay, allocation or price change for a European buyer in either direction, so a statement that the effect is small or large would be this book's conclusion, not a finding.</p>
+<h2 id="proposition-6-europes-position-is-in-tools-and-specialty-fabs-not-in-leading-edge-accelerators-and-approvals-are-not-output">Proposition 6: Europe's position is in tools and specialty fabs, not in leading-edge accelerators, and approvals are not output</h2>
+<p><em>Refuted if</em> a dated source shows a European site producing leading-edge accelerator wafers or CoWoS-class packaging in volume, or the Chips Act's own target measured as met.</p>
+<p>Europe's strength in the chain is lithography. ASML reported 2025 net sales of EUR 32.7 billion (<a href="../29_references/#source-1100">1100, ASML Holding N.V, 2026</a>). Europe's fabrication is at mature nodes and specialty technologies. ESMC in Dresden, a joint venture of TSMC, Bosch, Infineon, and NXP, received EUR 5 billion of German State aid approved on 20 August 2024 for 300 mm wafers at 28/22 nm and 16/12 nm, about 480,000 wafers a year and full capacity planned by 2029 (<em>expected</em>, on the approval decision), for automotive and industrial demand (<a href="../29_references/#source-1129">1129, European Commission, 2024</a>) (E2, an approval and a plan). The Commission's proposal of June 2026 says the Union is "almost entirely dependent on the United States and Asia" for chips below 5 nm, including AI chips (<a href="../29_references/#source-1127">1127, European Commission, 2026</a>) (E2).</p>
+<p>Regulation (EU) 2023/1781, the Chips Act, gives the Union three crisis tools, information gathering (Article 25), priority-rated orders (Article 26), and common purchasing (Article 27), which are available only once the Council activates the crisis stage under Article 23, for an initial period of at most 12 months that it may prolong under Article 23(4) (<a href="../29_references/#source-109">109, European Union, 2023</a>). No activation was found in the sources read, and the European Court of Auditors said in 2025 that the crisis response mechanisms were "not yet ready for deployment" (<a href="../29_references/#source-111">111, European Court of Auditors, 2025</a>).</p>
+<p>The 20% target is in Decision (EU) 2022/2481, Article 4(1), point (2)(b), not in the Regulation: production of cutting-edge semiconductors in the Union of at least 20% of world production in value (<a href="../29_references/#source-1132">1132, European Union, 2022</a>). The Commission adopted it as the Act's overarching objective, as the Court of Auditors records (<a href="../29_references/#source-111">111, European Court of Auditors, 2025</a>). The Court concluded in Special report 12/2025 that the strategy is very unlikely to reach a 20% share (<em>expected</em>, on the Court's conclusion) and reported a forecast of 11.7% in 2030 (<em>expected</em>, on the Commission's forecast as the Court records it), a forecast and not an audited measurement; the Court states it as the Union's share of the global value chain, a revenue measure, not a share of cutting-edge production. It found that the 10% baseline measured the revenues of EU-headquartered companies, not cutting-edge chip production. Its press release calls the target "essentially aspirational", needing roughly four times the capacity (<a href="../29_references/#source-1126">1126, European Court of Auditors, 2025</a>). Two checks are open: the Commission's report under Article 40(1) of the Regulation, due on 20 September 2026, and the review of the digital targets that Article 4(2) of the Decision required by 30 June 2026; this chapter did not find either report. Four "European share" figures circulate (Table 20.4): two concern where production is, and two count headquarters revenue or sales.</p>
+<p><strong>Table 20.4: Four European shares and what they measure</strong></p>
+<table>
+<thead>
+<tr>
+<th>Figure</th>
+<th>Value</th>
+<th>Definition</th>
+<th>Source and grade</th>
+<th>Limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Digital Decade target (Decision (EU) 2022/2481, Article 4(1)(2)(b))</td>
+<td>20% by 2030</td>
+<td>Share of world production in value of cutting-edge semiconductors; the auditors' baseline was headquarters revenue</td>
+<td>(<a href="../29_references/#source-1132">1132, European Union, 2022</a>) (<a href="../29_references/#source-111">111, European Court of Auditors, 2025</a>); E2</td>
+<td>A target, not a measurement</td>
+</tr>
+<tr>
+<td>Commission proposal, June 2026</td>
+<td>Less than 10% of global semiconductors</td>
+<td>Revenue of EU-headquartered companies across the value chain, from IDC</td>
+<td>(<a href="../29_references/#source-1127">1127, European Commission, 2026</a>); E2</td>
+<td>Proposal text, an explanatory statement</td>
+</tr>
+<tr>
+<td>Industry association, 2025</td>
+<td>7% of global chip sales</td>
+<td>Sales by company headquarters</td>
+<td>(<a href="../29_references/#source-1131">1131, Semiconductor Industry Association, 2026</a>); E5</td>
+<td>Industry body; sales, not production</td>
+</tr>
+<tr>
+<td>BCG and SIA, 2022 data</td>
+<td>Below 10%; 8% of wafer fab capacity; 0% of logic below 10 nm</td>
+<td>Capacity by fab location in wafer starts a month</td>
+<td>(<a href="../29_references/#source-116">116, Varadarajan et al., 2024</a>); E5</td>
+<td>The 0% for logic below 10 nm was read from a page image in an earlier round and not re-checked on 5 December 2026</td>
+</tr>
+</tbody>
+</table>
+<p>The Commission reports 21 State aid decisions on first-of-a-kind facilities, over EUR 33 billion of investment, and "more than €80 billion in announced or planned investments" (<a href="../29_references/#source-1128">1128, European Commission, 2026</a>) (E2, self-reporting). The auditors note that facilities approved in 2025 may begin production only in 2030 (<em>expected</em>, on the Court of Auditors' statement) (<a href="../29_references/#source-111">111, European Court of Auditors, 2025</a>), and Intel stated in July 2025 that it would "no longer move forward with planned projects in Germany and Poland" (<a href="../29_references/#source-1130">1130, Intel Corporation, 2025</a>); the BCG and SIA study lists those projects among the announced European ones and does not say whether its 40% counts them, and the statement shows that a planned project can lapse. The Commission's page records Open EU Foundry status for Silicon Box in Novara and for ESMC (<a href="../29_references/#source-1114">1114, European Commission, 2026</a>).</p>
+<p>The proposed successor is a proposal and not law. The Chips Act 2.0, COM(2026) 504 final of 3 June 2026, would repeal Regulation (EU) 2023/1781. On the Legislative Observatory page for 2026/0139(COD), read on 5 December 2026, the file awaits the committee decision at first reading in the Industry, Research and Energy committee (draft report published 9 November 2026), and shows no Parliament vote and no Council general approach (<a href="../29_references/#source-1294">1294, European Parliament, 2026</a>). It includes a security-of-supply criterion that public procurement may integrate alongside price, a Union blueprint for semiconductor crisis management by the second quarter of 2027 (<em>expected</em>, on the proposal), and a strategic project for a Union facility combining leading-edge manufacturing with chiplet integration and advanced packaging, with pilot production that "could be envisaged" in 2030 to 2033 (<a href="../29_references/#source-1127">1127, European Commission, 2026</a>). The pilot date is <em>speculation</em> until funded.</p>
+<h2 id="proposition-7-the-resilience-instruments-in-the-evidence-are-agreements-with-strategic-or-hyperscale-customers-and-the-evidence-is-silent-on-mid-size-and-public-buyers">Proposition 7: the resilience instruments in the evidence are agreements with strategic or hyperscale customers, and the evidence is silent on mid-size and public buyers</h2>
+<p><em>Refuted if</em> a dated source documents deposit, take-or-pay, long-term supply or allocation terms offered to a mid-size or public buyer.</p>
+<p>The instruments with public evidence are those of Proposition 3: deposits and prepayments, take-or-pay agreements, long-term supply agreements with price ranges, and purchase-order-based allocation. They are agreements between suppliers and strategic or hyperscale customers: Micron's 26 agreements and SK hynix's 14 customers are the counts given, and nothing shows that a European enterprise or public buyer can obtain them. Their price is capital tied to a supplier and volume committed for years; Micron's US$32 billion shows the size of that tie, not a loss. The buyer-side analogue of NVIDIA's H20 charge is a lost deposit or a take-or-pay shortfall, and no source read gives one.</p>
+<p>Other instruments are the buyer's own: a second architecture (the portability test of Chapter 12) and a second site (the costs of Chapters 17 and 18). What a buyer pays for non-Taiwan wafers or a second source is in no source found; Chapter 21 prices optionality. Three limits are documented. In the example found, GlobalFoundries' interposers for TSMC's CoWoS, a second source is a second site and not an independent process. No public model clause on allocation, take-or-pay or export-control change was found in the sources read. The Chips Act's crisis tools apply only after Council activation.</p>
+<h2 id="applying-the-evidence">Applying the evidence</h2>
+<h3 id="practical-guide-a-supply-dependency-register">Practical guide: a supply-dependency register</h3>
+<p><strong>Purpose.</strong> To record, for one procurement or one rack, each layer it depends on, who supplies it, the alternative, the lead time and its evidence, the exit and the next review, so that a change in the chain or in a control has an owner within days.</p>
+<p><strong>Roles.</strong> The procurement lead owns the register and the supplier statements. The architect owns layers, alternatives and the portability test (Chapter 12). The third-party risk manager owns supplier-risk entries, including the supply-chain security measure of Article 21(2)(d) of Directive (EU) 2022/2555, which lists "supply chain security, including security-related aspects concerning the relationships between each entity and its direct suppliers or service providers" among the minimum measures (<a href="../29_references/#source-1138">1138, European Union, 2022</a>); the text does not mention multi-sourcing, and the choice to dual-source is the organisation's own. Legal counsel owns the export-control entry and the rule watch. The sponsor accepts the residual risk in writing.</p>
+<p><strong>Steps.</strong></p>
+<ol>
+<li>List the layers the procurement touches, from L1 Silicon through L2 Memory, packaging, the integrator, L4 Facility, and L5 Energy equipment.</li>
+<li>At tender stage, for a contracting authority, put the register questions into the procurement documents before any supplier is chosen, as requirements and evaluation criteria on delivery commitments, supply-chain disclosure and exit terms: a delivery date with its basis and a remedy for delay, the supplier of each layer and any qualified alternative, notice duties, and what happens to the work on exit. A score for the region or origin of the hardware is hard to link to the subject-matter of the contract (Article 67(3)) and may breach equal treatment (Article 18); counsel confirms. Technical specifications must afford equal access and, "unless justified by the subject-matter of the contract", must not refer to a specific make, source or origin (Directive 2014/24/EU, Article 42(2) and (4)). Award criteria (Article 67) must be linked to the subject-matter, which may include delivery conditions such as delivery date and delivery period (Article 67(2)(c) and (3)), verifiable and weighted in the documents; equal treatment, transparency and proportionality bind throughout (Article 18) (<a href="../29_references/#source-1125">1125, European Union, 2014</a>). On the book's reading, a location requirement is possible where the subject-matter justifies it, as data residency rules may for health records, and then as a requirement, not as a score. Where capacity is bought through a framework agreement or a call-off, the route may change where the step falls; counsel confirms the regime. This is an organisational implication, not legal advice.</li>
+<li>After award, or for a private buyer, ask the contracted supplier in writing for each layer's supplier, any alternative the design qualifies, and the delivery date with its basis. Record "none published" where that is the answer.</li>
+<li>Grade each entry, and name its source and date, so that a figure from a call is not mistaken for a filing. The grade of an entry is the lowest grade among the sources it cites.</li>
+<li>Record the exit: the second architecture, supplier, contract or site that would take the work, and whether it has been tested.</li>
+<li>Set a review date per entry and event triggers: an export-rule change, an allocation notice, an integrator delay notice. Defaults are 90 days and 10 working days from an event; adapt both to the contract and the organisation's risk appetite.</li>
+<li>Add the dated measures of Table 20.3 that touch the procurement, and the dates on which a stay or a suspension ends: the stay of the US Affiliates Rule and MOFCOM Announcement 2026 No. 58 on 10 January 2027, and MOFCOM Announcement 2026 No. 59 on 27 January 2027 (<a href="../29_references/#source-1121">1121, BIS, 2026</a>) (<a href="../29_references/#source-1123">1123, Ministry of Commerce and General Administration of Customs of the People's Republic of China, 2026</a>) (<a href="../29_references/#source-1122">1122, Ministry of Commerce of the People's Republic of China, 2026</a>). The sources read do not tie the Chinese measures to AI hardware for Europe, so they are dates, not findings.</li>
+<li>The sponsor accepts or rejects the residual risk at the architecture board, and the decision is recorded as an AI Decision Record (Chapter 24).</li>
+</ol>
+<p>The clause topics, not model wording, are: a delivery date with a remedy for delay, the supplier's right to substitute a hardware generation or move capacity, notice of an allocation or supplier delay, and the treatment of an export-control change after signature.</p>
+<p><strong>Definition of done.</strong> Every layer has a supplier, an alternative or a stated absence, a lead-time basis or a stated absence, a grade, an owner, an exit, and a review date; the register is in version control; the sponsor has signed the residual risk; and the first review is in the calendar.</p>
+<pre><code class="language-yaml"># Illustrative register; the id is not an identifier of the example organisations' profiles.
+# grade: lowest evidence grade of the sources cited. source: source numbers of docs/29_references.md, all in this chapter's Sources.
+register: SDR-ILLUSTRATIVE-01
+as_of: 2026-12-04
+procurement: one rack-scale inference system   # assumption
+review_every_days: 90                          # default, adapt
+review_event_response_days: 10                 # working days; default, adapt
+review_on_event: [export-rule-change, allocation-notice, integrator-delay]
+entries:
+  - {layer: &quot;L1 Silicon&quot;, item: &quot;leading-edge wafers&quot;, supplier: &quot;foundry named in the vendor filing (assumption: one for the leading node)&quot;,
+     alternative: &quot;none on the vendor roadmap (assumption)&quot;, lead_time_basis: &quot;none published&quot;,
+     grade: E2, source: [1105, 123], owner: architect, accepted_by: sponsor,
+     exit: &quot;second architecture, tested per Chapter 12&quot;, review: 2027-03-04}
+  - {layer: &quot;L1/L2&quot;, item: &quot;advanced packaging (CoWoS-class)&quot;, supplier: &quot;one firm claims 5x reticle size (E4 claim)&quot;,
+     alternative: &quot;US sites announced, 2027 to 2028&quot;, lead_time_basis: &quot;none published&quot;,
+     grade: E4, source: [1099, 1113], owner: procurement lead, accepted_by: sponsor,
+     exit: &quot;tender criteria on delivery and exit terms (authority); allocation clause (private buyer)&quot;, review: 2027-03-04}
+  - {layer: &quot;L2 Memory&quot;, item: &quot;HBM stacks&quot;, supplier: &quot;one of three makers&quot;,
+     alternative: &quot;other maker if qualified (assumption)&quot;, lead_time_basis: &quot;2027 HBM bit supply largely contracted at the maker, per its remarks&quot;,
+     grade: E4, source: [491, 1108], owner: procurement lead, accepted_by: sponsor,
+     exit: &quot;tender criteria via the integrator; prepayment where offered&quot;, review: 2027-03-04}
+  - {layer: &quot;Integrator&quot;, item: &quot;rack build and test&quot;, supplier: &quot;contracted integrator&quot;,
+     alternative: &quot;second integrator (assumption)&quot;, lead_time_basis: &quot;none published; written quote required (assumption)&quot;,
+     grade: E4, source: [1137, 1138], owner: procurement lead, accepted_by: sponsor,
+     exit: &quot;second quote at each order, or a second call-off supplier&quot;, review: 2027-03-04}
+  - {layer: &quot;L4 Facility&quot;, item: &quot;data-centre shell and cooling&quot;, supplier: &quot;colocation or site owner&quot;,
+     alternative: &quot;second site (assumption)&quot;, lead_time_basis: &quot;none published for Europe; Supermicro cites readiness of sites (E4)&quot;,
+     grade: E4, source: [1138], owner: architect, accepted_by: sponsor,
+     exit: &quot;choose a site that is ready at the delivery date&quot;, review: 2027-03-04}
+  - {layer: &quot;L5 Energy&quot;, item: &quot;transformer and switchgear&quot;, supplier: &quot;colocation or site owner&quot;,
+     alternative: &quot;none within the term (assumption)&quot;, lead_time_basis: &quot;128 weeks transformers, US figure for Q2 2025, not evidence for Europe&quot;,
+     grade: E5, source: [877], owner: architect, accepted_by: sponsor,
+     exit: &quot;choose a site with the equipment installed&quot;, review: 2027-03-04}
+  - {layer: &quot;Controls&quot;, item: &quot;export rules&quot;, supplier: &quot;not applicable&quot;,
+     alternative: &quot;not applicable&quot;, lead_time_basis: &quot;rule dates in Table 20.3&quot;,
+     grade: E2, source: [1118, 1127], owner: legal counsel, accepted_by: sponsor,
+     exit: &quot;legal review at each change&quot;, review: 2027-01-10}
+</code></pre>
+<p>Every value without a source number is an assumption. The controls entry carries dated measures as events: the 10 January 2027 end of the stay and suspensions, the 19 January 2027 comment date, and the 17 February 2027 licence date of the US rule belong in the review calendar.</p>
+<h3 id="across-the-usage-modes">Across the usage modes</h3>
+<p>The table is illustrative and the book's reading, drawing on Propositions 2, 3 and 7.</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Exposure to the supply chain</th>
+<th>What the organisation controls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mode 0 Ambient AI</td>
+<td>Indirect, through the supply of the devices and services that carry it; the evidence base holds nothing on device supply</td>
+<td>Little; choice of vendor at refresh</td>
+</tr>
+<tr>
+<td>Mode 1 Conversational assistants</td>
+<td>Depends on a provider's capacity; no direct exposure to chips</td>
+<td>Provider choice, contract terms, a second provider</td>
+</tr>
+<tr>
+<td>Mode 2 Embedded workplace assistants</td>
+<td>Depends on the vendor of the suite that embeds them</td>
+<td>Vendor choice and exit at renewal</td>
+</tr>
+<tr>
+<td>Mode 3 Agentic work tools</td>
+<td>Provider capacity under bursty token use; rate limits and allocation matter</td>
+<td>Capacity commitments, a fallback model</td>
+</tr>
+<tr>
+<td>Mode 4 Built AI applications</td>
+<td>Needs predictable capacity for a stated latency; the choice between cloud, colocation and ownership sets the exposure</td>
+<td>Sourcing form, portability (Chapter 12), reserved capacity</td>
+</tr>
+<tr>
+<td>Mode 5 Autonomous production agents</td>
+<td>Needs continuity: an unannounced capacity change stops production work</td>
+<td>Reserved capacity, a tested second path, a stop path that does not depend on the provider</td>
+</tr>
+</tbody>
+</table>
+<h3 id="nordvik-region-and-hansa-mutual">Nordvik Region and Hansa Mutual</h3>
+<p><em>Illustrative, consistent with <code>docs/EXAMPLE_ORGANISATIONS.md</code>; no fact about a real supplier is implied, and values marked as assumptions are assumptions.</em></p>
+<p>Nordvik Region has no data centre of its own and runs most workloads on a regional shared-services platform and a public cloud contract, with the heaviest work on a national or EuroHPC allocation. In 2027 it buys capacity, not racks (hosted tokens and cloud capacity, with the candidate site held as a dormant option in Chapter 25), so its dependency is on the providers' dependencies (Chapters 17 and 25). The profile reads Nordvik as a contracting authority. The Swedish public procurement act (Lag (2016:1145), 1 kap. 2 §) applies to procurement by a contracting authority (<a href="../29_references/#source-1171">1171, Sveriges riksdag, 2016</a>), and whether Nordvik is one is a reading for counsel, not a finding. The profile also places it under the Cybersäkerhetslag (2025:1506), in force from 15 January 2026, whose 2 kap. 3 § lists "säkerhet i leveranskedjan" (supply-chain security) among the security measures (<a href="../29_references/#source-1197">1197, Sveriges riksdag, 2025</a>), with Directive (EU) 2022/2555 as its source (both statutes read through the SFS tool on 5 December 2026). In the procurement documents Nordvik asks each bidder to state, for the platform and the cloud contract, a delivery commitment with its basis, the suppliers of the layers beneath the offer, whether the provider may substitute hardware or move capacity, and what happens to Nordvik's work on exit or if allocation changes. These are candidate requirements and weighted criteria that must satisfy Articles 18, 42 and 67 of Directive 2014/24/EU (<a href="../29_references/#source-1125">1125, European Union, 2014</a>), and legal counsel confirms them and the route (a framework agreement, a call-off from the shared-services platform, or the cloud contract's own terms). On the book's reading of Article 67(3), the region of the capacity is not scored, since the criteria concern delivery, disclosure and exit; counsel confirms. Nordvik's data residency rules for health and social-care records are a separate requirement, set as such where the subject-matter justifies it (Article 42(4)). The demand-side criteria of the Chips Act 2.0 are a proposal in committee (<em>observable</em>, 5 December 2026), and their binding a 2027 tender is not <em>expected</em> on that status.</p>
+<p>Hansa Mutual runs commercial cloud inside the Union, colocation space in Germany for a fixed-size inference estate, and a research cluster. The fixed-size estate has a refresh exposure: its entries are the integrator's delivery date, the colocation operator's installed power equipment, and the HBM supply of the generation chosen. Compute used by entities outside the Union sits in a separate arrangement subject to export-control review, and the entry carries the customer test of the US interim rule, which turns on the headquarters of those entities and of their ultimate parent, not on the site. The profile does not name those entities; two assumptions are for counsel to confirm: first, that none of them, and no ultimate parent of one, is headquartered in Macau or a Country Group D:5 destination; second, that Hansa is the operator providing the compute. If the first fails and the access exceeds the 12,000,000 aggregate TPP threshold, the licence requirement may apply, and the 90 days for an arrangement already in place end on 17 February 2027 (computed: 19 November 2026 plus 90 days). If the second fails, the entry moves to the party that is the operator. The entries also carry Delegated Regulation (EU) 2026/2288 as in force from 20 November 2026 (derived). The profile places Hansa under DORA as an insurer (not re-verified here), so it documents third-party risk in any case; the register supplies the layer content.</p>
+<h2 id="what-this-means">What this means</h2>
+<p>The paragraphs below are this book's own conclusions, not findings of any source.</p>
+<p>On concentration, the evidence supports a layer-by-layer record with its own measure, date and grade for each entry, not a single figure.</p>
+<p>On T0, this chapter's evidence is that chip-side and facility-side companies state a shortage at the same dates, and that one builder ranks facilities among the binding constraints, with component availability, while the chip-side sources do not rank. The sources hold no time series, so the chapter neither shows a constraint moving nor shows it fixed. The verdict is not tested; the judgement belongs to Chapter 26. On T3, worded as "Buildings are slower than the vendor cadence of chips: grid connection and construction take years and the buildings last decades, while vendors release a new generation about once a year (<em>expected</em>) and buyers keep accelerators for about five to six years (accounting life). The site and the power are decided before the chip." the chapter has only US transformer figures from 2025 and no European lead time, and nothing on the yearly cadence or the accounting life, so the verdict is not tested here, for either sentence; Chapters 17 to 19 and 21 carry it.</p>
+<p>On allocation, criteria that put a purchase order and capital first, and an integrator that vets orders for land and power, favour buyers who can commit early, pay in advance and show a ready site. That a buyer who cannot will buy later or through an intermediary is <em>speculation</em>, with the stated criteria as its only basis; no source shows how public authorities fare.</p>
+<p>On diversification, every announced packaging or memory site in Table 20.2 outside Taiwan and Korea has a date of 2027 or later, or no date. The exposure is <em>observable</em> today; its reduction is <em>expected</em> on announced schedules, which a buyer cannot count on for 2027.</p>
+<p>On controls, the dates in Table 20.3 are a design input because they change at short notice. On T5 the verdict is open: exposure is supported, and realised effect for a European buyer is not tested. A dated record of delivery time, allocation or price for a European buyer, set against a comparable buyer without the shortage or control, would settle it.</p>
+<p>On Europe, the sources show strength in tools and specialty fabs. The earliest point of influence for a public buyer is the tender, on the book's reading of Articles 18, 42 and 67. The demand-side criteria of the Chips Act 2.0 are a proposal, and its security-of-supply criterion is the only basis in the sources for using them. Whether an exit is worth its price depends on cost evidence that is Chapter 21's.</p>
+<h2 id="summary">Summary</h2>
+<p>Concentration in the chain from design house to rack is documented and layered, and the denominators differ by layer, so no single number describes it. For <strong>L1 Silicon</strong>, <strong>L2 Memory</strong> and the packaging between them the exposure is documented; for <strong>L3 Interconnect</strong> the chapter has no evidence and claims nothing. Diversification is announced and mostly not yet installed. The counter-position holds for HBM and, on one ODM's account (E5), for rack assembly, and is not supported where capacity is announced, third-hand, or dated 2028.</p>
+<p>The stated allocation criteria are commitment and readiness, and the outcome for a European buyer is unmeasured. The register must track the dated measures of Table 20.3, among them the 10 January 2027 end of a US stay and of a Chinese suspension; the sources read do not tie the Chinese measures to AI hardware for Europe, so these are dates, not findings. Europe's position is in tools and specialty fabs, approvals are not output, the Chips Act 2.0 is a proposal, and the resilience instruments in the evidence are agreements with strategic or hyperscale customers.</p>
+<p>Verdicts, one per thesis. T0, that the binding constraint moves: not tested, since the sources hold no time series. T3: "Buildings are slower than the vendor cadence of chips: grid connection and construction take years and the buildings last decades, while vendors release a new generation about once a year (<em>expected</em>) and buyers keep accelerators for about five to six years (accounting life). The site and the power are decided before the chip." Not tested here, for either sentence: there is no European lead time, and no evidence on the cadence or the accounting life. T5, that dependency is an architectural risk: open. Exposure is supported; realised effect for a European buyer is not tested, because no source read gives a delivery, allocation or price outcome for one. Lock-in and the price of optionality belong to Chapters 12 and 21.</p>
+<h2 id="sources">Sources</h2>
+<ol>
+<li><strong>Nordqvist, G. (2026).</strong> <em>AI Export Control.</em> The Transformed Architecture, Book 15, published at exportcontrol.geon.se. (<a href="../29_references/#source-8">8, Nordqvist, 2026</a>)</li>
+<li><strong>TrendForce (2026).</strong> <em>Global Foundry Revenue Approaches US$53.49 Billion in 2Q26 as SMIC Narrows Market Share Gap with Samsung, Says TrendForce</em> (press release, 9 September 2026). TrendForce. (<a href="../29_references/#source-1099">1099, TrendForce, 2026</a>)</li>
+<li><strong>Taiwan Semiconductor Manufacturing Company Limited (2026).</strong> <em>TSMC Reports Third Quarter EPS of NT$29.43</em> (Form 6-K, 15 October 2026). U.S. Securities and Exchange Commission. (<a href="../29_references/#source-1097">1097, Taiwan Semiconductor Manufacturing Company Limited, 2026</a>)</li>
+<li><strong>Advanced Micro Devices, Inc. (2026).</strong> <em>Form 10-K for the fiscal year ended December 27, 2025.</em> U.S. Securities and Exchange Commission. (<a href="../29_references/#source-1102">1102, Advanced Micro Devices &amp; Inc, 2026</a>)</li>
+<li><strong>NVIDIA Corporation (2026).</strong> <em>Form 10-K for the fiscal year ended January 25, 2026.</em> U.S. Securities and Exchange Commission. (<a href="../29_references/#source-123">123, NVIDIA Corporation, 2026</a>)</li>
+<li><strong>Taiwan Semiconductor Manufacturing Company Limited (2026).</strong> <em>Form 20-F for the fiscal year ended December 31, 2025</em> (filed 16 April 2026). U.S. Securities and Exchange Commission. (<a href="../29_references/#source-1098">1098, Taiwan Semiconductor Manufacturing Company Limited, 2026</a>)</li>
+<li><strong>ASML Holding N.V. (2026).</strong> <em>ASML Annual Report 2025, Financial performance</em> (extract). ASML. (<a href="../29_references/#source-1100">1100, ASML Holding N.V, 2026</a>)</li>
+<li><strong>ASML Holding N.V. (2026).</strong> <em>ASML Annual Report 2025, Strategic report</em> (extract). ASML. (<a href="../29_references/#source-107">107, ASML, 2026</a>)</li>
+<li><strong>Boston Consulting Group and Semiconductor Industry Association (2024).</strong> <em>Emerging Resilience in the Semiconductor Supply Chain.</em> SIA, May 2024. (<a href="../29_references/#source-116">116, Varadarajan et al., 2024</a>)</li>
+<li><strong>Taiwan Semiconductor Manufacturing Company Limited (2026).</strong> <em>Q3 2026 Taiwan Semiconductor Manufacturing Company Limited Earnings Call (Chinese, English), 15 October 2026</em> (edited transcript, LSEG StreetEvents). TSMC Investor Relations. (<a href="../29_references/#source-1096">1096, Taiwan Semiconductor Manufacturing Company Limited, 2026</a>)</li>
+<li><strong>TrendForce (2026).</strong> <em>[News] TSMC Reportedly Targets 22% 2nm, 16%+ 3nm Capacity Boost by Mid-2027; CoWoS to Double by 2028</em> (news item, 14 September 2026). TrendForce News. (<a href="../29_references/#source-1113">1113, TrendForce, 2026</a>)</li>
+<li><strong>Counterpoint Research (2026).</strong> <em>Global DRAM and HBM Market Share: Quarterly.</em> Counterpoint Research, page dated 2 September 2026. (<a href="../29_references/#source-1108">1108, Counterpoint Research, 2026</a>)</li>
+<li><strong>NVIDIA Corporation (2026).</strong> <em>Q3 2027 Earnings Call, final transcript, 17 November 2026.</em> NVIDIA Investor Relations (transcript produced by Bloomberg). (<a href="../29_references/#source-1104">1104, NVIDIA Corporation, 2026</a>)</li>
+<li><strong>ASML Holding N.V. (2026).</strong> <em>ASML reports €11.7 billion total net sales and €5.0 billion net income in Q3 2026</em> (Form 6-K, Exhibit 99.1, 14 October 2026). U.S. Securities and Exchange Commission. (<a href="../29_references/#source-1101">1101, ASML Holding N.V, 2026</a>)</li>
+<li><strong>Super Micro Computer, Inc. (2026).</strong> <em>FQ127 Prepared Remarks, First Quarter Fiscal 2027 Earnings Call, 3 November 2026.</em> Super Micro Computer, Inc. Investor Relations. (<a href="../29_references/#source-1135">1135, Super Micro Computer &amp; Inc, 2026</a>)</li>
+<li><strong>CoreWeave, Inc. (2026).</strong> <em>Form 10-K for the fiscal year ended December 31, 2025.</em> U.S. Securities and Exchange Commission. (<a href="../29_references/#source-1139">1139, CoreWeave &amp; Inc, 2026</a>)</li>
+<li><strong>Kauf, N. (2026).</strong> <em>Key questions on energy and AI (presentation, 11 June 2026).</em> International Energy Agency. (<a href="../29_references/#source-830">830, IEA, 2026</a>)</li>
+<li><strong>Boucher, B., Thomas, D. and Mendrek-Laske, M. (2025).</strong> <em>Mind the gap: tackling supply-chain challenges in the electric T&amp;D sector.</em> Wood Mackenzie. (<a href="../29_references/#source-876">876, Wood Mackenzie, 2025</a>)</li>
+<li><strong>Dell Technologies Inc. (2026).</strong> <em>Dell (DELL) Q3 2027 Earnings Call Transcript (24 November 2026).</em> Webull (transcript host). (<a href="../29_references/#source-1134">1134, Dell Technologies Inc, 2026</a>)</li>
+<li><strong>Dell Technologies Inc. (2026).</strong> <em>Dell Technologies delivers third quarter fiscal 2027 financial results (Exhibit 99.1 to Form 8-K, 24 November 2026).</em> U.S. Securities and Exchange Commission. (<a href="../29_references/#source-1133">1133, Dell Technologies Inc, 2026</a>)</li>
+<li><strong>NVIDIA Corporation (2026).</strong> <em>Form 10-Q for the quarterly period ended July 26, 2026.</em> U.S. Securities and Exchange Commission. (<a href="../29_references/#source-1120">1120, NVIDIA Corporation, 2026</a>)</li>
+<li><strong>Micron Technology, Inc. (2026).</strong> <em>Fiscal Q4 2026 Earnings Call Prepared Remarks, 30 September 2026.</em> Micron Technology, Inc. Investor Relations. (<a href="../29_references/#source-491">491, Micron Technology, 2026</a>)</li>
+<li><strong>SK hynix Inc. (2026).</strong> <em>SK hynix Announces 3Q26 Financial Results.</em> SK hynix Newsroom, 28 October 2026. (<a href="../29_references/#source-1105">1105, SK hynix Inc, 2026</a>)</li>
+<li><strong>Samsung Electronics Co., Ltd. (2026).</strong> <em>Samsung Electronics Announces Third Quarter 2026 Results.</em> Samsung Semiconductor Global Newsroom, 29 October 2026. (<a href="../29_references/#source-1103">1103, Samsung Electronics, 2026</a>)</li>
+<li><strong>TrendForce (2026).</strong> <em>AI Server Demand Sustains Memory Contract Price Increases in 4Q26, While Consumer-Side Pressure Persists, Says TrendForce.</em> TrendForce Press Center, 30 September 2026. (<a href="../29_references/#source-1106">1106, TrendForce, 2026</a>)</li>
+<li><strong>TrendForce (2026).</strong> <em>HBM Supply Constraints Persist, 2027 Price Outlook Revised Upward with Blended ASP Forecast to Rise 121% YoY, Says TrendForce.</em> TrendForce Press Center, 29 September 2026. (<a href="../29_references/#source-1107">1107, TrendForce, 2026</a>)</li>
+<li><strong>Taiwan Semiconductor Manufacturing Company Limited (2026).</strong> <em>Q4 2025 Taiwan Semiconductor Manufacturing Co Ltd Earnings Call (Chinese, English), 15 January 2026</em> (edited transcript, LSEG StreetEvents). TSMC Investor Relations. (<a href="../29_references/#source-1095">1095, Taiwan Semiconductor Manufacturing Company Limited, 2026</a>)</li>
+<li><strong>Purdue University (2026).</strong> <em>SK hynix breaks ground on $4 billion advanced packaging production facility in Purdue Research Park.</em> Purdue University Newsroom, 27 August 2026. (<a href="../29_references/#source-1112">1112, Purdue University, 2026</a>)</li>
+<li><strong>GlobalFoundries Inc. (2026).</strong> <em>GlobalFoundries Reports Third Quarter 2026 Financial Results</em> (Form 6-K, 4 November 2026). U.S. Securities and Exchange Commission. (<a href="../29_references/#source-1110">1110, GlobalFoundries Inc, 2026</a>)</li>
+<li><strong>Focus Taiwan (Central News Agency) (2026).</strong> <em>TSMC, Amkor sign 10-year deal to boost advanced chip packaging in U.S.</em> Focus Taiwan, 18 June 2026. (<a href="../29_references/#source-1111">1111, Focus Taiwan (Central News Agency), 2026</a>)</li>
+<li><strong>European Commission (2026).</strong> <em>Open EU Foundry status granted to innovative chiplet facility.</em> Digital Strategy, published 16 March 2026, updated 24 August 2026. (<a href="../29_references/#source-1114">1114, European Commission, 2026</a>)</li>
+<li><strong>Taipei Times (2026).</strong> <em>Wiwynn production capacity by country (report of 18 September 2026).</em> Taipei Times. (<a href="../29_references/#source-1136">1136, Taipei Times, 2026</a>)</li>
+<li><strong>IT Brief UK (2026).</strong> <em>Bull and Foxconn to make NVIDIA AI systems in Europe (23 June 2026).</em> IT Brief UK. (<a href="../29_references/#source-1140">1140, IT Brief UK, 2026</a>)</li>
+<li><strong>Taipei Times (2026).</strong> <em>Taiwanese server makers diversify production abroad (MIC, report of 9 September 2026).</em> Taipei Times. (<a href="../29_references/#source-1137">1137, Taipei Times, 2026</a>)</li>
+<li><strong>ASE Technology Holding Co., Ltd. (2026).</strong> <em>ASE (ASX) Q3 2026 Earnings Call Transcript, 29 October 2026</em> (third-party transcript). The Motley Fool, as republished by Webull. (<a href="../29_references/#source-1109">1109, ASE Technology Holding Co. &amp; Ltd, 2026</a>)</li>
+<li><strong>Intel Corporation (2025).</strong> <em>Intel Reports Second-Quarter 2025 Financial Results</em> (press release, 24 July 2025). (<a href="../29_references/#source-1130">1130, Intel Corporation, 2025</a>)</li>
+<li><strong>Bureau of Industry and Security, U.S. Department of Commerce (2026).</strong> <em>Addressing Remote Access to Advanced Semiconductors; Interim Final Rule</em> (91 FR 74970, 19 November 2026, RIN 0694-AK50). Federal Register. (<a href="../29_references/#source-1115">1115, BIS, 2026</a>)</li>
+<li><strong>The White House (2026).</strong> <em>Proclamation 11002 of January 14, 2026: Adjusting Imports of Semiconductors, Semiconductor Manufacturing Equipment, and Their Derivative Products Into the United States</em> (91 FR 2443, 20 January 2026). Federal Register. (<a href="../29_references/#source-1116">1116, White House, 2026</a>)</li>
+<li><strong>Bureau of Industry and Security, U.S. Department of Commerce (2026).</strong> <em>Extension of the Suspension of Expansion of End-User Controls for Affiliates of Certain Listed Entities; Final rule, stay</em> (91 FR 70789, 9 November 2026, RIN 0694-AK34). Federal Register. (<a href="../29_references/#source-1121">1121, BIS, 2026</a>)</li>
+<li><strong>Ministry of Commerce and General Administration of Customs of the People's Republic of China (2026).</strong> <em>商务部 海关总署2026年第58号公告</em> (Announcement 2026 No. 58 on continuing the suspension of Announcements 2025 Nos. 55, 56, 57, 58, 61 and 62, 9 November 2026). China Export Control Information Network, MOFCOM. (<a href="../29_references/#source-1123">1123, Ministry of Commerce and General Administration of Customs of the People's Republic of China, 2026</a>)</li>
+<li><strong>Ministry of Commerce of the People's Republic of China (2026).</strong> <em>公布继续调整实施商务部公告2024年第46号的决定</em> (Announcement 2026 No. 59 of the Ministry of Commerce, 24 November 2026). MOFCOM. (<a href="../29_references/#source-1122">1122, Ministry of Commerce of the People's Republic of China, 2026</a>)</li>
+<li><strong>European Commission (2026).</strong> <em>Commission Delegated Regulation (EU) 2026/2288 of 14 September 2026 amending Regulation (EU) 2021/821 of the European Parliament and of the Council as regards the list of dual-use items subject to controls on export.</em> Official Journal of the European Union, L series, 19 November 2026. (<a href="../29_references/#source-1124">1124, European Commission, 2026</a>)</li>
+<li><strong>NVIDIA Corporation (2025).</strong> <em>Form 10-Q for the quarterly period ended April 27, 2025.</em> U.S. Securities and Exchange Commission. (<a href="../29_references/#source-1119">1119, NVIDIA Corporation, 2025</a>)</li>
+<li><strong>European Commission (2025).</strong> <em>Joint Statement by Executive Vice-President Henna Virkkunen and Commissioner Maroš Šefčovič</em> (STATEMENT/25/255, 13 January 2025). European Commission, Press corner. (<a href="../29_references/#source-1118">1118, European Commission, 2025</a>)</li>
+<li><strong>The White House (2025).</strong> <em>Joint Statement Between the United States and the European Union on a Framework Agreement for Reciprocal, Fair, and Balanced Trade</em> (21 August 2025). Compilation of Presidential Documents, DCPD-202500861, U.S. Government Publishing Office. (<a href="../29_references/#source-1117">1117, White House, 2025</a>)</li>
+<li><strong>European Commission (2024).</strong> <em>Commission approves €5 billion German State aid measure to support ESMC in setting up a new semiconductor manufacturing facility</em> (press release IP/24/4287, Brussels, 20 August 2024). (<a href="../29_references/#source-1129">1129, European Commission, 2024</a>)</li>
+<li><strong>European Commission (2026).</strong> <em>Proposal for a Regulation of the European Parliament and of the Council on a framework of measures for strengthening the Union's semiconductor ecosystem, repealing Regulation (EU) 2023/1781 (Chips Act 2.0), COM(2026) 504 final, 2026/0139 (COD), 3 June 2026.</em> (<a href="../29_references/#source-1127">1127, European Commission, 2026</a>)</li>
+<li><strong>European Parliament and Council (2023).</strong> <em>Regulation (EU) 2023/1781 of 13 September 2023 establishing a framework of measures for strengthening Europe's semiconductor ecosystem and amending Regulation (EU) 2021/694 (Chips Act).</em> Official Journal of the European Union, L 229, 18.9.2023. (<a href="../29_references/#source-109">109, European Union, 2023</a>)</li>
+<li><strong>European Union (2022).</strong> <em>Decision (EU) 2022/2481 of the European Parliament and of the Council of 14 December 2022 establishing the Digital Decade Policy Programme 2030</em> (Article 4). Official Journal of the European Union, L 323, 19.12.2022. (<a href="../29_references/#source-1132">1132, European Union, 2022</a>)</li>
+<li><strong>European Court of Auditors (2025).</strong> <em>Special report 12/2025: The EU's strategy for microchips. Reasonable progress in its implementation but the Chips Act is very unlikely to be sufficient to reach the overly ambitious Digital Decade target.</em> Publications Office of the European Union. (<a href="../29_references/#source-111">111, European Court of Auditors, 2025</a>)</li>
+<li><strong>European Court of Auditors (2025).</strong> <em>Microchips: EU off the pace in a global race</em> (press release on Special report 12/2025). (<a href="../29_references/#source-1126">1126, European Court of Auditors, 2025</a>)</li>
+<li><strong>Semiconductor Industry Association (2026).</strong> <em>2026 State of the U.S. Semiconductor Industry.</em> SIA. (<a href="../29_references/#source-1131">1131, Semiconductor Industry Association, 2026</a>)</li>
+<li><strong>European Commission (2026).</strong> <em>European Chips Act.</em> Shaping Europe's digital future, DG CONNECT (live policy page, news list to 4 December 2026). (<a href="../29_references/#source-1128">1128, European Commission, 2026</a>)</li>
+<li><strong>European Parliament and Council (2022).</strong> <em>Directive (EU) 2022/2555 on measures for a high common level of cybersecurity across the Union (NIS 2), Articles 21 and 22.</em> Publications Office of the European Union. (<a href="../29_references/#source-1138">1138, European Union, 2022</a>)</li>
+<li><strong>European Union (2014).</strong> <em>Directive 2014/24/EU of the European Parliament and of the Council of 26 February 2014 on public procurement and repealing Directive 2004/18/EC</em> (Articles 18, 42 and 67; consolidated version of 1 January 2026). Official Journal of the European Union, L 94, 28.3.2014. (<a href="../29_references/#source-1125">1125, European Union, 2014</a>)</li>
+<li><strong>European Parliament (2026).</strong> <em>Procedure file 2026/0139(COD): Framework of measures for strengthening the Union's semiconductor ecosystem (Chips Act 2.0).</em> Legislative Observatory, read 5 December 2026. (<a href="../29_references/#source-1294">1294, European Parliament, 2026</a>)</li>
+<li><strong>Sveriges riksdag (2016).</strong> <em>Lag (2016:1145) om offentlig upphandling.</em> Svensk författningssamling. (<a href="../29_references/#source-1171">1171, Sveriges riksdag, 2016</a>)</li>
+<li><strong>Sveriges riksdag (2025).</strong> <em>Cybersäkerhetslag (2025:1506).</em> Svensk författningssamling. (<a href="../29_references/#source-1197">1197, Sveriges riksdag, 2025</a>)</li>
+<li><strong>Intel Corporation (2026).</strong> <em>Form 10-K for the fiscal year ended December 27, 2025.</em> U.S. Securities and Exchange Commission. (<a href="../29_references/#source-1300">1300, Intel Corporation, 2026</a>)</li>
+<li><strong>Mobileye (2026).</strong> <em>Form 10-Q for the quarter ended 26 September 2026.</em> U.S. Securities and Exchange Commission. (<a href="../29_references/#source-402">402, Mobileye, 2026</a>)</li>
+</ol>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../19_heat_reuse_and_efficiency/" class="btn btn-neutral float-left" title="Heat reuse and efficiency: PUE, ERE and district heating"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../part_vi_decisions/" class="btn btn-neutral float-right" title="index">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Geonitab/ai-hardware" class="fa fa-code-fork" style="color: #fcfcfc"> ai-hardware</a>
+        </span>
+    
+    
+      <span><a href="../19_heat_reuse_and_efficiency/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../part_vi_decisions/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mermaid-init.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

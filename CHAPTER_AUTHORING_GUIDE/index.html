@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://aihardware.geon.se/CHAPTER_AUTHORING_GUIDE/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Chapter Authoring Guide - AI Hardware at aihardware.geon.se</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../stylesheets/code-dark.css" rel="stylesheet" />
+        <link href="../stylesheets/series-colours.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Chapter Authoring Guide";
+        var mkdocs_page_input_path = "CHAPTER_AUTHORING_GUIDE.md";
+        var mkdocs_page_url = "/CHAPTER_AUTHORING_GUIDE/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> AI Hardware at aihardware.geon.se
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">Overview</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="..">Welcome</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../book_structure/">Book Structure</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../BOOK_BLUEPRINT/">Book Blueprint and Chapter Briefs</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation_workflow/">Documentation and Architecture Contribution Workflow</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part I – The question</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_i_the_question/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../01_introduction/">Introduction: the question and the thesis</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../02_foundations/">Foundations: what AI computes, and how to measure it</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part II – Silicon: the architectures</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_ii_silicon/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../03_from_cpu_to_accelerator/">From CPU to accelerator: how AI hardware came about</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../04_gpus/">GPUs: the general-purpose parallel engine</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../05_tpus_and_custom_asics/">TPUs and custom ASICs: systolic arrays at hyperscale</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../06_dataflow_wafer_scale_and_fpgas/">Dataflow, wafer-scale and reconfigurable chips</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../07_cpus_npus_and_the_edge/">CPUs, NPUs and the edge</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../08_beyond_digital_silicon/">Beyond digital silicon: in-memory, analogue, photonic, neuromorphic and quantum</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part III – Memory, numbers and networks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_iii_memory_numbers_networks/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../09_memory/">Memory: bandwidth, capacity and the memory wall</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../10_numerical_formats/">Numerical formats, quantisation and sparsity</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../11_interconnect/">Interconnect: scale-up, scale-out and the fabric</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../12_systems_and_software/">Systems and software: servers, racks, compilers and lock-in</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part IV – Tokens</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_iv_tokens/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../13_training_hardware/">Training hardware: what building a model demands</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../14_inference_hardware/">Inference hardware: prefill, decode and serving</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../15_generations_of_tokens/">Generations of tokens: throughput, energy and cost per token</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part V – Infrastructure</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_v_infrastructure/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../16_power_and_cooling/">Power and cooling: from air to liquid</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../17_establishing_a_data_centre/">Establishing a data centre: site, grid, permits and time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../18_energy_supply/">Energy supply: grid, contracts, generation and flexibility</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../19_heat_reuse_and_efficiency/">Heat reuse and efficiency: PUE, ERE and district heating</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../20_supply_chain_and_geopolitics/">Supply chain and geopolitics: foundries, packaging, memory and controls</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part VI – Decisions</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_vi_decisions/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../21_economics/">Economics: total cost, utilisation and cost per token</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../22_law_regulation_and_reporting/">Law, regulation and reporting in Europe</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../23_operating_securing_and_retiring/">Operating, securing and retiring AI hardware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../24_choosing_hardware/">Choosing hardware: from workload to architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../25_practice_nordvik_and_hansa/">Practice: Nordvik Region and Hansa Mutual choose and build compute</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part VII – Conclusions</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_vii_conclusions/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../26_conclusions/">Conclusions: what follows for European organisations</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Appendices</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_appendices/">Appendices and Reference Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../27_glossary/">Glossary</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../28_appendix_a_code_examples/">Appendix A – Code examples</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../appendix_templates_and_tools/">Appendix B – Templates and tools</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../29_references/">References and Sources</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../30_about_the_author/">About the author</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://aihardware.geon.se/downloads/">Download</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">AI Hardware at aihardware.geon.se</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Chapter Authoring Guide</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Geonitab/ai-hardware/edit/master/docs/CHAPTER_AUTHORING_GUIDE.md">Edit on ai-hardware</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="chapter-authoring-guide">Chapter Authoring Guide</h1>
+<p>This guide is the operational checklist for anyone drafting or revising a chapter of the book, whether a human contributor or an AI-assisted writer. Read <code>BOOK_BLUEPRINT.md</code> for the chapter brief, <code>EXAMPLE_ORGANISATIONS.md</code> for the profiles of the two fictional organisations, <code>AUTHOR_PERSONA.md</code> for voice and <code>STYLE_GUIDE.md</code> for language rules before writing.</p>
+<h2 id="file-layout">File layout</h2>
+<ul>
+<li>Chapter file: <code>docs/NN_short_name.md</code>, where <code>NN</code> is the two-digit chapter number from <code>book_index.json</code>.</li>
+<li>Diagram source: <code>docs/images/diagram_NN_topic.mmd</code>. The rendered <code>docs/images/diagram_NN_topic.png</code> is produced by <code>bookengine run check_mermaid_diagrams --write-missing</code> and committed alongside the source.</li>
+<li>No YAML front matter. The first content line is the H1 title with a Pandoc anchor: <code># Title {#anchor}</code>.</li>
+</ul>
+<h2 id="required-structure">Required structure</h2>
+<pre><code class="language-markdown"># Chapter Title {#chapter-anchor}
+
+Opening paragraph that states what the chapter covers, why it matters to the reader and which of the book's red-thread concepts it concerns, by their exact names.
+
+![Alt text describing the diagram](images/diagram_NN_topic.png)
+
+*Figure NN.1: One-sentence caption.*
+
+## First major section
+
+Prose. Use ### subsections where they improve clarity.
+
+## Further sections ...
+
+### Across the usage modes          (or ### Across the degrees of delegation)
+
+### Nordvik Region and Hansa Mutual
+
+## Summary
+
+Three to five paragraphs that recap the chapter, name the red-thread concepts it concerns and point to the next chapter.
+
+## Sources
+
+1. **Author, A. (Year).** *Title.* Publisher. ([N, Author, Year](NN_references.md#source-N))
+</code></pre>
+<h2 id="rules">Rules</h2>
+<ol>
+<li><strong>Language.</strong> Oxford-standard British English. Headings in sentence case except for proper nouns and the series' fixed terms. Every heading starts with a capital letter. No em-dashes in prose; use a colon, a comma or a new sentence.</li>
+<li><strong>Length.</strong> Numbered narrative chapters 3,600 to 5,500 words of prose (excluding code blocks and tables) unless the brief says otherwise. Expand a short chapter with substance, not padding; split a chapter or a section that grows far beyond the range into a chapter of its own, and record the decision in the brief.</li>
+<li><strong>Diagrams.</strong> At least one Mermaid diagram per chapter. Use <code>graph</code>, <code>flowchart</code>, <code>sequenceDiagram</code>, <code>quadrantChart</code>, <code>mindmap</code> or <code>classDiagram</code>. Apply the GEON classes (<code>:::geon-primary</code>, <code>:::geon-accent</code>, <code>:::geon-highlight</code>, <code>:::geon-muted</code>, <code>:::geon-pattern</code>). No emojis, British English labels, at most 7 words and 45 characters per label and at most 12 boxes (<code>bookengine run validate_diagram_readability</code>). Show people as roles, never as faces. See <code>DIAGRAM_STYLE_GUIDE.md</code>.</li>
+<li><strong>Code.</strong> At least one fenced code block with a language identifier (<code>yaml</code>, <code>json</code>, <code>python</code>, <code>bash</code>, <code>rego</code>, <code>sql</code>). YAML and JSON must parse. Keep examples under 60 lines; longer versions belong in Appendix A.</li>
+<li><strong>Citations.</strong> Cite only sources that exist in the bibliography, in the form <code>([N, Author, Year](NN_references.md#source-N))</code>. Run <code>bookengine run format_citations --fix</code> to derive the label from the bibliography. Do not invent sources. Add entries to the bibliography first, with the next free number, and verify title, author, date and URL or ISBN. Verify every article number, recital and judgment against its live text before citing it, and list in your report every claim you could not verify.</li>
+<li><strong>Sources section.</strong> The final section is <code>## Sources</code>, a numbered list, one entry per cited source, with the source link at the end of each entry.</li>
+<li><strong>Europe first.</strong> Include at least one concrete European or public-sector consideration. Attribute legal statements to the instrument and article, and say which member state's law an example uses. Frame them as organisational and architectural implications, not legal advice. Use <code>bookengine run fetch_eu_law get &lt;instrument&gt; --article N</code>.</li>
+<li><strong>Codify it.</strong> Show at least one artefact that belongs in version control.</li>
+<li><strong>Practical guides.</strong> Where a chapter prescribes measures, include at least one <code>### Practical guide: &lt;task&gt;</code> with the purpose, the roles involved, numbered steps, a codified artefact where it helps, and a short definition of done. Prefer concrete defaults (time limits, thresholds, review intervals) and say when a default must be adapted to the contract, the works agreement or the organisation's risk appetite.</li>
+<li><strong>Worked examples.</strong> Where a chapter recommends an artefact, include at least one complete, realistic example at the point where the concept is explained, as a <code>### Worked example: &lt;artefact&gt;</code> subsection marked as illustrative. Use the shared fictional organisations Nordvik Region (a regional public authority in a Nordic EU member state) and Hansa Mutual (a multinational mutual insurance group headquartered in Germany), keeping every fact consistent with <code>docs/EXAMPLE_ORGANISATIONS.md</code>; a new fact goes into the profile in the same change. Use the identifier range the book reserves for itself (AI Decision Records, records of its own). Make sure every YAML and JSON block parses. Every narrative chapter ends, before its Summary, with a short <code>### Nordvik Region and Hansa Mutual</code> subsection.</li>
+<li><strong>Red thread.</strong> The red thread of this book is in <code>BOOK_BLUEPRINT.md</code> and <code>research/WRITING_PLAN.md</code> section 0.1: the five layers (<strong>L1 Silicon</strong>, <strong>L2 Memory</strong>, <strong>L3 Interconnect</strong>, <strong>L4 Facility</strong>, <strong>L5 Energy</strong>), the workload classes (<strong>W1 Train</strong>, <strong>W2 Prefill</strong>, <strong>W3 Decode</strong>, <strong>W4 Retrieve and embed</strong>, <strong>W5 Perceive at the edge</strong>), the binding constraint, the token ledger and the evidence grades <strong>E1</strong> to <strong>E5</strong>. Every chapter names the ones it concerns in its opening and its Summary, by their exact names, and says which of T0 to T5 it tests. Every narrative chapter has an <code>### Across the usage modes</code> subsection, normally a compact table, using the usage modes by their exact names (<strong>Mode 0 Ambient AI</strong>, <strong>Mode 1 Conversational assistants</strong>, <strong>Mode 2 Embedded workplace assistants</strong>, <strong>Mode 3 Agentic work tools</strong>, <strong>Mode 4 Built AI applications</strong>, <strong>Mode 5 Autonomous production agents</strong>) as the demand side of the hardware.</li>
+<li><strong>Observable, expected, speculation.</strong> Every statement about the future carries one of the three labels of <em>AI Governance</em>, Chapter 22: <strong>observable</strong> (happening now and documented), <strong>expected</strong> (supported by a stated trend or a decided instrument) or <strong>speculation</strong> (plausible but unsupported by present evidence). Confine the author's own projections to the concluding chapters and label them as the author's judgement; elsewhere attribute forecasts to the source that makes them.</li>
+<li><strong>Cross-references.</strong> Refer to chapters of this book as "Chapter N". Refer to earlier volumes in plain text, without a link, as "<em>Architecture as Code</em> (Chapter N)", "<em>AI Governance</em>, Chapter N" and so on, and cite them as (Nordqvist, 2025) for Book 1 or (Nordqvist, 2026) for the later volumes. Summarise just enough of an earlier volume that the reader is not left with a gap. The series builds strictly in publication order: a book refers only to the books before it (<code>test_series_references.py</code>). Never refer to a later volume. Every new claim either cites an external source or is the book's own conclusion, drawn in a conclusions section or summary; a reference to an earlier volume never stands in for an external source for a factual claim.</li>
+<li><strong>Defensive and constructive.</strong> Describe adversary behaviour by technique (MITRE ATT&amp;CK or ATLAS identifiers) at the level needed to design controls, decisions and tests. Never include working exploit code, malware, payloads, jailbreak or prompt-injection strings, phishing kits or step-by-step intrusion instructions. Never include instructions for covert monitoring of people or for defeating the rights of employee representatives.</li>
+<li><strong>Voice.</strong> No marketing language, no hype, no anthropomorphism, no rhetorical questions as transitions, no filler openers. Active voice, imperative mood for instructions. Describe people with respect: never call anyone lazy, stupid or replaceable, and describe effects on people by what studies measured.</li>
+<li><strong>Constructive debate.</strong> Where the brief asks for a debate, use four subsections in this order: <code>### The case for concern</code>, <code>### The case for calm</code>, <code>### Where the positions meet</code> and <code>### What can be done</code>, followed by a verdict. State each position at its strongest, separate what a source reports from interpretation, and end with something the reader can do.</li>
+<li><strong>No anthropomorphism, and "decides" only where a decision was delegated.</strong> An AI system enriches, correlates, ranks, flags, drafts, recommends or executes a playbook; it does not suspect, understand, judge or decide in the human sense. Use "decides" for a system only where a decision was formally delegated, and name who delegated it, under which delegation profile and at which level.</li>
+</ol>
+<h2 id="before-you-submit">Before you submit</h2>
+<pre><code class="language-bash">bookengine test -q
+bookengine run check_mermaid_diagrams --write-missing
+bookengine run audit_references
+</code></pre>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Geonitab/ai-hardware" class="fa fa-code-fork" style="color: #fcfcfc"> ai-hardware</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mermaid-init.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://aihardware.geon.se/18_energy_supply/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Energy supply: grid, contracts, generation and flexibility - AI Hardware at aihardware.geon.se</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../stylesheets/code-dark.css" rel="stylesheet" />
+        <link href="../stylesheets/series-colours.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Energy supply: grid, contracts, generation and flexibility";
+        var mkdocs_page_input_path = "18_energy_supply.md";
+        var mkdocs_page_url = "/18_energy_supply/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> AI Hardware at aihardware.geon.se
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">Overview</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="..">Welcome</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../book_structure/">Book Structure</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../BOOK_BLUEPRINT/">Book Blueprint and Chapter Briefs</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation_workflow/">Documentation and Architecture Contribution Workflow</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part I – The question</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_i_the_question/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../01_introduction/">Introduction: the question and the thesis</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../02_foundations/">Foundations: what AI computes, and how to measure it</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part II – Silicon: the architectures</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_ii_silicon/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../03_from_cpu_to_accelerator/">From CPU to accelerator: how AI hardware came about</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../04_gpus/">GPUs: the general-purpose parallel engine</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../05_tpus_and_custom_asics/">TPUs and custom ASICs: systolic arrays at hyperscale</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../06_dataflow_wafer_scale_and_fpgas/">Dataflow, wafer-scale and reconfigurable chips</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../07_cpus_npus_and_the_edge/">CPUs, NPUs and the edge</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../08_beyond_digital_silicon/">Beyond digital silicon: in-memory, analogue, photonic, neuromorphic and quantum</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part III – Memory, numbers and networks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_iii_memory_numbers_networks/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../09_memory/">Memory: bandwidth, capacity and the memory wall</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../10_numerical_formats/">Numerical formats, quantisation and sparsity</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../11_interconnect/">Interconnect: scale-up, scale-out and the fabric</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../12_systems_and_software/">Systems and software: servers, racks, compilers and lock-in</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part IV – Tokens</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_iv_tokens/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../13_training_hardware/">Training hardware: what building a model demands</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../14_inference_hardware/">Inference hardware: prefill, decode and serving</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../15_generations_of_tokens/">Generations of tokens: throughput, energy and cost per token</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part V – Infrastructure</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../part_v_infrastructure/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../16_power_and_cooling/">Power and cooling: from air to liquid</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../17_establishing_a_data_centre/">Establishing a data centre: site, grid, permits and time</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Energy supply: grid, contracts, generation and flexibility</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#what-the-chapter-does-not-claim">What the chapter does not claim</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#seven-propositions">Seven propositions</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#the-denominator-national-and-local-shares">The denominator: national and local shares</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#queues-applications-not-load">Queues: applications, not load</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#how-access-is-being-allocated">How access is being allocated</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#contracts-ppas-guarantees-of-origin-and-the-claim">Contracts: PPAs, guarantees of origin and the claim</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#beyond-the-grid-restarts-new-reactors-and-gas">Beyond the grid: restarts, new reactors and gas</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#flexibility-and-load-that-leaves">Flexibility, and load that leaves</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#the-counter-positions-and-the-verdicts">The counter-positions and the verdicts</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#from-evidence-to-a-plan">From evidence to a plan</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#worked-example-a-20-mw-hall-in-a-german-colocation-facility-illustrative">Worked example: a 20 MW hall in a German colocation facility (illustrative)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#practical-guide-a-power-supply-plan-for-a-large-ai-load">Practical guide: a power-supply plan for a large AI load</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#what-follows-for-the-design">What follows for the design</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#across-the-usage-modes">Across the usage modes</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#nordvik-region-and-hansa-mutual">Nordvik Region and Hansa Mutual</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#summary">Summary</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#sources">Sources</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../19_heat_reuse_and_efficiency/">Heat reuse and efficiency: PUE, ERE and district heating</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../20_supply_chain_and_geopolitics/">Supply chain and geopolitics: foundries, packaging, memory and controls</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part VI – Decisions</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_vi_decisions/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../21_economics/">Economics: total cost, utilisation and cost per token</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../22_law_regulation_and_reporting/">Law, regulation and reporting in Europe</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../23_operating_securing_and_retiring/">Operating, securing and retiring AI hardware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../24_choosing_hardware/">Choosing hardware: from workload to architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../25_practice_nordvik_and_hansa/">Practice: Nordvik Region and Hansa Mutual choose and build compute</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part VII – Conclusions</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_vii_conclusions/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../26_conclusions/">Conclusions: what follows for European organisations</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Appendices</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_appendices/">Appendices and Reference Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../27_glossary/">Glossary</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../28_appendix_a_code_examples/">Appendix A – Code examples</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../appendix_templates_and_tools/">Appendix B – Templates and tools</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../29_references/">References and Sources</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../30_about_the_author/">About the author</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://aihardware.geon.se/downloads/">Download</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">AI Hardware at aihardware.geon.se</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Part V – Infrastructure</li>
+      <li class="breadcrumb-item active">Energy supply: grid, contracts, generation and flexibility</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Geonitab/ai-hardware/edit/master/docs/18_energy_supply.md">Edit on ai-hardware</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="energy-supply">Energy supply: grid, contracts, generation and flexibility</h1>
+<p>This chapter follows electricity from the generator to the meter of a European AI facility and asks which step sets the pace. It concerns <strong>L5 Energy</strong> and <strong>L4 Facility</strong>, and it adds the supply side to the token ledger: joules per token at the meter (Chapter 2) is the quantity against which a connection, a power purchase agreement (PPA) and a generator are sized. It tests only part of two claims of the thesis. Of <strong>T0</strong> it tests the present step, that L5 Energy and L4 Facility now limit capacity, in the named European grid areas and the United States cases read; the movement of the constraint across generations is judged in Chapter 26. Of <strong>T3</strong> it tests the durations of connections, generators and equipment; chip cadence and the lives of buildings belong to other chapters. Heat belongs to Chapter 19, price to Chapter 21, reporting to Chapter 22 and the connection sequence to Chapter 17. The evidence is as of 4 December 2026. On 5 December 2026 the pages of Svenska kraftnät, Energinet, Statnett, TransnetBW, EirGrid, NERC, FERC, ENTSO-E, the Commission, the Bundestag, the Bundesregierung, Duke University and the NRC, and the EU instruments, were re-opened; Berkeley Lab, Google, GE Vernova, PwC, the nuclear trade press, the university and preprint studies and the Irish decision itself were not, and rest on the check of 4 December.</p>
+<p><em>Research question: For a European organisation that needs megawatts of electricity for AI hardware, which routes to supply (grid connection, contracted supply, on-site generation, flexibility) can deliver, what is documented about when, and is access to power rationed in a way that bears on where new capacity can be built?</em></p>
+<p><em>Answer in brief: Access to power is rationed locally in the European systems that publish queues or pauses, and no source read measures AI capacity that this prevented or delayed. No European duration of a generator or equipment order was found, so the evidence on when beyond the grid is from the United States. National shares of electricity ran from 0.4% to 18% in 2022 (Ireland 18%), and Ireland reached 23% in 2025. Queues in Sweden, Germany and Norway are applications, not load, and the rules used to ration capacity rank applicants by arrival, readiness or supply commitments. Beyond the grid, lead times of years are reported for turbines and transformers, no nuclear restart had produced power by 4 December 2026, and new reactors are dated to the 2030s by their sponsors. Flexibility is shown on single test clusters. Verdicts use four words: <em>supported</em> (the evidence bears on the claim and agrees), <em>consistent</em> (compatible, not a test), <em>open</em> (the evidence does not decide) and <em>not tested</em>. T0, the present step, is open: consistent in named grid areas, not tested for prevented capacity. T3, as restated in this book, is open: reported United States lead times are consistent with it, fast on-site gas stands against it, and Chapter 17 holds the stated Swedish connection phases.</em></p>
+<p><img alt="Figure 18.1 shows the path of a megawatt from generation through the transmission grid, regional grid and transformers to the meter and the facility, with the contract and the accounting claim on a separate path and on-site gas as a bypass" src="../images/diagram_18_energy_supply.png" /></p>
+<p><em>Figure 18.1: The physical path of a megawatt and the constraint at each step. The contract and the accounting claim sit beside the path, not on it. Illustrative: the book's own arrangement of sources cited in the text.</em></p>
+<p>A PPA and a guarantee of origin settle who may claim the energy; the electrons arrive through the grid regardless, and the on-site route replaces the grid steps with a turbine order and a permit. The meter is where the token ledger ends: before it lies this chapter, after it the facility of Chapters 16 and 17.</p>
+<h2 id="what-the-chapter-does-not-claim">What the chapter does not claim</h2>
+<p>Selection: the European evidence comes from the five systems that publish queues, pauses or decisions (Sweden, Denmark, Norway, Germany, Ireland), and areas without rationing publish nothing and were not counted, so "rationed locally" means rationed in these systems, not a count against all areas. Waiting times from search results and press (Frankfurt 24 to 36 months, a vendor survey average of 6.1 years, Amazon "up to seven years") are reported, unverified, and not used. No source read measures the AI share of European data-centre electricity, so "data-centre load" means all data centres unless stated. A queue records applications and is never read as demand. Pending decisions are given a status and not forecast. Legal statements are organisational and architectural implications, not legal advice.</p>
+<h2 id="seven-propositions">Seven propositions</h2>
+<ol>
+<li><strong>The denominator sets the statement:</strong> in 2022 national shares ran from 0.4% to 18%, and Ireland has since reached 23% (2025).</li>
+<li><strong>A queue is applications and a rating is not energy; both show rationing, neither a time to power.</strong></li>
+<li><strong>Allocation rules are changing:</strong> from order of arrival to readiness, and from neutral access to conditions on supply.</li>
+<li><strong>A contract settles a claim, not a delivery;</strong> EU law requires neither hourly nor additional supply of data centres.</li>
+<li><strong>Supply beyond the grid is dated by its sponsors;</strong> signed, built, operating and announced must be kept apart.</li>
+<li><strong>Flexibility is shown on test clusters and contracted on undisclosed terms;</strong> the two investigated load-loss events concern ride-through.</li>
+<li><strong>A connection is a ceiling on joules; the joules per token and the connection together determine how many tokens it carries.</strong> The book's own arithmetic, in the worked example.</li>
+</ol>
+<h2 id="the-denominator-national-and-local-shares">The denominator: national and local shares</h2>
+<p>The Commission reports that EU data centres consumed 68 TWh in 2024, an IEA estimate (about 70 TWh in November 2025), and projects 114 TWh by 2030, or 3.2% of EU electricity demand, which could be revised upwards (<a href="../29_references/#source-976">976, European Commission, 2026</a>) (<a href="../29_references/#source-977">977, European Commission, 2025</a>). The 2030 figure is <em>expected</em>. The reporting duty that should provide measurements (Directive (EU) 2023/1791, Article 12, for data centres with an installed information-technology power demand of at least 500 kW, a different measure from the "total rated energy input" that Article 26 uses for waste heat; Chapters 19 and 22) produced 770 reports in its first period, about 36% of the estimated number, and six Member States reported none (<a href="../29_references/#source-976">976, European Commission, 2026</a>). The Joint Research Centre's literature-based baseline is 45 to 65 TWh for 2022, or 1.8% to 2.6%, without official statistics; national shares ran from 0.4% to 18%, with Ireland at 18% in 2022, the Netherlands 5.2%, Denmark 4.5%, Germany 3% and Sweden 2.3% (<a href="../29_references/#source-979">979, Kamiya &amp; Bertoldi, 2024</a>).</p>
+<p>Table 18.1 sets the figures that can be read against a stated denominator. Years, boundaries and methods differ, so no row should be read against a row of another year.</p>
+<table>
+<thead>
+<tr>
+<th>Area and year</th>
+<th>Quantity</th>
+<th>Denominator</th>
+<th>Grade</th>
+<th>Limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EU-27, 2022</td>
+<td>45 to 65 TWh</td>
+<td>1.8% to 2.6% of EU electricity</td>
+<td>E2</td>
+<td>Literature-based estimate, no official statistics</td>
+</tr>
+<tr>
+<td>Member States, 2022</td>
+<td>not stated</td>
+<td>0.4% to 18%; Ireland 18%, Germany 3%, Sweden 2.3%</td>
+<td>E2</td>
+<td>Same estimate</td>
+</tr>
+<tr>
+<td>EU-27, 2024</td>
+<td>68 TWh</td>
+<td>share not stated in the sources read</td>
+<td>E2</td>
+<td>IEA estimate cited by the Commission; reporting covers about 36% of facilities</td>
+</tr>
+<tr>
+<td>EU-27, 2030</td>
+<td>114 TWh</td>
+<td>3.2% of EU demand</td>
+<td>E2</td>
+<td>Projection (<em>expected</em>)</td>
+</tr>
+<tr>
+<td>Ireland, 2025</td>
+<td>7,663 GWh</td>
+<td>23% of 32,986 GWh metered electricity</td>
+<td>E2</td>
+<td>All meters on the mains network; no agreed definition of a data centre</td>
+</tr>
+<tr>
+<td>Netherlands, 2025</td>
+<td>5,664 GWh</td>
+<td>5.0% of national consumption</td>
+<td>E2</td>
+<td>Provisional; core-business facilities only</td>
+</tr>
+<tr>
+<td>Germany, 2025</td>
+<td>about 21 TWh</td>
+<td>about 4% of gross consumption</td>
+<td>E2</td>
+<td>Modelled estimate (Borderstep) in the federal strategy</td>
+</tr>
+<tr>
+<td>Sweden, 2026</td>
+<td>2.5 TWh (text of the report: 3 TWh)</td>
+<td>about 1.8% of 136 TWh total use (Svenska kraftnät, table 4)</td>
+<td>E2</td>
+<td>Model output; the share is the book's arithmetic</td>
+</tr>
+<tr>
+<td>World, year not stated</td>
+<td>about 415 TWh</td>
+<td>about 1.5% of world electricity</td>
+<td>E2</td>
+<td>Second-hand IEA figure on a Commission page</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 18.1: Data-centre electricity against stated denominators, as of 4 December 2026. Sources: (<a href="../29_references/#source-976">976, European Commission, 2026</a>) (<a href="../29_references/#source-979">979, Kamiya &amp; Bertoldi, 2024</a>) (<a href="../29_references/#source-978">978, European Commission, 2026</a>) (<a href="../29_references/#source-980">980, Central Statistics Office Ireland, 2026</a>) (<a href="../29_references/#source-983">983, Statistics Netherlands (CBS), 2026</a>) (<a href="../29_references/#source-986">986, Bundesregierung, 2026</a>) (<a href="../29_references/#source-984">984, Svenska kraftnät, 2026</a>).</em></p>
+<p>Germany, France, the Netherlands and Ireland accounted for nearly two thirds of EU data-centre use in 2022 (<a href="../29_references/#source-979">979, Kamiya &amp; Bertoldi, 2024</a>), and Frankfurt and Rhein-Main hold more than a third of German capacity (<a href="../29_references/#source-986">986, Bundesregierung, 2026</a>). Irish metered consumption rose from 1,240 GWh and 5% in 2015 to 7,663 GWh and 23% in 2025, on a series in which data centres are identified by judgement, as there is no agreed definition (<a href="../29_references/#source-980">980, Central Statistics Office Ireland, 2026</a>) (<a href="../29_references/#source-981">981, Central Statistics Office Ireland, 2025</a>).</p>
+<p>The AI share is the missing number. In Germany about 15% of 2,980 MW of connected IT load, almost 500 MW, served high-performance computing or AI in 2025, and no large-scale AI-only commercial data centre existed; Borderstep expects 5,000 MW by 2030, of which 40% could serve such work (<em>expected</em>, a modelled projection) (<a href="../29_references/#source-986">986, Bundesregierung, 2026</a>). For the United States, Berkeley Lab projects AI servers at 55% of data-centre energy in 2030 (<em>expected</em>), the only sourced AI-specific share found (<a href="../29_references/#source-832">832, Smith et al., 2026</a>). Berkeley Lab projects the United States at 649 TWh in 2030 (<em>expected</em>) and calls the IEA's about 430 TWh "substantially lower" (<a href="../29_references/#source-832">832, Smith et al., 2026</a>). <em>AI Environment</em>, Chapter 18 treats Europe from the footprint side (<a href="../29_references/#source-7">7, Nordqvist, 2026</a>).</p>
+<h2 id="queues-applications-not-load">Queues: applications, not load</h2>
+<p>Svenska kraftnät, the Swedish transmission system operator, counts applied-for power "until capacity has been reserved and a preliminary decision has been sent", so a project leaves the figure when capacity is reserved for it (<a href="../29_references/#source-910">910, Svenska kraftnät, 2026</a>). On 1 November 2026 the transmission-grid queue held 26,700 MW of applied-for electricity use: data centres 8,200 MW, industry 14,200 MW, energy storage as load 2,500 MW and other use 1,800 MW, with a further 19,000 MW of production (<a href="../29_references/#source-910">910, Svenska kraftnät, 2026</a>). Data centres were about 31% of the use queue (the book's arithmetic). SE3 held 6,000 MW of them, SE2 1,650 MW, SE1 500 MW and SE4 none: 8,150 MW, 50 MW fewer than the national table, with about 74% in SE3 (6,000 of 8,150 MW; 73% of 8,200 MW) (<a href="../29_references/#source-911">911, Svenska kraftnät, 2026</a>). Svenska kraftnät does not explain the 50 MW. Both pages were reviewed on 10 November 2026, so date is not the reason; the area table gives 50 MW more to "other use" and the use totals agree at 26,700 MW. The 50 MW difference is consistent with rounding of the components (the national page rounds to the nearest 50 MW; the area page states no rounding rule) or with a classification difference, which Svenska kraftnät does not state, and the book treats the gap as unexplained (<a href="../29_references/#source-910">910, Svenska kraftnät, 2026</a>) (<a href="../29_references/#source-912">912, Svenska kraftnät, 2026</a>). The queue for large data centres was 5,500 MW in mid-November 2025, a rise of about 49% in a year (the book's arithmetic; the same slide gives 4,900 MW for the four regions it names, so the scope differs) (<a href="../29_references/#source-989">989, Svenska kraftnät, 2025</a>).</p>
+<p>Svenska kraftnät gives two figures that could be read as a national peak. A slide of November 2025 gives the load peak of February 2025 as 22,500 MW; its area peaks (SE1 1,900, SE2 2,750 and SE3 14,650 MW in February 2025, SE4 4,500 MW in January 2025) sum to 23,800 MW, so 22,500 MW is not their sum and is probably a coincident national peak, which is the book's inference, as the slide does not say (<a href="../29_references/#source-989">989, Svenska kraftnät, 2025</a>). The announcement of 3 December 2026 gives the present highest withdrawal (<em>högsta effektuttag</em>) as about 25,000 MW, the figure Chapter 17 uses, and its page on allocated capacity calls a figure of about 25,000 MW the peak hour (<em>topplasttimmen</em>); neither defines its term, so that the two are different quantities (a past peak load, a present highest withdrawal) is also the book's inference (<a href="../29_references/#source-909">909, Svenska kraftnät, 2026</a>) (<a href="../29_references/#source-912">912, Svenska kraftnät, 2026</a>). No share of a peak is computed here. Applied-for capacity is not expected load. The same announcement says that until 30 June 2027 Svenska kraftnät gives no new preliminary notices, notices of connection or material changes to offered agreements for withdrawals of 50 MW or more per user; signed agreements, reserved capacity and queue positions are unaffected, about 2,750 MW is directly affected and a further 6,900 MW may be, and users creating matching new generation in the same area are excepted (<a href="../29_references/#source-909">909, Svenska kraftnät, 2026</a>). It was one day old at 4 December 2026; its legal form is not examined here. These are transmission-grid figures; the end customer applies to a regional-grid company, which applies to Svenska kraftnät, and regional-grid queues were not found (<a href="../29_references/#source-988">988, Svenska kraftnät, 2026</a>).</p>
+<p>In Germany the four transmission operators held 717 applications of about 270 GW at the end of the third quarter of 2025, of which 545, with 211 GW, were large battery storage (about 78% of the power, the book's arithmetic) (<a href="../29_references/#source-998">998, TransnetBW, 2026</a>). The first cycle of the new procedure was reported on 1 December 2026: 346 applications for 156 GW and offers for 54 projects of about 23.4 GW, about 15% of the power applied for (the book's arithmetic). The offers were 35 large battery storage projects (12.4 GW), 12 data centres (5.6 GW), six co-location projects and one industrial plant; the split of the 156 GW by type was not extracted, and offers are not connected capacity (<a href="../29_references/#source-997">997, TransnetBW, 2026</a>).</p>
+<p>In Ireland EirGrid's median forecast for data centres and new-technology loads rises from 959 MVA in 2024 to 1,870 MVA in 2035 (<em>expected</em>, on EirGrid's scenario), almost all of the extra load in the greater Dublin region; EirGrid assumes a flat demand profile and little flexibility "at this time", and records that only one new data centre met the regulator's on-site generation test before the study's freeze date (<a href="../29_references/#source-982">982, EirGrid, 2026</a>). On 9 November 2026 Statnett in Norway paused new reservations of grid capacity for data centres, with 800 MW connected, 4,200 MW reserved, 9,100 MW queued and a further 18,000 MW requested; the pause is expected to end by 1 August 2027 at the latest, and Statnett says it is not a general halt (<a href="../29_references/#source-931">931, Statnett, 2026</a>). In Denmark, Energinet paused new transmission connection agreements from 2 March to 3 June 2026; from 3 June, projects reported after 2 March were assessed from the start under new maturity and priority criteria, the queue was to be re-processed and no new agreements were to be signed before the autumn (<a href="../29_references/#source-937">937, Energinet, 2026</a>). On 13 November 2026 it resumed allocation under a model approved in the Folketing in October, with room for 17 GW more consumption including signed agreements, against 12 GW at present (<a href="../29_references/#source-938">938, Energinet, 2026</a>); on 30 November it said it cannot find room for new projects in categories 3 and 4, which include battery parks and data centres, until the transmission grid has been expanded (<a href="../29_references/#source-940">940, Energinet, 2026</a>); the releases give no size thresholds, and describe category 1 as household, small-business and societally critical consumption and category 2 as heavy transport, heat, industry, biogas, carbon capture and Power-to-X. A technology-press figure of about 60 GW of waiting projects is not used (<a href="../29_references/#source-985">985, Stan, 2026</a>).</p>
+<p>A rating also overstates energy. Ember, citing IEA and McKinsey data, reports that European data centres used on average 44% of their nominal power rating in 2024, and cites EirGrid for about 34% of contracted capacity (a secondary compilation, E5) (<a href="../29_references/#source-987">987, Cremona &amp; Czyzak, 2025</a>). These are fleet averages across all data centres, and no source gives a utilisation for AI halls. Queues give no time to power: no verified waiting time for a European connection was found.</p>
+<h2 id="how-access-is-being-allocated">How access is being allocated</h2>
+<p>In Sweden the current process allocates capacity in order of arrival, with a maturity requirement: the first complete application is offered capacity first, and the applicant must show a concrete need and a schedule (<a href="../29_references/#source-988">988, Svenska kraftnät, 2026</a>). In a report to the Government of 29 April 2026, Svenska kraftnät proposes a complementary directed allocation to areas or connection points, further investigation of a requirement of new fossil-free generation for new large-scale electricity use, and long-term purchase agreements with binding commitments as a way to verify such conditions (<a href="../29_references/#source-988">988, Svenska kraftnät, 2026</a>). These are proposals, and no legislation adopting them was found. In Germany the four operators replaced first-come, first-served for high-voltage connections of large consumers with a maturity procedure from 1 April 2026: applications are collected in fixed cycles and, where demand exceeds capacity, the most mature are selected first; it applies at transmission level only (<a href="../29_references/#source-998">998, TransnetBW, 2026</a>).</p>
+<p>In Ireland the regulator published decision CRU2025236 on 12 December 2025: new data centres that connect must provide new renewable and dispatchable generation (<a href="../29_references/#source-999">999, Commission for Regulation of Utilities, 2025</a>). The decision text was not opened: the regulator's publication page, re-read on 5 December 2026, links only the proposed decision paper of February 2025, and the details below are as summarised by three law firms, whose wording differs slightly on the tiers. As summarised, data centres below 1 MVA of import capacity are exempt; those of 1 to under 10 MVA must bring a new generator or storage unit on the same connection; those of 10 MVA or more must bring dispatchable on-site or proximate generation or storage sized to 100% of import capacity, de-rated, on their own metered connection (<a href="../29_references/#source-1036">1036, Matheson LLP, 2026</a>) (<a href="../29_references/#source-1037">1037, DLA Piper, 2026</a>). Those of 1 MVA or more must also match at least 80% of annual demand with additional Irish renewable electricity on a six-year glide path, annually and not hourly, and the policy applies only to new applications; the operators' implementing proposals of March 2026 were not examined (<a href="../29_references/#source-1037">1037, DLA Piper, 2026</a>) (<a href="../29_references/#source-1036">1036, Matheson LLP, 2026</a>) (<a href="../29_references/#source-1292">1292, Eversheds Sutherland, 2025</a>).</p>
+<h2 id="contracts-ppas-guarantees-of-origin-and-the-claim">Contracts: PPAs, guarantees of origin and the claim</h2>
+<p>A physical PPA involves delivery with balancing and scheduling obligations; a financial PPA (often called virtual) is settled against a reference price and leaves physical supply and imbalance separate (Commission Recommendation (EU) 2026/917, recital 9, not binding) (<a href="../29_references/#source-994">994, European Commission, 2026</a>).</p>
+<p>EU law says little about data-centre electricity. The consolidated Directive (EU) 2018/2001 of 16 July 2024, which is the latest consolidated version that Cellar lists on 4 December 2026, defines a renewables PPA (Article 2(17)) as a contract to purchase renewable electricity directly from a producer and says nothing of delivery form, time, location or additionality; Article 15(8) obliges Member States to remove unjustified barriers to long-term agreements (<a href="../29_references/#source-991">991, European Union, 2018</a>). A guarantee of origin is a 1 MWh electronic document whose sole function is to evidence to a final customer where energy came from; Article 19(7)(a) lets the production dates of electricity guarantees be specified per imbalance settlement period but requires neither hourly matching nor additionality (<a href="../29_references/#source-991">991, European Union, 2018</a>). The Commission says that guarantees "have a low level of time granularity" (recital 28) and that a PPA can rest on existing generation, so is not by definition additional (recital 4) (<a href="../29_references/#source-994">994, European Commission, 2026</a>). A full-text search, re-run on 5 December 2026, found "data centre" in the consolidated Directive only in Article 24(6)(b), on waste heat, and Annex VII, on cooling, and in Directive (EU) 2023/2413 in that article and a recital on waste heat; neither has a provision on PPAs, matching or additionality for data-centre electricity (<a href="../29_references/#source-991">991, European Union, 2018</a>) (<a href="../29_references/#source-992">992, European Union, 2023</a>). Data centres meet the issue in the reporting scheme, where the Renewable Energy Factor counts guarantees of origin, PPAs and on-site generation (each once) on an annual volume basis, with no hourly or additionality condition (Delegated Regulation (EU) 2024/1364, Annex II points (o) to (r) and Annex III; Chapter 19) (<a href="../29_references/#source-884">884, European Commission, 2024</a>).</p>
+<p>The Union does define additionality and hourly correlation for one class of buyer, producers of renewable fuels of non-biological origin. Under Delegated Regulation (EU) 2023/1184 the installation behind a PPA must have come into operation no earlier than 36 months before the fuel installation and have received no operating or investment aid (Article 5), and temporal correlation is monthly until 31 December 2029 and hourly from 1 January 2030, which a Member State may apply from 1 July 2027 after notifying the Commission (Article 6) (<a href="../29_references/#source-993">993, European Commission, 2023</a>). It is no rule for data centres but shows an additional, hourly-matched claim in Union law. The Commission must report on the rules by 1 July 2028 (Article 10), so the 2030 date is <em>expected</em>, with the review as the point at which it could change.</p>
+<p>Germany has a national rule. Under § 11(5) of the Energy Efficiency Act (EnEfG), data-centre operators must cover their electricity use on a balance-sheet basis with renewable electricity: 50% from 1 January 2024 and 100% from 1 January 2027 (<a href="../29_references/#source-945">945, Bundesrepublik Deutschland, 2023</a>). A government bill (printed paper 21/8027 of 16 September 2026) would replace § 11 and move the 100% to 1 January 2030 (<a href="../29_references/#source-1289">1289, Deutscher Bundestag, 2026</a>) (<a href="../29_references/#source-1031">1031, Deutscher Bundestag, 2026</a>). A law-firm note dates the cabinet decision to 24 June 2026, and the printed paper records the Bundesrat's opinion on 10 July 2026, the likely origin of the other date in circulation (<a href="../29_references/#source-1030">1030, CMS Hasche Sigle, 2026</a>). The Bundestag held the first reading on 24 September 2026 and the committee hearing on 5 October 2026 (<a href="../29_references/#source-1290">1290, Deutscher Bundestag, 2026</a>) (<a href="../29_references/#source-1291">1291, Deutscher Bundestag, 2026</a>). No second or third reading, Bundesrat second passage or promulgation was found on 5 December 2026 (the Bundestag's procedure register was not readable), so whether the 100% duty applies from 1 January 2027 is unresolved here. The bill's thresholds for management systems use "installierte Leistung der Informationstechnik", the measure of Article 12, not the "total rated energy input" of Article 26 (Chapter 19) (<a href="../29_references/#source-1289">1289, Deutscher Bundestag, 2026</a>). No source found measures what share of European data-centre PPAs are additional or hourly matched.</p>
+<p><strong>The claim and the number.</strong> The GHG Protocol's 2015 Scope 2 Guidance requires dual reporting: a location-based figure from the average intensity of the grids where the organisation operates and a market-based figure from its purchases (<a href="../29_references/#source-996">996, GHG Protocol, 2026</a>). In 2025 generation intensity was 35.6 gCO2e/kWh in Sweden and 334.1 in Germany (Ember, E5, generation-based, provisional), a ratio of 9.4 (the book's arithmetic) (<a href="../29_references/#source-1000">1000, Ember, 2026</a>). A market-based claim built on certificates can bring the reported figure of a German hall towards a Swedish one without changing the grid it draws from. Annual matching sets a year against a year; hourly matching sets each hour against its own. A GHG Protocol consultation (to 31 January 2026) proposed hourly, deliverable matching and drew nearly 1,100 responses with "low levels of support", especially among companies and industry groups (<a href="../29_references/#source-996">996, GHG Protocol, 2026</a>). In a status note of 16 October 2026 the Protocol reports that in July 2026 members of its Independent Standards Board indicated majority support for developing two market-based methods, one with hourly matching, deliverability and incrementality and one keeping the 2015 rules "until a to-be-determined date"; a consolidated consultation is slated for the second quarter of 2027 (<em>expected</em>, on the Protocol's own schedule) and no revised guidance is in force (<a href="../29_references/#source-995">995, GHG Protocol, 2026</a>).</p>
+<p>The research divides. A preprint on European grids finds that hourly matching "contributes significantly to system-level emissions reduction" (<a href="../29_references/#source-1033">1033, Riepin &amp; Brown, 2023</a>). A Princeton study in <em>Joule</em> (January 2024, read through the university's report) finds, for United States grids, annual matching "almost entirely ineffective" and hourly matching the only tested strategy that consistently lowered system emissions, at premiums "exceeding $20 per megawatt-hour in some regions" (<a href="../29_references/#source-1034">1034, Princeton Engineering, 2024</a>). An MIT working paper, not peer reviewed, finds that hourly matching on European guarantee supply would leave shortages of up to 4.3% of yearly green demand in 2021 and, in the worst case, cover only 56% of intervals (<a href="../29_references/#source-1035">1035, Scholta &amp; Blaschke, 2024</a>). Where the matched plants already exist, hourly matching without additionality reorders existing supply, the objection that the Union's pairing of an hourly test with a newness test reflects (<a href="../29_references/#source-993">993, European Commission, 2023</a>). Google reports a regional average hourly carbon-free energy share of 83% across its data-centre grid regions in Europe in 2025 (company-reported, E4) (<a href="../29_references/#source-1032">1032, Google, 2026</a>).</p>
+<h2 id="beyond-the-grid-restarts-new-reactors-and-gas">Beyond the grid: restarts, new reactors and gas</h2>
+<p>Dedicated generation carries one of four statuses: <strong>signed</strong> (a contract exists), <strong>built</strong> (construction has produced an asset), <strong>operating</strong> (the asset serves the load) and <strong>announced</strong> (intent, with no contract or permit documented). A contract on an existing plant moves existing output between buyers; restarts and uprates add capacity; new reactors add it later (<a href="../29_references/#source-830">830, IEA, 2026</a>). For future dates the chapter applies one rule. A sponsor's date is <em>expected</em> where a contract is signed on an operating plant, or where a regulator has issued at least one decision that the project needs, and the remaining steps are named; it is <em>speculation</em> where neither is documented. The date is always attributed to its sponsor. Table 18.2 dates each status by its source.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Status and source date</th>
+<th>Sponsor's date and label</th>
+<th>Grade</th>
+<th>Limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Crane, Microsoft PPA</td>
+<td>PPA signed 2024 (20 years); NRC page of 8 October 2026: not operating, final environmental assessment issued 18 September 2026, licence actions open</td>
+<td>835 MW in 2027 (company; 2028 in 2024). <em>Speculation</em>: no NRC licensing decision yet, only an environmental assessment</td>
+<td>E2 (NRC); E4</td>
+<td>A reported PJM analysis suggested connection might not come before 2031; the FERC outcome was not found (<a href="../29_references/#source-1001">1001, U.S. Nuclear Regulatory Commission, 2026</a>) (<a href="../29_references/#source-1002">1002, World Nuclear News, 2026</a>) (<a href="../29_references/#source-1003">1003, Nuclear News, 2026</a>) (<a href="../29_references/#source-1043">1043, Constellation Energy, 2024</a>)</td>
+</tr>
+<tr>
+<td>Palisades</td>
+<td>NRC page of 4 November 2026: "Potential Restart", operation not confirmed; fuel assembly recovered in October 2026</td>
+<td>Contractual target March 2027, after missed dates. <em>Speculation</em>: no regulator decision named</td>
+<td>E2 (NRC); E5</td>
+<td>No data-centre offtaker identified in the sources read (<a href="../29_references/#source-1004">1004, U.S. Nuclear Regulatory Commission, 2026</a>) (<a href="../29_references/#source-1005">1005, Nuclear Engineering International, 2026</a>)</td>
+</tr>
+<tr>
+<td>Duane Arnold, Google PPA</td>
+<td>PPA announced October 2025; NRC page of 14 September 2026: not operating, draft environmental assessment only</td>
+<td>2029 (NextEra). <em>Speculation</em></td>
+<td>E2; E5</td>
+<td>PPA term not verified from a primary text (<a href="../29_references/#source-1006">1006, U.S. Nuclear Regulatory Commission, 2026</a>) (<a href="../29_references/#source-1042">1042, Nuclear News, 2026</a>)</td>
+</tr>
+<tr>
+<td>Susquehanna, Talen and Amazon</td>
+<td>PPA of 12 June 2025 (17 years, up to 1,920 MW, front of the meter); 300 MW behind the meter until reconfiguration</td>
+<td>840 to 1,200 MW by 2029, <em>expected</em> (signed, existing plant); 1,680 to 1,920 MW by 2032, <em>speculation</em> (depends on Amazon's build-out)</td>
+<td>E5</td>
+<td>Completion of the 2026 reconfiguration not verified; depends on Amazon's build-out (<a href="../29_references/#source-1007">1007, Patel, 2025</a>)</td>
+</tr>
+<tr>
+<td>Hermes 2, Kairos, TVA and Google</td>
+<td>PPA of 18 August 2025 (50 MW); ground broken 17 April 2026</td>
+<td>2030 (company). <em>Speculation</em>: the construction permits of November 2024 are for the test-reactor facilities, not Hermes 2</td>
+<td>E4; E5</td>
+<td>The Hermes 1 test reactor's completion date was extended by 28 months (<a href="../29_references/#source-1008">1008, Google, 2025</a>) (<a href="../29_references/#source-1009">1009, Nuclear News, 2026</a>) (<a href="../29_references/#source-1010">1010, World Nuclear News, 2026</a>)</td>
+</tr>
+<tr>
+<td>Meta nuclear package</td>
+<td>Announced 9 January 2026: up to 6.6 GW by 2035, including more than 2.1 GW of two existing Ohio plants under 20-year agreements and 433 MW of uprates</td>
+<td>Oklo "as early as 2030", TerraPower "as early as 2032". <em>Speculation</em></td>
+<td>E4</td>
+<td>"Up to" and "as early as" are ceilings; no licensing status in the release (<a href="../29_references/#source-1011">1011, Meta, 2026</a>)</td>
+</tr>
+<tr>
+<td>Loviisa, Google and Fortum (Finland)</td>
+<td>Agreement reported 9 September 2026: up to 50% of an existing plant's capacity</td>
+<td>From 2028; full share 2030 to 2049. <em>Expected</em> (signed, existing plant)</td>
+<td>E5</td>
+<td>Price not public; no primary release verified (<a href="../29_references/#source-1014">1014, World Nuclear News, 2026</a>)</td>
+</tr>
+<tr>
+<td>Data4 and EDF (France)</td>
+<td>Contract reported 10 September 2025: 12 years, 40 MWe, about 230 GWh a year</td>
+<td>Deliveries from 2026. <em>Expected</em> (signed, existing plant); the date has arrived and no confirmation was found</td>
+<td>E5</td>
+<td>Delivery start not confirmed after 2025 (<a href="../29_references/#source-1044">1044, Nuclear Engineering International, 2025</a>)</td>
+</tr>
+<tr>
+<td>Videberg Kraft, Rolls-Royce SMR (Sweden)</td>
+<td>Supplier selected 15 June 2026; no investment decision found; no data-centre customer found</td>
+<td>First unit "mid-2030s". <em>Speculation</em></td>
+<td>E5</td>
+<td>Trade press; owner's release not opened (<a href="../29_references/#source-1012">1012, World Nuclear News, 2026</a>)</td>
+</tr>
+<tr>
+<td>xAI, Southaven (United States)</td>
+<td>Report of 1 August 2026: mobile turbines operating; permit of March 2026 for 41 permanent turbines (1.2 GW)</td>
+<td>Last mobile turbine "may stay up until July 2027". Reported removal timeline, not a supply date</td>
+<td>E5</td>
+<td>Contested in court: see the text (<a href="../29_references/#source-1016">1016, Gil, 2026</a>) (<a href="../29_references/#source-1017">1017, Earthjustice, 2026</a>)</td>
+</tr>
+<tr>
+<td>Meta and Entergy, Louisiana</td>
+<td>Announced 27 March 2026: seven further gas plants, ten in all, about 7.5 GW</td>
+<td>Pending state commission approval. <em>Speculation</em></td>
+<td>E5</td>
+<td>Utility-built; not behind the meter (<a href="../29_references/#source-1039">1039, Blum, 2026</a>)</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 18.2: Supply beyond the grid, by status at the date of each source, as of 4 December 2026.</em></p>
+<p>At Crane the NRC lists licence, security and emergency-plan actions as open (<a href="../29_references/#source-1001">1001, U.S. Nuclear Regulatory Commission, 2026</a>). A reported PJM analysis suggested that the plant might not be connected to the grid until 2031; the chief executive said that Constellation was working on it with PJM and still expected to start the unit in 2027 (<a href="../29_references/#source-1003">1003, Nuclear News, 2026</a>). Microsoft's PPA matches PJM-connected data-centre use and is not a physical delivery to a site (<a href="../29_references/#source-1043">1043, Constellation Energy, 2024</a>). Palisades missed earlier company targets, and a tilted fuel assembly delayed core loading (<a href="../29_references/#source-1005">1005, Nuclear Engineering International, 2026</a>). Crane, Palisades, Duane Arnold and Hermes 2 are <em>speculation</em> under the rule above, because no regulator decision that the project needs is documented (at Duane Arnold, only a draft environmental assessment) (<a href="../29_references/#source-1006">1006, U.S. Nuclear Regulatory Commission, 2026</a>). No restart was found to have produced power in the sources read, as of 4 December 2026.</p>
+<p>Susquehanna shows how an access rule shapes a contract. A co-located arrangement behind the meter was replaced in June 2025 by a PPA in front of the meter (through the grid) after FERC rejected an amended interconnection agreement in November 2024 (<a href="../29_references/#source-1007">1007, Patel, 2025</a>). The constraint was access and structure, not construction, because the plant already existed (<a href="../29_references/#source-1007">1007, Patel, 2025</a>). In Sweden, Videberg Kraft selected Rolls-Royce SMR for three units of about 1.5 GW, "targeting a first operating unit in the mid-2030s"; the Swedish state-aid law for new reactors is not linked to data centres (<a href="../29_references/#source-1012">1012, World Nuclear News, 2026</a>) (<a href="../29_references/#source-1013">1013, Sveriges riksdag, 2025</a>). The British Wylfa contract gives no dates and no data-centre customer (<a href="../29_references/#source-1015">1015, Nuclear News, 2026</a>), and a utility cancelled six modules planned for 2029 in November 2023 for insufficient subscription (<a href="../29_references/#source-1041">1041, World Nuclear News, 2023</a>).</p>
+<p>On gas and equipment, GE Vernova's chief executive is reported, on 23 April 2026 and from the first-quarter call, to have said that directional lead times on new heavy-duty gas-turbine orders were about three years (the article's paraphrase) (<a href="../29_references/#source-1018">1018, Clark, 2026</a>). Lead times for high-capacity transformers reached as long as four years in the United States according to PwC analysts, "as long as" being a maximum (<a href="../29_references/#source-1038">1038, Kennedy, 2026</a>). Both are United States statements; no European equipment duration was found.</p>
+<h2 id="flexibility-and-load-that-leaves">Flexibility, and load that leaves</h2>
+<p>Flexible demand, the fourth route, uses the existing connection and agrees to reduce or move load at stated times. The largest headroom estimate found is a Duke University study of February 2025, read in its lead author's testimony: about 76 GW of new load, 10% of United States peak demand, could be added across the largest balancing authorities if new load is curtailed for 0.25% of its maximum uptime, and 126 GW at 1.0% (<a href="../29_references/#source-1019">1019, Norris, 2025</a>). The authors call it first-order (<a href="../29_references/#source-1019">1019, Norris, 2025</a>); it describes headroom, not willingness to curtail.</p>
+<p>The demonstrations are small and vendor-linked. In a field test in Phoenix in May 2025, software cut the power of a 256-GPU cluster by 25% for three hours during grid peaks while meeting job service levels; the preprint has vendor and utility-linked authors and reports no megawatt baseline (E4) (<a href="../29_references/#source-1022">1022, Colangelo et al., 2025</a>). Google says "there are limits to how flexible a given data center can be" (<a href="../29_references/#source-1023">1023, Terrell, 2025</a>) and by March 2026 reported 1 GW of demand response in utility contracts, which is contracted capacity, not delivery, on terms not stated (<a href="../29_references/#source-1024">1024, Google, 2026</a>). NVIDIA reports a 30% cut in grid-side peak power on one instrumented shelf in one rack (<a href="../29_references/#source-871">871, Dimitrov et al., 2025</a>).</p>
+<p>The documented grid effect of data centres consists of two investigated events; only investigated events are documented. NERC's review (published 8 January 2025) of an event of 10 July 2024 in the United States Eastern Interconnection describes a 230 kV line fault that led to the customer-initiated, simultaneous loss of about 1,500 MW of voltage-sensitive load, all of it data-centre-type. Automatic reclosing (six faults in 82 seconds) interacted with a scheme that transfers to backup after about three voltage disturbances in a minute, and about 1,260 MW dropped at the third and stayed off for hours; NERC warns that the risk could increase quickly as load grows (<a href="../29_references/#source-873">873, NERC, 2025</a>). In Ireland a remote transient fault on 8 May 2025 was followed at once by a 387 MW fall in data-centre demand, 52% of the total at that moment, and EirGrid and SONI calculate that a credible fault could produce an imbalance above 1,150 MW, counting the loss of interconnector export, if nothing is done (<a href="../29_references/#source-1027">1027, EirGrid, 2025</a>). The book reads the transfer to backup as a protection setting, not a demand-response choice.</p>
+<p>Regulators are moving to ride-through requirements (stay connected through a disturbance, recover active power within a set time). NERC's Level 3 alert of 4 May 2026 asks operators to take Essential Actions on computational loads, a category that names AI training, and asks planners to collect ramp rates and UPS and protection settings; it creates no mandatory obligation (<a href="../29_references/#source-1020">1020, North American Electric Reliability Corporation, 2026</a>). In an order of 16 July 2026 (Docket RD26-7-000), read on 5 December 2026, FERC directed NERC to file by 31 December 2026 one or more new or modified Reliability Standards on the integration of computational loads, with revisions to NERC's Rules of Procedure for registering such load entities, and to submit by 1 March 2027 a workplan for further standards; the order text read sets no size threshold, and Reliability Standards are mandatory once approved (<a href="../29_references/#source-1293">1293, Federal Energy Regulatory Commission, 2026</a>). The filing is <em>expected</em>, on the order (<a href="../29_references/#source-1021">1021, Wilson et al., 2026</a>). ENTSO-E's position paper of 11 December 2025, expressly not binding, states that data centres are excluded from the connection requirements in force except where connected to the transmission network, that the Commission has deprioritised the amended network codes, and that operators should update national requirements; it names dynamic loads linked to AI training cycles and islanding during minor disturbances, which may remove several GW, and proposes fault ride-through, recovery of active power within 0.5 to 5 seconds and operator-set ramp limits (<a href="../29_references/#source-1026">1026, ENTSO-E, 2025</a>). A preprint by Microsoft and NVIDIA staff and others reports training swings that "can amount to tens or hundreds of megawatts" (<a href="../29_references/#source-872">872, Choukse et al., 2025</a>).</p>
+<p>Estimates of flexibility are assumptions: Ember assumes that 35% of AI training capacity, 5% of inference capacity and none of traditional capacity can flex, on evidence largely from a few pilots (<a href="../29_references/#source-1028">1028, Cremona, 2026</a>). A trade-press review quotes the view that inference "can't be slowed", and one quoted analyst advises a flexibility vendor (E5) (<a href="../29_references/#source-1029">1029, Allsup, 2026</a>). Svenska kraftnät judges that some data centres are less likely to adjust use to supply because their return depends less on the electricity price (<a href="../29_references/#source-988">988, Svenska kraftnät, 2026</a>). No independent measurement of the shiftable share of AI load, or of hourly data-centre response in Europe, was found.</p>
+<h2 id="the-counter-positions-and-the-verdicts">The counter-positions and the verdicts</h2>
+<p><strong>AI load is a minor part of demand, and grids will adapt.</strong> At its best: The Commission's central case is 3.2% of EU demand in 2030, and in 2022 national shares were mostly in single digits (<a href="../29_references/#source-976">976, European Commission, 2026</a>) (<a href="../29_references/#source-979">979, Kamiya &amp; Bertoldi, 2024</a>). Ember finds European data-centre growth to 2030 of 72 TWh larger than that of electric vehicles (67 TWh) and comparable with electrified industry (80 TWh) (E5, <em>expected</em>) (<a href="../29_references/#source-987">987, Cremona &amp; Czyzak, 2025</a>). Berkeley Lab projects that data centres would be 33% of United States load growth to 2030 (<em>expected</em>), on the assumption that the NERC forecast it uses includes data-centre use, so two thirds is other load; (<a href="../29_references/#source-832">832, Smith et al., 2026</a>). Adaptation need not mean building: the Duke estimate shows that curtailable load could be connected in volume (<a href="../29_references/#source-1019">1019, Norris, 2025</a>), the German operators moved to a readiness rule in April 2026 and offered 5.6 GW to twelve data centres (<a href="../29_references/#source-997">997, TransnetBW, 2026</a>), and the Irish regulator made new facilities bring generation (<a href="../29_references/#source-999">999, Commission for Regulation of Utilities, 2025</a>).</p>
+<p><em>The answer.</em> The national claim stands, and so does the point that queues are not load. "Minor" is a national denominator; at area level the figures are 23% of metered electricity in Ireland in 2025 (<a href="../29_references/#source-980">980, Central Statistics Office Ireland, 2026</a>), more than a third of German capacity in one region (<a href="../29_references/#source-986">986, Bundesregierung, 2026</a>) and about 74% of Swedish data-centre applications in one area (<a href="../29_references/#source-911">911, Svenska kraftnät, 2026</a>). The Duke headroom is the grid's, while the operator-side evidence is contracted flexibility on undisclosed terms (<a href="../29_references/#source-1024">1024, Google, 2026</a>). And "will adapt" says nothing of when: the adaptations named are changes of rule, and the capacity routes have the dates of Table 18.2.</p>
+<p><strong>The grid is already the binding constraint on AI capacity in Europe.</strong> At its best: In Ireland data centres took 23% of metered electricity in 2025, EirGrid expects 32% of demand by 2030 from data centres and new-technology loads (<em>expected</em>), only one new data centre met the regulator's on-site generation test before the study's freeze date, and new facilities must now bring generation (<a href="../29_references/#source-980">980, Central Statistics Office Ireland, 2026</a>) (<a href="../29_references/#source-982">982, EirGrid, 2026</a>) (<a href="../29_references/#source-999">999, Commission for Regulation of Utilities, 2025</a>). Statnett paused reservations (<a href="../29_references/#source-931">931, Statnett, 2026</a>), Svenska kraftnät gives no new notices for loads of 50 MW or more until 30 June 2027 (<a href="../29_references/#source-909">909, Svenska kraftnät, 2026</a>), and Energinet has no room for categories 3 and 4 until the grid is expanded (<a href="../29_references/#source-940">940, Energinet, 2026</a>). Svenska kraftnät's data-centre queue grew 49% in a year, and it states that many new electricity-intensive operations can establish quickly if grid capacity is available (<a href="../29_references/#source-988">988, Svenska kraftnät, 2026</a>). German operators offered 23.4 GW of 156 GW applied for (<a href="../29_references/#source-997">997, TransnetBW, 2026</a>).</p>
+<p><em>The answer.</em> Each item is a delay or condition for applicants, which is observable: Svenska kraftnät's pause leaves about 2,750 MW directly affected and Statnett has stopped new reservations. None shows AI capacity lost, which is unmeasured. The Swedish and German totals include all applicants (data centres were 31% of the Swedish use queue; storage was about 78% of the German power applied for in 2025, before the first-cycle procedure), and all shares are of data centres, not of AI. EirGrid words its 32% figure in two ways (of demand and of growth). No source read measures capacity prevented or delayed.</p>
+<p><strong>T0, the present step.</strong> The evidence is consistent with T0 in the named rationed systems and does not test it: no source measures AI capacity prevented or delayed, the queues include industry and storage, and no deployment held back by power is documented. The verdict is <em>open</em>. A documented new AI facility in a rationed area energised on time without on-site generation, or a register of requested and actual energisation dates across areas showing no delay, would weaken T0 from this side; a documented delay attributed to power would support it, and one attributed to chips or memory would belong to the earlier steps of T0.</p>
+<p><strong>T3, durations.</strong> T3 reads: buildings are slower than the vendor cadence of chips: grid connection and construction take years and the buildings last decades, while vendors release a new generation about once a year (<em>expected</em>) and buyers keep accelerators for about five to six years (accounting life). The site and the power are decided before the chip. This chapter tests only the durations of supply; the cadence, accounting life and building lives are in Chapters 17 and 21. For the durations stand the reported lead times of about three years for heavy-duty turbines and up to four for transformers (United States; sponsor-side or analyst statements), missed restart dates and new reactors dated by their sponsors to the 2030s. Against T3 stands the fast on-site gas route, the nearest counter: at Southaven mobile turbines were reported operating on 1 August 2026 while a permit for permanent ones had been granted in March 2026, and a federal court case alleges 27 unpermitted turbines, and Crusoe announced 4.5 GW of gas at Abilene paired with a grid interconnection in March 2025; neither the order-to-power time nor delivery was verified (<a href="../29_references/#source-1016">1016, Gil, 2026</a>) (<a href="../29_references/#source-1017">1017, Earthjustice, 2026</a>) (<a href="../29_references/#source-1040">1040, Data Center Frontier, 2025</a>). The plaintiffs' account is an <em>allegation</em> from their own case page, and a denied motion to dismiss (posted 30 October 2026) is a procedural step, not a ruling on the merits. No European connection or equipment duration was found. The strongest counter-position, that capacity can be had without a new connection (leased existing capacity, powered shells, repurposed sites), was not examined and no source read gives its lead times; that is a gap. The verdict is <em>open</em>: consistent for the reported United States lead times, not tested for European connection and equipment durations, and the comparison with chips is not tested here.</p>
+<h2 id="from-evidence-to-a-plan">From evidence to a plan</h2>
+<h3 id="worked-example-a-20-mw-hall-in-a-german-colocation-facility-illustrative">Worked example: a 20 MW hall in a German colocation facility (illustrative)</h3>
+<p>A queue figure becomes a design input once it is turned into energy, a share and a count of tokens. The colocation provider holds the connection.</p>
+<p><strong>Inputs.</strong> Connection capacity at the meter: 20 MW (assumption; cooling and power conversion are inside the boundary); Hansa's share: 2 MW (assumption). Hours per year: 8,760. Load factor, the average use as a share of the connection rating: 0.34 (EirGrid, contracted capacity) and 0.44 (Ember, nominal rating) (<a href="../29_references/#source-987">987, Cremona &amp; Czyzak, 2025</a>), both fleet averages of all data centres in 2023 and 2024; 0.70 as an assumption for a steady inference estate; and 1.0, the rating, as a ceiling. A <strong>token</strong> is one generated token of an unstated model, at unstated precision, context length and latency, which the ledger of Chapter 2 would require; joules per token at the meter: 5 J, an assumption for the arithmetic with no anchor, so the results below scale as one over that value.</p>
+<p><strong>Energy.</strong> 20 MW × 8,760 h = 175,200 MWh = 175.2 GWh a year at the rating; 59.6 GWh at 0.34, 77.1 GWh at 0.44 and 122.6 GWh at 0.70. Hansa's 2 MW at 0.44 is 7.7 GWh.</p>
+<p><strong>Share.</strong> 77.1 GWh is 0.37% of the about 21 TWh that German data centres used in 2025 (<a href="../29_references/#source-986">986, Bundesregierung, 2026</a>).</p>
+<p><strong>Carbon.</strong> At 0.44 the hall uses 77.1 million kWh: about 2,700 tCO2e at Sweden's 35.6 gCO2e/kWh and about 25,800 tCO2e at Germany's 334.1 (<a href="../29_references/#source-1000">1000, Ember, 2026</a>), on a location-based, generation-based basis (E5) and not as a market-based claim would report it.</p>
+<p><strong>Tokens.</strong> Energy at the meter at 0.44 is 77.088 GWh = 77.088 × 10^9 Wh, and at 3,600 J per Wh that is 2.775 × 10^14 J. Tokens a year equal energy divided by joules per token, at constant power draw and utilisation: 1.39 × 10^14 at 2 J, 5.55 × 10^13 at 5 J (an average of 1.76 million tokens a second) and 2.78 × 10^13 at 10 J. This is the precondition of the rebound that <em>AI Environment</em>, Chapter 10 treats (<a href="../29_references/#source-7">7, Nordqvist, 2026</a>): halving the joules per token doubles the tokens a connection can carry; whether demand fills it is not measured here.</p>
+<pre><code class="language-yaml">record: SRD-HM-1801
+title: Power-supply section of a site readiness record (illustrative)
+as_of: 2026-12-04
+status: illustrative
+subject:
+  site: colocation hall, Germany
+  connection_holder: colocation provider
+  hall_connection_mw: 20          # assumption, at the meter
+  hansa_contracted_mw: 2          # assumption
+boundary: meter                   # cooling and conversion inside
+assumptions:
+  hours_per_year: 8760
+  load_factor:                    # fleet averages of all data centres, except high and ceiling
+    low: 0.34                     # EirGrid
+    central: 0.44                 # Ember
+    high: 0.70                    # assumption, steady inference estate
+    ceiling: 1.0                  # the rating
+  intensity_g_per_kwh: {sweden: 35.6, germany: 334.1}   # Ember 2025, E5
+  joules_per_token_at_meter: 5    # assumption, no anchor; token undefined beyond one generated token
+derived:
+  hall_energy_gwh: {low: 59.6, central: 77.1, high: 122.6, ceiling: 175.2}
+  hansa_energy_gwh_central: 7.7
+  share_of_german_data_centre_use_central_pct: 0.37
+  hall_tco2e_central: {germany: 25800, sweden: 2700}
+  tokens_per_year_central: 5.55e13
+grid_path:
+  level: distribution             # assumption; the TSO maturity procedure applies at transmission level
+  reservation: {status: unknown, evidence: written confirmation from provider}
+  energisation: {status: unknown, evidence: provider's dated programme}
+supply:
+  contract_form: virtual_ppa
+  claim: {method: market_based, matching: annual, additionality: none_required}
+  guarantees_of_origin: to_be_agreed_in_the_contract
+ride_through:
+  obtain: [ups_transfer_logic, disturbances_before_transfer, ramp_mw_per_min, protection_settings]
+flexibility:
+  declared_flexible_share: 0      # counted only when measured
+owners: {accountable: engineering_lead, third_party_risk: third_party_risk_manager}
+review: {interval_days: 90, triggers: [rule_change, queue_status_change, contract_change]}
+</code></pre>
+<p><em>The artefact keeps assumptions apart from derived values. The long version is in Appendix A.</em></p>
+<h3 id="practical-guide-a-power-supply-plan-for-a-large-ai-load">Practical guide: a power-supply plan for a large AI load</h3>
+<p><strong>Purpose.</strong> Record, before a site, contract or hardware order is committed, how a load of megawatts will be supplied, by when and on what claim.</p>
+<p><strong>Roles.</strong> The accountable architect (Hansa Mutual: engineering lead; Nordvik Region: architecture board) owns the plan; procurement the contract record; legal counsel reviews the claim; the third-party risk manager requests evidence from a provider.</p>
+<p><strong>Steps.</strong></p>
+<ol>
+<li>State the load at the meter in MW and the energy in GWh a year at the load factors, with the boundary, as in the worked example. Mark every assumption.</li>
+<li>Identify the grid path: the operator that holds the connection, the voltage level, the queue and the allocation rule. Record the reservation as unknown until the operator or provider confirms it in writing.</li>
+<li>For each route (grid, contracted supply, on-site generation, flexibility) state the time to power as a range with a status (signed, built, operating, announced) and a label (<em>observable</em>, <em>expected</em>, <em>speculation</em>), using the rule of the section on supply beyond the grid.</li>
+<li>Keep three records apart: the physical path, the contract (physical or virtual, term) and the claim (location-based and market-based, annual or hourly, additional or not).</li>
+<li>Obtain the ride-through data (UPS transfer logic, disturbances tolerated before transfer, ramp rates, protection settings).</li>
+<li>Declare a flexible share only after measurement; enter zero until then.</li>
+<li>Review every 90 days and on each trigger in Table 18.3.</li>
+</ol>
+<p><strong>Definition of done.</strong> Every field has a source and a date or is marked unknown with an owner and a due date; each route has a time-to-power range, a status and a label; the three records are separate; the flexible share is zero or measured; the review is set; the accountable owner has signed.</p>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Event</th>
+<th>Label and basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>31 December 2026</td>
+<td>NERC filing of Reliability Standards and registry revisions under the FERC order (United States); workplan due 1 March 2027</td>
+<td><em>Expected</em>, on the order (<a href="../29_references/#source-1293">1293, Federal Energy Regulatory Commission, 2026</a>)</td>
+</tr>
+<tr>
+<td>1 January 2027</td>
+<td>EnEfG § 11(5): 100% renewable electricity for data-centre operators, unless the bill moving it to 2030 passes</td>
+<td><em>Expected</em> on the statute; unresolved, as no vote after the hearing of 5 October 2026 was found</td>
+</tr>
+<tr>
+<td>29 January 2027</td>
+<td>Svenska kraftnät's review of the electricity-area division is due</td>
+<td><em>Expected</em>: a due date set by the Government commission (<a href="../29_references/#source-990">990, Svenska kraftnät, 2026</a>)</td>
+</tr>
+<tr>
+<td>Second quarter of 2027</td>
+<td>GHG Protocol consolidated consultation on Scope 2</td>
+<td><em>Expected</em>: the Protocol's own schedule</td>
+</tr>
+<tr>
+<td>March 2027</td>
+<td>Palisades contractual target</td>
+<td><em>Speculation</em>, by the rule above</td>
+</tr>
+<tr>
+<td>2027</td>
+<td>Crane company target</td>
+<td><em>Speculation</em>, by the rule above</td>
+</tr>
+<tr>
+<td>30 June 2027</td>
+<td>End of Svenska kraftnät's pause on notices for withdrawals of 50 MW or more</td>
+<td><em>Expected</em>: Svenska kraftnät's announcement of 3 December 2026 (<a href="../29_references/#source-909">909, Svenska kraftnät, 2026</a>)</td>
+</tr>
+<tr>
+<td>By 1 August 2027</td>
+<td>Statnett's pause on data-centre reservations to end</td>
+<td><em>Expected</em>: Statnett's statement</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 18.3: Dated events that should trigger a review of a power-supply plan, as of 4 December 2026.</em></p>
+<h2 id="what-follows-for-the-design">What follows for the design</h2>
+<p>These are the book's working conclusions, not findings of the sources.</p>
+<p>Power is the first design input and the chip the last. A plan starts with the operator, the rule and the date of energisation, which in rationed areas determine whether and when capacity exists; the reported durations are of years, while vendors release a new generation about once a year (<em>expected</em>) and buyers keep accelerators for about five to six years, so the site and the power are decided before the chip (T3). The connection is therefore committed before the chip generation is known, against an assumed range of joules per token (2 to 10 J in the worked example), and the plan carries that range. It keeps the physical path, the contract and the claim apart and records the basis of the claim, because the standard is unsettled and the research divides on annual matching. It enters ride-through behaviour as a condition of connection, as regulators are moving to do, apart from flexibility, which counts as zero until measured. And it records the connection as a ceiling of joules; if demand fills it, a gain in joules per token is first a gain in capacity and only then a saving in energy.</p>
+<h2 id="across-the-usage-modes">Across the usage modes</h2>
+<p>The usage modes (<em>AI Governance</em>, Chapter 2 (<a href="../29_references/#source-2">2, Nordqvist, 2026</a>)) are the demand side of the hardware (Table 18.4).</p>
+<table>
+<thead>
+<tr>
+<th>Modes</th>
+<th>Demand on the power layer</th>
+<th>Flexibility on the evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mode 0 Ambient AI</strong>, <strong>Mode 1 Conversational assistants</strong>, <strong>Mode 2 Embedded workplace assistants</strong></td>
+<td>Interactive W2 Prefill and W3 Decode requests; load follows use</td>
+<td>User-facing services were excluded from shifting in Google's 2021 system (<a href="../29_references/#source-1025">1025, Radovanović et al., 2021</a>); inference "can't be slowed" in one trade-press view (E5) (<a href="../29_references/#source-1029">1029, Allsup, 2026</a>)</td>
+</tr>
+<tr>
+<td><strong>Mode 3 Agentic work tools</strong>, <strong>Mode 4 Built AI applications</strong>, <strong>Mode 5 Autonomous production agents</strong></td>
+<td>Longer sessions and asynchronous work, set by service levels</td>
+<td>The share that tolerates delay is not measured in any source read</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 18.4: Usage modes and the power layer (the book's reading except where cited).</em></p>
+<p>W1 Train is not a usage mode; it is the one class with a sourced shiftable share, an assumption (Ember, 35%) (<a href="../29_references/#source-1028">1028, Cremona, 2026</a>).</p>
+<h2 id="nordvik-region-and-hansa-mutual">Nordvik Region and Hansa Mutual</h2>
+<p><em>Illustrative and consistent with <code>docs/EXAMPLE_ORGANISATIONS.md</code>. The profiles give no facility size, so the 20 MW hall, Hansa's 2 MW share, the load factors and the joules per token are assumptions of this chapter.</em></p>
+<p>Nordvik Region has no data centre of its own. For its shared-services platform and cloud contract, the supply question goes to the providers: where the capacity sits, whether a reservation is held, and which claim underlies the energy statement. For the candidate site (Chapter 25 sets distance and heat network), the grid level decides which queue applies; the Swedish transmission figures of this chapter are not Nordvik's, and the regional-grid queue it would join was not found (<a href="../29_references/#source-988">988, Svenska kraftnät, 2026</a>). The profile does not say in which of SE1 to SE4 the site lies; Chapter 25 assumes SE3, where the transmission queue is largest (<a href="../29_references/#source-911">911, Svenska kraftnät, 2026</a>), with a 3 MW reservation for a first phase of 1.2 MW of IT load. That is below the 50 MW per user of Svenska kraftnät's pause of 3 December 2026, so on the text of the announcement the pause does not reach the site's own load, whose path is regional (<a href="../29_references/#source-909">909, Svenska kraftnät, 2026</a>). SRD-NR-1801 in Appendix A uses the schema of the worked example as an illustrative record, superseded for the worked case by SRD-NR-2501 in Chapter 25.</p>
+<p>Hansa Mutual uses German colocation for a fixed-size inference estate serving regulated workloads. The grid connection belongs to the colocation provider, so Hansa's levers are contractual. Under EnEfG § 11(5) the renewable-electricity duty is addressed to data-centre operators (<a href="../29_references/#source-945">945, Bundesrepublik Deutschland, 2023</a>); whether a tenant counts as an operator for its racks is a legal question for Chapter 22, so the record leaves guarantees of origin "to be agreed in the contract". Hansa should obtain from the provider: the reservation and its date, the supply contract form, the claim, the reporting data (Delegated Regulation (EU) 2024/1364 (<a href="../29_references/#source-884">884, European Commission, 2024</a>)) and the ride-through settings of the UPS in front of Hansa's racks.</p>
+<h2 id="summary">Summary</h2>
+<p>This chapter followed a megawatt from generation to the meter (<strong>L5 Energy</strong>, <strong>L4 Facility</strong>, joules per token at the meter) and tested only the present step of <strong>T0</strong> and the durations part of <strong>T3</strong>.</p>
+<p>Access to power is rationed locally: data centres were 23% of metered electricity in Ireland in 2025, and queues in Sweden, Germany and Norway are applications and not load, ranked by arrival, readiness or supply commitments. A contract settles a claim and not a delivery, and EU law requires neither hourly nor additional supply of data centres. Beyond the grid, sponsors date restarts to 2027 and new reactors to the 2030s, no restart had produced power by 4 December 2026, and lead times of years are reported for United States turbines and transformers. Flexibility is shown on single test clusters.</p>
+<p>T0 (present step) is open: consistent with the evidence in named grid areas, untested because no source measures capacity prevented or delayed. T3 is open: consistent for the reported United States lead times and slipping restart dates, not tested here for European durations or for the comparison with chips, with fast on-site gas against it and the cadence and lives for Chapters 17 and 21. The counter-position that AI load is minor and grids will adapt is conceded at national level and contested by area and in time; its opposite, that the grid already binds, shows rationing and not prevented capacity. Chapter 19 turns to the heat a facility rejects and what its reuse changes in the demand set out here.</p>
+<h2 id="sources">Sources</h2>
+<ol>
+<li><strong>Nordqvist, G. (2026).</strong> <em>AI Governance: Governing Artificial Intelligence in European Enterprises and Public Authorities.</em> The Transformed Architecture, Book 2, published at aig.geon.se. (<a href="../29_references/#source-2">2, Nordqvist, 2026</a>)</li>
+<li><strong>Nordqvist, G. (2026).</strong> <em>AI Environment.</em> The Transformed Architecture, Book 14, published at environment.geon.se. (<a href="../29_references/#source-7">7, Nordqvist, 2026</a>)</li>
+<li><strong>European Commission (2026).</strong> <em>Report from the Commission to the European Parliament and the Council on the energy efficiency of data centres in the EU, COM(2026) 500 final</em> (Council document 13443/26, ENER 586, 21 September 2026). Council of the European Union. (<a href="../29_references/#source-976">976, European Commission, 2026</a>)</li>
+<li><strong>European Commission, Directorate-General for Energy (2025).</strong> <em>Focus: data centres, an energy-hungry challenge</em> (17 November 2025). (<a href="../29_references/#source-977">977, European Commission, 2025</a>)</li>
+<li><strong>European Commission, Directorate-General for Energy (2026).</strong> <em>Energy performance of data centres.</em> (<a href="../29_references/#source-978">978, European Commission, 2026</a>)</li>
+<li><strong>Kamiya, G. &amp; Bertoldi, P. (2024).</strong> <em>Energy consumption in data centres and broadband communication networks in the EU</em> (EUR 31841 EN). Joint Research Centre, European Commission. (<a href="../29_references/#source-979">979, Kamiya &amp; Bertoldi, 2024</a>)</li>
+<li><strong>Central Statistics Office Ireland (2026).</strong> <em>Data Centres Metered Electricity Consumption 2025.</em> (<a href="../29_references/#source-980">980, Central Statistics Office Ireland, 2026</a>)</li>
+<li><strong>Central Statistics Office Ireland (2025).</strong> <em>Data Centres Metered Electricity Consumption 2024</em> (key findings and background notes). (<a href="../29_references/#source-981">981, Central Statistics Office Ireland, 2025</a>)</li>
+<li><strong>EirGrid and SONI (2026).</strong> <em>All-Island Resource Adequacy Assessment 2026-2035.</em> (<a href="../29_references/#source-982">982, EirGrid, 2026</a>)</li>
+<li><strong>Statistics Netherlands (CBS) (2026).</strong> <em>Data centres consume 5 percent of the Netherlands' electricity</em> (news release 2026/47). (<a href="../29_references/#source-983">983, Statistics Netherlands (CBS), 2026</a>)</li>
+<li><strong>Statnett SF (2026).</strong> <em>Midlertidige tiltak for fortsatt forsvarlig systemdrift</em> (press release, 9 November 2026). (<a href="../29_references/#source-931">931, Statnett, 2026</a>)</li>
+<li><strong>Svenska kraftnät (2026).</strong> <em>Långsiktig marknadsanalys 2026</em> (case Svk 2024/5367, 17 June 2026). (<a href="../29_references/#source-984">984, Svenska kraftnät, 2026</a>)</li>
+<li><strong>Stan, A. M. (2026).</strong> <em>Denmark built Europe's cleanest grid and AI data centres are overloading it</em> (4 May 2026). The Next Web. (<a href="../29_references/#source-985">985, Stan, 2026</a>)</li>
+<li><strong>Bundesregierung (2026).</strong> <em>Rechenzentrumsstrategie</em> (published after the cabinet decision of 18 March 2026). (<a href="../29_references/#source-986">986, Bundesregierung, 2026</a>)</li>
+<li><strong>Cremona, E. &amp; Czyzak, P. (2025).</strong> <em>Grids for data centres: ambitious grid planning can win Europe's AI race.</em> Ember. (<a href="../29_references/#source-987">987, Cremona &amp; Czyzak, 2025</a>)</li>
+<li><strong>Smith, S. et al. (2026).</strong> <em>United States Data Center Energy Usage Report: 2025 Update.</em> Lawrence Berkeley National Laboratory (published 18 June 2026; DOI 10.71468/P1RP4F). (<a href="../29_references/#source-832">832, Smith et al., 2026</a>)</li>
+<li><strong>Svenska kraftnät (2026).</strong> <em>Se över anslutningsprocessen till elsystemet och tillträdet till elmarknaden: för ett starkare och mer konkurrenskraftigt Sverige</em> (Ärende nr Svk 2025/5008, report to the Government, dated 2026-04-29, 57 pp.). Svenska kraftnät. (<a href="../29_references/#source-988">988, Svenska kraftnät, 2026</a>)</li>
+<li><strong>Svenska kraftnät (2026).</strong> <em>Information om pågående anslutningsärenden</em> (statistics per 1 November 2026, reviewed 10 November 2026). Svenska kraftnät. (<a href="../29_references/#source-910">910, Svenska kraftnät, 2026</a>)</li>
+<li><strong>Svenska kraftnät (2026).</strong> <em>Ansök effekt per elområde</em> (queue statistics SE1 to SE4, reviewed 10 November 2026). Svenska kraftnät. (<a href="../29_references/#source-911">911, Svenska kraftnät, 2026</a>)</li>
+<li><strong>Svenska kraftnät (2025).</strong> <em>Rundabordssamtal om AI och energibehov: uppdrag att se över anslutningsprocessen till elsystemet och tillträdet till elmarknaden</em> (presentation, 2025-11-25). Svenska kraftnät. (<a href="../29_references/#source-989">989, Svenska kraftnät, 2025</a>)</li>
+<li><strong>Svenska kraftnät (2026).</strong> <em>Elområden</em> and <em>Frågor och svar om elområden</em> (web pages; the second reviewed 2025-04-28). Svenska kraftnät. (<a href="../29_references/#source-990">990, Svenska kraftnät, 2026</a>)</li>
+<li><strong>European Parliament and Council (2018, consolidated 2024).</strong> <em>Directive (EU) 2018/2001 on the promotion of the use of energy from renewable sources (recast)</em>, consolidated text of 2024-07-16 (CELEX 02018L2001-20240716, as amended by Directive (EU) 2023/2413). Publications Office of the European Union (Cellar). (<a href="../29_references/#source-991">991, European Union, 2018</a>)</li>
+<li><strong>European Parliament and Council (2023).</strong> <em>Directive (EU) 2023/2413 of 18 October 2023 amending Directive (EU) 2018/2001 (...)</em>. OJ L, 31.10.2023. Publications Office of the European Union (Cellar). (<a href="../29_references/#source-992">992, European Union, 2023</a>)</li>
+<li><strong>European Commission (2023).</strong> <em>Commission Delegated Regulation (EU) 2023/1184 supplementing Directive (EU) 2018/2001 by establishing a Union methodology setting out detailed rules for the production of renewable liquid and gaseous transport fuels of non-biological origin</em>. Publications Office of the European Union (Cellar). (<a href="../29_references/#source-993">993, European Commission, 2023</a>)</li>
+<li><strong>European Commission (2026).</strong> <em>Commission Recommendation (EU) 2026/917 of 22 April 2026 on removing barriers to the development of power purchase agreements and other energy purchase agreements</em>. OJ L, 24.4.2026. Publications Office of the European Union (Cellar). (<a href="../29_references/#source-994">994, European Commission, 2026</a>)</li>
+<li><strong>European Commission (2024).</strong> <em>Commission Delegated Regulation (EU) 2024/1364 of 14 March 2024 on the first phase of the establishment of a common Union rating scheme for data centres</em>. Publications Office of the European Union (Cellar). (<a href="../29_references/#source-884">884, European Commission, 2024</a>)</li>
+<li><strong>GHG Protocol (2026).</strong> <em>Scope 2 Market-based Method Update: From 2025-2026 Public Consultation to Current Status</em> (3 pp., footer dated 16 October 2026; file name 2026-10). Greenhouse Gas Protocol. (<a href="../29_references/#source-995">995, GHG Protocol, 2026</a>)</li>
+<li><strong>GHG Protocol (2026).</strong> <em>Scope 2 Public Consultation Feedback Summary: Executive Summary</em> (29 July 2026). Greenhouse Gas Protocol. (<a href="../29_references/#source-996">996, GHG Protocol, 2026</a>)</li>
+<li><strong>TransnetBW (2026).</strong> <em>Abschluss des ersten Reifegradverfahrens: ÜNB vergeben bundesweit 54 neue Netzanschlüsse für Großverbraucher</em> (press release of 2026-12-01, on behalf of the four German transmission system operators). (<a href="../29_references/#source-997">997, TransnetBW, 2026</a>)</li>
+<li><strong>TransnetBW (2026).</strong> <em>Übertragungsnetzbetreiber führen "Reifegradverfahren" für Netzanschlussanträge von Speichern und Großverbrauchern ein</em> (press release of 2026-02-05, on behalf of the four German transmission system operators). (<a href="../29_references/#source-998">998, TransnetBW, 2026</a>)</li>
+<li><strong>Commission for Regulation of Utilities (2025).</strong> <em>Review of Large Energy Users Connection Policy</em> (decision, CRU2025236, 2025-12-12; publication page). CRU, Ireland. (<a href="../29_references/#source-999">999, Commission for Regulation of Utilities, 2025</a>)</li>
+<li><strong>Ember (2026).</strong> <em>Yearly electricity data</em> (file <code>release_generation_yearly_global.csv</code>, downloaded 2026-12-04; CC BY 4.0) and <em>Data Methodology</em> (<code>ember_electricity_data_methodology.pdf</code>). Ember. (<a href="../29_references/#source-1000">1000, Ember, 2026</a>)</li>
+<li><strong>U.S. Nuclear Regulatory Commission (2026).</strong> <em>Crane Clean Energy Center (Three Mile Island Unit 1): facility information and restart status</em> (page updated 8 October 2026). NRC. (<a href="../29_references/#source-1001">1001, U.S. Nuclear Regulatory Commission, 2026</a>)</li>
+<li><strong>World Nuclear News (2026).</strong> <em>NRC completes environmental review of Crane restart</em> (28 September 2026). World Nuclear Association. (<a href="../29_references/#source-1002">1002, World Nuclear News, 2026</a>)</li>
+<li><strong>Nuclear News (2026).</strong> <em>Constellation seeks FERC help with Crane restart</em> (3 April 2026). American Nuclear Society. (<a href="../29_references/#source-1003">1003, Nuclear News, 2026</a>)</li>
+<li><strong>U.S. Nuclear Regulatory Commission (2026).</strong> <em>Palisades Nuclear Plant: facility information and potential restart</em> (page updated 4 November 2026). NRC. (<a href="../29_references/#source-1004">1004, U.S. Nuclear Regulatory Commission, 2026</a>)</li>
+<li><strong>Nuclear Engineering International (2026).</strong> <em>Palisades resolves fuel assembly setback</em> (26 October 2026). (<a href="../29_references/#source-1005">1005, Nuclear Engineering International, 2026</a>)</li>
+<li><strong>U.S. Nuclear Regulatory Commission (2026).</strong> <em>Duane Arnold Energy Center: facility information and restart review</em> (page updated 14 September 2026). NRC. (<a href="../29_references/#source-1006">1006, U.S. Nuclear Regulatory Commission, 2026</a>)</li>
+<li><strong>Patel, S. C. (2025).</strong> <em>Talen, Amazon Launch $18B Nuclear PPA: A Grid-Connected IPP Model for the Data Center Era</em> (12 June 2025). POWER Magazine. (<a href="../29_references/#source-1007">1007, Patel, 2025</a>)</li>
+<li><strong>Google (2025).</strong> <em>Our first advanced nuclear reactor project with Kairos Power and Tennessee Valley Authority</em> (18 August 2025). Google blog. (<a href="../29_references/#source-1008">1008, Google, 2025</a>)</li>
+<li><strong>Nuclear News (2026).</strong> <em>Kairos Power breaks ground on first power-producing reactor in Oak Ridge</em> (21 April 2026). American Nuclear Society. (<a href="../29_references/#source-1009">1009, Nuclear News, 2026</a>)</li>
+<li><strong>World Nuclear News (2026).</strong> <em>Regulator extends Hermes 1 reactor construction deadline</em> (22 April 2026). World Nuclear Association. (<a href="../29_references/#source-1010">1010, World Nuclear News, 2026</a>)</li>
+<li><strong>Meta (2026).</strong> <em>Meta Announces Nuclear Energy Projects, Unlocking Up to 6.6 GW to Power American Leadership in AI Innovation</em> (9 January 2026). Meta Platforms. (<a href="../29_references/#source-1011">1011, Meta, 2026</a>)</li>
+<li><strong>World Nuclear News (2026).</strong> <em>Swedish new nuclear project selects Rolls-Royce SMRs</em> (15 June 2026). World Nuclear Association. (<a href="../29_references/#source-1012">1012, World Nuclear News, 2026</a>)</li>
+<li><strong>Sveriges riksdag (2025).</strong> <em>Lag (2025:587) om statligt stöd för investeringar i ny kärnkraft</em> (SFS 2025:587, issued 2025-05-28; sections 1 and 2 read through <code>bookengine run fetch_eu_law sfs get 2025:587 --section N</code>; a search result reports a later amendment, SFS 2026:1079, not opened). Svensk författningssamling. (<a href="../29_references/#source-1013">1013, Sveriges riksdag, 2025</a>)</li>
+<li><strong>World Nuclear News (2026).</strong> <em>Google signs up for electricity from Finnish nuclear power plant</em> (9 September 2026). World Nuclear Association. (<a href="../29_references/#source-1014">1014, World Nuclear News, 2026</a>)</li>
+<li><strong>Nuclear News (2026).</strong> <em>Rolls-Royce, GBE-N contract kickstarts U.K.'s SMR plans for Wylfa site</em> (15 April 2026). American Nuclear Society. (<a href="../29_references/#source-1015">1015, Nuclear News, 2026</a>)</li>
+<li><strong>Gil, B. (2026).</strong> <em>SpaceX Agrees to Remove Temporary Gas Turbines at Colossus Data Center By 2027</em> (1 August 2026). Gizmodo. (<a href="../29_references/#source-1016">1016, Gil, 2026</a>)</li>
+<li><strong>Earthjustice (2026).</strong> <em>xAI illegal gas power plant, data center Colossus</em> (case page, created 14 April 2026; plaintiffs' advocacy source). (<a href="../29_references/#source-1017">1017, Earthjustice, 2026</a>)</li>
+<li><strong>Clark, K. (2026).</strong> <em>Data centers drive record surge in GE Vernova power equipment orders as turbine slots tighten through 2030</em> (23 April 2026). Power Engineering. (<a href="../29_references/#source-1018">1018, Clark, 2026</a>)</li>
+<li><strong>Kauf, N. (2026).</strong> <em>Key questions on energy and AI</em> (International Energy Agency presentation, 11 June 2026, in "Powering the Digital Economy: Turning Data Center Growth into Energy Transition Opportunity"; copy hosted by the Asia Clean Energy Forum, ADB; the iea.org report page returned HTTP 403 to automated clients). (<a href="../29_references/#source-830">830, IEA, 2026</a>)</li>
+<li><strong>Norris, T. H. (2025).</strong> <em>Congressional testimony of Tyler H. Norris of Duke University, Hearing on Scaling for Growth: Meeting the Demand for Reliable, Affordable Electricity</em> (5 March 2025; summarises Norris, Profeta, Patino-Echeverri and Cowie-Haskell, <em>Rethinking Load Growth</em>, Nicholas Institute, Duke University, February 2025). U.S. House of Representatives, Energy and Commerce Committee, Subcommittee on Energy. (<a href="../29_references/#source-1019">1019, Norris, 2025</a>)</li>
+<li><strong>North American Electric Reliability Corporation (2025).</strong> <em>Incident Review: Considering Simultaneous Voltage-Sensitive Load Reductions.</em> NERC, published 8 January 2025. (<a href="../29_references/#source-873">873, NERC, 2025</a>)</li>
+<li><strong>North American Electric Reliability Corporation (2026).</strong> <em>Essential Action to Industry: Computational Load Modeling, Studies, Instrumentation, Commissioning, Operations, Protection, and Control</em> (Level 3 NERC Alert, initial distribution 4 May 2026). NERC. (<a href="../29_references/#source-1020">1020, North American Electric Reliability Corporation, 2026</a>)</li>
+<li><strong>Wilson, F., Li, D. and Grostefon, M. (2026).</strong> <em>FERC Orders New Reliability Standards for Data Centers and Other Computational Loads</em> (client memorandum, 30 July 2026). Willkie Farr &amp; Gallagher LLP. (<a href="../29_references/#source-1021">1021, Wilson et al., 2026</a>)</li>
+<li><strong>Colangelo, P., Coskun, A. K., Megrue, J. et al. (2025).</strong> <em>Turning AI Data Centers into Grid-Interactive Assets: Results from a Field Demonstration in Phoenix, Arizona.</em> arXiv:2507.00909 (preprint, 1 July 2025). (<a href="../29_references/#source-1022">1022, Colangelo et al., 2025</a>)</li>
+<li><strong>Terrell, M. (2025).</strong> <em>How we're making data centers more flexible to benefit power grids</em> (4 August 2025). Google. (<a href="../29_references/#source-1023">1023, Terrell, 2025</a>)</li>
+<li><strong>Google (2026).</strong> <em>A new milestone for smart, affordable electricity growth</em> (19 March 2026). Google. (<a href="../29_references/#source-1024">1024, Google, 2026</a>)</li>
+<li><strong>Radovanović, A., Koningstein, R., Schneider, I. et al. (2021).</strong> <em>Carbon-Aware Computing for Datacenters.</em> arXiv:2106.11750 (preprint, 11 June 2021). (<a href="../29_references/#source-1025">1025, Radovanović et al., 2021</a>)</li>
+<li><strong>Choukse, E. et al. (2025).</strong> <em>Power Stabilization for AI Training Datacenters.</em> arXiv:2508.14318 (preprint, 20 August 2025; authors include Microsoft and NVIDIA staff). (<a href="../29_references/#source-872">872, Choukse et al., 2025</a>)</li>
+<li><strong>Dimitrov, R., Petty, H., Srivastava, N. and Blake, M. (2025).</strong> <em>How New GB300 NVL72 Features Provide Steady Power for AI</em> (28 July 2025, updated 27 August 2025). NVIDIA Technical Blog. (<a href="../29_references/#source-871">871, Dimitrov et al., 2025</a>)</li>
+<li><strong>ENTSO-E (2025).</strong> <em>Position on the need for national connection requirements to ensure EU power system stability</em> (System Development Committee, approved 11 December 2025; published 22 December 2025), with Annex A, Connection requirements for data centres. ENTSO-E. (<a href="../29_references/#source-1026">1026, ENTSO-E, 2025</a>)</li>
+<li><strong>EirGrid and SONI (2025).</strong> <em>Large Demand Facility Fault Ride-Through Issue and Proposed Solutions: Information Paper</em> (version 2.0, November 2025). EirGrid. (<a href="../29_references/#source-1027">1027, EirGrid, 2025</a>)</li>
+<li><strong>Cremona, E. (2026).</strong> <em>Data centres for grids: the potential impact of flexibility</em> (29 October 2026). Ember. (<a href="../29_references/#source-1028">1028, Cremona, 2026</a>)</li>
+<li><strong>Allsup, M. (2026).</strong> <em>A reality check on flexible data centers</em> (20 January 2026). Latitude Media. (<a href="../29_references/#source-1029">1029, Allsup, 2026</a>)</li>
+<li><strong>CMS Hasche Sigle (2026).</strong> <em>EnEfG-Novelle bringt Entlastung für Rechenzentren</em> (legal update). CMS Germany. (<a href="../29_references/#source-1030">1030, CMS Hasche Sigle, 2026</a>)</li>
+<li><strong>Bundesrepublik Deutschland (2023).</strong> <em>Gesetz zur Steigerung der Energieeffizienz in Deutschland (Energieeffizienzgesetz, EnEfG), § 11 Klimaneutrale Rechenzentren</em>. Bundesministerium der Justiz. (<a href="../29_references/#source-945">945, Bundesrepublik Deutschland, 2023</a>)</li>
+<li><strong>Deutscher Bundestag (2026).</strong> <em>Gesetzentwurf der Bundesregierung: Gesetz zur Beschleunigung der Umsetzung der Energieeffizienzrichtlinie</em> (Drucksache 21/8027; news item hib 718/2026, 2026-09-17). Bundestag. (<a href="../29_references/#source-1031">1031, Deutscher Bundestag, 2026</a>)</li>
+<li><strong>Google (2026).</strong> <em>Google 2026 Environmental Report</em> (PDF, "Detailed disclosures", table of global and regional carbon-free energy). Google. (<a href="../29_references/#source-1032">1032, Google, 2026</a>)</li>
+<li><strong>Riepin, I. &amp; Brown, T. (2023).</strong> <em>On the means, costs, and system-level impacts of 24/7 carbon-free energy procurement</em> (arXiv:2403.07876, preprint submitted 2023-12-06; published 2024 in <em>Energy Strategy Reviews</em> 54, 101488, doi 10.1016/j.esr.2024.101488, journal details from a search listing only). arXiv. (<a href="../29_references/#source-1033">1033, Riepin &amp; Brown, 2023</a>)</li>
+<li><strong>Princeton Engineering (2024).</strong> <em>Buyer beware: most clean power purchasing strategies do little to cut emissions</em> (news report on Xu, Q., Jenkins, J. et al., <em>Joule</em>, January 2024, doi 10.1016/j.joule.2023.12.007; 2024-01-22). Princeton Engineering. (<a href="../29_references/#source-1034">1034, Princeton Engineering, 2024</a>)</li>
+<li><strong>Scholta, H. F. &amp; Blaschke, M. J. (2024).</strong> <em>Shedding light on green claims: the impact of a closer temporal alignment of supply and demand in voluntary green electricity markets</em> (MIT CEEPR Working Paper 2024-08, June 2024; not peer reviewed). MIT Center for Energy and Environmental Policy Research. (<a href="../29_references/#source-1035">1035, Scholta &amp; Blaschke, 2024</a>)</li>
+<li><strong>Matheson LLP (2026).</strong> <em>Large Energy Users Connection Policy Decision</em> (law-firm summary of CRU/2025236, February 2026). Matheson. (<a href="../29_references/#source-1036">1036, Matheson LLP, 2026</a>)</li>
+<li><strong>DLA Piper (2026).</strong> <em>New Irish Large Energy Users Connection Policy</em> (law-firm note, 2026-01-07). DLA Piper. (<a href="../29_references/#source-1037">1037, DLA Piper, 2026</a>)</li>
+<li><strong>Kennedy, R. (2026).</strong> <em>U.S. transformer market faces severe supply constraints as lead times extend to four years</em> (11 May 2026). pv magazine USA. (<a href="../29_references/#source-1038">1038, Kennedy, 2026</a>)</li>
+<li><strong>Blum, J. (2026).</strong> <em>Meta orders 10 gas-fired power plants for its Hyperion AI campus in rural Louisiana, more than triple the initial plan</em> (27 March 2026). Fortune. (<a href="../29_references/#source-1039">1039, Blum, 2026</a>)</li>
+<li><strong>Data Center Frontier (2025).</strong> <em>Crusoe adds 4.5 GW natural gas to fuel AI, expands Abilene data center to 1.2 GW</em> (24 March 2025). (<a href="../29_references/#source-1040">1040, Data Center Frontier, 2025</a>)</li>
+<li><strong>World Nuclear News (2023).</strong> <em>Idaho SMR project terminated</em> (9 November 2023). World Nuclear Association. (<a href="../29_references/#source-1041">1041, World Nuclear News, 2023</a>)</li>
+<li><strong>Nuclear News (2026).</strong> <em>NextEra considers new nuclear, progresses on restart</em> (28 January 2026). American Nuclear Society. (<a href="../29_references/#source-1042">1042, Nuclear News, 2026</a>)</li>
+<li><strong>Constellation Energy (2024).</strong> <em>Constellation to launch Crane Clean Energy Center, restoring jobs and carbon-free power to the grid</em> (20 September 2024). (<a href="../29_references/#source-1043">1043, Constellation Energy, 2024</a>)</li>
+<li><strong>Nuclear Engineering International (2025).</strong> <em>Data4 secures nuclear power deal with EDF</em> (10 September 2025). (<a href="../29_references/#source-1044">1044, Nuclear Engineering International, 2025</a>)</li>
+<li><strong>Svenska kraftnät (2026).</strong> <em>Besked om nya stora elanslutningar pausas för att värna elförsörjningen</em> (news item, 2026-12-03). Svenska kraftnät. (<a href="../29_references/#source-909">909, Svenska kraftnät, 2026</a>)</li>
+<li><strong>Svenska kraftnät (2026).</strong> <em>Tilldelad, reserverad och ansökt effekt</em> (reviewed 2026-11-11). Svenska kraftnät, Aktörsportalen. (<a href="../29_references/#source-912">912, Svenska kraftnät, 2026</a>)</li>
+<li><strong>Energinet (2026).</strong> <em>Energinet indfører ny model for større tilslutninger og vil først underskrive nye nettilslutningsaftaler til efteråret</em> (27 May 2026). Energinet Elsystemansvar A/S, via Ritzau. (<a href="../29_references/#source-937">937, Energinet, 2026</a>)</li>
+<li><strong>Energinet (2026).</strong> <em>Energinet vil igen fordele kapacitet i transmissionsnettet</em> (13 November 2026). Energinet Elsystemansvar A/S, via Ritzau. (<a href="../29_references/#source-938">938, Energinet, 2026</a>)</li>
+<li><strong>Energinet (2026).</strong> <em>Ingen kapacitet til fordeling i kategori 3 og 4</em> (30 November 2026). Energinet Elsystemansvar A/S, via Ritzau. (<a href="../29_references/#source-940">940, Energinet, 2026</a>)</li>
+<li><strong>Deutscher Bundestag (2026).</strong> <em>Gesetzentwurf der Bundesregierung: Entwurf eines Gesetzes zur Beschleunigung der Umsetzung der Energieeffizienzrichtlinie</em> (Drucksache 21/8027, 2026-09-16). (<a href="../29_references/#source-1289">1289, Deutscher Bundestag, 2026</a>)</li>
+<li><strong>Deutscher Bundestag (2026).</strong> <em>Energieeffizienzrichtlinie: Gesetzentwurf der Bundesregierung in erster Lesung</em> (plenary text archive, first reading of 2026-09-24). (<a href="../29_references/#source-1290">1290, Deutscher Bundestag, 2026</a>)</li>
+<li><strong>Deutscher Bundestag (2026).</strong> <em>Anhörung zum Gesetzentwurf zur Beschleunigung der Umsetzung der Energieeffizienzrichtlinie</em> (hib 774/2026, 2026-10-05). (<a href="../29_references/#source-1291">1291, Deutscher Bundestag, 2026</a>)</li>
+<li><strong>Eversheds Sutherland (2025).</strong> <em>CRU Decision Paper Published on Large Energy Users Connection Policy</em> (law-firm note, 2025-12-16). (<a href="../29_references/#source-1292">1292, Eversheds Sutherland, 2025</a>)</li>
+<li><strong>Federal Energy Regulatory Commission (2026).</strong> <em>Order Directing the North American Electric Reliability Corporation to File Reliability Standard(s) Pertaining to Computational Load Integration</em> (Docket No. RD26-7-000, issued 2026-07-16). (<a href="../29_references/#source-1293">1293, Federal Energy Regulatory Commission, 2026</a>)</li>
+</ol>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../17_establishing_a_data_centre/" class="btn btn-neutral float-left" title="Establishing a data centre: site, grid, permits and time"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../19_heat_reuse_and_efficiency/" class="btn btn-neutral float-right" title="Heat reuse and efficiency: PUE, ERE and district heating">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Geonitab/ai-hardware" class="fa fa-code-fork" style="color: #fcfcfc"> ai-hardware</a>
+        </span>
+    
+    
+      <span><a href="../17_establishing_a_data_centre/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../19_heat_reuse_and_efficiency/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mermaid-init.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

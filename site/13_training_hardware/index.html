@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://aihardware.geon.se/13_training_hardware/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Training hardware: what building a model demands - AI Hardware at aihardware.geon.se</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../stylesheets/code-dark.css" rel="stylesheet" />
+        <link href="../stylesheets/series-colours.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Training hardware: what building a model demands";
+        var mkdocs_page_input_path = "13_training_hardware.md";
+        var mkdocs_page_url = "/13_training_hardware/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> AI Hardware at aihardware.geon.se
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">Overview</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="..">Welcome</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../book_structure/">Book Structure</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../BOOK_BLUEPRINT/">Book Blueprint and Chapter Briefs</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation_workflow/">Documentation and Architecture Contribution Workflow</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part I – The question</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_i_the_question/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../01_introduction/">Introduction: the question and the thesis</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../02_foundations/">Foundations: what AI computes, and how to measure it</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part II – Silicon: the architectures</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_ii_silicon/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../03_from_cpu_to_accelerator/">From CPU to accelerator: how AI hardware came about</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../04_gpus/">GPUs: the general-purpose parallel engine</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../05_tpus_and_custom_asics/">TPUs and custom ASICs: systolic arrays at hyperscale</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../06_dataflow_wafer_scale_and_fpgas/">Dataflow, wafer-scale and reconfigurable chips</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../07_cpus_npus_and_the_edge/">CPUs, NPUs and the edge</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../08_beyond_digital_silicon/">Beyond digital silicon: in-memory, analogue, photonic, neuromorphic and quantum</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part III – Memory, numbers and networks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_iii_memory_numbers_networks/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../09_memory/">Memory: bandwidth, capacity and the memory wall</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../10_numerical_formats/">Numerical formats, quantisation and sparsity</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../11_interconnect/">Interconnect: scale-up, scale-out and the fabric</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../12_systems_and_software/">Systems and software: servers, racks, compilers and lock-in</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part IV – Tokens</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../part_iv_tokens/">index</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Training hardware: what building a model demands</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#the-argument-in-eight-propositions">The argument in eight propositions</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#what-a-run-demands-compute-memory-and-traffic">What a run demands: compute, memory and traffic</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#utilisation-what-large-runs-reach-and-why-reports-do-not-compare">Utilisation: what large runs reach and why reports do not compare</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#failures-and-checkpoints-at-scale">Failures and checkpoints at scale</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#mlperf-training-the-audited-comparison-and-its-limits">MLPerf Training: the audited comparison and its limits</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#training-energy-a-worked-example-and-what-is-published">Training energy: a worked example and what is published</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#worked-example-the-energy-and-time-of-a-stated-run-on-two-generations">Worked example: the energy and time of a stated run on two generations</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#training-energy-as-published">Training energy as published</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#the-counter-position-training-is-a-small-share-of-lifetime-compute">The counter-position: training is a small share of lifetime compute</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#thresholds-what-the-ai-act-counts-and-what-1025-flop-takes">Thresholds: what the AI Act counts and what 10^25 FLOP takes</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#who-in-europe-can-train-what-and-how-large-the-clusters-are">Who in Europe can train what, and how large the clusters are</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#the-largest-clusters-as-reported">The largest clusters, as reported</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#european-systems-ai-factories-and-gigafactories">European systems, AI Factories and Gigafactories</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#what-this-means-for-a-buyer">What this means for a buyer</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#planning-a-run-in-practice">Planning a run in practice</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#practical-guide-checking-whether-a-planned-run-needs-a-notification-and-which-european-allocation-fits">Practical guide: checking whether a planned run needs a notification and which European allocation fits</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#across-the-usage-modes">Across the usage modes</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#nordvik-region-and-hansa-mutual">Nordvik Region and Hansa Mutual</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#summary">Summary</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#sources">Sources</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../14_inference_hardware/">Inference hardware: prefill, decode and serving</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../15_generations_of_tokens/">Generations of tokens: throughput, energy and cost per token</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part V – Infrastructure</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_v_infrastructure/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../16_power_and_cooling/">Power and cooling: from air to liquid</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../17_establishing_a_data_centre/">Establishing a data centre: site, grid, permits and time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../18_energy_supply/">Energy supply: grid, contracts, generation and flexibility</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../19_heat_reuse_and_efficiency/">Heat reuse and efficiency: PUE, ERE and district heating</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../20_supply_chain_and_geopolitics/">Supply chain and geopolitics: foundries, packaging, memory and controls</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part VI – Decisions</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_vi_decisions/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../21_economics/">Economics: total cost, utilisation and cost per token</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../22_law_regulation_and_reporting/">Law, regulation and reporting in Europe</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../23_operating_securing_and_retiring/">Operating, securing and retiring AI hardware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../24_choosing_hardware/">Choosing hardware: from workload to architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../25_practice_nordvik_and_hansa/">Practice: Nordvik Region and Hansa Mutual choose and build compute</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part VII – Conclusions</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_vii_conclusions/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../26_conclusions/">Conclusions: what follows for European organisations</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Appendices</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_appendices/">Appendices and Reference Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../27_glossary/">Glossary</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../28_appendix_a_code_examples/">Appendix A – Code examples</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../appendix_templates_and_tools/">Appendix B – Templates and tools</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../29_references/">References and Sources</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../30_about_the_author/">About the author</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://aihardware.geon.se/downloads/">Download</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">AI Hardware at aihardware.geon.se</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Part IV – Tokens</li>
+      <li class="breadcrumb-item active">Training hardware: what building a model demands</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Geonitab/ai-hardware/edit/master/docs/13_training_hardware.md">Edit on ai-hardware</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="training-hardware">Training hardware: what building a model demands</h1>
+<p>Training is the workload class <strong>W1 Train</strong>. It asks all five layers for everything at once: arithmetic from <strong>L1 Silicon</strong>, room for the model and its optimiser state in <strong>L2 Memory</strong>, traffic every step across <strong>L3 Interconnect</strong>, and, at the largest scale, a building and power (<strong>L4 Facility</strong>, <strong>L5 Energy</strong>) that may limit how many chips can run together. A <em>run</em> is a full pre-training or large fine-tuning job; an MLPerf entry is a <em>benchmark result</em>. Every quantitative claim is graded <strong>E1</strong> to <strong>E5</strong>. It bears on <strong>T0</strong>, whether the <strong>binding constraint</strong> moves from arithmetic to memory, fabric, building and power, and <strong>T1</strong>, whether fit beats rank (Chapters 4 to 8, 12 and 14 test T1; this chapter supplies one input). It reports what it found on <strong>T3</strong>, whose premises Chapters 16 and 17 test: buildings are slower than the vendor cadence of chips, because grid connection and construction take years and the buildings last decades, while vendors release a new generation about once a year (<em>expected</em>, from vendor cadence) and buyers keep accelerators for about five to six years (accounting life); the site and the power are decided before the chip. It touches <strong>T5</strong> through the question of who supplies the clusters on which European models are trained.</p>
+<p><em>Research question: What can be computed in advance about a training run, and what of the observed use and loss can be compared, and at what grade?</em> A second question, for the European reader, is taken up under its own heading: what the size and the energy of a run mean for an organisation that must decide whether to train, where and under which obligations.</p>
+<p><em>Answer in brief: A run's demands can be computed in advance: about 6 FLOP per parameter per token and about 16 bytes of model state per parameter. Completed runs report 38% to about 47% model FLOPs utilisation and vendor-run benchmarks up to 56%; large runs are interrupted every few hours at 16,000 GPUs; the sources do not say which layer accounts for the lost share. MLPerf Training, the audited comparison this chapter found, times slices and almost never measures energy. Where fleets were measured, inference was the larger share and training 20% to 40%, before large language model serving; for developers the evidence is mixed. This chapter supplies no test of T0; T1 is open; T3 has no evidence here either way.</em></p>
+<p><img alt="Diagram of a training run's demands: model size and token count set compute and memory, and each parallelism family places its traffic on the scale-up fabric, the scale-out fabric or both" src="../images/diagram_13_training_demands.png" /></p>
+<p><em>Figure 13.1: From model size and token count to compute, memory and fabric demand. Expert parallelism is drawn on both fabrics: the scale-up fabric is its preferred place, and the scale-out fabric carries it once it spans nodes, as in the DeepSeek-V3 run that the text describes. Illustrative. Source: the book's own arrangement of sources cited in the text.</em></p>
+<p>The chapter covers pre-training and large-scale fine-tuning of language models; collectives (Chapter 11), inference (Chapter 14), the ledger record (Chapter 15), power (Chapter 16) and the AI Act duties (Chapter 22) belong to their chapters. Statuses are as of 4 December 2026. For MLPerf and the TOP500, E1 here means a result published under a stated method and audited or listed by the body that runs the benchmark; the submitter is a vendor or an operator, so neither meets the independence that T1's falsifier asks for.</p>
+<h2 id="the-argument-in-eight-propositions">The argument in eight propositions</h2>
+<ol>
+<li>A run's compute, memory and traffic can be sized in advance, which fixes the class of cluster needed.</li>
+<li>Completed runs report 38% to about 47% of peak arithmetic as model FLOPs utilisation, and vendor-run benchmarks up to 56%; the sources do not say which layer accounts for the rest, and the reports are not like for like.</li>
+<li>At 16,000 GPUs failure is a design input; effective time above 90% needs a blocking checkpoint cost of about 30 seconds or less (E5; 5-minute restart, mean time between failures of 3.1 hours, exponential failures), met by writing first to host memory.</li>
+<li>MLPerf Training is the audited comparison this chapter found; it times slices, mixes silicon with software year and rarely measures energy.</li>
+<li>Training energy is not published in comparable form; any figure is an estimate whose boundary must be stated.</li>
+<li>"Training is a small share of lifetime compute" is not what the two fleets measured show (training 20% to 40%, before large language model serving); for non-developers it is the book's reasoning, and for developers the evidence is mixed.</li>
+<li>The AI Act counts cumulative training compute by a method the guidelines do not settle for a mixture of experts; 10^25 FLOP is about 12 days of all of JUPITER Booster under stated assumptions.</li>
+<li>European public systems have been used for mid-size runs (10^22 to 10^24 FLOP); no source examined documents a 10^25 run on one, and the AI Gigafactories are a call, not capacity.</li>
+</ol>
+<h2 id="what-a-run-demands-compute-memory-and-traffic">What a run demands: compute, memory and traffic</h2>
+<p>Kaplan et al. estimate the non-embedding training compute of a dense transformer as C ≈ 6N FLOP per training token, two for the forward pass and about four for the backward pass (<a href="../29_references/#source-18">18, Kaplan et al., 2020</a>). Hoffmann et al. adopt 6ND for N parameters and D tokens and found it within 0.99 to 1.10 of their exact count up to 6.8 billion parameters (<a href="../29_references/#source-19">19, Hoffmann et al., 2022</a>). It reproduces Meta's figure for Llama 3 405B: 6 × 405 × 10^9 × 15.6 × 10^12 = 3.79 × 10^25 FLOP against 3.8 × 10^25 stated (<a href="../29_references/#source-15">15, Llama Team, 2024</a>) (E5). The rule omits embeddings and context-dependent terms and was checked only on dense models.</p>
+<p>For a mixture of experts, compute follows the activated parameters (<a href="../29_references/#source-692">692, Fedus et al., 2022</a>). DeepSeek-V3 has 671 billion parameters of which 37 billion are activated per token, trained on 14.8 trillion tokens (<a href="../29_references/#source-22">22, DeepSeek-AI, 2024</a>). 6ND on the activated parameters gives 3.29 × 10^24 FLOP; on the total parameters it gives 5.96 × 10^25, 18 times more and above 10^25. Both are derivations (E5); no source read states either as the rule for sparse models.</p>
+<p>For mixed-precision training with Adam, model state takes 2Ψ bytes for 16-bit parameters, 2Ψ for gradients and 12Ψ for optimiser states (a 32-bit parameter copy, momentum and variance), so 16Ψ bytes for Ψ parameters, before activations (<a href="../29_references/#source-688">688, Rajbhandari et al., 2020</a>). A recipe, not a law: DeepSeek-V3 keeps the Adam moments in BF16 (<a href="../29_references/#source-22">22, DeepSeek-AI, 2024</a>).</p>
+<p><strong>A worked sizing.</strong> Take a dense model of 70 billion parameters on 1.4 trillion tokens, the shape of Chinchilla (20 tokens per parameter) (<a href="../29_references/#source-19">19, Hoffmann et al., 2022</a>). The utilisation of 0.4 is an assumption, near the 38% to 43% Llama 3 reports (<a href="../29_references/#source-15">15, Llama Team, 2024</a>); 989 TFLOP/s is the dense BF16 peak that the Commission's guidelines use for the H100 (<a href="../29_references/#source-726">726, European Commission, 2025</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Arithmetic</th>
+<th>Result</th>
+<th>Grade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Training compute</td>
+<td>6 × 70 × 10^9 × 1.4 × 10^12</td>
+<td>5.88 × 10^23 FLOP</td>
+<td>E5</td>
+</tr>
+<tr>
+<td>Model state</td>
+<td>16 B × 70 × 10^9</td>
+<td>1.12 TB; at least 14 accelerators of 80 GB with no headroom, more in practice, before activations</td>
+<td>E5</td>
+</tr>
+<tr>
+<td>Accelerator-hours</td>
+<td>5.88 × 10^23 / (989 × 10^12 × 0.4 × 3,600)</td>
+<td>4.13 × 10^5 H100-hours</td>
+<td>E5</td>
+</tr>
+<tr>
+<td>Wall clock, 1,024 GPUs</td>
+<td>4.13 × 10^5 / 1,024 / 24</td>
+<td>16.8 days</td>
+<td>E5</td>
+</tr>
+<tr>
+<td>Wall clock, 4,096 GPUs</td>
+<td>4.13 × 10^5 / 4,096 / 24</td>
+<td>4.2 days</td>
+<td>E5</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 13.1: A worked sizing of a 70-billion-parameter dense model on 1.4 trillion tokens. Illustrative; derived (E5). Source: the book's arithmetic from Kaplan et al. (2020), Rajbhandari et al. (2020) and the Commission's guidelines.</em></p>
+<p>The wall-clock rows assume linear scaling and no failures (Appendix A, section A.13.1).</p>
+<p>Parallelism spreads compute and state over chips, and each family puts a different load on the fabric. Chapter 11 owns collectives and topologies; the table gives each family's demand only.</p>
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th>What is split</th>
+<th>Traffic</th>
+<th>Preferred placement</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data, with ZeRO</td>
+<td>The batch; replicas of the model</td>
+<td>Gradient reduction of 2Ψ elements per device per step in the baseline and in ZeRO stages 1 and 2 (optimiser states, then gradients, partitioned); 3Ψ in stage 3, which also partitions parameters</td>
+<td>Scale-out</td>
+<td>(<a href="../29_references/#source-688">688, Rajbhandari et al., 2020</a>)</td>
+</tr>
+<tr>
+<td>Tensor</td>
+<td>Each layer</td>
+<td>Two all-reduces per layer forward and two backward</td>
+<td>Inside the scale-up domain; the source's rule is a degree up to the GPUs per server, and a 72-GPU rack enlarges the domain (the book's reading)</td>
+<td>(<a href="../29_references/#source-210">210, Narayanan et al., 2021</a>)</td>
+</tr>
+<tr>
+<td>Pipeline</td>
+<td>Layers into stages</td>
+<td>Activations between consecutive stages; bubble time of (p−1)/m of ideal compute time</td>
+<td>Across servers</td>
+<td>(<a href="../29_references/#source-210">210, Narayanan et al., 2021</a>), (<a href="../29_references/#source-690">690, Huang et al., 2019</a>)</td>
+</tr>
+<tr>
+<td>Expert</td>
+<td>Experts over devices</td>
+<td>All-to-all dispatch and combine; cost grows with the square root of the device count in GShard</td>
+<td>The densest fabric available; DeepSeek-V3 spans eight nodes</td>
+<td>(<a href="../29_references/#source-691">691, Lepikhin et al., 2020</a>), (<a href="../29_references/#source-22">22, DeepSeek-AI, 2024</a>)</td>
+</tr>
+<tr>
+<td>Sequence or context (Ulysses design)</td>
+<td>The sequence dimension</td>
+<td>Two all-to-alls around attention; constant volume if sequence length and devices grow together</td>
+<td>Scale-up; the head count bounds the degree of this design (the book's inference)</td>
+<td>(<a href="../29_references/#source-706">706, Jacobs et al., 2023</a>)</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 13.2: What each parallelism family splits and what it sends over the fabric. Source: as cited in each row.</em></p>
+<p>With p pipeline stages and m micro-batches the bubble time is (p−1)/m of the ideal compute time, for a non-interleaved schedule with equal stage times; the idle share of the step is (p−1)/(m+p−1) (<a href="../29_references/#source-210">210, Narayanan et al., 2021</a>). For 16 stages that is 19.0% at 64 micro-batches and 5.5% at 256 (assumed counts, the book's arithmetic, E5); interleaving divides the bubble by the number of chunks.</p>
+<p>Real runs combine the families. Llama 3 405B used tensor 8, pipeline 16, context 1 and data 128 on 16,384 GPUs at 8,192 tokens, and context 16 and data 8 at 131,072 (<a href="../29_references/#source-15">15, Llama Team, 2024</a>). DeepSeek-V3 used 16-way pipeline, ZeRO-1 data parallelism and 64-way expert parallelism over eight nodes with no tensor parallelism, with NVLink at 160 GB/s against 50 GB/s of InfiniBand (<a href="../29_references/#source-22">22, DeepSeek-AI, 2024</a>); its expert traffic crosses the scale-out network. The sources support a weaker statement than a clean split: tensor traffic inside the scale-up domain, expert traffic on the densest fabric the layout allows.</p>
+<h2 id="utilisation-what-large-runs-reach-and-why-reports-do-not-compare">Utilisation: what large runs reach and why reports do not compare</h2>
+<p>Model FLOPs utilisation (MFU, defined in Chapter 2) is observed model FLOP/s over theoretical peak; hardware FLOPs utilisation (HFU) also counts recomputed activations (<a href="../29_references/#source-17">17, Chowdhery et al., 2022</a>). Every row below is developer-reported (E4) unless marked.</p>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Year</th>
+<th>Hardware and scale</th>
+<th>Reported</th>
+<th>Limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PaLM 540B</td>
+<td>2022</td>
+<td>6,144 TPU v4</td>
+<td>MFU 46.2%, HFU 57.8% (<a href="../29_references/#source-17">17, Chowdhery et al., 2022</a>)</td>
+<td>Comparison rows for other models are PaLM's recomputations</td>
+</tr>
+<tr>
+<td>Megatron-LM, 1T</td>
+<td>2021</td>
+<td>3,072 A100</td>
+<td>502 PFLOP/s, 52% of peak per GPU, a throughput share and not a stated MFU (<a href="../29_references/#source-210">210, Narayanan et al., 2021</a>)</td>
+<td>NVIDIA's own system; a time estimate, not a completed run</td>
+</tr>
+<tr>
+<td>Megatron-LM, sequence parallelism</td>
+<td>2022</td>
+<td>A100; 2,240 GPUs for 530B</td>
+<td>MFU 41.5% to 56.3%; 54.2% at 2,240 GPUs; HFU up to 57.0% (<a href="../29_references/#source-689">689, Korthikanti et al., 2022</a>)</td>
+<td>Vendor-run</td>
+</tr>
+<tr>
+<td>OPT-175B</td>
+<td>2022</td>
+<td>992 A100</td>
+<td>147 TFLOP/s per GPU, 47% of 312 (E5, the book's derivation) (<a href="../29_references/#source-693">693, Zhang et al., 2022</a>)</td>
+<td>No MFU stated</td>
+</tr>
+<tr>
+<td>BLOOM 176B</td>
+<td>2022</td>
+<td>384 A100</td>
+<td>156 TFLOP/s, about half of peak (<a href="../29_references/#source-694">694, BigScience Workshop, 2022</a>)</td>
+<td>Fastest configuration, not the run average</td>
+</tr>
+<tr>
+<td>MegaScale, 175B</td>
+<td>2024</td>
+<td>12,288 Ampere GPUs</td>
+<td>MFU 55.2%, down from 59.1% as GPUs grow at fixed batch (<a href="../29_references/#source-600">600, Jiang et al., 2024</a>)</td>
+<td>Production MFU not reported</td>
+</tr>
+<tr>
+<td>Llama 3 405B</td>
+<td>2024</td>
+<td>8,192 and 16,384 H100</td>
+<td>BF16 MFU 43%, 41% and 38% at 131,072 tokens; 430, 400 and 380 TFLOP/s (<a href="../29_references/#source-15">15, Llama Team, 2024</a>)</td>
+<td>Peak value not stated; the TFLOP/s are 43.5%, 40.4% and 38.4% of 989, so the 41% does not follow from 989</td>
+</tr>
+<tr>
+<td>Olmo 3</td>
+<td>2025</td>
+<td>H100</td>
+<td>About 43% (7B) and 41% (32B) (<a href="../29_references/#source-695">695, Olmo Team, 2025</a>)</td>
+<td>Denominator not quoted</td>
+</tr>
+<tr>
+<td>DeepSeek-V3</td>
+<td>2024</td>
+<td>2,048 H800, FP8</td>
+<td>No MFU; 343 TFLOP/s per GPU averaged over the 2.664 million pre-training GPU-hours (E5; 328 on the 2.788 million total) (<a href="../29_references/#source-22">22, DeepSeek-AI, 2024</a>)</td>
+<td>Not an MFU: FP8 and BF16 mixed, H800 peak not read</td>
+</tr>
+<tr>
+<td>Llama 4 Behemoth</td>
+<td>2025</td>
+<td>32K GPUs, FP8</td>
+<td>390 TFLOP/s per GPU (<a href="../29_references/#source-704">704, Meta, 2025</a>)</td>
+<td>No GPU model, peak or MFU; "still training" in April 2025, later status not verified</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 13.3: Reported utilisation of large training runs. Developer-reported (E4) unless marked. Source: as cited in each row.</em></p>
+<p>The highest stated MFU is 56.3% (Korthikanti et al., A100), then 55.2% (MegaScale); the lowest are the large open reports on H100 at 38% to 43%. The 57.0% and 57.8% are HFU. No source examined measures an LLM run's MFU independently of its developer. The 38% to 56% is the set of rows in this table; for completed runs it is 38% to about 47% (PaLM, Llama 3, Olmo 3, OPT), and the higher values are vendor-run throughput benchmarks, a time estimate and MegaScale. Chapter 2's 21.3% to 46.2% is a narrower set: the models of the PaLM table (GPT-3, Gopher, Megatron-Turing NLG, PaLM) with Llama 3. The ranges differ because the sets differ, not because a source disagrees.</p>
+<p>Four things keep the numbers apart. The formula differs (PaLM's 46.2% is 45.7% without attention FLOPs). The denominator differs: a reseller's copy of NVIDIA's September 2022 H100 datasheet shows 2,000 TFLOP/s "with sparsity" and says the figure is half without (<a href="../29_references/#source-738">738, NVIDIA, 2022</a>). The precision differs: the GH200 datasheet gives 1,979 TFLOP/s dense for FP8 against 990 for BF16 (<a href="../29_references/#source-519">519, NVIDIA Corporation, 2025</a>), so the same FLOP/s is half the MFU against an FP8 peak, and DeepSeek-V3 and Llama 4 train in FP8. An MFU does not rank chips.</p>
+<p>Dividing 3.8 × 10^25 FLOP by the 30.84 million H100 GPU-hours on Meta's model card (<a href="../29_references/#source-710">710, Meta, n.d.</a>) gives 342 TFLOP/s per GPU over the run (E5), 34.6% of 989, below the paper's 380 to 430. Effective time of 90% would explain the low end (380 × 0.9 = 342) but not the high end, and the model card's hours may include other stages; the residual is unverified. For T0 this limits what can be said. Between PaLM (46%, TPU v4) and Llama 3 (38% to 43%, H100) reported MFU fell as peak per chip grew, but formula, precision and denominator differ, so the pair is not a trend. A run at 40% of peak shows that peak arithmetic is not what runs achieve; it does not show which layer limits them, because achievable matrix throughput sits below peak (power-capped clocks, kernels bound by <strong>L2 Memory</strong>, non-matrix operations) and no source decomposes the remaining 60% into those, communication, pipeline idle time, imbalance and restarts.</p>
+<h2 id="failures-and-checkpoints-at-scale">Failures and checkpoints at scale</h2>
+<p>In a 54-day snapshot of Llama 3 405B pre-training on 16K H100, Meta recorded 466 job interruptions, 47 planned and 419 unexpected; about 78% of the unexpected ones were attributed to confirmed or suspected hardware, manual intervention was needed three times, and effective training time stayed above 90% (E4) (<a href="../29_references/#source-15">15, Llama Team, 2024</a>). That is 7.8 unexpected interruptions a day, one every 3.1 hours, or one per roughly 50,000 GPU-hours (E5, assuming all 16,384 GPUs ran throughout). MegaScale restarted more than 100 times on more than 10,000 GPUs (<a href="../29_references/#source-600">600, Jiang et al., 2024</a>). Meta's cluster study projects a mean time to failure of 1.8 hours for a 16,384-GPU job and 0.23 hours for 131,072 GPUs (E2; an extrapolation from a failure model on A100 clusters) (<a href="../29_references/#source-699">699, Kokolis et al., 2025</a>). Silent data corruption is 6 of the 419; wider evidence is on CPUs (<a href="../29_references/#source-696">696, Dixit et al., 2021</a>), (<a href="../29_references/#source-697">697, Hochschild et al., 2021</a>); Chapter 23 owns reliability.</p>
+<p><strong>Checkpoint arithmetic.</strong> A checkpoint of a 405-billion-parameter dense model holding the 32-bit parameter copy and the two Adam moments (12 bytes per parameter) is 4.86 TB; with the full 16 bytes 6.48 TB, or 297 to 396 MB per GPU over 16,384 GPUs, inside the 1 MB to 4 GB per GPU that Llama 3 reports; its file system sustained 2 TB/s, and checkpoint writes were bursty (<a href="../29_references/#source-15">15, Llama Team, 2024</a>). At 2 TB/s, which no single job gets on a shared system, 4.86 TB takes 2.4 s; at 100 GB/s, 49 s; at 10 GB/s, 486 s (E5).</p>
+<p>For write cost δ, mean time to failure M and restart time R, Kokolis et al. use checkpoint intervals they name after Young and Daly (<a href="../29_references/#source-699">699, Kokolis et al., 2025</a>); the primary papers were not read. The first-order rule gives an interval τ = √(2δM) and a lost fraction of about δ/τ + τ/(2M), plus R/M. It holds when δ and τ are small against M. The table therefore also gives the exact value for exponential failures, effective time = τ / (M e^(R/M) (e^((τ+δ)/M) − 1)), at the best interval (E5; the book's derivation, with a 5-minute restart assumed).</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>First-order interval</th>
+<th>First-order effective time</th>
+<th>Exact best interval</th>
+<th>Exact effective time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M = 1.8 h, write 300 s</td>
+<td>33 min</td>
+<td>0.65</td>
+<td>30 min</td>
+<td>0.69</td>
+</tr>
+<tr>
+<td>M = 2.5 h, write 10 s</td>
+<td>7 min</td>
+<td>0.92</td>
+<td>7 min</td>
+<td>0.92</td>
+</tr>
+<tr>
+<td>M = 3.1 h (Llama 3 observed), write 300 s</td>
+<td>43 min</td>
+<td>0.74</td>
+<td>40 min</td>
+<td>0.76</td>
+</tr>
+<tr>
+<td>M = 3.1 h, write 60 s</td>
+<td>19 min</td>
+<td>0.87</td>
+<td>19 min</td>
+<td>0.88</td>
+</tr>
+<tr>
+<td>M = 3.1 h, write 30 s</td>
+<td>14 min</td>
+<td>0.90</td>
+<td>13 min</td>
+<td>0.90</td>
+</tr>
+<tr>
+<td>M = 3.1 h, write 10 s</td>
+<td>8 min</td>
+<td>0.93</td>
+<td>8 min</td>
+<td>0.93</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 13.4: Checkpoint interval and effective time under first-order and exact failure models. Illustrative; derived (E5). Source: the book's derivation, with the failure model of Kokolis et al. (2025).</em></p>
+<p>The second row agrees with Kokolis et al., who find that an effective training time ratio of 0.9 at about 12,000 GPUs needs a write overhead of about 10 seconds (an analytical model on A100 clusters). At the observed Llama 3 rate (E5), effective time above 90% needs a blocking checkpoint cost of about 30 seconds or less, if Meta's metric is defined like this model's. Writing 4.86 TB in 30 seconds needs about 160 GB/s, 8% of the 2 TB/s that Llama 3's whole file system sustained, and the operators wrote first to memory: MegaScale writes each worker's state to host memory, resumes training and moves it to storage in the background (<a href="../29_references/#source-600">600, Jiang et al., 2024</a>); Google replaced periodic writes to storage with in-memory copies and raised the goodput of its largest Gemini job from 85% to 97% (<a href="../29_references/#source-372">372, Gemini Team, 2023</a>); PyTorch offers an asynchronous save (<a href="../29_references/#source-705">705, PyTorch, 2026</a>). The requirement is a write time to host memory with a drain rate to storage that keeps up, and software that overlaps them; peak storage bandwidth is a sizing item, not the specification.</p>
+<p>Llama 3 also reports instant power swings of tens of megawatts when all GPUs wait for a checkpoint or restart together, a developer statement without data (E4) (<a href="../29_references/#source-15">15, Llama Team, 2024</a>). 16,384 GPUs at the DGX H100 node maximum of 1.275 kW draw about 21 MW (E5), so a swing of tens of megawatts is of the order of the whole IT load. No source examined measures a training load profile; Chapter 16 takes up the grid side.</p>
+<h2 id="mlperf-training-the-audited-comparison-and-its-limits">MLPerf Training: the audited comparison and its limits</h2>
+<p>MLPerf Training measures wall-clock time to a stated quality target; the Closed division requires the reference model and the Available category admits only components that can be bought or rented (<a href="../29_references/#source-33">33, MLCommons, 2026</a>). Results are E1 in the sense stated above. The v5.0 round of 4 June 2025 introduced Llama 3.1 405B pre-training (<a href="../29_references/#source-230">230, MLCommons, 2025</a>); v6.0 followed on 16 June 2026 (<a href="../29_references/#source-180">180, MLCommons, 2026</a>); v6.1 of 16 November 2026 had 153 systems and 250 results, with the largest Closed systems at 10,240 GPUs and 8,192 TPU7x chips, and retired the 405B benchmark because large dense models "are no longer representative of large-scale pretraining" (<a href="../29_references/#source-35">35, MLCommons, 2026</a>), (<a href="../29_references/#source-707">707, MLCommons, 2026</a>). The last dense-model results are those of v6.0. Only MLPerf Training was searched.</p>
+<p>The limits are specific.</p>
+<ul>
+<li><strong>A slice, not a run.</strong> The 405B benchmark resumes from a trained checkpoint and stops at a log perplexity of 5.6; the median of three runs counts (<a href="../29_references/#source-709">709, Liu et al., 2025</a>), (<a href="../29_references/#source-30">30, MLCommons, 2026</a>).</li>
+<li><strong>Who runs it.</strong> Entries come mostly from vendors and cloud partners on their own systems at sizes they choose (the book's reading of the submitter field) (<a href="../29_references/#source-708">708, MLCommons, 2026</a>). All Llama 3.1 405B rows are NVIDIA-based; no AMD or Google result exists for it, nor for DeepSeek-V3 on AMD.</li>
+<li><strong>Precision.</strong> The rules require the lowest precision used to be logged only from v6.1 (<a href="../29_references/#source-30">30, MLCommons, 2026</a>); the v5.0 rows carry no precision field, and none is claimed for them.</li>
+<li><strong>Software year.</strong> On the same 512-GPU GB200 configuration the time fell from 121.76 minutes in v5.0 to 84.94 in v5.1, 30.2% less, with newer software and no hardware change.  Two v5.0 submitters on the same hardware differ by 0.55% (<a href="../29_references/#source-708">708, MLCommons, 2026</a>).</li>
+<li><strong>Energy.</strong> MLPerf Power is optional: five energy-measured Closed training rows since v5.0, none for Llama 3.1 405B or DeepSeek-V3 (<a href="../29_references/#source-708">708, MLCommons, 2026</a>). Its boundary is the system under test, without PUE (<a href="../29_references/#source-28">28, Tschand et al., 2025</a>).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Accelerator</th>
+<th>Round</th>
+<th>Submitter</th>
+<th>Minutes to target</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H100 SXM5 80 GB</td>
+<td>v5.0</td>
+<td>NVIDIA</td>
+<td>269.12</td>
+<td>NeMo 25.01; 64 nodes of 8</td>
+</tr>
+<tr>
+<td>H200 SXM 141 GB</td>
+<td>v5.1</td>
+<td>Nebius</td>
+<td>237.61</td>
+<td>NeMo 25.01; cloud</td>
+</tr>
+<tr>
+<td>GB200</td>
+<td>v5.0</td>
+<td>NVIDIA</td>
+<td>121.76</td>
+<td>NeMo 25.04; 128 nodes of 4</td>
+</tr>
+<tr>
+<td>GB200</td>
+<td>v5.0</td>
+<td>CoreWeave, IBM, NVIDIA</td>
+<td>121.09</td>
+<td>Cloud</td>
+</tr>
+<tr>
+<td>GB200</td>
+<td>v5.1</td>
+<td>NVIDIA</td>
+<td>84.94</td>
+<td>NeMo 25.09</td>
+</tr>
+<tr>
+<td>GB300</td>
+<td>v5.1</td>
+<td>NVIDIA</td>
+<td>64.61</td>
+<td></td>
+</tr>
+<tr>
+<td>GB300</td>
+<td>v6.0</td>
+<td>NVIDIA</td>
+<td>58.34</td>
+<td>nvfp4 recorded</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 13.5: Minutes to target for Llama 3.1 405B pre-training slice on 512 accelerators, MLPerf Training. Source: MLCommons (2026), results dashboard (<a href="../29_references/#source-708">708, MLCommons, 2026</a>); E1 (audited, vendor-run).</em></p>
+<p>The closest same-round, same-size pair is H100 and GB200 in v5.0, 269.12 against 121.76 minutes, a ratio of 2.21 (derived from E1 times). Both are NVIDIA submissions with different NeMo releases (25.01 and 25.04), so it is not shown to be a silicon effect. If software alone had cut the time as much as between v5.0 and v5.1 on GB200 (a factor of 1.43), the silicon-only ratio would be 1.54; the silicon share lies between about 1.5 and 2.2 (E5, the book's inference). Ratios across rounds (H200 over GB200 in v5.1, 2.80; H200 over GB300 in v5.1, 3.68; H100 v5.0 over GB300 v6.0, 4.61) mix silicon, software, precision and submitter.</p>
+<p>Two comparisons across chip families exist, both on other benchmarks. On DeepSeek-V3 in v6.1, 8,192 GB300 took 1.53 minutes and 8,192 TPU7x 1.70, 11% apart, both vendor-run, Google on a single interconnect slice, with no energy or cost. On the 8B benchmark at eight accelerators, vendor-tuned, the AMD MI355X took 86.84 to 92.83 minutes in v6.0 against 82.21 to 85.37 for B200, 5.6% to 8.7% longer; in v6.1 it took 72.94 to 78.34, inside the 69.68 to 78.25 range of eight B300, so that gap had closed, while the 8-accelerator GB300 rows (52.40 to 63.68) and Rubin rows (36.24 to 38.22) stayed faster (NVIDIA states that Vera Rubin NVL72 has shipped; no delivery count is public). A 128-accelerator MI355X entry took 14.07 minutes (Crusoe, cloud, over Ethernet) (<a href="../29_references/#source-708">708, MLCommons, 2026</a>). This is audited evidence on one small, vendor-tuned benchmark; it does not test fit across W1 at scale.</p>
+<h2 id="training-energy-a-worked-example-and-what-is-published">Training energy: a worked example and what is published</h2>
+<h3 id="worked-example-the-energy-and-time-of-a-stated-run-on-two-generations">Worked example: the energy and time of a stated run on two generations</h3>
+<p>The run is the Llama 3.1 405B slice of MLPerf Training on 512 accelerators, H100 against GB200, both in v5.0. The times are E1. No audited energy exists for this benchmark, so the energy is built from vendor ratings (E3): an estimate (E5), not a measurement, for a slice and not a full run. The ratings are ceilings or nominal design figures, not guaranteed bounds. The H100 input is 10.2 kW maximum for a DGX H100 node of eight GPUs, 1.275 kW per GPU, with host CPUs, memory and fans but without scale-out switches or cooling (<a href="../29_references/#source-718">718, NVIDIA, n.d.</a>); the submission's node is assumed to be of that class. The GB200 input is about 120 kW nominal for an NVL72 rack of 72 GPUs, 1.667 kW per GPU, including NVLink switch trays and Grace CPUs but not the cooling plant or scale-out network (<a href="../29_references/#source-149">149, NVIDIA Corporation, 2026</a>); NVIDIA later gives 125 kW provisioned, and 90 kW with a software power limit, vendor-reported for an inference workload (<a href="../29_references/#source-741">741, NVIDIA, 2026</a>); provisioned is not drawn power, and Chapter 16 governs the rack-power figures of this book. The measured anchor is a GPT-3 run in v4.0 on 512 H100 that drew about 973 W per GPU at the AC system boundary (<a href="../29_references/#source-708">708, MLCommons, 2026</a>): E1 for its own run, E5 as applied here, because the benchmark, round and software year differ.</p>
+<pre><code class="language-python">&quot;&quot;&quot;Energy bracket for the MLPerf Training Llama 3.1 405B slice on 512 accelerators.
+Time: derived from E1 (MLPerf Training, Closed, Available; source 1335). Power: E3 ratings
+(1356, 1359, 1392) or one E1 measurement of another run (1335). Results: E5, estimates.
+They are not measurements and not a full training run.&quot;&quot;&quot;
+
+N = 512  # accelerators in each submission
+MINUTES = {&quot;H100 v5.0&quot;: 269.12, &quot;GB200 v5.0&quot;: 121.76}
+KW = {  # kW per accelerator and where the boundary lies
+    &quot;H100 node maximum&quot;: (10.2 / 8, &quot;DGX H100 node maximum: no switches&quot;),
+    &quot;H100 measured, other run&quot;: (0.973, &quot;system under test, GPT-3 v4.0, 512 H100&quot;),
+    &quot;GB200 rack provisioned&quot;: (125 / 72, &quot;NVL72 rack provisioned: includes NVLink trays, Grace&quot;),
+    &quot;GB200 rack nominal&quot;: (120 / 72, &quot;NVL72 rack nominal design figure&quot;),
+    &quot;GB200 rack limited&quot;: (90 / 72, &quot;NVL72 with software power limit (vendor-reported)&quot;),
+}
+PAIRS = [(&quot;H100 node maximum&quot;, &quot;GB200 rack provisioned&quot;),  # ratings against ratings
+         (&quot;H100 measured, other run&quot;, &quot;GB200 rack nominal&quot;)]  # measured against nominal
+
+def kwh(label):
+    run = label.split()[0] + &quot; v5.0&quot;
+    return N * KW[label][0] * MINUTES[run] / 60
+
+for label, (kw, boundary) in KW.items():
+    print(f&quot;{label:26s} {N * kw:6.1f} kW {kwh(label):6.0f} kWh  [{boundary}]&quot;)
+print(f&quot;time ratio H100/GB200, same round: {MINUTES['H100 v5.0'] / MINUTES['GB200 v5.0']:.2f}&quot;)
+for a, b in PAIRS:
+    print(f&quot;energy ratio {a} / {b}: {kwh(a) / kwh(b):.2f}&quot;)
+print(f&quot;sensitivity, GB200 limited to 90 kW: {kwh('H100 node maximum') / kwh('GB200 rack limited'):.2f}&quot;
+      f&quot; and {kwh('H100 measured, other run') / kwh('GB200 rack limited'):.2f}&quot;)
+print(f&quot;eight whole racks at 125 kW: {8 * 125 * MINUTES['GB200 v5.0'] / 60:.0f} kWh&quot;)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Boundary pair</th>
+<th>H100 side</th>
+<th>GB200 side</th>
+<th>Energy ratio</th>
+<th>Direction of bias</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ratings against ratings</td>
+<td>DGX H100 node maximum, 652.8 kW, 2,928 kWh</td>
+<td>NVL72 rack provisioned at 125 kW, 888.9 kW, 1,804 kWh</td>
+<td>1.62</td>
+<td>Each side is a ceiling that overstates draw by an unknown amount. The rack figure includes the NVLink switch trays, which the node figure matches only inside the node; both include host CPUs, so the boundaries differ in the switch fabric and the direction is unknown</td>
+</tr>
+<tr>
+<td>Measured against nominal</td>
+<td>973 W per GPU from another run, 498.2 kW, 2,234 kWh</td>
+<td>NVL72 nominal at 120 kW, 853.3 kW, 1,732 kWh</td>
+<td>1.29</td>
+<td>The H100 figure is an AC wall measurement of an older benchmark; the GB200 figure is a design figure. Direction unknown</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 13.6: Energy ratio of the H100 and GB200 slices under two boundary pairs. Illustrative; derived (E5). Source: the book's arithmetic from NVIDIA ratings and MLCommons results.</em></p>
+<p>The time is 2.21 times shorter on the newer part; the energy ratio is between about 1.3 and 1.6 for the two boundary pairs, which are not like for like (E5), because a GB200 draws more per accelerator at the rack boundary (1.667 kW, or 1.736 kW provisioned) than the DGX H100 does at the node boundary (1.275 kW). At the 90 kW limit the GB200 slice would take 1,299 kWh and the ratios would be 2.25 and 1.72. The run used 512 of the 576 positions in eight racks, so per-GPU attribution is used; eight whole racks at 125 kW would be 2,029 kWh.</p>
+<p>Not comparable: facility overhead, absent from both; the software; the unrecorded precision; the vendor as submitter; and the task, since a slice is not the energy to train a model. The H100 slice used 2,296 GPU-hours, 0.0074% of the 30.84 million that Meta reports for the whole 405B run on that GPU type (<a href="../29_references/#source-710">710, Meta, n.d.</a>), about eight minutes of the full 16,384-GPU cluster (E5). </p>
+<h3 id="training-energy-as-published">Training energy as published</h3>
+<p>No published figure covers the energy of Llama 3.1 405B. Meta's model card gives 30.84 million H100 GPU-hours for it and 8,930 t CO2eq location-based, on a basis of the peak power rating per GPU adjusted for power usage efficiency, with no PUE, grid factor or MWh (E4) (<a href="../29_references/#source-710">710, Meta, n.d.</a>). The book's arithmetic gives 21.6 GWh at 700 W per GPU, 30.0 GWh at the 973 W anchor and 39.3 GWh at the node maximum, before facility overhead (E5); Appendix A, section A.13.3, derives the ledger terms. As a cross-check, Patterson et al.'s 1,287 MWh for GPT-3 (<a href="../29_references/#source-53">53, Patterson et al., 2021</a>) scaled by the FLOP ratio (121) and the FLOP/s per watt of an H100 over a V100 gives 20 to 24 GWh with PUE, against 21.6 before it: the same order (E5).</p>
+<table>
+<thead>
+<tr>
+<th>Report</th>
+<th>What is published</th>
+<th>Boundary</th>
+<th>Grade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Llama 3.1 card (<a href="../29_references/#source-710">710, Meta, n.d.</a>)</td>
+<td>30.84M GPU-hours (405B); emissions; no MWh</td>
+<td>Peak GPU power rating adjusted for PUE</td>
+<td>E4</td>
+</tr>
+<tr>
+<td>Llama 4 card (<a href="../29_references/#source-711">711, Meta, n.d.</a>)</td>
+<td>7.38M GPU-hours (Scout 5.0M, Maverick 2.38M); 1,999 t CO2eq</td>
+<td>Same wording</td>
+<td>E4</td>
+</tr>
+<tr>
+<td>BLOOM (<a href="../29_references/#source-712">712, Luccioni et al., 2022</a>)</td>
+<td>433,196 kWh = 1,082,990 GPU-hours × 400 W; idle adds 256,646 kWh</td>
+<td>GPU TDP only; no PUE; CPUs excluded</td>
+<td>E5</td>
+</tr>
+<tr>
+<td>OLMo 7B (<a href="../29_references/#source-713">713, Groeneveld et al., 2024</a>)</td>
+<td>239 MWh</td>
+<td>Node power measured every 25 ms, times nodes, times PUE 1.1; a lower bound</td>
+<td>E4</td>
+</tr>
+<tr>
+<td>GPT-3 (<a href="../29_references/#source-53">53, Patterson et al., 2021</a>)</td>
+<td>1,287 MWh</td>
+<td>330 W per V100 (OpenAI-measured) × PUE 1.10 (OpenAI-told), 10,000 V100 for 14.8 days; outside estimate</td>
+<td>E5</td>
+</tr>
+<tr>
+<td>DeepSeek-V3 (<a href="../29_references/#source-22">22, DeepSeek-AI, 2024</a>)</td>
+<td>2.788M H800 GPU-hours; USD 5.576M at an assumed USD 2 per GPU-hour</td>
+<td>No energy; excludes research and ablations</td>
+<td>E4</td>
+</tr>
+<tr>
+<td>gpt-oss-120b (<a href="../29_references/#source-714">714, OpenAI, 2025</a>)</td>
+<td>2.1M H100-hours</td>
+<td>No energy or FLOP</td>
+<td>E4</td>
+</tr>
+<tr>
+<td>Mistral Large 2 (<a href="../29_references/#source-715">715, Mistral AI, 2025</a>)</td>
+<td>20.4 kt CO2e over 18 months of use, with embodied impacts</td>
+<td>Life cycle; not training energy</td>
+<td>E4</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 13.7: Published training-energy and compute reports and their boundaries. Source: as cited in each row.</em></p>
+<p>The boundaries differ, so the MWh figures are not comparable.</p>
+<p>The AI Act does not fix the boundary. Annex XI, Section 1, point 2 requires providers of general-purpose AI models to document "(d) the computational resources used to train the model (e.g. number of floating point operations), training time, and other relevant details" and "(e) known or estimated energy consumption of the model", and allows energy to be estimated from the computational resources (<a href="../29_references/#source-390">390, European Union, 2024</a>). Under Article 53(1)(a) this goes to the AI Office and national authorities upon request; the Model Documentation Form asks for energy in MWh to two significant figures with a methodology, because no delegated act under Article 53(5) fixes one (<a href="../29_references/#source-717">717, European Commission, 2025</a>); none was found. Until a method or standard sets the boundary, energy figures from different developers are a list of methods, not a ranking.</p>
+<h2 id="the-counter-position-training-is-a-small-share-of-lifetime-compute">The counter-position: training is a small share of lifetime compute</h2>
+<p>The counter-position is best stated per served token. A model's training cost is fixed once and every token it serves divides it, so for a model in broad use inference hardware comes to dominate spend and the buyer's attention belongs to Chapter 14. The Chinchilla authors argue that a large model's energy cost "is amortized through its usage for inference and fine-tuning" (<a href="../29_references/#source-19">19, Hoffmann et al., 2022</a>). The measured shares support the first half only. Google reported that machine learning was 10% to 15% of its energy in each of the three years before February 2022, three fifths inference and two fifths training (40%) (<a href="../29_references/#source-700">700, Patterson, 2022</a>). Meta's AI power capacity split roughly 10:20:70 across experimentation, training and inference (training 20%) (<a href="../29_references/#source-701">701, Wu et al., 2022</a>). Patterson et al. repeat, second-hand (E5), 2019 claims by NVIDIA and Amazon that 80% to 90% of machine learning workload is inference (<a href="../29_references/#source-53">53, Patterson et al., 2021</a>).</p>
+<p>The evidence depends on the definition, the unit (energy, power capacity, FLOP or money) and the year. The fleet figures predate large language model serving at scale and concern recommendation, search and translation; Google states no boundary, and Meta's figure is power capacity, not energy. Against the counter-position for a developer, Epoch estimates that OpenAI's 2024 cloud compute cost about USD 5 billion for research and development against about USD 2 billion for inference, with the final GPT-4.5 run at about USD 386 million (<a href="../29_references/#source-702">702, You, 2025</a>). It derives from press reports that Epoch says "should not be considered completely reliable", measures rental cost, not energy, and covers one firm in one year (E5). Final training runs were 9.6% of research and development compute spending at OpenAI in 2024, 22.6% at MiniMax and 12.3% at Z.ai (<a href="../29_references/#source-703">703, Denain &amp; Wu, 2026</a>); that compares the final run with research, not training with inference.</p>
+<p>The answer is scoped. For an organisation that does not release a model, the book reasons, without a measurement, that its training demand is the fine-tuning of Mode 4, small beside serving on the assumption of HWD-NR-1301. For a developer the evidence is mixed, fleet shares from before the serving boom on one side and one E5 estimate for one lab in 2024 on the other, and no measurement for a recent frontier model was found: "mixed, not measured for recent frontier models".</p>
+<h2 id="thresholds-what-the-ai-act-counts-and-what-1025-flop-takes">Thresholds: what the AI Act counts and what 10^25 FLOP takes</h2>
+<p>This section is not legal advice; Chapter 22 owns the duties. The text is Regulation (EU) 2024/1689 (the AI Act) in the consolidated version of 27 July 2026, read through the Publications Office's Cellar service (<a href="../29_references/#source-725">725, European Union, 2026</a>). Article 51(2) presumes a general-purpose AI model to have high impact capabilities when the cumulative computation used for its training, measured in floating point operations, is greater than 10^25; Article 51(3) empowers the Commission to amend that threshold by delegated act. Under Article 52(1) the provider notifies the Commission without delay and within two weeks after the requirement is met or it becomes known that it will be met, so the duty can arise before training ends. Article 52(2) lets the provider present, with the notification, sufficiently substantiated arguments that the model does not present systemic risk, so the presumption is rebuttable.</p>
+<p>The Commission's guidelines C(2025) 7719 of 19 November 2025 supply the counting rules (<a href="../29_references/#source-726">726, European Commission, 2025</a>). The indicative criterion for a general-purpose AI model is training compute above 10^23 FLOP with the ability to generate language, text-to-image or text-to-video; it is indicative, not a legal threshold and not a threshold for any duty. Cumulative training compute covers pre-training, synthetic data generation (discarded samples included), fine-tuning and weight merging, not evaluation, red teaming, distillation parents, reward models or recomputed activations. Any method is accepted within an overall error margin of 30%; two are named, hardware-based, C = N × L × H × U (units, seconds, peak FLOP/s, utilisation), and architecture-based. All operations count equally whatever the precision. For a modification the indicative criterion is compute above one third of the original's, or, if unknown, one third of 10^25 (3.3 × 10^24) with systemic risk and one third of 10^23 (3.3 × 10^22) otherwise.</p>
+<p><strong>Dense and sparse models.</strong> The architecture-based approach defines compute as the number of full passes times the operations per full pass (paragraph 128). Paragraph 129 gives C ≈ 6·P·D "for some dense large language models based on the transformer architecture", where P is "the total number of model parameters"; footnote 14 qualifies "large" for the context term, and the guidelines contain no treatment of a mixture of experts. For a dense model total and activated parameters coincide. For DeepSeek-V3, read literally, P gives 5.96 × 10^25 FLOP, above the presumption; counted as operations per pass on the activated parameters it is 3.29 × 10^24, a third of it. The estimate depends on that reading, which the guidelines do not settle (E5); the hardware-based method does not depend on it.</p>
+<p>On status, Regulation (EU) 2026/1744 (the Digital Omnibus on AI) amends neither Articles 51 to 55 and 101 nor Annexes XI to XIII (<a href="../29_references/#source-391">391, European Union, 2026</a>). No delegated act amending the 10^25 figure and no list under Article 52(6) was found; the Code of Practice signatory list is a different list (<a href="../29_references/#source-727">727, European Commission, 2026</a>). Any revision date is <em>speculation</em>. The United States' Executive Order 14110 set interim reporting conditions at 10^26 operations and is listed as rescinded on 20 January 2025; no current US threshold is stated here (<a href="../29_references/#source-739">739, Biden, 2023</a>), (<a href="../29_references/#source-740">740, Trump, 2025</a>).</p>
+<p>The table gives what 10^25 FLOP takes on stated chips: chip-hours are 10^25 / (peak × MFU × 3,600) (E5), at the dense BF16 peak, with the machine used whole by one job and no failures, which no allocation permits.</p>
+<table>
+<thead>
+<tr>
+<th>Chip and dense BF16 peak</th>
+<th>Chip-hours at MFU 0.3, 0.4, 0.5</th>
+<th>Days at MFU 0.4 on a stated machine</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A100, 312 TFLOP/s (<a href="../29_references/#source-737">737, NVIDIA, 2021</a>)</td>
+<td>29.7M, 22.3M, 17.8M</td>
+<td>Leonardo, 13,824 A100: 67 days. Berzelius Ampere, 752 A100: 1,233 days (3.4 years)</td>
+</tr>
+<tr>
+<td>H100, 989 TFLOP/s (<a href="../29_references/#source-726">726, European Commission, 2025</a>)</td>
+<td>9.4M, 7.0M, 5.6M</td>
+<td>16,384 H100, the Llama 3 scale: 17.9 days. 512 H100, the MLPerf size: 571 days (1.6 years)</td>
+</tr>
+<tr>
+<td>GH200, 990 TFLOP/s (<a href="../29_references/#source-519">519, NVIDIA Corporation, 2025</a>)</td>
+<td>9.4M, 7.0M, 5.6M</td>
+<td>JUPITER Booster, about 24,000: 12.2 days. Arrhenius, 1,528: 191 days (0.52 year)</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 13.8: What 10^25 FLOP takes on stated chips. Illustrative; derived (E5). Source: the book's arithmetic from the datasheets and guidelines cited in the first column.</em></p>
+<p>The 12.2 days assume that one job holds the whole of JUPITER Booster (No. 5 on the November 2026 TOP500), at an assumed MFU of 0.4 (the MFU evidence is A100, H100 and TPU v4, not GH200), with no failures, at the dense BF16 peak: a bound that no allocation grants, not a capability claim. Llama 3 405B, at 3.8 × 10^25 FLOP, is 3.8 times the presumption, and DeepSeek-V3 is a third of it on activated parameters and 6 times it on total parameters (E5). Epoch's files hold 25 models at or above 10^25 FLOP in the large-scale file, 26 in the notable file and 28 in the all-models file, and 4 at or above 10^26 in each (the book's filter, Appendix A, section A.13.6; E5) (<a href="../29_references/#source-721">721, Epoch AI, 2026</a>). How many were notified under Article 52(1) is not public.</p>
+<h2 id="who-in-europe-can-train-what-and-how-large-the-clusters-are">Who in Europe can train what, and how large the clusters are</h2>
+<h3 id="the-largest-clusters-as-reported">The largest clusters, as reported</h3>
+<p>Cluster reports differ in grade, scope and tense; single-run sizes are mostly not public.</p>
+<table>
+<thead>
+<tr>
+<th>Report</th>
+<th>Statement</th>
+<th>Grade and limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meta, 12 March 2024 (<a href="../29_references/#source-723">723, Lee et al., 2024</a>)</td>
+<td>Two clusters of 24,576 H100 (RoCE and InfiniBand, 400 Gbps endpoints) used for Llama 3, which trained on up to 16K GPUs; a target of 350,000 H100 by end of 2024</td>
+<td>E4. The 350,000 was a target</td>
+</tr>
+<tr>
+<td>MLPerf Training v6.1 (<a href="../29_references/#source-707">707, MLCommons, 2026</a>)</td>
+<td>Largest Closed systems 10,240 GPUs and 8,192 TPU7x</td>
+<td>E1. What submitters chose to enter</td>
+</tr>
+<tr>
+<td>Amazon, Project Rainier (<a href="../29_references/#source-238">238, Amazon, 2025</a>)</td>
+<td>"Nearly half a million Trainium2 chips" in use; Anthropic expected on more than a million by end of 2025 across training and inference</td>
+<td>E4. "One of the world's largest" is marketing wording; the million spans sites and purposes</td>
+</tr>
+<tr>
+<td>Microsoft, Fairwater (<a href="../29_references/#source-724">724, Guthrie, 2025</a>)</td>
+<td>A flat network over hundreds of thousands of GPUs, 72-GPU racks; "will deliver 10X the performance of the world's fastest supercomputer today"</td>
+<td>E4. Announced (<em>expected</em>, a vendor statement); no benchmark, precision, MW or date</td>
+</tr>
+<tr>
+<td>Epoch AI, 4 December 2026 (<a href="../29_references/#source-720">720, Epoch AI, 2026</a>)</td>
+<td>Estimated IT power, excluding cooling: Colossus 2 about 1,246 MW, New Carlisle about 1,037 MW, Stargate Abilene about 824 MW; planned end states of 2,263 MW (2028) and 2,064 MW (2029)</td>
+<td>E5. By Epoch's account within a factor of 1.4 of the truth in about 80% of cases; capacity of a facility, not a run</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 13.9: Reported sizes of the largest clusters. Source: as cited in each row.</em></p>
+<p>A cluster is not a run: Meta trained on up to 16K of 24,576 GPUs, and vendor wording and Epoch's estimates cannot be tested or move between updates. Epoch reports that the power of the largest frontier training runs has grown about 2.2 times a year to above 100 MW (boundary not stated), and forecast 4 to 16 GW in 2030, not certain because supply is not modelled (<a href="../29_references/#source-722">722, You &amp; Owen, 2025</a>); an extrapolation, labelled <em>speculation</em>. For T0 only the unit matters: facilities are reported in megawatts at grade E5, with no run-level power measurement.</p>
+<h3 id="european-systems-ai-factories-and-gigafactories">European systems, AI Factories and Gigafactories</h3>
+<p>HPL, the TOP500's benchmark, is a double-precision (FP64) benchmark (the book's statement). JUPITER's 1.000 exaflop/s is therefore not AI throughput: the GH200's dense BF16 peak is 14.8 times its FP64 tensor peak (990 against 67 TFLOP/s) (<a href="../29_references/#source-200">200, TOP500.org, 2026</a>), (<a href="../29_references/#source-519">519, NVIDIA Corporation, 2025</a>). The AI Act counts FLOP whatever the precision, so the low-precision peak is the relevant figure. TOP500 entries are submitted by operators and the list is not an inventory.</p>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Operator and site</th>
+<th>Accelerators</th>
+<th>TOP500, November 2026 (HPL, FP64)</th>
+<th>Status and access</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JUPITER Booster</td>
+<td>Jülich, Germany</td>
+<td>About 24,000 GH200 (EuroHPC statement)</td>
+<td>No. 5, 1,000.00 PFLOP/s</td>
+<td>Operating; cornerstone of the JUPITER AI Factory (<a href="../29_references/#source-730">730, EuroHPC JU, 2025</a>)</td>
+</tr>
+<tr>
+<td>LUMI</td>
+<td>CSC, Finland</td>
+<td>AMD MI250X</td>
+<td>No. 11, 379.70</td>
+<td>LUMI-G unavailable for new Large Scale allocations</td>
+</tr>
+<tr>
+<td>Leonardo</td>
+<td>CINECA, Italy</td>
+<td>13,824 A100</td>
+<td>No. 13, 241.20</td>
+<td>Booster unavailable for new Large Scale allocations</td>
+</tr>
+<tr>
+<td>MareNostrum 5 ACC</td>
+<td>BSC, Spain</td>
+<td>H100 64 GB</td>
+<td>No. 18, 175.30</td>
+<td>Largest stated allocation 4,644,864 GPU-hours; a GB200-based partition is described, not shown installed</td>
+</tr>
+<tr>
+<td>Arrhenius</td>
+<td>NAISS, Linköping</td>
+<td>1,528 GH200</td>
+<td>No. 45, 66.82</td>
+<td>Inaugurated 8 September 2026; shared by EuroHPC and NAISS in proportion to investment (<a href="../29_references/#source-731">731, EuroHPC JU, 2026</a>)</td>
+</tr>
+<tr>
+<td>Berzelius</td>
+<td>NSC, Linköping</td>
+<td>752 A100 and 128 H200 (94 × 8, 16 × 8)</td>
+<td>Berzelius3 (H200) No. 277; Berzelius (A100) No. 316; Berzelius2 (A100) No. 362</td>
+<td>Installed spring 2021, expanded 2023 and 2025; allocated by NSC through SUPR to Swedish academic researchers (<a href="../29_references/#source-736">736, NSC, 2026</a>)</td>
+</tr>
+<tr>
+<td>Sweden AI Factory</td>
+<td>NAISS and RISE</td>
+<td>Not specified</td>
+<td>Not listed</td>
+<td>Contract with Bull signed 21 April 2026, EUR 29.76 million; installation "will start in 2026" (<em>expected</em>, a programme statement; start not verified on 5 December 2026); not shown operating (<a href="../29_references/#source-205">205, EuroHPC JU, 2026</a>)</td>
+</tr>
+<tr>
+<td>Alice Recoque</td>
+<td>TGCC, France</td>
+<td>AMD "MI430x", announced</td>
+<td>Not in ranks 1 to 300</td>
+<td>Announced</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 13.10: Large European systems, TOP500 of November 2026. Source: EuroHPC JU, TOP500.org and NSC, as cited in the text.</em></p>
+<p>Accelerators and status are EuroHPC's statements (E4) (<a href="../29_references/#source-683">683, EuroHPC JU, 2026</a>); ranks and Rmax are TOP500 entries (E1 as defined above) (<a href="../29_references/#source-199">199, TOP500.org, 2026</a>); LUMI's chip count was not found. The smaller EuroHPC systems are mostly A100 (MeluXina, Karolina, Vega, Deucalion), with Discoverer on H200 and Daedalus on GH200. No source examined states the training compute of the European regions of the large clouds or of a European commercial lab, so this chapter does not say how much commercial compute exists in the Union. Every accelerator in the systems read is by NVIDIA or AMD; that is an observation about these sources, not a market share, and it bears on T5 as a dependency, not yet as an effect on delivery or cost.</p>
+<p><strong>What has been trained.</strong> The sources examined do not list the models trained on EuroHPC systems, their FLOP or GPU-hours, and no Article 52(1) notification is public. Two precedents exist. Berzelius trained GPT-SW3, with no FLOP given (E4) (<a href="../29_references/#source-742">742, Knut and Alice Wallenberg Foundation, 2024</a>). BLOOM (176 billion parameters) trained on 384 A100 on Jean Zay, a French national supercomputer, for about 118 days and 1,082,990 GPU-hours in 2022 (<a href="../29_references/#source-712">712, Luccioni et al., 2022</a>), (<a href="../29_references/#source-694">694, BigScience Workshop, 2022</a>); at its fastest-configuration 156 TFLOP/s that is up to about 6.1 × 10^23 FLOP (E5). "Mid-size" here means 10^22 to 10^24 FLOP (the book's definition), where BLOOM falls. No source examined documents a European public-system run at 10^25.</p>
+<p><strong>AI Factories.</strong> EuroHPC states that 19 AI Factories and 13 antennas offer free, customised support to SMEs and start-ups (<a href="../29_references/#source-732">732, EuroHPC JU, 2026</a>), and in November 2025 that older systems integrate AI Factories with "additional AI-optimised computing resources" to be added soon (<a href="../29_references/#source-730">730, EuroHPC JU, 2025</a>). Fast Lane gives up to 50,000 GPU-hours for at most three months; Large Scale gives more than 50,000 GPU-hours for three, six or twelve months, peer reviewed. They are free for AI SMEs and pay-per-use for other industrial users; a separate science mode is free for eligible users (<a href="../29_references/#source-733">733, EuroHPC JU, 2026</a>), (<a href="../29_references/#source-734">734, EuroHPC JU, 2026</a>), (<a href="../29_references/#source-735">735, EuroHPC JU, 2026</a>). These are the programme's own terms (E4). On 4 December 2026 the call pages marked Leonardo Booster and LUMI-G unavailable for new Large Scale allocations, and in Fast Lane MareNostrum 5 ACC, JUPITER Booster, Arrhenius GPU and MeluXina GPU, because of exceptionally high demand. The Large Scale page gives 4,644,864 GPU-hours as the largest allocation per proposal on MareNostrum 5 ACC and 339,000 GPU-hours available a month, 13.7 months by arithmetic, while the page itself states a minimum project duration of 12 months.</p>
+<p>That allocation delivers 6.6 × 10^24 FLOP in BF16 at MFU 0.4 on H100-class chips, 66% of the presumption (10^25 needs MFU 0.60); at the FP8 dense peak of 1,979 TFLOP/s (GH200 datasheet, taken here as the H100's) the same hours and MFU give 1.3 × 10^25, though no source shows an MFU of 0.4 against an FP8 peak. A Fast Lane request of 50,000 GPU-hours delivers 7.1 × 10^22 in BF16, 0.7% of the presumption (E5). "No allocation reaches 10^25" is shown only for the largest MareNostrum 5 ACC allocation, in BF16.</p>
+<p><strong>AI Gigafactories.</strong> Council Regulation (EU) 2026/150 amends the EuroHPC regulation to define an AI gigafactory as a large-scale facility for the complete lifecycle of very large AI models. The Union contributes up to 17% of the capital expenditure of the computing infrastructure, Participating States shall at least match that contribution, and the consortium covers the remaining investment and the operating expenditure (<a href="../29_references/#source-113">113, Council of the European Union, 2026</a>). Recital 6 sets the scale at three to four times the processors of the most powerful AI factories, unquantified. The call opened on 30 July 2026, with deadlines of 30 December 2026 (Lot 2) and 4 February 2027 (Lot 1) (<a href="../29_references/#source-728">728, EuroHPC JU, 2026</a>). EuroHPC JU states up to seven gigafactories, selection in early 2027 and operations within 18 months (<em>expected</em>, a programme statement, not a decided instrument), with public funds mostly from the next Multiannual Financial Framework, not shown as decided (<em>speculation</em>) (<a href="../29_references/#source-729">729, EuroHPC JU, 2026</a>). None is selected or operating. The series treats sovereignty in <em>AI Platform and Security</em>, Chapter 13 (<a href="../29_references/#source-3">3, Nordqvist, 2026</a>), compute held elsewhere in <em>AI Export Control</em>, Chapter 4 (<a href="../29_references/#source-8">8, Nordqvist, 2026</a>), and the research base in <em>AI Solver</em>, Chapter 24 (<a href="../29_references/#source-9">9, Nordqvist, 2026</a>).</p>
+<h2 id="what-this-means-for-a-buyer">What this means for a buyer</h2>
+<p>These are the book's conclusions.</p>
+<ol>
+<li><strong>Size before shopping.</strong> Compute (6ND), model state (about 16 bytes per parameter) and the parallelism layout fix the accelerator-hours, the memory and the class of fabric. </li>
+<li><strong>Buy sustained utilisation, not peak.</strong> Ask for MFU at the stated scale with formula, denominator and precision, and plan at about 0.4; a figure above 0.5 is developer- or vendor-reported (E4) until you measure it.</li>
+<li><strong>Put recovery in the specification.</strong> Ask for the first-stage checkpoint write time at your state size, the drain rate to storage and the spare-node policy, with assumptions. At the Llama 3 failure rate (3.1 hours, 5-minute restart, exponential failures) about 30 seconds of blocking cost keeps effective time at 90% in this chapter's model (E5); Meta already exceeded 90% at an undisclosed cost.</li>
+<li><strong>Use MLPerf for what it is.</strong> It is audited time to a quality target for a slice, submitted by vendors. Do not compare across rounds, and write measured energy at a stated boundary into the contract.</li>
+<li><strong>Treat the thresholds as a planning input.</strong> The 10^23 FLOP criterion helps decide whether a model is a general-purpose AI model; it is not a threshold for any duty, and Article 53 duties attach to providers of such models, which a run alone does not make. The presumption at 10^25 triggers notification under Article 52(1), which the provider may accompany with arguments under Article 52(2); Article 53(2) exempts providers of some free and open-source models from points (a) and (b) of Article 53(1), but not models with systemic risk. Chapter 22 owns the duties.</li>
+<li><strong>Size the estate from your own plan.</strong> If you do not release a model, training is a small part of your demand and the spend falls on inference (Chapter 14). If you develop models, lifetime-share statistics do not decide the estate; the plan does.</li>
+</ol>
+<h2 id="planning-a-run-in-practice">Planning a run in practice</h2>
+<h3 id="practical-guide-checking-whether-a-planned-run-needs-a-notification-and-which-european-allocation-fits">Practical guide: checking whether a planned run needs a notification and which European allocation fits</h3>
+<p><strong>Purpose.</strong> Before a run is planned in hardware, estimate its cumulative compute as the Commission's guidelines count it, compare it with the thresholds, and match the accelerator-hours to an access mode.</p>
+<p><strong>Roles.</strong> The training lead owns the plan; the hardware architect the estimates; the AI Act compliance lead determines whether the organisation is a provider of a general-purpose AI model and owns any notification clock; the research-computing or procurement lead owns the allocation request.</p>
+<p><strong>Steps.</strong></p>
+<ol>
+<li>Ask the compliance lead whether the organisation will be a provider of a general-purpose AI model for this run, by training from scratch or by a modification large enough to count (Chapter 22).</li>
+<li>Estimate cumulative compute twice: architecture-based, 6 × parameters × tokens, and hardware-based, units × seconds × dense peak FLOP/s × planned utilisation. For a mixture of experts compute 6 × activated and 6 × total parameters × tokens; if they fall on different sides of 10^25, as for DeepSeek-V3, treat the run as potentially across the line (the literal text of paragraph 129 favours total parameters, so a provider relying on activated parameters keeps its reasoning for the AI Office) and put the reading to the compliance lead.</li>
+<li>If the methods differ by more than 30%, an input is wrong (the book's check, borrowing the guidelines' margin). Compare the larger with 10^25 (for a modification, one third of the original's compute, 3.3 × 10^22 if unknown); treat 7.7 × 10^24 (10^25 / 1.3) and above as potentially across the line.</li>
+<li>If it crosses or may cross 10^25, name the owner of the two-week notification under Article 52(1) and start the clock from the compute plan, not from the end of training.</li>
+<li>Convert to accelerator-hours, C / (peak × utilisation × 3,600), add a restart overhead of about 10% at large scale, and pick the mode: up to 50,000 GPU-hours, Fast Lane or local GPUs; above it, Large Scale. Check the live availability notice and each call's eligibility for your organisation type. Commit the record below and re-estimate when parameters, tokens or planned GPU-hours change by a quarter.</li>
+</ol>
+<pre><code class="language-yaml"># HWD-NR-1301: planned training run, compute plan and notification check.
+# ILLUSTRATIVE (Nordvik Region). Run figures are assumptions; thresholds are cited.
+id: HWD-NR-1301
+status: illustrative
+run:
+  purpose: fine-tune an existing small dense language model (W1 Train, small)
+  parameters: 7.0e+9          # assumption; dense, so total and activated parameters coincide
+  tokens: 2.0e+9              # assumption
+  accelerator: H100-80GB
+  gpu_hours_planned: 64      # assumption: 8 GPUs for 8 hours; the compute implies 59
+  mfu_planned: 0.40          # assumption; Llama 3 reports 0.38 to 0.43 (1312)
+estimates:                   # FLOP, cumulative training compute
+  architecture_based: 8.4e+19   # 6 x parameters x tokens (1368, paragraphs 127 to 129)
+  hardware_based: 9.1e+19       # GPU hours x 3600 x 9.89e14 x 0.40 (1368, paragraphs 123 to 126)
+  margin_accepted: 0.30        # guidelines: overall error margin of 30% (1368)
+  methods_agree: true          # |9.1e+19 - 8.4e+19| / 8.4e+19 = 0.08, divided by the architecture value
+  excluded: [evaluation, red-teaming, reward models, activation recomputation]
+thresholds:                    # FLOP
+  indicative_general_purpose_model: 1.0e+23    # guidelines (1368); indicative, not a duty threshold
+  systemic_risk_presumption: 1.0e+25           # AI Act Article 51(2) (1367)
+  action_band_lower: 7.7e+24                   # book default: 1e25 / 1.3
+  modification_fraction_of_original: 0.3333   # guidelines (1368)
+  modification_fallback_if_original_unknown: 3.3e+22
+result:
+  ratio_to_indicative_criterion: 0.0008       # 8.4e+19 / 1e23
+  ratio_to_modification_fallback: 0.0025      # 8.4e+19 / 3.3e+22
+  notification_needed: false
+  basis: compute far below every threshold; roles and duties go to Chapter 22
+allocation:
+  mode: local_or_fast_lane      # 64 GPU hours is far below the Fast Lane limit of 50,000
+  note: local or rented GPUs; no Large Scale allocation needed
+review:
+  owner: AI Act compliance lead      # role, not a person
+  re_estimate_when: [parameters change, tokens change, gpu_hours_planned grows by 25%]
+  next_review: 2027-03-31
+</code></pre>
+<p><strong>Definition of done.</strong> The record is in version control; both estimates agree within 30%; the compliance lead has signed the role decision; the allocation mode is chosen and availability checked on a stated date; where the estimate is at or above 7.7 × 10^24, a named owner holds the notification date; and the Model Documentation Form's compute and energy fields can be filled from the record.</p>
+<h3 id="across-the-usage-modes">Across the usage modes</h3>
+<p>The table is the book's reading of how each mode reaches training hardware.</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Demand placed on training hardware</th>
+<th>Where it is met</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mode 0 Ambient AI</strong></td>
+<td>No direct demand; the provider's training is priced into usage</td>
+<td>Through the provider's price and availability</td>
+</tr>
+<tr>
+<td><strong>Mode 1 Conversational assistants</strong></td>
+<td>No direct demand</td>
+<td>As Mode 0</td>
+</tr>
+<tr>
+<td><strong>Mode 2 Embedded workplace assistants</strong></td>
+<td>No direct demand</td>
+<td>As Mode 0</td>
+</tr>
+<tr>
+<td><strong>Mode 3 Agentic work tools</strong></td>
+<td>No direct demand; adaptation by the tool's provider</td>
+<td>As Mode 0</td>
+</tr>
+<tr>
+<td><strong>Mode 4 Built AI applications</strong></td>
+<td>Fine-tuning of small models and embedding models (W1 small, W4); about 8.4 × 10^19 FLOP, or 59 H100-hours of compute at MFU 0.4 planned as 64, for 7 billion parameters on 2 billion tokens (illustrative, E5)</td>
+<td>Rented or local GPUs; an allocation for heavier work</td>
+</tr>
+<tr>
+<td><strong>Mode 5 Autonomous production agents</strong></td>
+<td>As Mode 4, repeated if the organisation chooses to re-adapt a model as its operating data change</td>
+<td>As Mode 4; the frequency is a decision, not a demand the mode sets</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 13.11: Demand placed on training hardware by usage mode. Illustrative. Source: the book's reading.</em></p>
+<h3 id="nordvik-region-and-hansa-mutual">Nordvik Region and Hansa Mutual</h3>
+<p><em>Illustrative; the figures are assumptions of this chapter, not facts of the profiles in <code>docs/EXAMPLE_ORGANISATIONS.md</code>.</em> Nordvik Region fine-tunes small models occasionally; whether a national or EuroHPC allocation is open to it for heavy work is a question. The demand profile is HWD-NR-2501 (Chapter 25); the record above, HWD-NR-1301, is a training-run plan, not a second demand profile: a fine-tuning run of an assumed 7-billion-parameter dense model on 2 billion tokens: 8.4 × 10^19 FLOP, 0.08% of the 10^23 indicative criterion and 0.25% of the 3.3 × 10^22 modification fallback, so the question closes on the arithmetic. The harder question is the heavy work: above 50,000 GPU-hours it is a Large Scale request with peer review and a lead time, and the sources do not settle the route for a regional authority. The allocation owner settles it before a plan assumes a system.</p>
+<p>Hansa Mutual has a research cluster for training and fine-tuning (W1) and catastrophe-model workloads. The profile assumes a research cluster of 512 H100-class accelerators, added by Chapters 13, 22 and 25: at that size 10^25 FLOP would take about 571 days at MFU 0.4, so a cluster of that order is a fine-tuning and research resource, not a platform for crossing the presumption.</p>
+<h2 id="summary">Summary</h2>
+<p>A training run's demands can be computed before any purchase: about 6 FLOP per parameter per token and about 16 bytes of model state per parameter, over parallelism families that load the fabric differently. Completed runs report 38% to about 47% model FLOPs utilisation, vendor-run benchmarks up to 56%, in reports that differ in formula, denominator and precision. At 16,000 GPUs a run is interrupted every few hours; at the observed rate, effective time above 90% needs a blocking checkpoint cost of about 30 seconds or less (E5), which operators meet by writing first to host memory. The worked example gives a time ratio of 2.21 between H100 and GB200 at 512 accelerators (derived from E1 times, two NeMo releases) and an energy ratio of about 1.3 to 1.6 depending on the boundary, 1.7 to 2.3 if the GB200 rack is limited to 90 kW (E5; a bracket of boundary choices, not an estimate).</p>
+<p>T0 is open, and this chapter supplies no test of it: runs reach well under peak, which is close to a truism, and MFU fell from PaLM to Llama 3 only across different hardware, precision and denominators. Which layer limits them is not shown, because no source decomposes step time across <strong>L1 Silicon</strong>, <strong>L2 Memory</strong> and <strong>L3 Interconnect</strong>; that the <strong>binding constraint</strong> is now <strong>L4 Facility</strong> and <strong>L5 Energy</strong> rests on E5 facility estimates, vendor announcements and one developer statement on power swings. T1 is open: the MI355X sits inside the B300 range on the 8B benchmark in v6.1, the one comparison across families at scale (TPU7x and GB300, 11% apart) is vendor-run without energy or cost, and neither MLPerf nor the TOP500 is independent of its submitter. T3 (buildings are slower than the vendor cadence of chips; the site and the power are decided before the chip) has no evidence here either way: its falsifier needs facility delivery data that no source examined supplies, and the one observation, an A100 machine installed in 2021 still in service, bears on how long buyers keep accelerators, not on building times. T5 is consistent and untested: every accelerator in the European systems read is from NVIDIA or AMD, but no effect on delivery or cost was measured.</p>
+<p>The 10^25 FLOP presumption of Article 51(2) is counted by a method the guidelines leave open for a mixture of experts: DeepSeek-V3 is 3.3 × 10^24 on activated parameters and 6.0 × 10^25 on total parameters. 10^25 FLOP is about 12 days of all of JUPITER Booster under assumptions no allocation grants,; months to years on mid-range machines; the largest allocation stated for MareNostrum 5 ACC reaches 66% of it in BF16. European public systems have trained mid-size models, BLOOM at about 6 × 10^23 FLOP among them; no source examined documents a run at 10^25, and the AI Gigafactories are a call with none selected. The measured fleets show training at 20% to 40%, before large language model serving; for organisations that do not release a model, a small share is the book's reasoning, not a measurement; for developers the evidence is mixed.</p>
+<h2 id="sources">Sources</h2>
+<ol>
+<li><strong>Kaplan et al. (2020).</strong> <em>Scaling Laws for Neural Language Models.</em> arXiv:2001.08361. (<a href="../29_references/#source-18">18, Kaplan et al., 2020</a>)</li>
+<li><strong>Hoffmann et al. (2022).</strong> <em>Training Compute-Optimal Large Language Models.</em> arXiv:2203.15556. (<a href="../29_references/#source-19">19, Hoffmann et al., 2022</a>)</li>
+<li><strong>Rajbhandari et al. (2020).</strong> <em>ZeRO: Memory Optimizations Toward Training Trillion Parameter Models.</em> arXiv:1910.02054. (<a href="../29_references/#source-688">688, Rajbhandari et al., 2020</a>)</li>
+<li><strong>Korthikanti et al. (2022).</strong> <em>Reducing Activation Recomputation in Large Transformer Models.</em> NVIDIA. (<a href="../29_references/#source-689">689, Korthikanti et al., 2022</a>)</li>
+<li><strong>Narayanan et al. (2021).</strong> <em>Efficient Large-Scale Language Model Training on GPU Clusters Using Megatron-LM.</em> arXiv:2104.04473. (<a href="../29_references/#source-210">210, Narayanan et al., 2021</a>)</li>
+<li><strong>Huang et al. (2019).</strong> <em>GPipe: Easy Scaling with Micro-Batch Pipeline Parallelism.</em> Google. (<a href="../29_references/#source-690">690, Huang et al., 2019</a>)</li>
+<li><strong>Lepikhin et al. (2020).</strong> <em>GShard: Scaling Giant Models with Conditional Computation and Automatic Sharding.</em> Google. (<a href="../29_references/#source-691">691, Lepikhin et al., 2020</a>)</li>
+<li><strong>Fedus et al. (2022).</strong> <em>Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity.</em> Journal of Machine Learning Research 23. (<a href="../29_references/#source-692">692, Fedus et al., 2022</a>)</li>
+<li><strong>DeepSeek-AI (2024).</strong> <em>DeepSeek-V3 Technical Report.</em> arXiv:2412.19437. (<a href="../29_references/#source-22">22, DeepSeek-AI, 2024</a>)</li>
+<li><strong>Llama Team (2024).</strong> <em>The Llama 3 Herd of Models.</em> AI @ Meta. (<a href="../29_references/#source-15">15, Llama Team, 2024</a>)</li>
+<li><strong>Chowdhery et al. (2022).</strong> <em>PaLM: Scaling Language Modeling with Pathways.</em> Google. (<a href="../29_references/#source-17">17, Chowdhery et al., 2022</a>)</li>
+<li><strong>Zhang et al. (2022).</strong> <em>OPT: Open Pre-trained Transformer Language Models.</em> Meta AI. (<a href="../29_references/#source-693">693, Zhang et al., 2022</a>)</li>
+<li><strong>BigScience Workshop (2022).</strong> <em>BLOOM: A 176B-Parameter Open-Access Multilingual Language Model.</em> (<a href="../29_references/#source-694">694, BigScience Workshop, 2022</a>)</li>
+<li><strong>Olmo Team (2025).</strong> <em>Olmo 3.</em> Allen Institute for AI. (<a href="../29_references/#source-695">695, Olmo Team, 2025</a>)</li>
+<li><strong>Dixit et al. (2021).</strong> <em>Silent Data Corruptions at Scale.</em> Facebook. (<a href="../29_references/#source-696">696, Dixit et al., 2021</a>)</li>
+<li><strong>Hochschild et al. (2021).</strong> <em>Cores that don't count.</em> HotOS '21, ACM. (<a href="../29_references/#source-697">697, Hochschild et al., 2021</a>)</li>
+<li><strong>Jiang et al. (2024).</strong> <em>MegaScale: Scaling Large Language Model Training to More Than 10,000 GPUs.</em> ByteDance and Peking University. (<a href="../29_references/#source-600">600, Jiang et al., 2024</a>)</li>
+<li><strong>Wang et al. (2023).</strong> <em>Gemini: Fast Failure Recovery in Distributed Training with In-Memory Checkpoints.</em> SOSP '23. (<a href="../29_references/#source-698">698, Wang et al., 2023</a>)</li>
+<li><strong>Gemini Team (2023).</strong> <em>Gemini: A Family of Highly Capable Multimodal Models.</em> Google. (<a href="../29_references/#source-372">372, Gemini Team, 2023</a>)</li>
+<li><strong>Kokolis et al. (2025).</strong> <em>Revisiting Reliability in Large-Scale Machine Learning Research Clusters.</em> FAIR at Meta; IEEE HPCA 2025. (<a href="../29_references/#source-699">699, Kokolis et al., 2025</a>)</li>
+<li><strong>Patterson et al. (2021).</strong> <em>Carbon Emissions and Large Neural Network Training.</em> Google and UC Berkeley. (<a href="../29_references/#source-53">53, Patterson et al., 2021</a>)</li>
+<li><strong>Patterson (2022).</strong> <em>Good News About the Carbon Footprint of Machine Learning Training.</em> Google Research blog. (<a href="../29_references/#source-700">700, Patterson, 2022</a>)</li>
+<li><strong>Wu et al. (2022).</strong> <em>Sustainable AI: Environmental Implications, Challenges and Opportunities.</em> Facebook AI. (<a href="../29_references/#source-701">701, Wu et al., 2022</a>)</li>
+<li><strong>You (2025).</strong> <em>Most of OpenAI's 2024 compute went to experiments.</em> Epoch AI. (<a href="../29_references/#source-702">702, You, 2025</a>)</li>
+<li><strong>Denain &amp; Wu (2026).</strong> <em>Final training runs account for a minority of R&amp;D compute spending.</em> Epoch AI. (<a href="../29_references/#source-703">703, Denain &amp; Wu, 2026</a>)</li>
+<li><strong>Meta (2025).</strong> <em>The Llama 4 herd.</em> Meta AI blog. (<a href="../29_references/#source-704">704, Meta, 2025</a>)</li>
+<li><strong>PyTorch (2026).</strong> <em>torch.distributed.checkpoint, PyTorch 2.15 documentation.</em> (<a href="../29_references/#source-705">705, PyTorch, 2026</a>)</li>
+<li><strong>Jacobs et al. (2023).</strong> <em>DeepSpeed Ulysses.</em> Microsoft. (<a href="../29_references/#source-706">706, Jacobs et al., 2023</a>)</li>
+<li><strong>MLCommons (2026).</strong> <em>MLPerf Training v6.1 results (press release, 16 November 2026).</em> (<a href="../29_references/#source-35">35, MLCommons, 2026</a>)</li>
+<li><strong>MLCommons (2026).</strong> <em>MLPerf Training v6.1: Bigger Clusters, Broader Hardware, and the Rise of Software-Driven Gains.</em> (<a href="../29_references/#source-707">707, MLCommons, 2026</a>)</li>
+<li><strong>MLCommons (2026).</strong> <em>MLPerf Training v6.0 results (press release, 16 June 2026).</em> (<a href="../29_references/#source-180">180, MLCommons, 2026</a>)</li>
+<li><strong>MLCommons (2025).</strong> <em>MLPerf Training v5.0 results (press release, 4 June 2025).</em> (<a href="../29_references/#source-230">230, MLCommons, 2025</a>)</li>
+<li><strong>MLCommons (2026).</strong> <em>MLPerf Training results dashboard (rounds v3.0 to v6.1).</em> (<a href="../29_references/#source-708">708, MLCommons, 2026</a>)</li>
+<li><strong>MLCommons.</strong> <em>MLPerf Training Benchmark.</em> (<a href="../29_references/#source-33">33, MLCommons, 2026</a>)</li>
+<li><strong>MLCommons.</strong> <em>MLPerf Training Rules.</em> (<a href="../29_references/#source-30">30, MLCommons, 2026</a>)</li>
+<li><strong>Liu et al. (2025).</strong> <em>MLCommons MLPerf Training Expands with Llama 3.1 405B.</em> (<a href="../29_references/#source-709">709, Liu et al., 2025</a>)</li>
+<li><strong>Tschand et al. (2025).</strong> <em>MLPerf Power.</em> HPCA 2025. (<a href="../29_references/#source-28">28, Tschand et al., 2025</a>)</li>
+<li><strong>Meta.</strong> <em>Llama 3.1 model card.</em> (<a href="../29_references/#source-710">710, Meta, n.d.</a>)</li>
+<li><strong>Meta.</strong> <em>Llama 4 model card.</em> (<a href="../29_references/#source-711">711, Meta, n.d.</a>)</li>
+<li><strong>Luccioni et al. (2022).</strong> <em>Estimating the Carbon Footprint of BLOOM, a 176B Parameter Language Model.</em> (<a href="../29_references/#source-712">712, Luccioni et al., 2022</a>)</li>
+<li><strong>Groeneveld et al. (2024).</strong> <em>OLMo: Accelerating the Science of Language Models.</em> (<a href="../29_references/#source-713">713, Groeneveld et al., 2024</a>)</li>
+<li><strong>OpenAI (2025).</strong> <em>gpt-oss-120b and gpt-oss-20b Model Card.</em> (<a href="../29_references/#source-714">714, OpenAI, 2025</a>)</li>
+<li><strong>Mistral AI (2025).</strong> <em>Our contribution to a global environmental standard for AI.</em> (<a href="../29_references/#source-715">715, Mistral AI, 2025</a>)</li>
+<li><strong>European Union (2024).</strong> <em>Regulation (EU) 2024/1689 (AI Act), Articles 51 and 53, Annex XI (consolidated version of 27 July 2026).</em> (<a href="../29_references/#source-390">390, European Union, 2024</a>)</li>
+<li><strong>European Commission (2025).</strong> <em>Model Documentation Form of the General-Purpose AI Code of Practice.</em> (<a href="../29_references/#source-717">717, European Commission, 2025</a>)</li>
+<li><strong>European Commission (2025).</strong> <em>Commission Guidelines on the scope of the obligations for providers of general-purpose AI models, C(2025) 7719 final.</em> (<a href="../29_references/#source-726">726, European Commission, 2025</a>)</li>
+<li><strong>NVIDIA.</strong> <em>Introduction to NVIDIA DGX H100/H200 Systems.</em> (<a href="../29_references/#source-718">718, NVIDIA, n.d.</a>)</li>
+<li><strong>NVIDIA.</strong> <em>NVIDIA DGX GB200 User Guide: Hardware.</em> (<a href="../29_references/#source-149">149, NVIDIA Corporation, 2026</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>Maximizing AI Factory Performance per Watt with NVIDIA DSX MaxLPS.</em> (<a href="../29_references/#source-741">741, NVIDIA, 2026</a>)</li>
+<li><strong>Epoch AI (2026).</strong> <em>Largest AI data centers ranked by power capacity.</em> (<a href="../29_references/#source-720">720, Epoch AI, 2026</a>)</li>
+<li><strong>Epoch AI (2026).</strong> <em>Data on AI models.</em> (<a href="../29_references/#source-721">721, Epoch AI, 2026</a>)</li>
+<li><strong>You &amp; Owen (2025).</strong> <em>How much power will frontier AI training demand in 2030?</em> Epoch AI. (<a href="../29_references/#source-722">722, You &amp; Owen, 2025</a>)</li>
+<li><strong>Lee et al. (2024).</strong> <em>Building Meta's GenAI Infrastructure.</em> (<a href="../29_references/#source-723">723, Lee et al., 2024</a>)</li>
+<li><strong>Amazon (2025).</strong> <em>AWS activates Project Rainier.</em> (<a href="../29_references/#source-238">238, Amazon, 2025</a>)</li>
+<li><strong>Guthrie (2025).</strong> <em>Inside the world's most powerful AI datacenter.</em> Microsoft. (<a href="../29_references/#source-724">724, Guthrie, 2025</a>)</li>
+<li><strong>European Union (2026).</strong> <em>Regulation (EU) 2026/1744 (Digital Omnibus on AI).</em> (<a href="../29_references/#source-391">391, European Union, 2026</a>)</li>
+<li><strong>European Union (2026).</strong> <em>Regulation (EU) 2024/1689, consolidated version of 27 July 2026.</em> (<a href="../29_references/#source-725">725, European Union, 2026</a>)</li>
+<li><strong>European Commission (2026).</strong> <em>Signatories of the code of practice.</em> (<a href="../29_references/#source-727">727, European Commission, 2026</a>)</li>
+<li><strong>Council of the European Union (2026).</strong> <em>Council Regulation (EU) 2026/150 amending Regulation (EU) 2021/1173.</em> (<a href="../29_references/#source-113">113, Council of the European Union, 2026</a>)</li>
+<li><strong>EuroHPC JU (2026).</strong> <em>Call for tenders for AI Gigafactory Consortia.</em> (<a href="../29_references/#source-728">728, EuroHPC JU, 2026</a>)</li>
+<li><strong>EuroHPC JU (2026).</strong> <em>EuroHPC Joint Undertaking launches AI Gigafactories call.</em> (<a href="../29_references/#source-729">729, EuroHPC JU, 2026</a>)</li>
+<li><strong>EuroHPC JU (2026).</strong> <em>Our Supercomputers.</em> (<a href="../29_references/#source-683">683, EuroHPC JU, 2026</a>)</li>
+<li><strong>EuroHPC JU (2025).</strong> <em>JUPITER officially propels Europe into the exascale era.</em> (<a href="../29_references/#source-730">730, EuroHPC JU, 2025</a>)</li>
+<li><strong>EuroHPC JU (2026).</strong> <em>EuroHPC JU inaugurates Arrhenius.</em> (<a href="../29_references/#source-731">731, EuroHPC JU, 2026</a>)</li>
+<li><strong>EuroHPC JU (2026).</strong> <em>EuroHPC JU signs contract to deploy a new AI-optimised supercomputer in Sweden.</em> (<a href="../29_references/#source-205">205, EuroHPC JU, 2026</a>)</li>
+<li><strong>EuroHPC JU (2026).</strong> <em>AI Factories.</em> (<a href="../29_references/#source-732">732, EuroHPC JU, 2026</a>)</li>
+<li><strong>EuroHPC JU (2026).</strong> <em>AI Factories Access Modes.</em> (<a href="../29_references/#source-733">733, EuroHPC JU, 2026</a>)</li>
+<li><strong>EuroHPC JU (2026).</strong> <em>Large Scale Access to AI factories.</em> (<a href="../29_references/#source-734">734, EuroHPC JU, 2026</a>)</li>
+<li><strong>EuroHPC JU (2026).</strong> <em>Fast Lane Access to AI factories.</em> (<a href="../29_references/#source-735">735, EuroHPC JU, 2026</a>)</li>
+<li><strong>TOP500 (2026).</strong> <em>TOP500 release, November 2026.</em> (<a href="../29_references/#source-200">200, TOP500.org, 2026</a>)</li>
+<li><strong>TOP500 (2026).</strong> <em>TOP500 List, November 2026.</em> (<a href="../29_references/#source-199">199, TOP500.org, 2026</a>)</li>
+<li><strong>NSC (2026).</strong> <em>Berzelius.</em> National Supercomputer Centre, Linköping University. (<a href="../29_references/#source-736">736, NSC, 2026</a>)</li>
+<li><strong>Knut and Alice Wallenberg Foundation (2024).</strong> <em>Supercomputer Berzelius to be upgraded to double capacity.</em> (<a href="../29_references/#source-742">742, Knut and Alice Wallenberg Foundation, 2024</a>)</li>
+<li><strong>NVIDIA (2021).</strong> <em>NVIDIA A100 Tensor Core GPU datasheet.</em> (<a href="../29_references/#source-737">737, NVIDIA, 2021</a>)</li>
+<li><strong>NVIDIA (2022).</strong> <em>NVIDIA H100 Tensor Core GPU datasheet (reseller copy).</em> (<a href="../29_references/#source-738">738, NVIDIA, 2022</a>)</li>
+<li><strong>NVIDIA (2025).</strong> <em>NVIDIA GH200 Grace Hopper Superchip datasheet.</em> (<a href="../29_references/#source-519">519, NVIDIA Corporation, 2025</a>)</li>
+<li><strong>Biden (2023).</strong> <em>Executive Order 14110.</em> Federal Register. (<a href="../29_references/#source-739">739, Biden, 2023</a>)</li>
+<li><strong>Trump (2025).</strong> <em>Initial Rescissions of Harmful Executive Orders and Actions.</em> The White House. (<a href="../29_references/#source-740">740, Trump, 2025</a>)</li>
+<li><strong>Nordqvist, G. (2026).</strong> <em>AI Platform and Security.</em> The Transformed Architecture, Book 3. (<a href="../29_references/#source-3">3, Nordqvist, 2026</a>)</li>
+<li><strong>Nordqvist, G. (2026).</strong> <em>AI Export Control.</em> The Transformed Architecture, Book 15. (<a href="../29_references/#source-8">8, Nordqvist, 2026</a>)</li>
+<li><strong>Nordqvist, G. (2026).</strong> <em>AI Solver.</em> The Transformed Architecture, Book 16. (<a href="../29_references/#source-9">9, Nordqvist, 2026</a>)</li>
+</ol>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../part_iv_tokens/" class="btn btn-neutral float-left" title="index"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../14_inference_hardware/" class="btn btn-neutral float-right" title="Inference hardware: prefill, decode and serving">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Geonitab/ai-hardware" class="fa fa-code-fork" style="color: #fcfcfc"> ai-hardware</a>
+        </span>
+    
+    
+      <span><a href="../part_iv_tokens/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../14_inference_hardware/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mermaid-init.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://aihardware.geon.se/07_cpus_npus_and_the_edge/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>CPUs, NPUs and the edge - AI Hardware at aihardware.geon.se</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../stylesheets/code-dark.css" rel="stylesheet" />
+        <link href="../stylesheets/series-colours.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "CPUs, NPUs and the edge";
+        var mkdocs_page_input_path = "07_cpus_npus_and_the_edge.md";
+        var mkdocs_page_url = "/07_cpus_npus_and_the_edge/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> AI Hardware at aihardware.geon.se
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">Overview</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="..">Welcome</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../book_structure/">Book Structure</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../BOOK_BLUEPRINT/">Book Blueprint and Chapter Briefs</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation_workflow/">Documentation and Architecture Contribution Workflow</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part I – The question</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_i_the_question/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../01_introduction/">Introduction: the question and the thesis</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../02_foundations/">Foundations: what AI computes, and how to measure it</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part II – Silicon: the architectures</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../part_ii_silicon/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../03_from_cpu_to_accelerator/">From CPU to accelerator: how AI hardware came about</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../04_gpus/">GPUs: the general-purpose parallel engine</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../05_tpus_and_custom_asics/">TPUs and custom ASICs: systolic arrays at hyperscale</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../06_dataflow_wafer_scale_and_fpgas/">Dataflow, wafer-scale and reconfigurable chips</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">CPUs, NPUs and the edge</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#the-argument-in-seven-propositions">The argument in seven propositions</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#the-host-cpu-in-the-token-ledger">The host CPU in the token ledger</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#coherent-links-move-the-boundary">Coherent links move the boundary</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#cpu-inference-and-retrieval">CPU inference and retrieval</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#the-bandwidth-ceiling-holds-at-batch-1">The bandwidth ceiling holds at batch 1</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#the-audited-result-is-a-batched-one">The audited result is a batched one</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#retrieval">Retrieval</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#what-a-tops-figure-is">What a TOPS figure is</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#memory-fit-and-peak-figures-at-the-edge">Memory fit and peak figures at the edge</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#pooling-latency-and-payload">Pooling, latency and payload</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#the-strongest-counter-position-the-edge-will-take-most-inference">The strongest counter-position: the edge will take most inference</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#eu-law-for-hardware-with-ai-components">EU law for hardware with AI components</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#the-dated-record">The dated record</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#placement-in-practice">Placement in practice</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#worked-example-a-decode-ceiling-and-a-placement-record">Worked example: a decode ceiling and a placement record</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#across-the-usage-modes">Across the usage modes</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#nordvik-region-and-hansa-mutual">Nordvik Region and Hansa Mutual</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#summary">Summary</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#sources">Sources</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../08_beyond_digital_silicon/">Beyond digital silicon: in-memory, analogue, photonic, neuromorphic and quantum</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part III – Memory, numbers and networks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_iii_memory_numbers_networks/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../09_memory/">Memory: bandwidth, capacity and the memory wall</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../10_numerical_formats/">Numerical formats, quantisation and sparsity</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../11_interconnect/">Interconnect: scale-up, scale-out and the fabric</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../12_systems_and_software/">Systems and software: servers, racks, compilers and lock-in</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part IV – Tokens</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_iv_tokens/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../13_training_hardware/">Training hardware: what building a model demands</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../14_inference_hardware/">Inference hardware: prefill, decode and serving</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../15_generations_of_tokens/">Generations of tokens: throughput, energy and cost per token</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part V – Infrastructure</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_v_infrastructure/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../16_power_and_cooling/">Power and cooling: from air to liquid</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../17_establishing_a_data_centre/">Establishing a data centre: site, grid, permits and time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../18_energy_supply/">Energy supply: grid, contracts, generation and flexibility</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../19_heat_reuse_and_efficiency/">Heat reuse and efficiency: PUE, ERE and district heating</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../20_supply_chain_and_geopolitics/">Supply chain and geopolitics: foundries, packaging, memory and controls</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part VI – Decisions</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_vi_decisions/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../21_economics/">Economics: total cost, utilisation and cost per token</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../22_law_regulation_and_reporting/">Law, regulation and reporting in Europe</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../23_operating_securing_and_retiring/">Operating, securing and retiring AI hardware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../24_choosing_hardware/">Choosing hardware: from workload to architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../25_practice_nordvik_and_hansa/">Practice: Nordvik Region and Hansa Mutual choose and build compute</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part VII – Conclusions</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_vii_conclusions/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../26_conclusions/">Conclusions: what follows for European organisations</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Appendices</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_appendices/">Appendices and Reference Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../27_glossary/">Glossary</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../28_appendix_a_code_examples/">Appendix A – Code examples</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../appendix_templates_and_tools/">Appendix B – Templates and tools</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../29_references/">References and Sources</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../30_about_the_author/">About the author</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://aihardware.geon.se/downloads/">Download</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">AI Hardware at aihardware.geon.se</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Part II – Silicon: the architectures</li>
+      <li class="breadcrumb-item active">CPUs, NPUs and the edge</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Geonitab/ai-hardware/edit/master/docs/07_cpus_npus_and_the_edge.md">Edit on ai-hardware</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="cpus-npus-and-the-edge">CPUs, NPUs and the edge</h1>
+<p>Part II so far treats the accelerator as the unit of account. This chapter turns to the rest of the machine and to hardware outside the data hall: the host CPU of a GPU server, a CPU serving a small model alone, the neural processing unit (NPU) in a phone or PC, and perception hardware in vehicles, machines and medical devices. It concerns <strong>W4 Retrieve and embed</strong>, <strong>W5 Perceive at the edge</strong> and the cases in which <strong>W2 Prefill</strong> and <strong>W3 Decode</strong> run on a device, in <strong>L1 Silicon</strong> and <strong>L2 Memory</strong>, with <strong>L3 Interconnect</strong> in the CPU-GPU link and the network path. It tests T1, fit beats rank, for CPUs and NPUs, and T2, the token ledger is the unit, for peak figures and the host CPU; T0 is illustrated, not tested, and T3 is not tested. Product figures carry an evidence grade, <strong>E1 Independently measured</strong> to <strong>E5 Estimate</strong>, and energy figures their boundary (Chapter 2).</p>
+<p><em>Research question: for which of W2 to W5 is hardware other than a data-centre accelerator (the host CPU, a CPU alone, an NPU or an edge module) a feasible placement, and what does the evidence at 4 December 2026 support on measured throughput, memory fit, energy and the legal route? The question does not ask for the lowest cost per token: no source opened gives a cost per token or a wall-power joules-per-token figure for this hardware.</em></p>
+<p><em>Answer in brief: in an audited round, CPU-only nodes met a stated latency constraint on an 8-billion-parameter model at about 6 to 25 per cent of a single-GPU H200 or B300 row and 27 to 42 per cent of the smallest GPU node in the file (four Intel Arc Pro B70 cards), through batching and not memory bandwidth; nothing is shown for retrieval, larger models or cost. A TOPS figure is a peak: at batch 1 decode can use at most about one per cent of it, and the phone studies disagree on whether NPUs help in prefill. Memory fit decides what runs on a device; in one preprint a server's energy advantage tracked batching; no named forecast of the edge share of inference was found; and the legal route is set by the sector instrument, on dates that are expected and moved in 2026.</em></p>
+<p><strong>Scope.</strong> Not covered: cost per token or the price of any device, microcontroller-class parts beyond one benchmark, control-loop deadlines in vehicles and machines, mobile GPUs, and the view that automotive and industrial edge is a European strength (no evidence gathered). "Edge" means inference on hardware at or near the source of the data and outside a pooled data-centre fleet, in three cases that differ in whether the load can be pooled: a personal device (one user), a fixed site or machine such as a clinic modality or a vehicle (one site's load), and a regional platform near the data, counted here as the pooled server side.</p>
+<p><img alt="Placement rule for a workload that may run on a device or in a data centre, with the tests of this chapter" src="../images/diagram_07_edge_or_datacentre.png" /></p>
+<p><em>Figure 7.1: Illustrative placement rule. Source: the author's synthesis of this chapter's conclusions, not a cited source. Memory fit and model quality come first, then duties that fix the location, then latency, then whether a server can pool the load; a cascade is the outcome where a small model suffices for part of the work.</em></p>
+<h2 id="the-argument-in-seven-propositions">The argument in seven propositions</h2>
+<ol>
+<li><strong>The host CPU is a term in the token ledger.</strong> Preprints report that an under-sized CPU allocation raises time to first token and that KV offload over PCIe leaves GPUs under-utilised; coherent links move the memory boundary, but not to HBM speed.</li>
+<li><strong>One audited round shows CPU-only nodes meeting a stated latency constraint on an 8B model, by batching,</strong> and nothing for retrieval, larger models or cost (E1, vendor-submitted).</li>
+<li><strong>TOPS is a peak specification.</strong> Batch-1 decode can use at most about one per cent of it; the phone studies disagree on prefill.</li>
+<li><strong>Memory fit decides what runs on a device, and edge peaks sit on different bases.</strong> A 4-bit 8B model fits phones and laptops; 70B and 405B do not.</li>
+<li><strong>In one preprint a server's energy advantage came from pooling users, not location.</strong> A phone cannot pool users.</li>
+<li><strong>No named forecast of the edge share of inference was found;</strong> "most" rests on vendor positions and shipment forecasts.</li>
+<li><strong>For hardware with AI components the sector instrument sets the legal route, and the 2027 and 2028 dates are expected.</strong></li>
+</ol>
+<h2 id="the-host-cpu-in-the-token-ledger">The host CPU in the token ledger</h2>
+<p>A GPU server is a CPU server with accelerators: NVIDIA's DGX B200 carries two Intel Xeon Platinum 8570 processors and 2 TB of system memory beside 1,440 GB of HBM3e (<a href="../29_references/#source-45">45, NVIDIA, n.d.</a>). The host tokenises requests, launches kernels and holds what spills out of HBM. Two preprints measure that role.</p>
+<p>Chung and colleagues find that a limited CPU allocation delays kernel launches and tokenisation, and that adequate CPU resources cut time to first token by 1.47 to 7.11 times across their configurations without an extra GPU (<a href="../29_references/#source-355">355, Chung et al., 2026</a>). The range compares a starved set-up with the best allocation found, so it measures the cost of an under-sized host (E4 under Chapter 2's rule, no peer-reviewed version confirmed; the arXiv comments say accepted to IISWC 2026). Meng and colleagues report that offloading the KV cache to CPU memory is limited by PCIe bandwidth, with 99 per cent of latency spent on transfers and on serving offloaded requests and the GPUs drawing 28 per cent of their rated TDP (<a href="../29_references/#source-354">354, Meng et al., 2025</a>) (E4, preprint submitted to MLSys 2026; abstract-level reading).</p>
+<h3 id="coherent-links-move-the-boundary">Coherent links move the boundary</h3>
+<p>NVIDIA's H200 page, which marks its specifications preliminary, gives PCIe Gen5 at 128 GB/s (<a href="../29_references/#source-148">148, NVIDIA Corporation (undated &amp; page current at retrieval), n.d.</a>). NVLink-C2C joins a Grace CPU and a GPU coherently at up to 900 GB/s in total, stated as seven times an x16 PCIe Gen5 link, with the CPU able to cache GPU memory at cache-line granularity (<a href="../29_references/#source-345">345, NVIDIA, 2022</a>). The NVL72 rack lists, per Grace CPU, up to 480 GB of LPDDR5X at up to 512 GB/s, and per superchip 372 GB of HBM3E at 16 TB/s, one Grace CPU serving two Blackwell GPUs (<a href="../29_references/#source-47">47, NVIDIA, n.d.</a>) (<a href="../29_references/#source-348">348, NVIDIA, n.d.</a>) (E3, peaks). Per superchip, HBM bandwidth is about 31 times that of the LPDDR5X and about 18 times the C2C link (E5; the 900 GB/s may count both directions), so coherence adds addressable memory at a fraction of HBM bandwidth; the benefit depends on how often spilled data is read, which the sources do not give. NVIDIA reports that on GH200 KV-cache offloading lowers time to first token in multiturn Llama 3 70B up to 2 times against an x86-H100 server over PCIe (<a href="../29_references/#source-349">349, NVIDIA, 2024</a>) (E4: vendor-run, no batch or cache size, H100 in the text and H200 in a figure caption). Chapter 9 develops the memory tiers.</p>
+<p>NVIDIA announced the Vera CPU on 16 March 2026 with 88 Olympus cores, up to 1.5 TB of LPDDR5X at up to 1.2 TB/s and 1.8 TB/s of coherent NVLink-C2C to Rubin GPUs (<a href="../29_references/#source-346">346, NVIDIA, 2026</a>) (<a href="../29_references/#source-154">154, Aubrey, 2026</a>), twice the link and about 2.3 times the memory bandwidth of the Grace figures (E5). NVIDIA states that it has shipped; no delivery count is public: the company reports first system deliveries in May 2026, and an update of 27 August 2026 to its delivery blog says that Vera "begins shipping at scale" and that AWS had received its first server (<a href="../29_references/#source-347">347, NVIDIA, 2026</a>). That is delivery, not general availability. NVIDIA's "twice the efficiency and 50% faster than traditional rack-scale CPUs" names no baseline (<a href="../29_references/#source-346">346, NVIDIA, 2026</a>), and AMD's claim of up to 3.7 times more performance for its EPYC 9996 is an internal estimate (<a href="../29_references/#source-352">352, AMD, 2026</a>); both are vendor statements (E4).</p>
+<h2 id="cpu-inference-and-retrieval">CPU inference and retrieval</h2>
+<h3 id="the-bandwidth-ceiling-holds-at-batch-1">The bandwidth ceiling holds at batch 1</h3>
+<p>Per core, a 4th Generation Xeon with AMX performs 2,048 INT8 operations per cycle against 256 with AVX-512 VNNI (<a href="../29_references/#source-351">351, Intel, 2022</a>). The Xeon 6980P (launched Q3 2024) has 128 cores, a 500 W TDP and 12 memory channels of DDR5-6400 or MRDIMM-8800 (<a href="../29_references/#source-350">350, Intel, 2024</a>). Its peak bandwidth is 12 channels × 8,800 MT/s × 8 bytes, 844.8 GB/s per socket, against 4.8 TB/s for an H200 (<a href="../29_references/#source-148">148, NVIDIA Corporation (undated &amp; page current at retrieval), n.d.</a>): 5.7 times lower (E5; 64-bit channels). The ratio is a ceiling argument for batch 1, where each decoded token streams the weights once. An 8B model at INT8 is about 8 GB, so two sockets (1.69 TB/s) cannot exceed about 211 tokens/s for a single request (E5).</p>
+<h3 id="the-audited-result-is-a-batched-one">The audited result is a batched one</h3>
+<p>The audited anchor is MLPerf Inference v6.1, closed division (<a href="../29_references/#source-353">353, MLCommons, 2026</a>). Its Llama 3.1 8B benchmark summarises CNN/DailyMail articles of up to 2,048 tokens into at most 128 new tokens, and the Server scenario of the conversational category requires a time to first token of 2,000 ms and a time per output token of 100 ms, according to the rules page (<a href="../29_references/#source-29">29, MLCommons, 2026</a>). Intel's two-socket Xeon 6980P node, with no accelerator, reports 1,139.51 tokens/s in Server and 1,916.74 in Offline, with INT8 weights. Those are 5.4 and 9.1 times the 211 tokens/s batch-1 ceiling: streaming 8 GB of weights once per token would need 9.1 and 15.3 TB/s against 1.69 TB/s of peak. The node reaches them only by serving many requests per pass over the weights. The 5.7 times ratio is therefore a batch-1 argument and does not explain the batched result: arithmetic (prefill of up to 2,048 tokens per request), KV-cache traffic and scheduling enter, and the sources opened do not separate them.</p>
+<table>
+<thead>
+<tr>
+<th>System in the v6.1 closed file (Llama 3.1 8B)</th>
+<th>Scope</th>
+<th>Server tokens/s</th>
+<th>Offline tokens/s</th>
+<th>Intel CPU node as per cent of row (Server, Offline)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intel, 2 x Xeon 6980P (128 cores each)</td>
+<td>CPU-only node</td>
+<td>1,139.51</td>
+<td>1,916.74</td>
+<td>100, 100</td>
+</tr>
+<tr>
+<td>Supermicro, 2 x 128-core</td>
+<td>CPU-only node</td>
+<td>1,101.19</td>
+<td>1,833.97</td>
+<td>103, 105</td>
+</tr>
+<tr>
+<td>Dell, 2 x 86-core</td>
+<td>CPU-only node</td>
+<td>516.01</td>
+<td>1,227.99</td>
+<td>221, 156</td>
+</tr>
+<tr>
+<td>Cisco, 4 x 86-core</td>
+<td>CPU-only node</td>
+<td>1,030.45</td>
+<td>2,068.63</td>
+<td>111, 93</td>
+</tr>
+<tr>
+<td>Intel, 4 x Arc Pro B70</td>
+<td>4-GPU node</td>
+<td>4,173.25</td>
+<td>4,613.28</td>
+<td>27, 42</td>
+</tr>
+<tr>
+<td>One NVIDIA H200</td>
+<td>1-GPU node</td>
+<td>7,376.60</td>
+<td>7,796.59</td>
+<td>15, 25</td>
+</tr>
+<tr>
+<td>One NVIDIA B300</td>
+<td>1-GPU node</td>
+<td>20,420</td>
+<td>21,266</td>
+<td>5.6, 9.0</td>
+</tr>
+<tr>
+<td>Eight NVIDIA B300 (DGX)</td>
+<td>8-GPU node</td>
+<td>156,867</td>
+<td>161,767</td>
+<td>0.7, 1.2</td>
+</tr>
+<tr>
+<td>Eight AMD Instinct MI355X (MiTAC)</td>
+<td>8-GPU node</td>
+<td>151,116</td>
+<td>159,278</td>
+<td>0.8, 1.2</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 7.1: Selected rows of the MLPerf Inference v6.1 closed division, Llama 3.1 8B, computed from the repository file (<a href="../29_references/#source-353">353, MLCommons, 2026</a>) (E1 as rows; the percentages are E5). Whole nodes; different submitters and software.</em></p>
+<p>The file holds nine CPU-only rows for this model (Intel, Supermicro, Dell, Cisco, Quanta Cloud Technology, Red Hat with Intel and Oracle; 33 across all benchmarks), and every CPU-only host is an Intel Xeon 6. The Supermicro two-socket system is within about 4 per cent of Intel's result, so the figure replicates across submitters, all on Intel's software; scaling is not linear, since Cisco's four-socket system reaches 1.7 times the Offline rate of Dell's two-socket one. Against GPU rows the CPU node reaches 15 and 25 per cent of one H200 (a row submitted by an individual, with availability "rdi" in the file, not "available"), 5.6 and 9.0 per cent of one B300, and about 1 per cent of eight-GPU B300 or MI355X systems; 27 to 42 per cent is against the smallest GPU node. No CPU-only node submitted to the stricter Interactive category (500 ms and 30 ms), which many GPU nodes did. No power or price is compared.</p>
+<p><strong>Grade rule.</strong> The book's grading (Chapter 2) makes an unaudited vendor benchmark E4 and an audited MLPerf round E1. The Intel row is E1 in that MLCommons audits the round, though the submitter is the vendor with its own software; no conclusion rests on that row alone but on its replication by other submitters, also on Intel software. Submission is voluntary: Intel states that Xeon "remains the only standalone server CPU represented in MLPerf Inference submissions" (<a href="../29_references/#source-185">185, Intel, 2026</a>), and the v6.1 file contains no AMD EPYC or Arm CPU as a stand-alone system, which says nothing about their speed.</p>
+<p>The result is also time-bound. Intel reports that the same system gained 2.4 times in Server and 1.56 times in Offline from v6.0 to v6.1 through software alone (<a href="../29_references/#source-185">185, Intel, 2026</a>) (E4; the v6.0 values were not checked), so a CPU figure must carry its software release. No independent CPU decode measurement with a stated method was found.</p>
+<h3 id="retrieval">Retrieval</h3>
+<p>For W4 the evidence is one-sided. Ootomo and colleagues report their GPU graph index, CAGRA, 33 to 77 times faster than CPU HNSW in large-batch query throughput at 90 to 95 per cent recall, and 3.4 to 53 times faster for single queries at 95 per cent recall (<a href="../29_references/#source-356">356, Ootomo et al., 2024</a>) (E2, ICDE 2024; NVIDIA authors; the abstract gives no CPU or GPU models, so the comparison is not normalised for cost or power). It points toward the GPU at large batch and says nothing about a CPU at low volume. No CPU retrieval result at a stated scale and no cost comparison was found, so whether a CPU estate can serve retrieval is a measurement to make.</p>
+<h2 id="what-a-tops-figure-is">What a TOPS figure is</h2>
+<p>TOPS means trillions of operations per second: a rated peak that depends on the precision of the operation, on whether sparsity is assumed and on what is counted. Microsoft sets 40 or more TOPS as the Copilot+ PC NPU requirement and states no precision (<a href="../29_references/#source-357">357, Microsoft, n.d.</a>) (<a href="../29_references/#source-403">403, Microsoft, 2024</a>). Intel lists the Core Ultra X9 388H NPU at 50 TOPS Int8 and the GPU at 122 (<a href="../29_references/#source-360">360, Intel, 2026</a>), and "up to 180 Platform TOPS" for Panther Lake with no breakdown (<a href="../29_references/#source-362">362, Intel, 2025</a>). AMD rates the Ryzen AI 300 NPU at 50 TOPS in "an optimal scenario" that "may not be typical" (<a href="../29_references/#source-363">363, AMD, 2024</a>). Qualcomm's Snapdragon X brief, for the 8-core X1-26-100 and X1-26-101, gives 45 TOPS with no precision (<a href="../29_references/#source-358">358, Qualcomm Technologies, n.d.</a>), and its X2 Elite brief 80 TOPS at INT8 (<a href="../29_references/#source-359">359, Qualcomm Technologies, 2025</a>). NVIDIA's Jetson Thor release headlines 2,070 FP4 teraflops (<a href="../29_references/#source-375">375, NVIDIA, 2025</a>), the sparse figure; the dense one is 1,035 (<a href="../29_references/#source-376">376, NVIDIA, n.d.</a>). These are specifications (E3) or press-release claims (E4); a peak is also not a sustained figure (<a href="../29_references/#source-408">408, Ehsani et al., 2026</a>). Peaks can be compared only at the same precision and sparsity.</p>
+<p>Decode at batch 1 shows why a peak does not predict tokens. Each weight read supplies two operations, a multiply and an add; at 4 bits, 0.5 byte, that is 4 operations per byte (2 at 8-bit weights). A 45 TOPS NPU on 135 GB/s of LPDDR5x has 333 operations per byte available, so batch-1 decode can use at most 4 divided by 333, 1.2 per cent, of the peak (0.6 per cent with 8-bit weights); for the X2 Elite Extreme (80 TOPS, 228 GB/s) it is 1.1 per cent (E5, own arithmetic; ignores the KV cache, weights streamed once per token). This is an upper bound, not an observation; the worked example below puts measured NPU decode at about 0.3 per cent of the peak. On these parts L2 Memory binds decode, not TOPS (Chapter 2 owns the roofline reasoning).</p>
+<p>The independent evidence on NPUs is thin and split. On a Snapdragon 8 Gen 3 phone with llama.cpp's experimental Hexagon backend, Li and colleagues find the NPU consistently 1.27 to 1.62 times slower than the 6-core CPU per matrix-multiplication invocation in prefill of about 1,281 tokens, across four models; in decode the NPU operator is 1.55 to 1.67 times faster but end-to-end the gain is only 1.05 to 1.20 times, and full offload raised battery drain by 22 to 51 per cent with prompt length (<a href="../29_references/#source-368">368, Li et al., 2026</a>) (E4, preprint; independent authors, method stated; one SoC generation). Cai and colleagues measured four Snapdragon phones with five frameworks and energy counters. They report that NPUs perform best at compute-heavy prefill and CPUs at memory-bound decode, and, for Qwen2.5-1.5B at 4 bits on the OnePlus 15, decode energy of about 0.097 J per token on the CPU, 0.14 J on the GPU and 0.32 J on the NPU, roughly 2 to 4 times higher on the NPU by the authors' statement (<a href="../29_references/#source-369">369, Cai et al., 2026</a>) (E4, v2 of an arXiv paper whose comments say it is accepted at SIGMETRICS 2027). The two phone studies therefore disagree on prefill. Software is the obvious candidate: Li used an experimental open-source backend and Cai the vendor's framework (the book's reading), and the same confound limits Cai's energy result, since CPU and NPU ran under different frameworks. On a laptop the decode result reverses: Cheng and Lai measured Qwen3-4B-Instruct on a Dell XPS 13 with a Snapdragon X Elite at 14.19 tokens/s on the NPU, 8.17 on the CPU and 4.65 on the GPU, and system energy per RAG query of about 315 J against about 1,251 J on the CPU (<a href="../29_references/#source-370">370, Cheng &amp; Lai, 2026</a>) (E4, preprint: software sensors, mains power, different quantisations per path, and an inconsistency between the paper's contribution list and its table). No study varies the software stack and the device together, and no E1 NPU ranking exists.</p>
+<p>Microsoft's Phi Silica report (230 ms to first token, up to 20 tokens/s, 4.8 mWh) states no method or boundary (<a href="../29_references/#source-373">373, Microsoft, 2024</a>) (E4), and its transparency note of 9 July 2026 says the model runs on GPUs on PCs that are not Copilot+ PCs, with higher power use (<a href="../29_references/#source-404">404, Microsoft, 2026</a>). IDC wrote in February 2026 that AI PCs "have so far failed to deliver on the transformative capabilities promised" (<a href="../29_references/#source-374">374, IDC, 2026</a>), an opinion (E5). MLPerf Client reports time to first token and tokens per second (<a href="../29_references/#source-406">406, MLCommons, n.d.</a>), with NPU paths for AMD, Intel and Qualcomm (<a href="../29_references/#source-365">365, MLCommons, 2025</a>) (<a href="../29_references/#source-366">366, MLCommons, 2026</a>), and MLPerf Mobile v6.0 of 15 June 2026 adds Llama models on Android (<a href="../29_references/#source-367">367, MLCommons, 2026</a>). No result tables for either were found.</p>
+<h2 id="memory-fit-and-peak-figures-at-the-edge">Memory fit and peak figures at the edge</h2>
+<p>A device holds a model only if weights, KV cache and runtime fit in the memory the operating system leaves it. The publisher's table for Llama 3.1 lists 4 GB for 8B, 35 GB for 70B and 203 GB for 405B at INT4, against 810 GB for 405B at FP16 (<a href="../29_references/#source-388">388, Hugging Face, 2024</a>) (E3, weights only). Google's store page lists 8 to 16 GB of RAM across its Pixel phones (<a href="../29_references/#source-419">419, Google, n.d.</a>). The Jetson AGX Thor T5000 has 128 GB at 273 GB/s (<a href="../29_references/#source-376">376, NVIDIA, n.d.</a>), the AGX Orin 32 or 64 GB at 204.8 GB/s (<a href="../29_references/#source-378">378, NVIDIA, n.d.</a>), and Axelera's 110m card 1 GB (<a href="../29_references/#source-387">387, Axelera AI, 2026</a>). A 4-bit 8B model, 4 GB (about 4.5 GB with quantisation scales, an assumption), fits phones of 12 to 16 GB and laptops of 16 GB, which is why such models ship. Outside it (E5, own arithmetic): 70B at INT4 fits the 64 GB Orin and no phone listed; 405B at INT4 exceeds the 128 GB of the largest module here; and 4 GB exceeds the 1 GB of the Axelera card. With 273 GB/s and 4 GB read per token, batch-1 decode of the 8B model on the T5000 cannot exceed about 68 tokens/s.</p>
+<p>Models that ship on devices are small and compressed, and quality is the price. Google describes Gemini Nano at 1.8 and 3.25 billion parameters (<a href="../29_references/#source-372">372, Gemini Team, 2023</a>). Apple describes a 3-billion-parameter on-device model at 2 bits per weight, with MMLU falling from 67.8 at 16 bits to 64.4 in its own evaluation (<a href="../29_references/#source-371">371, Apple, 2025</a>).</p>
+<p>Peaks at the edge sit on different bases. The Jetson T5000's 2,070 teraflops are sparse FP4 (1,035 dense) within 40 to 130 W (<a href="../29_references/#source-375">375, NVIDIA, 2025</a>) (<a href="../29_references/#source-376">376, NVIDIA, n.d.</a>); the AGX Orin's 275 TOPS are sparse INT8 within 15 to 60 W (<a href="../29_references/#source-378">378, NVIDIA, n.d.</a>); and the DRIVE AGX Thor is rated up to 1,000 INT8 TOPS and 2,000 FP4 teraflops per SoC without a sparsity statement, its 350 W developer kit being a development system, not a vehicle computer (<a href="../29_references/#source-377">377, NVIDIA, 2025</a>). NVIDIA announced the same 2,000 figure in 2022 as FP8 teraflops for 2025 models (<a href="../29_references/#source-405">405, NVIDIA, 2022</a>); series production of a Thor vehicle was not verified. Renesas says the R-Car V4H, at up to 34 TOPS, "targets ASIL D systematic capability for all safety-relevant IP" (<a href="../29_references/#source-379">379, Renesas Electronics Corporation, n.d.</a>), a target, not a rating. The R-Car X5 series is announced at up to 400 TOPS (basis not stated) for production in the second half of 2027 (<a href="../29_references/#source-380">380, Renesas Electronics Corporation, 2024</a>) (<em>expected</em>, a vendor plan). The chapter shows that these peaks cannot be compared and that safety claims are the vendor's wording, not that power or safety envelopes bind any placement.</p>
+<p>Standardised energy per inference at the edge is thinner than the peaks. MLPerf Tiny is the benchmark opened with energy results: five single-stream benchmarks on small models, with energy optional (<a href="../29_references/#source-382">382, MLCommons, n.d.</a>). The original method measures only core power (<a href="../29_references/#source-383">383, Banbury et al., 2021</a>), and for the v1.4 round of 7 July 2026 (25 system configurations, nine organisations) MLCommons notes that "some include peripherals, firmware startup, or I/O activity, while others measure only the inference itself" (<a href="../29_references/#source-381">381, MLCommons, 2026</a>). Its example, 22.2 microjoules per Visual Wake Words inference for one submitter, states no boundary (E1 as published). MLPerf Inference also has an edge system type: the v6.1 file holds 24 edge rows from five organisations, among them a Jetson AGX Thor developer kit, but its power field is false for every row, so it holds no audited energy figure (<a href="../29_references/#source-353">353, MLCommons, 2026</a>); earlier rounds were not opened. No independent figure was found for the Hailo-10H (<a href="../29_references/#source-386">386, Hailo Technologies, n.d.</a>) or Axelera (<a href="../29_references/#source-387">387, Axelera AI, 2026</a>) cards, and no audited MLPerf Automotive result could be read (<a href="../29_references/#source-384">384, MLCommons, n.d.</a>) (<a href="../29_references/#source-385">385, Shojaei et al., 2025</a>).</p>
+<p>One point belongs to T5: Mobileye's Form 10-Q for the quarter ended 26 September 2026 says it buys all its EyeQ systems on chip from a single supplier and that it is substantially reliant on timely shipments from STMicroelectronics (<a href="../29_references/#source-402">402, Mobileye, 2026</a>). Chapter 20 treats it.</p>
+<h2 id="pooling-latency-and-payload">Pooling, latency and payload</h2>
+<p>Guégain and Coignion ran 18 model configurations of 1B to 4B parameters with llama.cpp on a Pixel 8 and an iPhone 14 and compared them with vLLM and continuous batching, 100 prompts per batch, on one NVIDIA A100 40 GB (<a href="../29_references/#source-407">407, Guégain &amp; Coignion, 2026</a>). Energy per generated token on the devices averaged 3 times that of the batched server, and a non-batched single-user server used 5.4 times more than the batched one, so the devices were more efficient than that (E4, preprint of 10 July 2026). The gap thus tracks batching more than location, the book's reading, not the paper's. The limits: the phones are measured as battery discharge and the server as CPU energy (RAPL) plus GPU power (nvidia-smi), with wall power on neither; energy excludes prefill; the phones date from 2022 and 2023; the batch of 100 is a best case; and llama.cpp against vLLM mixes software with hardware. In the paper's life-cycle model the phone also emitted more carbon dioxide equivalent per token, mostly embodied (84 to 87 per cent on the phones), which charges the manufacture of a phone bought for other reasons to inference and so works against the edge.</p>
+<p>A phone serves one user and cannot batch; the server's advantage is that of pooling many users in one place. The preprint shows that a server needs a pooled load to win: used one request at a time it lost to the phones. Chapter 14 owns batching and energy per token.</p>
+<p>On latency, light travels about 204.2 km per millisecond in fibre (c = 299,792,458 m/s (<a href="../29_references/#source-418">418, NIST, 2022</a>); group index 1.4682 at 1,550 nm (<a href="../29_references/#source-417">417, Corning Incorporated, 2014</a>)), so round-trip propagation is 0.98 ms for 100 km, 4.9 ms for 500 km and 9.8 ms for 1,000 km (E5, a lower bound). Corneo and colleagues give about 7 ms for computing, rendering and the round trip in an immersive application with a 20 ms motion-to-photon limit, which propagation alone uses up at about 715 km of fibre one way (<a href="../29_references/#source-416">416, Corneo et al., 2021</a>). Their probes against 189 data centres, with data from before 2021, found that cloud coverage can support latency-critical applications such as cloud gaming for the majority of the world's population, while in Pakistan only 40 per cent of samples came in under 100 ms (<a href="../29_references/#source-416">416, Corneo et al., 2021</a>). Latency alone favours the edge only for a loop tighter than a few milliseconds or a poor network.</p>
+<p>For payloads the limit is bandwidth more than distance. A 2007 trade article gives mammography images of 8.4 to 53.5 MB (<a href="../29_references/#source-420">420, Diagnostic Imaging, 2007</a>) (E5, old detectors); Table 7.4 shows how the ratio of transfer time to propagation depends on the link.</p>
+<p>On cascades, Ding and colleagues route each query between a small model and a large cloud model and make up to 40 per cent fewer calls to the large one with no drop in response quality (<a href="../29_references/#source-409">409, Ding et al., 2024</a>) (ICLR 2024; a best case, not a measured phone), and Google's Android documentation has apps route to cloud models when Gemini Nano is unavailable or limited (<a href="../29_references/#source-411">411, Google, n.d.</a>).</p>
+<h2 id="the-strongest-counter-position-the-edge-will-take-most-inference">The strongest counter-position: the edge will take most inference</h2>
+<p>The edge case has five legs. <strong>Privacy and sovereignty:</strong> Apple states that where on-device computation is possible "the security and privacy advantages are clear" and built Private Cloud Compute for larger models (<a href="../29_references/#source-410">410, Apple Security Engineering and Architecture, 2024</a>). GDPR Article 25(1) requires measures designed to implement principles such as data minimisation, "taking into account the state of the art" and "the cost of implementation", and Article 25(2) that by default only necessary personal data are processed (<a href="../29_references/#source-401">401, European Union, 2016</a>); keeping raw data on the device can be read as such a measure (the book's reading). <strong>Cost:</strong> Qualcomm's 2023 white paper argues that the device can "do most of the processing by running the less complex inferences", with models of up to tens of billions of parameters on device, and names cost saving as the main motivation (<a href="../29_references/#source-415">415, Qualcomm Technologies, 2023</a>) (E4, a chip vendor's position). The strongest form is the marginal cost of silicon the user already owns; no cost per token was found to test it. <strong>Supply:</strong> Counterpoint forecast GenAI-capable smartphones at 45 per cent of shipments in 2026 and 52 per cent in 2027 (22 June 2026) (<a href="../29_references/#source-412">412, Counterpoint Research, 2026</a>); Gartner 143.1 million AI PCs in 2026, 54.7 per cent of the market (28 August 2025) (<a href="../29_references/#source-413">413, Gartner, 2025</a>); IDC nearly 60 per cent of PC shipments by 2027 (February 2024) (<a href="../29_references/#source-414">414, IDC, 2024</a>). <strong>Trajectory:</strong> models compress, as Apple's 2-bit model shows. <strong>Energy and offline use:</strong> a request costs a charged battery, and some uses have no network.</p>
+<p>The answer takes the legs in turn. On privacy, Article 25 does not say that on-device processing is required and is conditioned by state of the art and cost. Article 2(2)(c) takes out only processing by a natural person in a purely personal or household activity; an organisation that deploys on-device AI on staff, patient or citizen data remains a controller within Article 4(7) (<a href="../29_references/#source-401">401, European Union, 2016</a>). Articles 32 and 9 apply wherever inference runs, so a device in the field moves the burden of loss, theft, tampering and patching to the fleet owner (the book's reading), and Articles 44 and 28(3)(a) make residency a transfer and contract question, not a prohibition. On cost, the only evidence is a vendor's argument (E4). On supply, the forecasts count devices able to run a model, defined by an NPU or a vendor feature, and are <em>expected</em> only as analyst forecasts (E5); Gartner gives no definition of an AI PC (<a href="../29_references/#source-413">413, Gartner, 2025</a>), and a shipment is not a measure of inference. No named body was found that forecasts where inference will run; such a forecast would have to define the edge and an inference and state a unit (tokens, queries or joules), so "most" is untested, not refuted. On trajectory, compression has a cost (Apple's MMLU fall, above), and Qualcomm's tens of billions of parameters on device is <em>speculation</em> on present evidence: a 70B model at 4 bits takes 35 GB against phones of 8 to 16 GB. On energy, the one measurement favours a batched server by about 3 times (preprint, caveats above), and the phone only against a server that cannot batch.</p>
+<p>Two further points weigh against the edge case: on a device L2 Memory binds decode, not the peak an NPU raises, and the vendors' own designs are hybrids (Private Cloud Compute, Google's routing).</p>
+<p>Three concessions follow. Where the data class or network fixes the location (health images that may not leave a site, a loop tighter than a few milliseconds, no connection), the edge fits whatever the energy ratio. For a phone already owned, embodied carbon is sunk and only electricity remains. And model quality is a test in its own right: where a small model suffices a device can serve it, otherwise the work goes to a larger model, hence the quality test and cascade in Figure 7.1. What would settle the claim is tokens served by location, with energy measured at the wall on both sides; it is not available.</p>
+<h2 id="eu-law-for-hardware-with-ai-components">EU law for hardware with AI components</h2>
+<p>This is an organisational and architectural reading of the instruments as of 4 December 2026, checked against the Publications Office texts; it is not legal advice, and national law was not examined. It is written from the manufacturer's side; a buyer reads the same provisions as questions, collected at the end of the section. Table 7.3 gives provisions and dates.</p>
+<p>On the AI Act, Article 2(1)(e) reaches product manufacturers that place an AI system on the market or put it into service together with their product under their own name or trademark; a party that places an AI system on the market under its own name is a provider under Article 3(3), and Article 3(4) defines the deployer as the party using the system under its authority (<a href="../29_references/#source-390">390, European Union, 2024</a>). Under Article 6(1) a system is high-risk if it is a safety component of a product, or is itself a product, covered by Annex I legislation that requires third-party conformity assessment. Paragraph 6(1a) says that systems used solely for non-safety related aspects of user assistance, performance optimisation, service efficiency, automation, convenience or quality control do not qualify as safety components; 6(1b) says that systems whose failure or malfunctioning would endanger health and safety do qualify; 6(1c) says that third-party assessment required solely for risks other than health and safety, in particular radio spectrum or electromagnetic interference that do not affect health and safety, does not meet the condition in 6(1)(b) (<a href="../29_references/#source-390">390, European Union, 2024</a>). Regulation (EU) 2026/1744 (the Digital Omnibus on AI), of 8 July 2026 and in force since the third day after its publication, sets the application of Chapter III Sections 1 to 3 (except Article 6(5)) at 2 December 2027 for systems classified high-risk under Article 6(2) and Annex III and 2 August 2028 for those under Article 6(1) and Annex I (<a href="../29_references/#source-391">391, European Union, 2026</a>); both dates are in the future and so <em>expected</em>, on the basis of Article 113(c) as amended, a decided text. It also moves machinery from Section A to Section B of Annex I (so that for machinery only Article 6(1), Article 60a and Articles 102 to 112 apply, Article 2(2)), with the AI requirements to enter the Machinery Regulation by delegated acts that "shall apply by 2 August 2028" (<em>expected</em>, on the basis of the duty in the instrument; none found adopted). Radio equipment and medical devices stay in Section A; Chapter 22 treats the timeline.</p>
+<p>The Machinery Regulation applies from 14 January 2027 (<em>expected</em>, basis its Article 54) (<a href="../29_references/#source-393">393, European Union, 2023</a>). Article 3(3) defines a safety component as a physical or digital component, including software, designed to fulfil a safety function and independently placed on the market. Annex I Part A lists safety components with self-evolving machine-learning behaviour, and machinery embedding them; Article 25(2) allows only module B+C, H or G for them, not internal control. Annex III section 1.2.1 requires that such systems stay within the defined task and movement space, that safety-decision data of self-evolving systems is retained for one year, and that uploaded safety-software versions are logged for five years (<a href="../29_references/#source-393">393, European Union, 2023</a>).</p>
+<p>The Cyber Resilience Act covers products with digital elements that have a data connection, including components placed on the market separately (<a href="../29_references/#source-392">392, European Union, 2024</a>), so a chip or module sold separately can be in scope. It does not apply to products covered by the Medical Devices Regulation, the In Vitro Diagnostic Regulation or Regulation (EU) 2019/2144 (<a href="../29_references/#source-392">392, European Union, 2024</a>). Article 13(5) requires due diligence in integrating third-party components, which the book reads as reaching NPU runtimes and firmware (the Article does not name them), and Article 13(8) sets a support period of at least five years, shorter only where the product is expected to be in use for less than five years. Under Article 12 a high-risk AI system that is a product with digital elements is deemed to comply with the cybersecurity requirements of AI Act Article 15 where it meets Annex I Parts I and II and its EU declaration of conformity demonstrates the level required, without prejudice to accuracy and robustness (<a href="../29_references/#source-392">392, European Union, 2024</a>). Reporting under Article 14 has applied since 11 September 2026 (<a href="../29_references/#source-399">399, European Commission, 2026</a>); the Regulation applies from 11 December 2027 (<em>expected</em>, basis Article 71(2)). The Commission's standardisation page does not state that any CRA standard is cited in the Official Journal (<a href="../29_references/#source-400">400, European Commission, 2026</a>), so no presumption is asserted.</p>
+<p>Radio Equipment Directive Article 3(3)(d) to (f) concerns network protection, personal data and privacy, and fraud (<a href="../29_references/#source-394">394, European Union, 2014</a>); Delegated Regulation (EU) 2022/30 applies them to internet-connected radio equipment and further categories, exempts radio equipment that is also a medical device (Article 2) (<a href="../29_references/#source-395">395, European Commission, 2022</a>), and applies from 1 August 2025 after a postponement (<a href="../29_references/#source-396">396, European Commission, 2023</a>). Implementing Decision (EU) 2025/138 lists EN 18031-1, -2 and -3:2024 with restrictions (<a href="../29_references/#source-397">397, European Commission, 2025</a>) (later changes were not checked). The Medical Devices Regulation treats software intended for a specific medical purpose, such as diagnosis, as a medical device (<a href="../29_references/#source-398">398, European Union, 2017</a>); such products are in Annex I Section A of the AI Act, outside the CRA, and high-risk under Article 6(1) only if third-party assessment applies. That depends on the MDR classification rules (Annex VIII), which were not read, so the AI Act route for an imaging device is undecided here (<a href="../29_references/#source-390">390, European Union, 2024</a>) (<a href="../29_references/#source-392">392, European Union, 2024</a>).</p>
+<p>For a deployer or purchaser the provisions become questions. Which instrument classifies the product, and under which procedure was it assessed? Is the AI system high-risk, and what do the provider's instructions require of the deployer (Article 26)? What are the support period, the update route and the bill of materials of the NPU software stack? For machinery with machine-learning safety functions, which Article 25(2) procedure applied? Nordvik Region's profile includes an automated road-maintenance machine due in March 2027, after the Machinery Regulation's date of application; which regime applies to it is a question for the manufacturer. A five-year support period spans several NPU generations (<em>observable</em>: Intel's NPU rose from 11 TOPS in Q4 2023 to 50 in Q1 2026 (<a href="../29_references/#source-361">361, Intel, 2023</a>) (<a href="../29_references/#source-360">360, Intel, 2026</a>)), so the support period and update route matter more than a launch specification.</p>
+<h2 id="the-dated-record">The dated record</h2>
+<p>Table 7.2 lists the devices of this chapter. The year is that of first availability where the source gives it, otherwise of announcement, marked N. A figure is a specification unless the grade says otherwise. Following Chapter 2, a paper with no peer-reviewed version confirmed is E4 whatever its authors' independence; E1 is kept for audited rounds.</p>
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Year</th>
+<th>Figure (precision, scope)</th>
+<th>Grade</th>
+<th>Source</th>
+<th>Limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grace CPU in GB200 NVL72</td>
+<td>listed 2026; first availability not verified</td>
+<td>72 Neoverse V2 cores, up to 480 GB LPDDR5X at up to 512 GB/s per CPU; 900 GB/s NVLink-C2C to two GPUs</td>
+<td>E3</td>
+<td>47, 348</td>
+<td>Peak; C2C "total", direction not stated</td>
+</tr>
+<tr>
+<td>Vera CPU</td>
+<td>2026 (first deliveries May; update of 27 Aug says "begins shipping at scale")</td>
+<td>88 Olympus cores; up to 1.5 TB LPDDR5X at up to 1.2 TB/s; 1.8 TB/s coherent C2C</td>
+<td>E3 (spec), E4 (status)</td>
+<td>346, 154, 347</td>
+<td>No independent measurement; efficiency claims contested by AMD</td>
+</tr>
+<tr>
+<td>Xeon 6980P, two-socket node, MLPerf v6.1</td>
+<td>2024 chip; 2026 round</td>
+<td>Llama 3.1 8B, INT8: 1,139.51 tokens/s Server, 1,916.74 Offline</td>
+<td>E1 (audited round)</td>
+<td>353, 350</td>
+<td>Vendor-submitted; whole node; batched, not single-stream</td>
+</tr>
+<tr>
+<td>6th Gen EPYC (Zen 6), 9996</td>
+<td>2026 (availability announced 10 Nov)</td>
+<td>256 cores, 600 W default; tested with 16 DDR5-8000 RDIMMs per socket</td>
+<td>E3</td>
+<td>352</td>
+<td>Memory bandwidth not stated; no stand-alone MLPerf result</td>
+</tr>
+<tr>
+<td>Snapdragon X (8-core X1-26-100, X1-26-101)</td>
+<td>2024 for the X family (first laptops 18 June)</td>
+<td>NPU 45 TOPS, precision not stated; LPDDR5x 135 GB/s</td>
+<td>E3</td>
+<td>358, 403</td>
+<td>Peak; undated brief; not the X Elite part</td>
+</tr>
+<tr>
+<td>Snapdragon X2 Elite</td>
+<td>N 2025</td>
+<td>NPU 80 TOPS INT8 (85 in some SKU columns); 152 or 228 GB/s</td>
+<td>E3</td>
+<td>359</td>
+<td>Retail availability not verified</td>
+</tr>
+<tr>
+<td>Core Ultra X9 388H</td>
+<td>launch Q1 2026</td>
+<td>NPU 50 TOPS Int8; GPU 122 Int8; "up to 180 Platform TOPS" for the platform</td>
+<td>E3, platform E4</td>
+<td>360, 362</td>
+<td>Platform figure has no breakdown</td>
+</tr>
+<tr>
+<td>Ryzen AI 300</td>
+<td>N 2024</td>
+<td>NPU 50 TOPS, "may not be typical"</td>
+<td>E4</td>
+<td>363</td>
+<td>Precision not stated</td>
+</tr>
+<tr>
+<td>Apple M4</td>
+<td>N 2024</td>
+<td>Neural Engine up to 38 TOPS</td>
+<td>E4</td>
+<td>364</td>
+<td>Precision not stated</td>
+</tr>
+<tr>
+<td>Jetson AGX Thor T5000</td>
+<td>2025 (25 August)</td>
+<td>2,070 sparse FP4 TFLOPS (1,035 dense); 40 to 130 W; 128 GB at 273 GB/s</td>
+<td>E3</td>
+<td>375, 376</td>
+<td>Module power; peak, no workload</td>
+</tr>
+<tr>
+<td>DRIVE AGX Thor</td>
+<td>developer kit, target Q4 2025</td>
+<td>Up to 1,000 INT8 TOPS, 2,000 FP4 TFLOPS per SoC (sparsity not stated); kit 350 W</td>
+<td>E3</td>
+<td>377</td>
+<td>Development kit; series production not verified</td>
+</tr>
+<tr>
+<td>Jetson AGX Orin</td>
+<td>not stated on the page cited</td>
+<td>Up to 275 sparse INT8 TOPS; 15 to 60 W; up to 64 GB at 204.8 GB/s</td>
+<td>E3</td>
+<td>378</td>
+<td>Page inconsistent for smaller modules</td>
+</tr>
+<tr>
+<td>R-Car X5H</td>
+<td>N 2024; production planned 2H 2027</td>
+<td>Up to 400 TOPS (X5 series), basis not stated</td>
+<td>E3, E4</td>
+<td>380</td>
+<td>Plan, <em>expected</em></td>
+</tr>
+<tr>
+<td>Hailo-10H</td>
+<td>not stated on the page cited</td>
+<td>40 TOPS INT4, 20 TOPS INT8; 2.5 W typical</td>
+<td>E3</td>
+<td>386</td>
+<td>Peak against typical power</td>
+</tr>
+<tr>
+<td>Axelera Embedded 110m</td>
+<td>datasheet 3 Aug 2026</td>
+<td>Up to 214 TOPS, precision not stated; 1 GB LPDDR4X; 3.5 to 9 W typical</td>
+<td>E3</td>
+<td>387</td>
+<td>Peak; renamed in 2026</td>
+</tr>
+<tr>
+<td>MLPerf Tiny v1.4</td>
+<td>2026 (7 July)</td>
+<td>22.2 microjoules per Visual Wake Words inference, one submitter</td>
+<td>E1 (audited round)</td>
+<td>381</td>
+<td>Boundary not stated; submitters differ</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 7.2: Dated record of host-CPU, CPU, NPU and edge products, as of 4 December 2026.</em></p>
+<table>
+<thead>
+<tr>
+<th>Instrument</th>
+<th>Provision</th>
+<th>Reading for an edge product</th>
+<th>Date or status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI Act, as amended by Regulation (EU) 2026/1744</td>
+<td>Articles 2(1)(e), 3(3), 3(4), 6(1), 6(1a) to 6(1c), 26, 113; Annex I</td>
+<td>Manufacturer as provider; deployer duties under Article 26; high-risk only through Annex I and third-party assessment</td>
+<td>Chapter III Sections 1 to 3 from 2 Dec 2027 (Annex III) and 2 Aug 2028 (Annex I), <em>expected</em>, basis Article 113(c)</td>
+</tr>
+<tr>
+<td>Machinery Regulation (EU) 2023/1230</td>
+<td>Articles 3(3), 25(2), 54; Annex I Part A, Annex III 1.2.1, 1.1.9</td>
+<td>ML safety components get notified-body procedures; decision record one year; version log five years</td>
+<td>Applies from 14 Jan 2027, <em>expected</em>; AI delegated acts <em>expected</em> by 2 Aug 2028</td>
+</tr>
+<tr>
+<td>Cyber Resilience Act (EU) 2024/2847</td>
+<td>Articles 2, 3(1), 12, 13, 14, 71; Annexes I and III</td>
+<td>Separately marketed components in scope; MDR and vehicle products out; five-year support</td>
+<td>Reporting from 11 Sep 2026; application 11 Dec 2027, <em>expected</em></td>
+</tr>
+<tr>
+<td>Radio Equipment Directive 2014/53/EU; Delegated Regulation 2022/30</td>
+<td>Article 3(3)(d) to (f); 2022/30 Article 2</td>
+<td>Internet-connected radio equipment; EN 18031 with restrictions; MDR equipment exempt</td>
+<td>Applies from 1 Aug 2025</td>
+</tr>
+<tr>
+<td>Medical Devices Regulation (EU) 2017/745</td>
+<td>Article 2(1)</td>
+<td>Diagnostic software is a device; outside the CRA</td>
+<td>In force; class rules not read</td>
+</tr>
+<tr>
+<td>GDPR (EU) 2016/679</td>
+<td>Articles 2(2)(c), 4(7), 5(1)(c), 25, 32, 9</td>
+<td>Placement is a measure the book reads into Article 25, not a requirement; security burden moves to the fleet owner</td>
+<td>In force</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 7.3: Instruments and dates for edge hardware with AI components, texts read on 4 December 2026.</em></p>
+<h2 id="placement-in-practice">Placement in practice</h2>
+<h3 id="worked-example-a-decode-ceiling-and-a-placement-record">Worked example: a decode ceiling and a placement record</h3>
+<p><em>Illustrative; every input is cited or marked as an assumption.</em></p>
+<p>The first part derives a decode ceiling for an 8-billion-parameter model at 4 bits per weight on a laptop at 135 GB/s, the bandwidth in Qualcomm's Snapdragon X brief for the 8-core parts (<a href="../29_references/#source-358">358, Qualcomm Technologies, n.d.</a>). The weights occupy 4.0 GB, so streaming them once per token gives at most 135 ÷ 4.0 = 33.8 tokens/s; at 4.5 bits per weight (an assumption, for scales) 30.0 tokens/s; and on the 152 and 228 GB/s X2 Elite parts (<a href="../29_references/#source-359">359, Qualcomm Technologies, 2025</a>), 38.0 and 57.0. The ceiling ignores KV cache. For the Qwen3-4B decode of Cheng and Lai (<a href="../29_references/#source-370">370, Cheng &amp; Lai, 2026</a>), assume the same 135 GB/s (that part's bandwidth was not read) and 2.5 GB of weights (about 4.5 bits per weight, not from the paper): the ceiling is 135 ÷ 2.5 = 54 tokens/s, and the measured 14.19 tokens/s on the NPU is 26 per cent of it and the 8.17 on the CPU 15 per cent. In operations, 26 per cent of the 1.2 per cent bound is about 0.3 per cent of the 45 TOPS peak. Decode on a device sits near the memory ceiling and far from the arithmetic one.</p>
+<p>The second part is a placement for Nordvik Region's imaging at a modality. Every input below is an assumption except the image sizes (a 2007 source) and the fibre index. The 53.5 MB image is 428 Mbit. Table 7.4 gives the ratio of its transfer time to the round-trip propagation time.</p>
+<table>
+<thead>
+<tr>
+<th>Assumed uplink (transfer time of 53.5 MB)</th>
+<th>50 km (0.49 ms)</th>
+<th>500 km (4.9 ms)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100 Mbit/s (4.28 s)</td>
+<td>about 8,700</td>
+<td>about 870</td>
+</tr>
+<tr>
+<td>1 Gbit/s (0.428 s)</td>
+<td>about 870</td>
+<td>about 87</td>
+</tr>
+<tr>
+<td>10 Gbit/s (0.043 s)</td>
+<td>about 87</td>
+<td>about 9</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 7.4: Ratio of transfer time to propagation round trip, for assumed links and distances (E5). Propagation only, so each ratio is an upper bound.</em></p>
+<p>The alternative for Nordvik is its own regional platform, not a site 500 km away, so the realistic cells are the 1 and 10 Gbit/s rows. Transfer exceeds propagation in every cell, but whether 0.43 s matters depends on the clinic's latency budget, and screening reads are not real-time, so rule R2 is undecided until a budget is stated. Memory fit passes; residency, availability and fleet security belong to the data protection officer and the clinic.</p>
+<pre><code class="language-yaml"># Illustrative placement record (Chapter 7). Not a fact about a real organisation.
+record: HWD-NR-0701
+organisation: Nordvik Region
+as_of: 2026-12-04
+question: run image analysis at the modality, or on the regional platform?
+workload: {class: W5 Perceive at the edge, data: health records, gdpr_article: 9}
+inputs:
+  payload_mb:     {low: 8.4, high: 53.5, source: 420, grade: E5, note: &quot;2007 mammography&quot;}
+  uplink_mbit_s:  {value: 1000, basis: assumption, sensitivity: [100, 10000]}
+  distance_km:    {value: 500, basis: assumption, sensitivity: [50]}
+  fibre_index:    {value: 1.4682, source: 417, grade: E3}
+  module_memory_gb: {value: 16, basis: assumption}
+  usable_share:   {value: 0.5, basis: assumption}
+  model_gb:       {value: 2.0, basis: assumption, note: &quot;imaging model, not sourced&quot;}
+derived:                          # recomputed by the Python check in Appendix A
+  rtt_propagation_ms: 4.9
+  transfer_s: {low: 0.067, high: 0.428}
+  transfer_over_propagation: 87   # at the high payload and 1 Gbit/s; 870 at 100 Mbit/s
+rules:
+  - id: R1
+    test: model_gb &lt;= module_memory_gb * usable_share
+    result: pass                  # 2.0 &lt;= 8.0
+  - id: R2
+    test: transfer_s + rtt_propagation_ms / 1000 &lt;= latency_budget_s
+    result: undecided             # the clinic has stated no budget
+  - id: R3
+    test: residency_or_offline_duty_binds
+    result: open                  # for the data protection officer
+  - id: R4
+    test: fleet_security_duty_accepted   # GDPR Article 32
+    result: open
+outcome:
+  latency_argument: undecided     # transfer is about 87 times propagation at 1 Gbit/s
+  decided_by: [latency_budget, residency, availability, fleet security duty]
+  review_after: 2027-06-30
+  evidence_to_collect: [joules per image at the meter, images by location]
+</code></pre>
+<h3 id="across-the-usage-modes">Across the usage modes</h3>
+<p>The modes are the demand side of the hardware (<em>AI Governance</em>, Chapter 2); the table gives what this chapter's evidence implies for each.</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>What the evidence of this chapter implies</th>
+<th>Limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mode 0 Ambient AI</td>
+<td>Small on-device models (Gemini Nano, Apple's on-device model, Phi Silica) are designed by their vendors for offline and privacy-sensitive tasks</td>
+<td>Vendor statements (E4); no share of inference measured</td>
+</tr>
+<tr>
+<td>Mode 1 Conversational assistants</td>
+<td>In one preprint a batched server used about a third of the energy per token of two phones</td>
+<td>One study, two old phones, mismatched boundary</td>
+</tr>
+<tr>
+<td>Mode 2 Embedded workplace assistants</td>
+<td>The AI PC is the device; NPU benefit is unproven by independent results, and Microsoft runs its model on GPUs elsewhere</td>
+<td>No published MLPerf Client results found</td>
+</tr>
+<tr>
+<td>Mode 3 Agentic work tools</td>
+<td>No evidence in this chapter; NVIDIA positions Vera for agentic AI</td>
+<td>Positioning only; no measured agent workload</td>
+</tr>
+<tr>
+<td>Mode 4 Built AI applications</td>
+<td>W4: the one retrieval result is GPU-side and vendor-authored; the audited CPU-only result is for generation, not retrieval</td>
+<td>No CPU retrieval measurement; no cost comparison</td>
+</tr>
+<tr>
+<td>Mode 5 Autonomous production agents</td>
+<td>No evidence in this chapter about agents; the Machinery Regulation governs autonomy in physical machines, which is a different matter</td>
+<td>Dates <em>expected</em>; no agent measurement</td>
+</tr>
+</tbody>
+</table>
+<h3 id="nordvik-region-and-hansa-mutual">Nordvik Region and Hansa Mutual</h3>
+<p><em>Illustrative; consistent with <code>docs/EXAMPLE_ORGANISATIONS.md</code>, with no new organisational fact.</em></p>
+<p>Nordvik Region has no data centre of its own and a demand its profile calls mixed and modest. Two of its workloads are the chapter's: imaging analysis in the regional hospitals at the modality (W5 Perceive at the edge) and retrieval over the authority's records (W4 Retrieve and embed). As a deployer of vendor high-risk systems it carries Article 26 duties, so the questions in the legal section are its questions to a supplier. For imaging, under the assumptions of record HWD-NR-0701, latency does not settle the placement: the outcome is undecided until the clinic states a budget, and the decision rests also on residency, availability and the fleet-security duty under GDPR Article 32. The profile does not say where inference runs at the modalities; the one medical edge example verified is the GI Genius module, made by Cosmo Intelligent Medical Devices for Medtronic, on NVIDIA IGX, which NVIDIA calls FDA-cleared (<a href="../29_references/#source-389">389, NVIDIA, 2024</a>) (a vendor press release, E4, and a US clearance, not an EU assessment). For retrieval the evidence supports a measurement, not a choice: a CPU-first test on the shared-services platform with a target in queries per second at stated recall, measured at the meter, beside a GPU run.</p>
+<p>Hansa Mutual's profile states no edge estate. Its fixed-size inference estate in German colocation cannot add capacity by adding GPUs, so host-CPU sizing is the lever that remains, and the 1.47 to 7.11 times range in time to first token (<a href="../29_references/#source-355">355, Chung et al., 2026</a>) is a sizing item (the book's reading).</p>
+<h2 id="summary">Summary</h2>
+<p>This chapter covered hardware that is not the data-centre accelerator, in <strong>L1 Silicon</strong>, <strong>L2 Memory</strong> and <strong>L3 Interconnect</strong>, for <strong>W4</strong>, <strong>W5</strong> and, on devices, <strong>W2</strong> and <strong>W3</strong>.</p>
+<p>On T2, the token ledger is the unit, the evidence is consistent with the thesis in a narrow sense, for the host CPU and the TOPS figure: an under-sized host can raise time to first token, and a peak is a specification, not a workload (E4, preprints). The falsifier of T2, a ranking by peak operations against one by cost per token, is not tested here. On T1, fit beats rank, it is partial. A CPU alone met a stated latency constraint on an 8B INT8 model in audited rounds, at about 6 to 25 per cent of a single-GPU H200 or B300 row and 27 to 42 per cent of four Arc Pro B70 cards (E1 rows, vendor-submitted, on Intel software), by batching; retrieval, larger models and cost are untested. For NPUs the thesis stays open: the phone studies disagree on prefill, a laptop result goes the other way, and no independent ranking exists. The weak points: no cost per token for CPU or edge hardware, and several preprints.</p>
+<p>On T0, the chapter adds one illustration, not a test: for decode on a device the binding constraint is L2 Memory, with at most about one per cent of the rated peak usable at batch 1. T3 is not tested. The counter-position that the edge will take most inference is open: no named forecast was found, shipment forecasts do not measure it, and the one energy measurement favours a pooled server over a phone but not an unbatched one. For hardware with AI components the sector instrument sets the route; the dates to plan against, all <em>expected</em> on the basis of decided instruments, are 14 January 2027 for machinery, 2 December 2027 for Annex III systems and the CRA's application on 11 December 2027, and 2 August 2028 for Annex I systems. A buyer should ask a supplier for three measurements: joules per image or token at the meter, tokens served by location, and the software release and precision behind every peak.</p>
+<p>Chapter 8 turns from digital silicon to the approaches that are not yet products: in-memory, analogue, photonic, neuromorphic and quantum.</p>
+<h2 id="sources">Sources</h2>
+<ol>
+<li><strong>NVIDIA (2026).</strong> <em>NVIDIA GB200 NVL72</em> (product page, specification table). NVIDIA. (<a href="../29_references/#source-47">47, NVIDIA, n.d.</a>)</li>
+<li><strong>NVIDIA (2022).</strong> <em>NVIDIA Grace Hopper Superchip Architecture In-Depth.</em> NVIDIA Technical Blog, 10 November 2022. (<a href="../29_references/#source-345">345, NVIDIA, 2022</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>NVIDIA Launches Vera CPU, Purpose-Built for Agentic AI</em> (press release, 16 March 2026). NVIDIA. (<a href="../29_references/#source-346">346, NVIDIA, 2026</a>)</li>
+<li><strong>Aubrey, K. (2026).</strong> <em>Inside the NVIDIA Rubin Platform: Six New Chips, One AI Supercomputer.</em> NVIDIA Technical Blog, 5 January 2026 (updated 16 March 2026). (<a href="../29_references/#source-154">154, Aubrey, 2026</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>Vera CPU delivery</em> (NVIDIA blog, published 18 May 2026, updated 27 August 2026). NVIDIA. (<a href="../29_references/#source-347">347, NVIDIA, 2026</a>)</li>
+<li><strong>NVIDIA.</strong> <em>The NVIDIA Grace Blackwell Superchip, NVIDIA GB200 NVL Multi-Node Tuning Guide.</em> NVIDIA Documentation. (<a href="../29_references/#source-348">348, NVIDIA, n.d.</a>)</li>
+<li><strong>NVIDIA (2024).</strong> <em>NVIDIA GH200 Superchip Accelerates Inference by 2x in Multiturn Interactions with Llama Models.</em> NVIDIA Technical Blog, 28 October 2024. (<a href="../29_references/#source-349">349, NVIDIA, 2024</a>)</li>
+<li><strong>Intel (2024).</strong> <em>Intel Xeon 6980P Processor (504M Cache, 2.00 GHz), product specifications.</em> Intel Corporation. (<a href="../29_references/#source-350">350, Intel, 2024</a>)</li>
+<li><strong>Intel (2022).</strong> <em>Accelerate Artificial Intelligence (AI) Workloads with Intel Advanced Matrix Extensions (Intel AMX)</em> (solution brief). Intel Corporation. (<a href="../29_references/#source-351">351, Intel, 2022</a>)</li>
+<li><strong>AMD (2026).</strong> <em>AMD Showcases 6th Gen AMD EPYC Processors</em> (AMD Newsroom, 10 November 2026). Advanced Micro Devices, Inc. (<a href="../29_references/#source-352">352, AMD, 2026</a>)</li>
+<li><strong>MLCommons (2026).</strong> <em>MLPerf Inference v6.1 results: summary.csv</em> (repository inference_results_v6.1, datacenter, closed division). MLCommons. (<a href="../29_references/#source-353">353, MLCommons, 2026</a>)</li>
+<li><strong>Intel (2026).</strong> <em>Intel Software Optimizations Boost AI Inference in MLPerf v6.1.</em> Intel Newsroom. (<a href="../29_references/#source-185">185, Intel, 2026</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>NVIDIA H200 Tensor Core GPU</em> (product page, specifications, marked preliminary). NVIDIA. (<a href="../29_references/#source-148">148, NVIDIA Corporation (undated &amp; page current at retrieval), n.d.</a>)</li>
+<li><strong>NVIDIA (2026).</strong> <em>NVIDIA DGX B200</em> (product page, specifications). NVIDIA. (<a href="../29_references/#source-45">45, NVIDIA, n.d.</a>)</li>
+<li><strong>Meng, W., Lee, B. and Wang, H. (2025).</strong> <em>Understanding Bottlenecks for Efficiently Serving LLM Inference With KV Offloading.</em> arXiv:2601.19910 (submitted 16 December 2025; marked "Submitted to MLSys 2026"). (<a href="../29_references/#source-354">354, Meng et al., 2025</a>)</li>
+<li><strong>Chung, E., Jia, Y., Jezghani, A. and Kim, H. (2026).</strong> <em>Characterizing CPU-Induced Slowdowns in Multi-GPU LLM Inference.</em> arXiv:2603.22774 (v1 24 March 2026, v3 27 August 2026; accepted to IISWC 2026). (<a href="../29_references/#source-355">355, Chung et al., 2026</a>)</li>
+<li><strong>Ootomo, H., Naruse, A., Nolet, C., Wang, R., Feher, T. and Wang, Y. (2024).</strong> <em>CAGRA: Highly Parallel Graph Construction and Approximate Nearest Neighbor Search for GPUs.</em> ICDE 2024; arXiv:2308.15136. (<a href="../29_references/#source-356">356, Ootomo et al., 2024</a>)</li>
+<li><strong>Microsoft.</strong> <em>Windows 11 specifications (Copilot+ PC hardware requirements).</em> Microsoft. (<a href="../29_references/#source-357">357, Microsoft, n.d.</a>)</li>
+<li><strong>Qualcomm Technologies.</strong> <em>Snapdragon X Platform Product Brief, DCN 87-86493-1 Rev C.</em> Qualcomm. (<a href="../29_references/#source-358">358, Qualcomm Technologies, n.d.</a>)</li>
+<li><strong>Qualcomm Technologies (2025).</strong> <em>Snapdragon X2 Elite Product Brief (Snapdragon Summit 2025 press kit).</em> Qualcomm. (<a href="../29_references/#source-359">359, Qualcomm Technologies, 2025</a>)</li>
+<li><strong>Intel (2026).</strong> <em>Intel Core Ultra X9 Processor 388H: Product Specifications.</em> Intel ARK. (<a href="../29_references/#source-360">360, Intel, 2026</a>)</li>
+<li><strong>Intel (2023).</strong> <em>Intel Core Ultra 9 Processor 185H: Product Specifications (launch Q4'23).</em> Intel ARK. (<a href="../29_references/#source-361">361, Intel, 2023</a>)</li>
+<li><strong>Intel (2025).</strong> <em>Intel Unveils Panther Lake Architecture: First AI PC Platform Built on 18A.</em> Intel Newsroom, 9 October 2025. (<a href="../29_references/#source-362">362, Intel, 2025</a>)</li>
+<li><strong>AMD (2024).</strong> <em>AMD Unveils Next-Gen "Zen 5" Ryzen Processors to Power Advanced AI Experiences.</em> AMD press release, Taipei, 2 June 2024. (<a href="../29_references/#source-363">363, AMD, 2024</a>)</li>
+<li><strong>Apple (2024).</strong> <em>Apple introduces M4 chip.</em> Apple Newsroom, 7 May 2024. (<a href="../29_references/#source-364">364, Apple, 2024</a>)</li>
+<li><strong>MLCommons (2025).</strong> <em>MLCommons Releases MLPerf Client v1.0: A New Standard for AI PC and Client LLM Benchmarking.</em> MLCommons, 30 July 2025. (<a href="../29_references/#source-365">365, MLCommons, 2025</a>)</li>
+<li><strong>MLCommons (2026).</strong> <em>MLPerf Client: releases (v0.5 to v2.5).</em> GitHub, mlcommons/mlperf_client. (<a href="../29_references/#source-366">366, MLCommons, 2026</a>)</li>
+<li><strong>MLCommons (2026).</strong> <em>MLPerf Mobile v6.0.</em> MLCommons, 15 June 2026. (<a href="../29_references/#source-367">367, MLCommons, 2026</a>)</li>
+<li><strong>Li, P., Qi, J. and Chen, Q. (2026).</strong> <em>When NPUs Are Not Always Faster: A Stage-Level Analysis of Mobile LLM Inference.</em> arXiv:2605.27435, 22 May 2026 (preprint). (<a href="../29_references/#source-368">368, Li et al., 2026</a>)</li>
+<li><strong>Cai, G. et al. (2026).</strong> <em>Is Your NPU Ready for LLMs? Dissecting the Hidden Efficiency Bottlenecks in Mobile LLM Inference.</em> arXiv:2607.05475, v1 6 July 2026, v2 16 October 2026 (accepted by ACM SIGMETRICS 2027 per arXiv comments). (<a href="../29_references/#source-369">369, Cai et al., 2026</a>)</li>
+<li><strong>Cheng, Z. &amp; Lai, L. (2026).</strong> <em>Energy-Efficient On-Device RAG on a Mobile NPU: System Design and Benchmark on Snapdragon X Elite.</em> arXiv:2606.11257, 9 June 2026 (preprint). (<a href="../29_references/#source-370">370, Cheng &amp; Lai, 2026</a>)</li>
+<li><strong>Apple (2025).</strong> <em>Apple Intelligence Foundation Language Models: Tech Report 2025.</em> arXiv:2507.13575, 17 July 2025 (v3 27 August 2025). (<a href="../29_references/#source-371">371, Apple, 2025</a>)</li>
+<li><strong>Gemini Team (2023).</strong> <em>Gemini: A Family of Highly Capable Multimodal Models.</em> Google; arXiv:2312.11805. (<a href="../29_references/#source-372">372, Gemini Team, 2023</a>)</li>
+<li><strong>Microsoft (2024).</strong> <em>Phi Silica, small but mighty on-device SLM.</em> Windows Experience Blog, 6 December 2024. (<a href="../29_references/#source-373">373, Microsoft, 2024</a>)</li>
+<li><strong>IDC (2026).</strong> <em>Higher ASPs, lower unit volumes: How the memory crisis is reshaping the PC and smartphone outlook.</em> IDC blog, 26 February 2026. (<a href="../29_references/#source-374">374, IDC, 2026</a>)</li>
+<li><strong>NVIDIA (2025).</strong> <em>NVIDIA Blackwell Powered Jetson Thor Now Available, Accelerating the Age of General Robotics</em> (press release, 25 August 2025). NVIDIA Investor Relations. (<a href="../29_references/#source-375">375, NVIDIA, 2025</a>)</li>
+<li><strong>NVIDIA.</strong> <em>Introducing NVIDIA Jetson Thor, the Ultimate Platform for Physical AI</em> (technical blog; publication date not shown in the retrieved text, published around the Jetson Thor launch). NVIDIA Technical Blog. (<a href="../29_references/#source-376">376, NVIDIA, n.d.</a>)</li>
+<li><strong>NVIDIA (2025).</strong> <em>NVIDIA DRIVE AGX Thor Development Platform</em> (platform overview, December 2025). NVIDIA Developer. (<a href="../29_references/#source-377">377, NVIDIA, 2025</a>)</li>
+<li><strong>NVIDIA.</strong> <em>NVIDIA Jetson Orin</em> (product page). NVIDIA. (<a href="../29_references/#source-378">378, NVIDIA, n.d.</a>)</li>
+<li><strong>Renesas Electronics Corporation.</strong> <em>R-Car V4H</em> (product page). Renesas. (<a href="../29_references/#source-379">379, Renesas Electronics Corporation, n.d.</a>)</li>
+<li><strong>Renesas Electronics Corporation (2024).</strong> <em>Renesas Unveils Industry's First Automotive Multi-Domain SoC Built with 3-nm Process Technology</em> (press release, 13 November 2024). Renesas. (<a href="../29_references/#source-380">380, Renesas Electronics Corporation, 2024</a>)</li>
+<li><strong>MLCommons (2026).</strong> <em>MLPerf Tiny: Benchmarking AI at the Edge</em> (MLPerf Tiny v1.4 results, 7 July 2026). MLCommons. (<a href="../29_references/#source-381">381, MLCommons, 2026</a>)</li>
+<li><strong>MLCommons.</strong> <em>Benchmark MLPerf Inference: Tiny</em> (benchmark definition page). MLCommons. (<a href="../29_references/#source-382">382, MLCommons, n.d.</a>)</li>
+<li><strong>Banbury, C. et al. (2021).</strong> <em>MLPerf Tiny Benchmark.</em> arXiv:2106.07597 (version 4). arXiv. (<a href="../29_references/#source-383">383, Banbury et al., 2021</a>)</li>
+<li><strong>MLCommons.</strong> <em>MLPerf Automotive</em> (benchmark definition page, latest version v0.5). MLCommons. (<a href="../29_references/#source-384">384, MLCommons, n.d.</a>)</li>
+<li><strong>Shojaei, R., Djurdjevic, P., El-Khamy, M., Goel, J., Mecklenburg, K., Muyan-Özçelik, P., Owens, J., St. John, T., Suh, J. and Suresh, A. (2025).</strong> <em>MLPerf Automotive</em> (arXiv:2510.27065; v1 31 October 2025, v2 revised 23 September 2026). arXiv. (<a href="../29_references/#source-385">385, Shojaei et al., 2025</a>)</li>
+<li><strong>Hailo Technologies.</strong> <em>Hailo-10H AI Accelerator: Immersive generative AI experience on the edge</em> (product brief). Hailo. (<a href="../29_references/#source-386">386, Hailo Technologies, n.d.</a>)</li>
+<li><strong>Axelera AI (2026).</strong> <em>Axelera Embedded 110m card (formerly Metis M.2) datasheet, revision 10, 2026-08-03</em>. Axelera AI. (<a href="../29_references/#source-387">387, Axelera AI, 2026</a>)</li>
+<li><strong>Hugging Face (2024).</strong> <em>Llama 3.1: 405B, 70B and 8B with multilinguality and long context</em> (blog). Hugging Face. (<a href="../29_references/#source-388">388, Hugging Face, 2024</a>)</li>
+<li><strong>NVIDIA (2024).</strong> <em>NVIDIA IGX and Holoscan for real-time healthcare, industrial and scientific AI applications</em> (press release, 2 June 2024). NVIDIA Newsroom. (<a href="../29_references/#source-389">389, NVIDIA, 2024</a>)</li>
+<li><strong>European Parliament and Council of the European Union (2024).</strong> <em>Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act), as adopted (OJ L, 12.7.2024); consolidated version of 27 July 2026 (CELEX 02024R1689-20260727) read.</em> Publications Office of the European Union. (<a href="../29_references/#source-390">390, European Union, 2024</a>)</li>
+<li><strong>European Parliament and Council of the European Union (2026).</strong> <em>Regulation (EU) 2026/1744 of 8 July 2026 amending Regulations (EU) 2024/1689, (EU) 2018/1139 and (EU) 2023/1230 as regards the simplification of the implementation of harmonised rules on artificial intelligence (Digital Omnibus on AI).</em> Official Journal of the European Union, L, 24.7.2026. (<a href="../29_references/#source-391">391, European Union, 2026</a>)</li>
+<li><strong>European Parliament and Council of the European Union (2024).</strong> <em>Regulation (EU) 2024/2847 on horizontal cybersecurity requirements for products with digital elements (Cyber Resilience Act).</em> Official Journal of the European Union, L, 20.11.2024. (<a href="../29_references/#source-392">392, European Union, 2024</a>)</li>
+<li><strong>European Parliament and Council of the European Union (2023).</strong> <em>Regulation (EU) 2023/1230 of 14 June 2023 on machinery and repealing Directive 2006/42/EC and Council Directive 73/361/EEC.</em> Official Journal of the European Union, L 165, 29.6.2023, p. 1. (<a href="../29_references/#source-393">393, European Union, 2023</a>)</li>
+<li><strong>European Parliament and Council of the European Union (2014).</strong> <em>Directive 2014/53/EU of 16 April 2014 on the harmonisation of the laws of the Member States relating to the making available on the market of radio equipment (Radio Equipment Directive).</em> Official Journal of the European Union, L 153, 22.5.2014, p. 62. (<a href="../29_references/#source-394">394, European Union, 2014</a>)</li>
+<li><strong>European Commission (2022).</strong> <em>Commission Delegated Regulation (EU) 2022/30 of 29 October 2021 supplementing Directive 2014/53/EU with regard to the application of the essential requirements referred to in Article 3(3), points (d), (e) and (f).</em> Official Journal of the European Union, L 7, 12.1.2022, p. 6. (<a href="../29_references/#source-395">395, European Commission, 2022</a>)</li>
+<li><strong>European Commission (2023).</strong> <em>Commission Delegated Regulation (EU) 2023/2444 of 20 July 2023 amending Delegated Regulation (EU) 2022/30 as regards the date of application of the essential requirements for radio equipment and correcting that Regulation.</em> Official Journal of the European Union, L, 27.10.2023. (<a href="../29_references/#source-396">396, European Commission, 2023</a>)</li>
+<li><strong>European Commission (2025).</strong> <em>Commission Implementing Decision (EU) 2025/138 of 28 January 2025 amending Implementing Decision (EU) 2022/2191 as regards harmonised standards in support of the essential requirements of Directive 2014/53/EU that relate to cybersecurity.</em> Official Journal of the European Union, L, 30.1.2025. (<a href="../29_references/#source-397">397, European Commission, 2025</a>)</li>
+<li><strong>European Parliament and Council of the European Union (2017).</strong> <em>Regulation (EU) 2017/745 of 5 April 2017 on medical devices (consolidated version CELEX 02017R0745-20261109).</em> Publications Office of the European Union. (<a href="../29_references/#source-398">398, European Union, 2017</a>)</li>
+<li><strong>European Commission, Directorate-General for Communications Networks, Content and Technology (2026).</strong> <em>Cyber Resilience Act: reporting obligations</em> (page last updated 23 November 2026). Shaping Europe's digital future. (<a href="../29_references/#source-399">399, European Commission, 2026</a>)</li>
+<li><strong>European Commission, Directorate-General for Communications Networks, Content and Technology (2026).</strong> <em>Cyber Resilience Act: standardisation</em> (page last updated 23 November 2026). Shaping Europe's digital future. (<a href="../29_references/#source-400">400, European Commission, 2026</a>)</li>
+<li><strong>European Parliament and Council of the European Union (2016).</strong> <em>Regulation (EU) 2016/679 of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data (General Data Protection Regulation).</em> Official Journal of the European Union, L 119, 4.5.2016. (<a href="../29_references/#source-401">401, European Union, 2016</a>)</li>
+<li><strong>Mobileye (2026).</strong> <em>Form 10-Q for the quarter ended 26 September 2026.</em> U.S. Securities and Exchange Commission. (<a href="../29_references/#source-402">402, Mobileye, 2026</a>)</li>
+<li><strong>Microsoft (2024).</strong> <em>Introducing Copilot+ PCs</em> (Microsoft Official Blog, 20 May 2024). Microsoft. (<a href="../29_references/#source-403">403, Microsoft, 2024</a>)</li>
+<li><strong>Microsoft (2026).</strong> <em>Transparency note for Phi Silica</em> (Microsoft Learn; page metadata updated 2026-07-09). Microsoft. (<a href="../29_references/#source-404">404, Microsoft, 2026</a>)</li>
+<li><strong>NVIDIA (2022).</strong> <em>NVIDIA Unveils DRIVE Thor, Centralized Car Computer Unifying Cluster, Infotainment, Automated Driving, and Parking in a Single, Cost-Saving System</em> (press release, 20 September 2022). NVIDIA Newsroom. (<a href="../29_references/#source-405">405, NVIDIA, 2022</a>)</li>
+<li><strong>MLCommons.</strong> <em>MLPerf Client benchmark</em> (benchmark definition page, latest version v2.5). MLCommons. (<a href="../29_references/#source-406">406, MLCommons, n.d.</a>)</li>
+<li><strong>MLCommons.</strong> <em>MLPerf Inference rules</em> (inference_policies repository, inference_rules.adoc). GitHub. (<a href="../29_references/#source-29">29, MLCommons, 2026</a>)</li>
+<li><strong>Guégain, É. &amp; Coignion, T. (2026).</strong> <em>The Battery Price of edge AI: A study of the Environmental Impact of LLM Inference on Mobile Devices.</em> arXiv:2609.11940 [cs.PF], submitted 10 July 2026 (preprint). (<a href="../29_references/#source-407">407, Guégain &amp; Coignion, 2026</a>)</li>
+<li><strong>Ehsani, E., Giamattei, L., Malavolta, I. and Pietrantuono, R. (2026).</strong> <em>Sustainability Is Not Linear: Quantifying Performance, Energy, and Privacy Trade-offs in On-Device Intelligence.</em> arXiv:2603.26603 [cs.SE], v1 27 March 2026, v2 20 May 2026 (preprint, under review). (<a href="../29_references/#source-408">408, Ehsani et al., 2026</a>)</li>
+<li><strong>Ding, D., Mallick, A., Wang, C., Sim, R., Mukherjee, S., Ruhle, V., Lakshmanan, L. V. S. and Awadallah, A. H. (2024).</strong> <em>Hybrid LLM: Cost-Efficient and Quality-Aware Query Routing.</em> International Conference on Learning Representations (ICLR 2024), arXiv:2404.14618. (<a href="../29_references/#source-409">409, Ding et al., 2024</a>)</li>
+<li><strong>Apple Security Engineering and Architecture (2024).</strong> <em>Private Cloud Compute: A new frontier for AI privacy in the cloud</em> (blog post, 10 June 2024). Apple Security Research. (<a href="../29_references/#source-410">410, Apple Security Engineering and Architecture, 2024</a>)</li>
+<li><strong>Google.</strong> <em>Gemini Nano</em> (Android Developers documentation, undated). Android Developers. (<a href="../29_references/#source-411">411, Google, n.d.</a>)</li>
+<li><strong>Counterpoint Research (2026).</strong> <em>GenAI Smartphone Share to Rise to 45% of Global Shipments in 2026</em> (22 June 2026). Counterpoint Research. (<a href="../29_references/#source-412">412, Counterpoint Research, 2026</a>)</li>
+<li><strong>Gartner (2025).</strong> <em>Gartner Says AI PCs Will Represent 31% of Worldwide PC Market by the End of 2025</em> (press release, 28 August 2025). Gartner. (<a href="../29_references/#source-413">413, Gartner, 2025</a>)</li>
+<li><strong>IDC (2024).</strong> <em>IDC Forecasts Artificial Intelligence PCs to Account for Nearly 60% of All PC Shipments by 2027</em> (press release, 7 February 2024). International Data Corporation. (<a href="../29_references/#source-414">414, IDC, 2024</a>)</li>
+<li><strong>Qualcomm Technologies (2023).</strong> <em>The future of AI is hybrid. Part I: Unlocking the generative AI future with on-device and hybrid AI</em> (white paper, May 2023). Qualcomm. (<a href="../29_references/#source-415">415, Qualcomm Technologies, 2023</a>)</li>
+<li><strong>Corneo, L., Eder, M., Mohan, N., Zavodovski, A., Bayhan, S., Wong, W., Gunningberg, P., Kangasharju, J. and Ott, J. (2021).</strong> <em>Surrounded by the Clouds: A Comprehensive Cloud Reachability Study.</em> Proceedings of The Web Conference 2021 (WWW '21), pp. 295-304, doi:10.1145/3442381.3449854. (<a href="../29_references/#source-416">416, Corneo et al., 2021</a>)</li>
+<li><strong>Corning Incorporated (2014).</strong> <em>Corning SMF-28e+ Optical Fiber: Product Information PI1463</em> (issued June 2014; copy hosted by FS.com). (<a href="../29_references/#source-417">417, Corning Incorporated, 2014</a>)</li>
+<li><strong>National Institute of Standards and Technology.</strong> <em>Fundamental Physical Constants: speed of light in vacuum</em> (CODATA 2022 recommended values). NIST Reference on Constants, Units and Uncertainty. (<a href="../29_references/#source-418">418, NIST, 2022</a>)</li>
+<li><strong>Google.</strong> <em>Explore the Google Pixel 11 Phones Family</em> (Pixel comparison and tech specs page, undated). Google Store. (<a href="../29_references/#source-419">419, Google, n.d.</a>)</li>
+<li><strong>Diagnostic Imaging (2007).</strong> <em>Digital mammography produces large data loads</em> (trade article, 1 November 2007; author not shown on the retrieved page). Diagnostic Imaging. (<a href="../29_references/#source-420">420, Diagnostic Imaging, 2007</a>)</li>
+</ol>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../06_dataflow_wafer_scale_and_fpgas/" class="btn btn-neutral float-left" title="Dataflow, wafer-scale and reconfigurable chips"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../08_beyond_digital_silicon/" class="btn btn-neutral float-right" title="Beyond digital silicon: in-memory, analogue, photonic, neuromorphic and quantum">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Geonitab/ai-hardware" class="fa fa-code-fork" style="color: #fcfcfc"> ai-hardware</a>
+        </span>
+    
+    
+      <span><a href="../06_dataflow_wafer_scale_and_fpgas/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../08_beyond_digital_silicon/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mermaid-init.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://aihardware.geon.se/appendix_templates_and_tools/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Appendix B – Templates and tools - AI Hardware at aihardware.geon.se</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../stylesheets/code-dark.css" rel="stylesheet" />
+        <link href="../stylesheets/series-colours.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Appendix B \u2013 Templates and tools";
+        var mkdocs_page_input_path = "appendix_templates_and_tools.md";
+        var mkdocs_page_url = "/appendix_templates_and_tools/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> AI Hardware at aihardware.geon.se
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">Overview</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="..">Welcome</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../book_structure/">Book Structure</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../BOOK_BLUEPRINT/">Book Blueprint and Chapter Briefs</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation_workflow/">Documentation and Architecture Contribution Workflow</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part I – The question</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_i_the_question/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../01_introduction/">Introduction: the question and the thesis</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../02_foundations/">Foundations: what AI computes, and how to measure it</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part II – Silicon: the architectures</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_ii_silicon/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../03_from_cpu_to_accelerator/">From CPU to accelerator: how AI hardware came about</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../04_gpus/">GPUs: the general-purpose parallel engine</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../05_tpus_and_custom_asics/">TPUs and custom ASICs: systolic arrays at hyperscale</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../06_dataflow_wafer_scale_and_fpgas/">Dataflow, wafer-scale and reconfigurable chips</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../07_cpus_npus_and_the_edge/">CPUs, NPUs and the edge</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../08_beyond_digital_silicon/">Beyond digital silicon: in-memory, analogue, photonic, neuromorphic and quantum</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part III – Memory, numbers and networks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_iii_memory_numbers_networks/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../09_memory/">Memory: bandwidth, capacity and the memory wall</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../10_numerical_formats/">Numerical formats, quantisation and sparsity</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../11_interconnect/">Interconnect: scale-up, scale-out and the fabric</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../12_systems_and_software/">Systems and software: servers, racks, compilers and lock-in</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part IV – Tokens</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_iv_tokens/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../13_training_hardware/">Training hardware: what building a model demands</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../14_inference_hardware/">Inference hardware: prefill, decode and serving</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../15_generations_of_tokens/">Generations of tokens: throughput, energy and cost per token</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part V – Infrastructure</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_v_infrastructure/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../16_power_and_cooling/">Power and cooling: from air to liquid</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../17_establishing_a_data_centre/">Establishing a data centre: site, grid, permits and time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../18_energy_supply/">Energy supply: grid, contracts, generation and flexibility</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../19_heat_reuse_and_efficiency/">Heat reuse and efficiency: PUE, ERE and district heating</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../20_supply_chain_and_geopolitics/">Supply chain and geopolitics: foundries, packaging, memory and controls</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part VI – Decisions</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_vi_decisions/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../21_economics/">Economics: total cost, utilisation and cost per token</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../22_law_regulation_and_reporting/">Law, regulation and reporting in Europe</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../23_operating_securing_and_retiring/">Operating, securing and retiring AI hardware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../24_choosing_hardware/">Choosing hardware: from workload to architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../25_practice_nordvik_and_hansa/">Practice: Nordvik Region and Hansa Mutual choose and build compute</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part VII – Conclusions</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_vii_conclusions/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../26_conclusions/">Conclusions: what follows for European organisations</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Appendices</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../part_appendices/">Appendices and Reference Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../27_glossary/">Glossary</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../28_appendix_a_code_examples/">Appendix A – Code examples</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Appendix B – Templates and tools</a>
+    <ul class="current">
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../29_references/">References and Sources</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../30_about_the_author/">About the author</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://aihardware.geon.se/downloads/">Download</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">AI Hardware at aihardware.geon.se</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Appendices</li>
+      <li class="breadcrumb-item active">Appendix B – Templates and tools</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Geonitab/ai-hardware/edit/master/docs/appendix_templates_and_tools.md">Edit on ai-hardware</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 class="unnumbered" id="appendix-b-templates-and-tools">Appendix B: Templates and tools</h1>
+<p>A directory of the templates and tools the chapters provide. For each entry: its purpose, the chapter that introduces it and the artefact. Entries marked illustrative are examples to adapt, not standards.</p>
+<table>
+<thead>
+<tr>
+<th>Template or tool</th>
+<th>Purpose</th>
+<th>Chapter</th>
+<th>Artefact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claim card</td>
+<td>Convert a vendor claim or benchmark result into a token-ledger line, or record why it cannot be converted; a second reader repeats steps 2 to 7 from the card alone</td>
+<td>2 (practical guide: reading a vendor claim or benchmark result)</td>
+<td>YAML claim card in the chapter (illustrated on the 30x slide); long form in <code>research/appendix_a_02.md</code></td>
+</tr>
+<tr>
+<td>Evidence-grade rule</td>
+<td>Assign E1 to E5 by the type of the version cited, before any comparison</td>
+<td>2 (evidence grades)</td>
+<td>Grade table in the chapter</td>
+</tr>
+<tr>
+<td>Four-test method</td>
+<td>Find the binding layer at a stated operating point: fit (precondition), roofline, fabric, site; the lowest bound names the layer</td>
+<td>2 (the binding constraint and the workload classes)</td>
+<td>Test table and two worked cases in the chapter; tests 1, 2 and 4 in the script; Figure 2.1</td>
+</tr>
+<tr>
+<td>Roofline and KV-cache script</td>
+<td>Compute ridge points, KV-cache sizes, the largest batch that fits and meets the TPOT target, and the decode bound per accelerator for a stated model and part</td>
+<td>2 (worked example)</td>
+<td>Python script in the chapter (42 lines); YAML-driven version <code>chapter02_roofline.py</code> in <code>research/appendix_a_02.md</code></td>
+</tr>
+<tr>
+<td>TKL-HM-0201</td>
+<td>Token-ledger target record for Hansa Mutual's claims-handling agents on the commercial cloud inside the Union; illustrative, all values assumed</td>
+<td>2 (Nordvik Region and Hansa Mutual)</td>
+<td>YAML record in the chapter</td>
+</tr>
+<tr>
+<td>TKL-NR-0201</td>
+<td>Token-ledger target record for Nordvik Region's citizen-facing assistant (W2 and W3, interactive latency); illustrative, all values assumed</td>
+<td>2 (Nordvik Region and Hansa Mutual)</td>
+<td>YAML record in the chapter</td>
+</tr>
+<tr>
+<td>Claims trace</td>
+<td>Maps each numbered proposition and each table row to ledger IDs, for the fact-check round</td>
+<td>4</td>
+<td><code>research/trace_04.md</code></td>
+</tr>
+<tr>
+<td>Hardware demand profile HWD-NR-0401</td>
+<td>A record of what an offer must state (SKU, HBM, precision, dense or sparse basis, scope, page date) and what evidence grade is needed before award; illustrative for Nordvik Region</td>
+<td>4, Nordvik Region and Hansa Mutual</td>
+<td>YAML, 21 lines</td>
+</tr>
+<tr>
+<td>Ridge point and decode bound script</td>
+<td>Computes the ridge point, the batch at ridge, the batch-1 decode bound and the spare HBM for a stated model size from vendor peak specifications, with the assumptions in a dictionary</td>
+<td>4, section 4</td>
+<td>Python, 26 lines in the chapter; long version in Appendix A (<code>research/appendix_a_04.md</code>)</td>
+</tr>
+<tr>
+<td>Specification-reading guide</td>
+<td>Turns a vendor table into a figure that can enter the token ledger: dense or sparse, precision, scope, SKU, power bin, page date and status, FLOP per byte</td>
+<td>4, section 3</td>
+<td>Seven-step practical guide with definition of done (in the chapter)</td>
+</tr>
+<tr>
+<td>Latency-versus-capacity screening record</td>
+<td>Count the units of each architecture class whose on-chip memory holds a stated model, compute the decode ceiling, and reject candidates that cannot meet a per-user speed target; record the review point</td>
+<td>6</td>
+<td><code>screening_record</code> YAML (illustrative, HWD-NR-0602); long version in <code>research/appendix_a_06.md</code></td>
+</tr>
+<tr>
+<td>Edge placement record (HWD-NR-0701)</td>
+<td>Record the four tests that place a workload on a device or in a data centre, with sourced and assumed inputs</td>
+<td>7</td>
+<td>YAML in Chapter 7; Python check in Appendix A fragment</td>
+</tr>
+<tr>
+<td>Boundary check for efficiency figures</td>
+<td>Four questions to put to any vendor ratio: boundary, precision, baseline, network</td>
+<td>8</td>
+<td>Text in the section on reading the figures</td>
+</tr>
+<tr>
+<td>Practical guide: run a watch list for post-silicon technologies</td>
+<td>Keep a dated register of unproven technologies with promotion and removal triggers and an independent review</td>
+<td>8</td>
+<td>YAML register <code>HWD-NR-0801</code> (chapter, under 60 lines); long version in <code>appendix_a_08.md</code></td>
+</tr>
+<tr>
+<td>Worked example: from TOPS/W to joules per token</td>
+<td>Show why a chip-level efficiency figure does not become a ledger entry, with capacity and boundary arithmetic</td>
+<td>8</td>
+<td>Python snippet (chapter); sensitivity version in <code>appendix_a_08.md</code></td>
+</tr>
+<tr>
+<td>Memory budget model (YAML)</td>
+<td>Hold the model, workload, node and assumption inputs and the derived sizes under version control; identifier HWD-NR-0901 in the illustration</td>
+<td>9</td>
+<td><code>research/appendix_a_09.md</code> (<code>memory_budget.yaml</code>)</td>
+</tr>
+<tr>
+<td>Memory budget script (Python)</td>
+<td>Recompute the sizing table for several models and contexts from the YAML; needs PyYAML</td>
+<td>9</td>
+<td><code>research/appendix_a_09.md</code> (<code>memory_budget.py</code>)</td>
+</tr>
+<tr>
+<td>Practical guide: size memory for a serving deployment</td>
+<td>Compute KV-cache bytes per token, sequences per node and a step-time floor before a hardware choice, and record which limit binds</td>
+<td>9</td>
+<td><code>docs/09_memory.md</code> (YAML, under 60 lines); long version in <code>research/appendix_a_09.md</code></td>
+</tr>
+<tr>
+<td>Tender wording for memory</td>
+<td>Ask each bidder for memory per accelerator, the context and batch of its tokens-per-second figure, and the evidence grade</td>
+<td>9</td>
+<td>Nordvik illustration in <code>docs/09_memory.md</code> (TKL-NR-0901)</td>
+</tr>
+<tr>
+<td>Batch-1 decode ceiling</td>
+<td>Size the weights and KV cache of a model at a stated precision, check fit on a stated GPU, and compute the memory-bandwidth ceiling on decode tokens per second per stream</td>
+<td>10</td>
+<td>Python function <code>decode_ceiling</code> (Listing 10.1; long version in Appendix A, A.10.1); ratio inputs in A.10.4</td>
+</tr>
+<tr>
+<td>Precision acceptance test (practical guide)</td>
+<td>Establish, on the organisation's own held-out workload and at the deployed configuration, that quality at a stated precision is within a tolerance fixed in advance; re-test on every driver, kernel, engine, model or precision change</td>
+<td>10</td>
+<td><code>precision-record</code> YAML (Listing 10.2; long version in Appendix A, A.10.2) and the decision-rule check (A.10.3)</td>
+</tr>
+<tr>
+<td>Precision record fragments for Nordvik Region and Hansa Mutual</td>
+<td>Illustrate the record, with slice sizes consistent with the decision rule, against the token-ledger targets TKL-NR-1001 and TKL-HM-1001</td>
+<td>10</td>
+<td>Two YAML fragments in the closing section</td>
+</tr>
+<tr>
+<td>Portability test manifest</td>
+<td>Establish, at stated model, precision, context length and latency target, how far a candidate platform is from the incumbent on token-ledger terms, what the port cost and how long an exit takes, in a rented and an owned variant; evidence for an AI Decision Record and a method that a tender can state as functional requirements (the proof of equivalence remains the tenderer's)</td>
+<td>12</td>
+<td><code>portability-test.yaml</code> (short version in Chapter 12; full version in <code>research/appendix_a_12.md</code>)</td>
+</tr>
+<tr>
+<td>Checkpoint overhead model</td>
+<td>Checkpoint size, write time at stated bandwidths, and the first-order and exact interval and lost-time models at a stated mean time to failure and restart</td>
+<td>13</td>
+<td><code>checkpoint_model.py</code>, Appendix A.13.2</td>
+</tr>
+<tr>
+<td>Compute plan and notification check</td>
+<td>Practical guide: estimate cumulative compute two ways (both readings for a mixture of experts), compare with 10^23, 10^25 and the modification fraction, name the owner of the two-week notification and the EuroHPC access mode</td>
+<td>13</td>
+<td>Run record <code>HWD-NR-1301</code> (YAML in Chapter 13); <code>notification_check.py</code>, Appendix A.13.4 and A.13.5</td>
+</tr>
+<tr>
+<td>Epoch model count</td>
+<td>The filter behind the counts of models at or above 10^25 and 10^26 FLOP in Epoch's CSV files</td>
+<td>13</td>
+<td><code>epoch_count.py</code>, Appendix A.13.6</td>
+</tr>
+<tr>
+<td>Model Documentation Form readiness</td>
+<td>Keep the compute, training-time and energy fields of the form ready for a request from the AI Office or a national competent authority</td>
+<td>13</td>
+<td>Definition of done in the practical guide of Chapter 13</td>
+</tr>
+<tr>
+<td>Training energy bracket</td>
+<td>Time (derived from E1) and energy (E5) of an MLPerf Training slice at two like-for-like boundary pairs with the direction of bias; pre-view of the training ledger terms for a full run</td>
+<td>13</td>
+<td>Python block in Chapter 13; <code>energy_full.py</code>, Appendix A.13.3</td>
+</tr>
+<tr>
+<td>Training run sizing</td>
+<td>Compute (6ND), model state (16 bytes per parameter), accelerator-hours at an assumed MFU and the pipeline bubble (ratio to ideal time and idle share of the step) for a stated dense model</td>
+<td>13</td>
+<td><code>training_sizing.py</code>, Appendix A.13.1</td>
+</tr>
+<tr>
+<td>Practical guide: characterise a serving workload before choosing hardware</td>
+<td>Fix the inputs of the token ledger from a replayed trace (token distributions, tier, KV-cache size, bound, residency) before comparing candidates</td>
+<td>14</td>
+<td>Serving profile <code>HWD-NR-1401</code> (YAML, 41 lines, in the chapter); KV-cache formula and decode memory-time bound as worked examples in the chapter</td>
+</tr>
+<tr>
+<td>Worked example: KV-cache size of a Llama 3 sequence</td>
+<td>Compute bytes per token and per sequence from layers, key-value heads, head dimension and cache precision</td>
+<td>14</td>
+<td>Formula in the chapter; inputs from Llama 3 hyperparameters, head dimension derived (E5)</td>
+</tr>
+<tr>
+<td>Worked example: decode at batch 1 against batch N</td>
+<td>Bound tokens per second per user and per accelerator from weights, KV cache and memory bandwidth, and find the capacity limit of the batch</td>
+<td>14</td>
+<td>Formula and table in the chapter; inputs are one H200 specification and stated assumptions</td>
+</tr>
+<tr>
+<td>Capex sweep</td>
+<td>Owner's-case cost and electricity share for a range of capex steps</td>
+<td>15</td>
+<td><code>research/appendix_a_15.md</code></td>
+</tr>
+<tr>
+<td>Chart data builder</td>
+<td>Regenerate the derived datasets behind Figures 15.2 to 15.5 from the researchers' datasets, with the final source numbers</td>
+<td>15</td>
+<td><code>charts/build_chart_data.py</code></td>
+</tr>
+<tr>
+<td>Cost model for euro per million tokens</td>
+<td>Derive euro per million output tokens from audited throughput, an accelerator-hour price, utilisation and stated assumptions; every input cited or marked ASSUMPTION</td>
+<td>15</td>
+<td><code>charts/cost_model_15.yaml</code>, <code>charts/cost_model_15.py</code></td>
+</tr>
+<tr>
+<td>Practical guide: reading a token claim</td>
+<td>Seven fields (model, precision, scenario and latency, scale, baseline and software date, energy boundary or cost basis, status) that a claimed gain must fill before it enters a ledger</td>
+<td>15</td>
+<td>Section "Practical guide: reading a token claim"</td>
+</tr>
+<tr>
+<td>Token ledger target record (illustrative)</td>
+<td>Per-workload target with latency, utilisation, price basis, ceiling and tokens per task</td>
+<td>15</td>
+<td><code>TKL-NR-1501</code>, <code>TKL-HM-1501</code> in the chapter</td>
+</tr>
+<tr>
+<td>Design-ambient count</td>
+<td>Count hours above a threshold and find the hottest hour in at least ten years of local hourly air temperature (SMHI open data for Sweden)</td>
+<td>16</td>
+<td>A ten-line script, described in the chapter's ledger (claims_16.md, C16-D-01); not printed in the book</td>
+</tr>
+<tr>
+<td>Heat and coolant flow for a stated rack</td>
+<td>Compute mass flow and volume flow at 10 K and 20 K rise from the heat load and fluid properties, and compare integrator and keynote flow figures</td>
+<td>16</td>
+<td>Calculation record CALC-16-01 (YAML, under 60 lines, in the chapter)</td>
+</tr>
+<tr>
+<td>Lead-time register</td>
+<td>List long-lead electrical and heat-rejection items with weeks, region, grade and the date each must be ordered</td>
+<td>16</td>
+<td>The <code>long_lead</code> block of SRD-NR-1601</td>
+</tr>
+<tr>
+<td>Rack-density and cooling-readiness check</td>
+<td>Fix the rack classes, feed, coolant supply class, climate test, water and refrigerant duties, structure and long-lead orders of a hall designed for several hardware generations</td>
+<td>16</td>
+<td>Site-readiness record SRD-NR-1601 (YAML, under 60 lines, in the chapter)</td>
+</tr>
+<tr>
+<td>Connection-rule register</td>
+<td>Record, per country, the queue instrument, its legal status (decided, proposed, announced) and its source and grade</td>
+<td>17</td>
+<td>Table 17.4</td>
+</tr>
+<tr>
+<td>Lead-time model</td>
+<td>Turn operator-stated connection phases into years and into the number of chip generations that pass, with the shell range and sensitivity cases</td>
+<td>17</td>
+<td>LTM-17-01 (YAML, 32 lines; every input cited or marked assumption)</td>
+</tr>
+<tr>
+<td>Site-readiness check (practical guide)</td>
+<td>Establish whether a site can deliver power and permits in time for the chip generation it serves, and hold the evidence a grid operator, regulator or funder would ask for</td>
+<td>17</td>
+<td>SRD-NR-1701 (YAML, 40 lines, illustrative); SRD-HM-1701 (YAML, 18 lines, illustrative)</td>
+</tr>
+<tr>
+<td>Swedish connection-law concordance</td>
+<td>Map the Ellagen (1997:857) sections to the Elmarknadslagen (2026:1281) and Lag (2026:1283) sections for 2026-12-04 and 2027-01-01</td>
+<td>17</td>
+<td>Table 17.5</td>
+</tr>
+<tr>
+<td>Power-supply record (SRD-HM-1801, SRD-NR-1801)</td>
+<td>Holds, in version control, the load at the meter, the grid path, the time to power of each route with its status and label, the claim, the ride-through data and the review triggers of a large AI load</td>
+<td>18</td>
+<td>YAML in the chapter (under 60 lines); long version for Hansa Mutual and Nordvik Region in Appendix A (<code>research/appendix_a_18.md</code>, A.18.1 and A.18.2)</td>
+</tr>
+<tr>
+<td>Practical guide: a power-supply plan for a large AI load</td>
+<td>Eight steps from stating the load and boundary to setting the review, with roles, a default 90-day review and a definition of done</td>
+<td>18</td>
+<td>The guide in Chapter 18, with the power-supply record as its output; Table 18.3 lists the dated review triggers</td>
+</tr>
+<tr>
+<td>Worked-example calculation</td>
+<td>Reproduces the energy, share-of-area, carbon and token figures of a stated 20 MW hall and of a stated queue, so that a reader can change the assumptions</td>
+<td>18</td>
+<td>Python in <code>research/appendix_a_18.md</code> (A.18.3)</td>
+</tr>
+<tr>
+<td>Heat-reuse assessment record</td>
+<td>Holds the assumptions, results and review triggers of a heat-reuse assessment in version control, with the heat-pump boundary stated</td>
+<td>19</td>
+<td>YAML in the chapter (under 60 lines); long version in Appendix A (<code>research/appendix_a_19.md</code>, A.19.1)</td>
+</tr>
+<tr>
+<td>Heat-reuse worked-example script</td>
+<td>Reproduces the heat available from a stated facility against the seasonal demand of a stated network, the metrics under both boundary choices and the break-even electricity price</td>
+<td>19</td>
+<td>Python in <code>research/appendix_a_19.md</code> (A.19.2)</td>
+</tr>
+<tr>
+<td>Practical guide: assessing a heat-reuse option before committing</td>
+<td>Nine steps from finding a sink and obtaining buying terms to stating the pump boundary and comparing contract length with the rack refresh cycle</td>
+<td>19</td>
+<td>The guide in Chapter 19, with the assessment record as its output</td>
+</tr>
+<tr>
+<td>Compute-threshold estimator</td>
+<td>Estimate cumulative training compute with the hardware-based formula C = N x L x H x U and compare it with 10^23 and 10^25 FLOP</td>
+<td>22</td>
+<td>Python script in Appendix A; arithmetic table in the chapter</td>
+</tr>
+<tr>
+<td>Obligation register (worked example)</td>
+<td>List per organisation the instrument, provision, owner by role, date and label for the future</td>
+<td>22</td>
+<td>Two tables in the chapter (Nordvik Region, Hansa Mutual)</td>
+</tr>
+<tr>
+<td>Practical guide: build a data-centre disclosure record</td>
+<td>Hold the Article 12 and Delegated Regulation 2024/1364 data, the scope checks and the voluntary token-ledger fields in version control</td>
+<td>22</td>
+<td>YAML record <code>DCDR-NR-22-01</code> in the chapter (50 lines); long version in Appendix A</td>
+</tr>
+<tr>
+<td>Decision rule for confidential computing on accelerators</td>
+<td>Six-point rule that starts from the threat model and ends in a recorded decision, verifier and exit path</td>
+<td>23</td>
+<td>Numbered rule in the section "Conclusions: a decision rule for confidential computing on accelerators"; recorded as an AI Decision Record of the organisation's range</td>
+</tr>
+<tr>
+<td>Isolation ladder and tenant register</td>
+<td>Choose the sharing rung by tenant trust and record the reason</td>
+<td>23</td>
+<td>Table in the chapter; tenant register fields in <code>research/appendix_a_23.md</code></td>
+</tr>
+<tr>
+<td>Metrics definition for the token ledger in operation</td>
+<td>Map each ledger term to a metric, a defining source, a boundary and a maturity status, so that joules per token and goodput are never reported without their definition</td>
+<td>23</td>
+<td>YAML <code>metrics_definition</code> in the chapter (49 lines); long version in <code>research/appendix_a_23.md</code></td>
+</tr>
+<tr>
+<td>Practical guide: operate the ledger and retire a rack</td>
+<td>Fourteen steps from definitions and collection through patching, isolation and confidential-computing decision to sanitisation, export check and register updates, with adjustable defaults and a definition of done</td>
+<td>23</td>
+<td>Numbered steps in the chapter; interruption log fields and tenant register described in the steps</td>
+</tr>
+<tr>
+<td>Retirement record (illustrative, own format <code>RDR-HM-2301</code>)</td>
+<td>Record per component the persistent state, the sanitisation method, who verified it, the export check and the DORA register updates</td>
+<td>23</td>
+<td>YAML <code>retirement_record</code> in the chapter (30 lines); long version in <code>research/appendix_a_23.md</code></td>
+</tr>
+<tr>
+<td>Fit screens S1 to S6</td>
+<td>Ordered pass or fail screens (capacity, tier, availability, evidence, portability, envelope) applied before any score</td>
+<td>24</td>
+<td><code>screens</code> block of the record; Table 24.1</td>
+</tr>
+<tr>
+<td>Practical guide: running the method for a hardware decision</td>
+<td>Nine steps from demand profile to record, with roles, defaults and a definition of done</td>
+<td>24</td>
+<td>AI Decision Record (yaml in the chapter, full form in Appendix A, A.24.1)</td>
+</tr>
+<tr>
+<td>Review triggers</td>
+<td>Six default triggers and a review date no later than one generation after the record</td>
+<td>24</td>
+<td><code>review</code> block of the record</td>
+</tr>
+<tr>
+<td>Scoring model with robustness check</td>
+<td>Weighted sum, one-at-a-time weight shift and share of random weightings in which each option is first</td>
+<td>24</td>
+<td>Python script in the chapter, full form in Appendix A, A.24.2; <code>research/_work24/score_model.py</code></td>
+</tr>
+<tr>
+<td>Decision file (HWD, TKL, SRD, AIDR)</td>
+<td>Produce the six records of a sourcing decision</td>
+<td>25</td>
+<td>Five YAML blocks and the model script in the chapter</td>
+</tr>
+<tr>
+<td>Reversal table</td>
+<td>List the numbers at which each decision flips</td>
+<td>25</td>
+<td>Table 25.6</td>
+</tr>
+<tr>
+<td>Sourcing and site arithmetic</td>
+<td>Recompute own against hosted cost, demand ladder, Hansa options</td>
+<td>25</td>
+<td>research/appendix_a_25.md</td>
+</tr>
+<tr>
+<td>All-reduce time helper</td>
+<td>Convert a measured NCCL-tests bus bandwidth, and compare algorithms by latency term</td>
+<td>Chapter 11</td>
+<td>Python, in the chapter; long version in Appendix A, A.11.1</td>
+</tr>
+<tr>
+<td>Fabric acceptance test (practical guide)</td>
+<td>Check that a delivered cluster fabric meets the contracted bandwidth, recovers from link, NIC and switch failures, holds up under concurrent jobs and can be serviced, before acceptance</td>
+<td>Chapter 11</td>
+<td><code>fabric-acceptance</code> YAML (short in the chapter, long in Appendix A, A.11.2)</td>
+</tr>
+<tr>
+<td>Fabric requirement attached to a token ledger target (TKL-NR-1101, TKL-HM-1101)</td>
+<td>Record, per organisation, the scale-up domain, the scale-out choice and the acceptance rule that the token ledger targets of Chapter 25 depend on</td>
+<td>Chapter 11</td>
+<td>Two illustrative YAML fragments in the chapter</td>
+</tr>
+</tbody>
+</table>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../28_appendix_a_code_examples/" class="btn btn-neutral float-left" title="Appendix A – Code examples"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../29_references/" class="btn btn-neutral float-right" title="References and Sources">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Geonitab/ai-hardware" class="fa fa-code-fork" style="color: #fcfcfc"> ai-hardware</a>
+        </span>
+    
+    
+      <span><a href="../28_appendix_a_code_examples/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../29_references/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mermaid-init.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

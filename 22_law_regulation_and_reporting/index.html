@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://aihardware.geon.se/22_law_regulation_and_reporting/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Law, regulation and reporting in Europe - AI Hardware at aihardware.geon.se</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../stylesheets/code-dark.css" rel="stylesheet" />
+        <link href="../stylesheets/series-colours.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Law, regulation and reporting in Europe";
+        var mkdocs_page_input_path = "22_law_regulation_and_reporting.md";
+        var mkdocs_page_url = "/22_law_regulation_and_reporting/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> AI Hardware at aihardware.geon.se
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">Overview</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="..">Welcome</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../book_structure/">Book Structure</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../BOOK_BLUEPRINT/">Book Blueprint and Chapter Briefs</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../documentation_workflow/">Documentation and Architecture Contribution Workflow</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part I – The question</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_i_the_question/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../01_introduction/">Introduction: the question and the thesis</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../02_foundations/">Foundations: what AI computes, and how to measure it</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part II – Silicon: the architectures</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_ii_silicon/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../03_from_cpu_to_accelerator/">From CPU to accelerator: how AI hardware came about</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../04_gpus/">GPUs: the general-purpose parallel engine</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../05_tpus_and_custom_asics/">TPUs and custom ASICs: systolic arrays at hyperscale</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../06_dataflow_wafer_scale_and_fpgas/">Dataflow, wafer-scale and reconfigurable chips</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../07_cpus_npus_and_the_edge/">CPUs, NPUs and the edge</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../08_beyond_digital_silicon/">Beyond digital silicon: in-memory, analogue, photonic, neuromorphic and quantum</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part III – Memory, numbers and networks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_iii_memory_numbers_networks/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../09_memory/">Memory: bandwidth, capacity and the memory wall</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../10_numerical_formats/">Numerical formats, quantisation and sparsity</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../11_interconnect/">Interconnect: scale-up, scale-out and the fabric</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../12_systems_and_software/">Systems and software: servers, racks, compilers and lock-in</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part IV – Tokens</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_iv_tokens/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../13_training_hardware/">Training hardware: what building a model demands</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../14_inference_hardware/">Inference hardware: prefill, decode and serving</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../15_generations_of_tokens/">Generations of tokens: throughput, energy and cost per token</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part V – Infrastructure</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_v_infrastructure/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../16_power_and_cooling/">Power and cooling: from air to liquid</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../17_establishing_a_data_centre/">Establishing a data centre: site, grid, permits and time</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../18_energy_supply/">Energy supply: grid, contracts, generation and flexibility</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../19_heat_reuse_and_efficiency/">Heat reuse and efficiency: PUE, ERE and district heating</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../20_supply_chain_and_geopolitics/">Supply chain and geopolitics: foundries, packaging, memory and controls</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part VI – Decisions</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../part_vi_decisions/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../21_economics/">Economics: total cost, utilisation and cost per token</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Law, regulation and reporting in Europe</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#reading-the-instruments">Reading the instruments</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#proposition-1-law-reaches-the-model-the-facility-and-the-product">Proposition 1: law reaches the model, the facility and the product</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#proposition-2-the-compute-threshold-counts-operations-not-tokens">Proposition 2: the compute threshold counts operations, not tokens</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#what-articles-51-to-55-say">What Articles 51 to 55 say</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#what-the-threshold-counts-and-what-it-does-not">What the threshold counts, and what it does not</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#worked-arithmetic-1025-flop-in-h100-hours">Worked arithmetic: 10^25 FLOP in H100-hours</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#proposition-3-reporting-measures-the-building-not-the-work">Proposition 3: reporting measures the building, not the work</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#the-facility">The facility</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#the-model">The model</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#corporate-and-taxonomy-reporting">Corporate and taxonomy reporting</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#the-bridge-a-voluntary-token-ledger">The bridge: a voluntary token ledger</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#proposition-4-the-duty-on-waste-heat-is-conditional-and-on-the-books-reading-narrower-in-the-swedish-bill-than-in-the-commissions-recommendation">Proposition 4: the duty on waste heat is conditional, and on the book's reading narrower in the Swedish bill than in the Commission's Recommendation</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#proposition-5-the-legal-calendar-is-slow-and-often-late-and-only-permitting-can-bind-a-facility">Proposition 5: the legal calendar is slow and often late, and only permitting can bind a facility</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#proposition-6-the-security-instruments-split-the-object">Proposition 6: the security instruments split the object</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#proposition-7-reach-is-territorial-for-facilities-and-follows-the-market-for-models-and-products-the-burden-is-not-measured">Proposition 7: reach is territorial for facilities and follows the market for models and products; the burden is not measured</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#proposition-8-the-swedish-statutes-set-no-data-centre-timeline-or-priority">Proposition 8: the Swedish statutes set no data-centre timeline or priority</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#from-the-instruments-to-practice">From the instruments to practice</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#what-follows-for-the-architect">What follows for the architect</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#across-the-usage-modes">Across the usage modes</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#practical-guide-build-a-data-centre-disclosure-record">Practical guide: build a data-centre disclosure record</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#worked-example-obligation-registers">Worked example: obligation registers</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#nordvik-region-and-hansa-mutual">Nordvik Region and Hansa Mutual</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#summary">Summary</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#sources">Sources</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../23_operating_securing_and_retiring/">Operating, securing and retiring AI hardware</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../24_choosing_hardware/">Choosing hardware: from workload to architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../25_practice_nordvik_and_hansa/">Practice: Nordvik Region and Hansa Mutual choose and build compute</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Part VII – Conclusions</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_vii_conclusions/">index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../26_conclusions/">Conclusions: what follows for European organisations</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Appendices</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../part_appendices/">Appendices and Reference Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../27_glossary/">Glossary</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../28_appendix_a_code_examples/">Appendix A – Code examples</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../appendix_templates_and_tools/">Appendix B – Templates and tools</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../29_references/">References and Sources</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../30_about_the_author/">About the author</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="" href="https://aihardware.geon.se/downloads/">Download</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">AI Hardware at aihardware.geon.se</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Part VI – Decisions</li>
+      <li class="breadcrumb-item active">Law, regulation and reporting in Europe</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Geonitab/ai-hardware/edit/master/docs/22_law_regulation_and_reporting.md">Edit on ai-hardware</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="law-regulation-and-reporting-in-europe">Law, regulation and reporting in Europe</h1>
+<p>European law reaches AI hardware at a few identifiable points, and at each it measures something other than the work the hardware does. This chapter concerns <strong>L4 Facility</strong> and <strong>L5 Energy</strong>, where most instruments sit, and the <strong>token ledger</strong> (Chapter 2 defines it), which no instrument read measures. It concerns the <strong>binding constraint</strong>, because permitting and grid connection are part of the time a facility takes, whereas reporting duties follow operation. It tests <strong>T3</strong> only for the legal calendar. T3 reads: "Buildings are slower than the vendor cadence of chips: grid connection and construction take years and the buildings last decades, while vendors release a new generation about once a year (<em>expected</em>) and buyers keep accelerators for about five to six years (accounting life). The site and the power are decided before the chip." It tests <strong>T4</strong>, that heat is an asset only where there is a sink, only against reuse data, and touches <strong>T5</strong> where NIS 2 makes supplier diversification a documented criterion. Instrument texts, guidance and Commission reports are <strong>E2</strong>; lower grades are marked. The law is stated as of 2026-12-04; the Swedish bills and the German act were re-checked on 2026-12-05. The chapter describes organisational and architectural implications of the instruments; nothing here is legal advice.</p>
+<p><em>Research question: Where does European law reach AI hardware, whom does it address and what does it measure, and does the calendar of permitting and reporting move at the pace of the chips or of the buildings?</em></p>
+<p><em>Answer in brief: In the instruments read, the law reaches the model through a count of training operations, the facility through energy, water and heat, and the product through ecodesign, security and waste rules; each has a different addressee and the chip as such is almost never named. No instrument read measures a token. The duty to reuse waste heat is conditional; on the book's reading the Swedish bill narrows it further. T3 is open: the reporting and rating clock is slow and often late, but that is the clock of rules and says nothing about buildings, and no measured permitting or connection time was read. T4 is open: the reuse data cannot test it and the text of a conditional duty neither supports nor weakens it. The reach of the duties is tested; their burden is not.</em></p>
+<p><img alt="A map from instrument to addressee to hardware layer, L1 Silicon to L5 Energy" src="../images/diagram_22_obligation_map.png" /></p>
+<p><em>Figure 22.1: The obligation map of this chapter, from instrument through addressee (provider, operator, manufacturer) to the hardware layers L1 to L5 that each instrument reaches. Illustrative: the book's own arrangement of sources cited in the text.</em></p>
+<h2 id="reading-the-instruments">Reading the instruments</h2>
+<p>The chapter argues eight propositions, each the book's own claim; a sentence that goes beyond its source says "the book's reading". Every legal sentence names the instrument, article and status. Statements about the future carry the labels of <em>AI Governance</em>, Chapter 22 (<a href="../29_references/#source-2">2, Nordqvist, 2026</a>): <em>observable</em>, <em>expected</em> or <em>speculation</em> (no present evidence). A decided instrument with a date, or an institution's stated plan, is <em>expected</em> and attributed; a target for which a co-legislator has no position yet is <em>speculation</em>. <em>AI Environment</em> (<a href="../29_references/#source-7">7, Nordqvist, 2026</a>) covers the footprint of AI and <em>AI Export Control</em> (<a href="../29_references/#source-8">8, Nordqvist, 2026</a>) export control. The Directive is read in its Official Journal text. National law is Swedish unless stated. Instrument texts were compared with the sentences on 2026-12-05 through the Publications Office's Cellar service, the Riksdag's database and the federal German portal; not verified on that date, and resting on earlier readings, are the "48 months" of the AI Continent Action Plan, Svenska kraftnät's wording, the Energy Agency page, the rating act C(2026) 3472 (and whether it is now published), the AI Act Service Desk FAQ, the NIS 2 procedure file, the ecodesign review page and the "none found" negatives.</p>
+<h2 id="proposition-1-law-reaches-the-model-the-facility-and-the-product">Proposition 1: law reaches the model, the facility and the product</h2>
+<p><strong>Proposition 1.</strong> In the instruments read here, and leaving export control to <em>AI Export Control</em>, law reaches AI hardware at three points, the model, the facility and the product, and almost never the chip as such. Each has a different addressee.</p>
+<table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Instruments</th>
+<th>Addressee</th>
+<th>Layers reached</th>
+<th>What it asks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model</td>
+<td>Regulation (EU) 2024/1689, Arts 51 to 55, Annex XI, consolidated 27 July 2026 (<a href="../29_references/#source-725">725, European Union, 2026</a>)</td>
+<td>Provider of a general-purpose AI model</td>
+<td>L1 to L3 as a count of operations; L4 only in Art 55(1)(d)</td>
+<td>Compute presumption, documentation of compute and energy, protection of physical infrastructure for systemic-risk models</td>
+</tr>
+<tr>
+<td>Facility, reporting</td>
+<td>Directive (EU) 2023/1791 Arts 12, 26, 33 (<a href="../29_references/#source-971">971, European Union, 2023</a>); Delegated Regulation (EU) 2024/1364 (<a href="../29_references/#source-884">884, European Commission, 2024</a>)</td>
+<td>Owner or operator of a data centre</td>
+<td>L4, L5</td>
+<td>Public information, indicators, heat reuse unless infeasible, a rating</td>
+</tr>
+<tr>
+<td>Facility, security</td>
+<td>NIS 2, Directive (EU) 2022/2555, Arts 21, 23 (<a href="../29_references/#source-1138">1138, European Union, 2022</a>)</td>
+<td>Data centre or cloud computing service provider</td>
+<td>L4</td>
+<td>Risk-management measures, incident reporting</td>
+</tr>
+<tr>
+<td>Product</td>
+<td>Regulation (EU) 2019/424 (<a href="../29_references/#source-1193">1193, European Commission, 2019</a>); Cyber Resilience Act, Regulation (EU) 2024/2847 (<a href="../29_references/#source-1200">1200, European Union, 2024</a>); WEEE Directive 2012/19/EU (<a href="../29_references/#source-1195">1195, European Union, 2012</a>)</td>
+<td>Manufacturer, producer</td>
+<td>L1 to L3 as a purchased product</td>
+<td>Efficiency, firmware support, security by design, end-of-life treatment</td>
+</tr>
+</tbody>
+</table>
+<p>The provider of a general-purpose AI model, under Article 3(3) of the AI Act, develops a model or has one developed and places it on the market under its own name; an operator that only hosts compute is not a provider by that fact (the book's reading).</p>
+<p>The support for "almost never the chip" is a set of absences and exceptions. The AI Act counts floating-point operations and names no accelerator; its only reach into buildings is Article 55(1)(d), which requires cybersecurity protection of the model and "the physical infrastructure of the model", a phrase it does not define. The Directive and its delegated act measure the building. The ecodesign Regulation defines an auxiliary processing accelerator, such as a GPU, only as part of a server. The Cyber Resilience Act names chips only by function, as microprocessors, ASICs and FPGAs with security-related functionalities (Annex III). On the book's reading, in a colocation estate the operator reports energy, the model provider owes documentation and the manufacturer owes firmware support: three legal persons for one rack.</p>
+<h2 id="proposition-2-the-compute-threshold-counts-operations-not-tokens">Proposition 2: the compute threshold counts operations, not tokens</h2>
+<p><strong>Proposition 2.</strong> The compute threshold of Article 51(2) turns a hardware quantity into a legal presumption. It counts cumulative training operations, not tokens, precision or utilisation. That makes it a quantity a provider can estimate before training, and a poor measure of what a model does once deployed; the Act holds other routes to the same status.</p>
+<h3 id="what-articles-51-to-55-say">What Articles 51 to 55 say</h3>
+<p>A general-purpose AI model has systemic risk if it has high-impact capabilities, evaluated with appropriate tools and benchmarks, or by Commission decision on the criteria of Annex XIII (Article 51(1)). Article 51(2) presumes high-impact capabilities when "the cumulative amount of computation used for its training measured in floating point operations is greater than 10^25" (the superscript is restored from the Commission's guidelines). Article 3(67) defines a floating-point operation without fixing a precision (<a href="../29_references/#source-725">725, European Union, 2026</a>). The presumption is rebuttable (Article 52(2)). A provider must notify the Commission within two weeks after the threshold is met or it becomes known that it will be met (Article 52(1)); the Commission reads this to require notification before training ends where the threshold is reasonably likely to be reached, in FLOP to two significant figures (guidance, not binding law) (<a href="../29_references/#source-726">726, European Commission, 2025</a>).</p>
+<p>Article 51(3) provides that the Commission "shall adopt delegated acts" to amend the thresholds "in light of evolving technological developments, such as algorithmic improvements or increased hardware efficiency", "when necessary" for them to reflect the state of the art; hardware efficiency is a named reason to move the number. The power runs until at least 1 August 2029 (<a href="../29_references/#source-1176">1176, European Union, 2026</a>). No delegated act under Article 51(3), or under Article 53(5) on measuring compute and energy, was found as of 2026-12-04 (<em>none found</em>, a negative from searches). The AI omnibus, Regulation (EU) 2026/1744 (in force 27 July 2026), did not amend Articles 51 to 55 or Annexes XI to XIII, as far as a comparison with the consolidated text shows.</p>
+<p>Every provider of a general-purpose AI model must keep Annex XI technical documentation for the AI Office and national authorities on request (Article 53(1)(a)), including the computational resources used for training and the "known or estimated energy consumption of the model", estimated from computational resources where unknown (Section 1, point 2(d) and (e)); this is documentation on request, not public reporting. Fines of up to 3 % of annual worldwide turnover or EUR 15 million, whichever is higher (Article 101), apply from 2 August 2026, and models placed on the market before 2 August 2025 must comply by 2 August 2027 (Article 111(3); <em>expected</em>, a dated provision). The voluntary Code of Practice lists physical access restrictions and confidential computing among its security measures (<a href="../29_references/#source-1177">1177, European Commission, 2025</a>), as Chapter 23 discusses.</p>
+<h3 id="what-the-threshold-counts-and-what-it-does-not">What the threshold counts, and what it does not</h3>
+<p>The Commission's guidelines of 19 November 2025 set an indicative criterion below the systemic-risk line: a model that can generate language, text-to-image or text-to-video and was trained with more than 10^23 FLOP is considered a general-purpose AI model, roughly a one-billion-parameter model. The Commission calls training compute "an imperfect proxy for generality and capabilities" while choosing it for the 10^23 criterion (not the 10^25 presumption). A party that modifies a model becomes a provider, by the indicative criterion, above one third of the original training compute or, where that is unknown, one third of 10^23 FLOP (10^25 if the original has systemic risk) (<a href="../29_references/#source-726">726, European Commission, 2025</a>).</p>
+<p>The guidelines count compute that directly contributes to parameter updates and non-public synthetic-data generation; evaluation and red-teaming need not be counted. All operations count equally "independently of floating-point precision", and providers may use any method accurate within 30 % in their best judgement, in particular C = N · L · H · U (units, time in seconds, peak FLOP/s, utilisation). The threshold covers training only: compute spent serving tokens does not enter it.</p>
+<p>The legislator's own reason is in recital 111 of the Act: training computation is "one of the relevant approximations for model capabilities", and the threshold "should be adjusted over time" for reasons such as increased hardware efficiency (<a href="../29_references/#source-725">725, European Union, 2026</a>). The case against fixing a number is made by Hooker, in a preprint essay (E5) written before the 2025 guidelines: the relation between compute and risk is uncertain and changing, no clear justification exists for the thresholds chosen, and training FLOP ignores compute spent after training (<a href="../29_references/#source-1178">1178, Hooker, 2024</a>). The case for it is also a preprint (E5): Sastry and co-authors call compute "detectable, excludable, and quantifiable" (<a href="../29_references/#source-1206">1206, Sastry et al., 2024</a>). The book's reading is that the threshold is the one criterion a provider knows before training, and that the Act contains provisions that address part of Hooker's objection: Article 51(1)(a) reaches a model by capabilities whatever its compute, Article 51(1)(b) by Commission decision, Article 52(2) lets a provider rebut the presumption and Article 51(3) lets the Commission move the number. None of these measures what a deployed model does per token.</p>
+<h3 id="worked-arithmetic-1025-flop-in-h100-hours">Worked arithmetic: 10^25 FLOP in H100-hours</h3>
+<p>The arithmetic is the book's own (E5), on the Commission's formula and example inputs. H = 989 × 10^12 FLOP/s is the dense BF16 peak of one H100 SXM GPU (per GPU, not per node), and U = 0.5. NVIDIA's product page lists 1,979 teraFLOPS for BF16 "with sparsity", so 989 is the dense value on the book's reading (half the sparse one; the page prints no dense value), and the Commission's example matches it. The page lists 3,958 teraFLOPS for FP8 with sparsity, and the book takes half, 1,979, as the dense FP8 peak (an assumption, since the page prints only the sparse figure) (<a href="../29_references/#source-43">43, NVIDIA, n.d.</a>). The formula inherits whichever peak and precision the provider declares.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Calculation</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FLOP per H100-hour, dense BF16</td>
+<td>3,600 s × 989 × 10^12 FLOP/s × 0.5</td>
+<td>1.78 × 10^18 FLOP</td>
+</tr>
+<tr>
+<td>H100-hours to reach 10^25 FLOP</td>
+<td>10^25 ÷ 1.78 × 10^18</td>
+<td>5.6 × 10^6 H100-hours</td>
+</tr>
+<tr>
+<td>Same at U = 0.3</td>
+<td>10^25 ÷ (3,600 × 989 × 10^12 × 0.3)</td>
+<td>9.4 × 10^6 H100-hours</td>
+</tr>
+<tr>
+<td>Same at the dense FP8 peak, U = 0.5</td>
+<td>10^25 ÷ (3,600 × 1,979 × 10^12 × 0.5)</td>
+<td>2.8 × 10^6 H100-hours</td>
+</tr>
+<tr>
+<td>Wall-clock on 10,000 H100, dense BF16</td>
+<td>5.6 × 10^6 ÷ 10,000</td>
+<td>560 hours, about 23 days</td>
+</tr>
+<tr>
+<td>Accelerators for 90 days, dense BF16</td>
+<td>5.6 × 10^6 ÷ (90 × 24)</td>
+<td>about 2,600 H100</td>
+</tr>
+<tr>
+<td>Commission's example, 370,000 H100-hours</td>
+<td>3.7 × 10^5 × 3,600 × 989 × 10^12 × 0.5</td>
+<td>6.6 × 10^23 FLOP</td>
+</tr>
+<tr>
+<td>Modification criterion, original unknown</td>
+<td>(10^23 ÷ 3) ÷ 1.78 × 10^18</td>
+<td>about 1.9 × 10^4 H100-hours</td>
+</tr>
+</tbody>
+</table>
+<p>Three readings follow. The Commission's example run is about 15 times below 10^25. The same 10^25 FLOP needs about half the H100-hours at the dense FP8 peak as at the dense BF16 peak, since the law counts all operations equally. The 30 % margin governs the method and not the inputs: moving U from 0.5 to 0.3 changes the answer by 67 %. The unit of the law is cumulative operations, not tokens served.</p>
+<h2 id="proposition-3-reporting-measures-the-building-not-the-work">Proposition 3: reporting measures the building, not the work</h2>
+<p><strong>Proposition 3.</strong> The reporting regime measures energy, water and heat of the building and not the work done in it. Any disclosure per token, per FLOP or per inference is therefore voluntary.</p>
+<h3 id="the-facility">The facility</h3>
+<p>Article 12(1) of the Directive requires Member States to have owners and operators of data centres with an installed IT power demand of at least 500 kW make the Annex VII information public each year from 15 May 2024, excluding trade secrets; the Commission's database is public only in aggregate (Article 12(3)), and Article 12(4) merely has Member States encourage operators of 1 MW or more to take into account the best practices in the most recent version of the EU Code of Conduct, whose current Best Practice Guidelines are the 2025 edition (<a href="../29_references/#source-971">971, European Union, 2023</a>) (<a href="../29_references/#source-1185">1185, Acton et al., 2025</a>).</p>
+<p>Delegated Regulation 2024/1364 sets reporting by 15 September 2024 and by 15 May each year from 2025. Its four indicators, PUE, WUE, ERF and REF, are ratios whose denominators are energy, never a unit of computation (Chapter 19 develops them). What only the Regulation supplies is where it measures: E_IT at every uninterruptible power supply connected to IT equipment (the EN 50600-4-2 category 1 point), E_DC at the input before the supply transfer switchgear, and as reused only energy leaving the data-centre boundary. ICT capacity is the sum of server SERT active-state performance "or equivalent", storage in raw petabytes, and data traffic; how SERT treats GPU servers was not established (<a href="../29_references/#source-884">884, European Commission, 2024</a>). The Commission calls the traffic indicators "not directly relevant", and the 2026 rating act, adopted and not in force, would remove them (read from its memorandum) (<a href="../29_references/#source-976">976, European Commission, 2026</a>) (<a href="../29_references/#source-1054">1054, European Commission, 2026</a>). That no indicator is per token, per FLOP or per inference comes from reading the Annexes, not from a full-text search.</p>
+<p>In the 2024 reporting period 770 data centres reported, about 36 % of the estimated reportable total, with six Member States reporting none; the Commission rated 70.1 % of the data reliable, which the book reads as internally consistent and not independently verified. The weighted PUE was 1.36, WUE 0.58 m³/MWh and REF 0.86, reported in 2024 for the calendar year before (the book's reading from Article 3(1) of the Regulation). Colocation operators often cannot obtain IT-side indicators (<a href="../29_references/#source-976">976, European Commission, 2026</a>). An NGO analysis found the same participation and no known consequence for non-reporting (<a href="../29_references/#source-1186">1186, Adams, 2025</a>), and trade press, reporting on a Borderstep researcher's assessment, wrote that "important variables are often incomplete or inconsistent" (<a href="../29_references/#source-1187">1187, Dees, 2026</a>); both are E5.</p>
+<p>The scheme moves in three steps. On 21 September 2026 the Commission adopted (transmitted as C(2026) 3472 final) a delegated regulation amending 2024/1364. The scrutiny period of Article 34(6) is two months from notification, extendable by two months; if notified on 21 September the first period ended on 21 November 2026 unless extended. No objection, extension or Official Journal publication was found as of 2026-12-04, so the act is adopted by the Commission and not shown to be in force (<a href="../29_references/#source-1054">1054, European Commission, 2026</a>). It creates a label with PUE classes from A (at most 1.15) to G (above 1.9), WUE classes from A (at most 0.1) to G (above 1.0) and a "waste heat reuse ready" flag (<a href="../29_references/#source-1181">1181, European Commission, 2026</a>). Labels are generated from 15 August 2027 (<em>expected</em>, once the act is published); no minimum grade is required. A review by 31 December 2028 (<em>expected</em>, a dated provision once the act is in force) may consider "indicators to measure the performance of the ICT equipment energy use"; an IT-side indicator is <em>speculation</em>. The third step is a consultation on minimum performance standards closing on 14 December 2026 (<em>observable</em>: open on the date of writing; the closing date is <em>expected</em>, dated on the Commission's page), with a proposal planned for Q2 2027 (<em>expected</em>, on the Commission's plan) (<a href="../29_references/#source-976">976, European Commission, 2026</a>) (<a href="../29_references/#source-978">978, European Commission, 2026</a>).</p>
+<h3 id="the-model">The model</h3>
+<p>The AI Act's energy item has the same shape. Annex XI asks for "known or estimated energy consumption of the model" with no boundary or method; the book's inference (E5, since the Code of Practice's documentation form could not be read in the relevant fields) is that two providers' figures cannot be compared (<a href="../29_references/#source-725">725, European Union, 2026</a>) (<a href="../29_references/#source-716">716, European Commission, 2025</a>). No Article 53(5) delegated act on measurement was found.</p>
+<h3 id="corporate-and-taxonomy-reporting">Corporate and taxonomy reporting</h3>
+<p>Under the CSRD as amended by Omnibus I, Directive (EU) 2026/470 (in force since 18 March 2026, transposition by 19 March 2027, <em>expected</em>, a dated provision), only undertakings above both EUR 450 million net turnover and 1,000 employees report (Accounting Directive Article 19a(1) as amended), for financial years starting on or after 1 January 2027 (<em>expected</em>; the date is in Directive (EU) 2025/794 Article 1) (<a href="../29_references/#source-1188">1188, European Union, 2013</a>) (<a href="../29_references/#source-1189">1189, European Union, 2026</a>) (<a href="../29_references/#source-1296">1296, European Union, 2025</a>). The revised standards, Delegated Regulation (EU) 2026/1563, ask for energy in MWh (E1-7), Scope 2 emissions (E1-8) and water metrics including withdrawal and discharge (E3-4): quantities of the organisation, not of output (<a href="../29_references/#source-1190">1190, European Commission, 2026</a>). Prop. 2026/27:21 proposes Swedish thresholds of more than 1,000 employees and SEK 5 billion from 19 March 2027; on 2026-12-05 it was before the civilutskottet, undecided (<a href="../29_references/#source-1191">1191, Regeringen, 2026</a>) (<a href="../29_references/#source-1295">1295, Sveriges riksdag, 2026</a>); the date is <em>expected</em> only if the Riksdag adopts it as proposed. Taxonomy activity 8.1 is transitional where criteria are met that include all "expected practices" of the EU Code of Conduct, verified by an independent third party and audited at least every three years; it adds a refrigerant limit (global warming potential not above 675) and do-no-significant-harm criteria, and it obliges no data centre to qualify (2021 text of Annex I, section 8.1; later amendments not re-opened) (<a href="../29_references/#source-1192">1192, European Commission, 2021</a>).</p>
+<h3 id="the-bridge-a-voluntary-token-ledger">The bridge: a voluntary token ledger</h3>
+<p>The facility reports E_DC and E_IT, the energy side of joules per token, but nothing reports the token count; a provider documents training FLOP and an unbounded energy figure, not the tokens it later serves. An operator that wants joules per token has to join the record's energy to a count from its own serving system, as the practical guide below does.</p>
+<h2 id="proposition-4-the-duty-on-waste-heat-is-conditional-and-on-the-books-reading-narrower-in-the-swedish-bill-than-in-the-commissions-recommendation">Proposition 4: the duty on waste heat is conditional, and on the book's reading narrower in the Swedish bill than in the Commission's Recommendation</h2>
+<p><strong>Proposition 4.</strong> Article 26(6) and (7) require less than the Commission's Recommendation reads into them, the Swedish bill reads narrower still (the book's reading, a legal judgement and not a finding), and the reuse data cannot show where the heat goes.</p>
+<p>Article 26(6) requires Member States to ensure that data centres with a total rated energy input exceeding 1 MW utilise waste heat or other recovery "unless they can show that it is not technically or economically feasible". Article 26(7)(d) requires Member States to ensure an installation-level cost-benefit analysis, with the operator, where a data centre with a total rated energy input exceeding 1 MW is newly planned or substantially refurbished; it weighs, among other things, connection to a district heating network or an efficient district cooling system. Both use the wording total rated energy input exceeding 1 MW, which the Directive does not define; the chapter keeps that wording. Article 26(8)(c) lets Member States exempt data centres whose waste heat is or will be used in a district heating network or in their own buildings. The duty rests on Member States, so national law decides how it binds the operator. "Total rated energy input" is read by the Recommendation and the Swedish bill as a theoretical maximum, not measured use (<a href="../29_references/#source-1180">1180, European Commission, 2024</a>) (<a href="../29_references/#source-1082">1082, Regeringen, 2026</a>). Transposition fell due on 11 October 2025 (<a href="../29_references/#source-971">971, European Union, 2023</a>).</p>
+<p>The Commission reads the duty broadly: Recommendation (EU) 2024/2395 says it "applies to all operating data centres above 1 MW threshold where waste heat or other waste heat recovery applications are not currently used"; a Recommendation is not binding. Sweden's Government rejects that reading in Prop. 2026/27:20 (submitted 24 November 2026) as "not fully in line with the wording". It proposes a new 4 a § in lagen (2014:268), from 1 April 2027: a data centre with installed power above 1 MW that has carried out the analysis must, if feasible, "ska utnyttja spillvärme eller vidta åtgärder för att säkerställa återvinning av spillvärme". On 2026-12-05 the Riksdag's case page showed the bill at the committee stage (betänkande 2026/27:NU5, motion period to 9 December 2026, next step 21 January 2027, no decision) (<a href="../29_references/#source-1302">1302, Sveriges riksdag, 2026</a>), so the date is <em>expected</em> only if it is adopted as proposed. The Directive's own clause already makes the duty conditional ("unless they can show that it is not technically or economically feasible"), and the bill's "if feasible" may only transpose it; on the book's reading two features make the bill narrower than the Recommendation: the duty applies only to sites built or rebuilt, which have therefore done the analysis, and it does not oblige a site near a heat sink. The threshold in installed power rather than energy supply does not narrow it, since the bill defines installed power as the theoretical maximum at the electricity delivery boundary, the same quantity as the Commission's rated maximum (<a href="../29_references/#source-1082">1082, Regeringen, 2026</a>).</p>
+<p>Whether the bill's limit is a transposition shortfall is for the Commission and the Court of Justice and is not assessed here. The current lagen (2014:268) has no data-centre rule (<a href="../29_references/#source-1184">1184, Sveriges riksdag, 2014</a>).</p>
+<p>As an assumption and the book's arithmetic, since the boundary is undefined: at the EU weighted-average PUE of 1.36 (a 2023 operating mean of a self-selected sample, not a design value) 1 MW at the delivery boundary is about 0.74 MW of IT load, and at an assumed PUE of 1.5 about 0.67 MW.</p>
+<p>For T4 the book's test prediction (<em>expected</em> as a prediction, not a finding) is reuse concentrated where heat networks and off-takers exist and negligible elsewhere; T4's falsifier is reuse common without a sink, or absent where sinks exist and the duty applies. The text of a conditional duty shows only that lawmakers made reuse conditional; it neither supports nor contradicts T4. The data cannot test the distribution: 67 of 770 reporting sites reported any reuse, about 1.8 % of heat, from a sample of about 36 % of the estimated total, and the Commission says the figure may not be fully representative and that known heat reuse projects exist in Member States that reported no data centres on heat reuse (<a href="../29_references/#source-976">976, European Commission, 2026</a>). The report read as text gives no breakdown of the 67 sites by Member State. T4 is open on this evidence.</p>
+<h2 id="proposition-5-the-legal-calendar-is-slow-and-often-late-and-only-permitting-can-bind-a-facility">Proposition 5: the legal calendar is slow and often late, and only permitting can bind a facility</h2>
+<p><strong>Proposition 5.</strong> The reporting and rating calendar runs in years and is often late against its own dates. Reporting duties follow operation and so do not set the time a facility takes; permitting and grid connection do, and this chapter holds no measured time for either.</p>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Instrument and provision</th>
+<th>Status on 2026-12-04</th>
+<th>Label</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15 May 2024, then yearly</td>
+<td>EED Art 12(1), 500 kW or more (<a href="../29_references/#source-971">971, European Union, 2023</a>)</td>
+<td>In force, applies</td>
+<td>none (passed)</td>
+</tr>
+<tr>
+<td>2 Aug 2025</td>
+<td>AI Act Chapter V; Art 101 and Commission powers from 2 Aug 2026 (<a href="../29_references/#source-725">725, European Union, 2026</a>)</td>
+<td>In force, applies</td>
+<td>none (passed)</td>
+</tr>
+<tr>
+<td>11 Oct 2025</td>
+<td>EED Art 36(1), transposition of Art 26(6) (<a href="../29_references/#source-971">971, European Union, 2023</a>)</td>
+<td>Date passed; Swedish bill pending (checked 2026-12-05)</td>
+<td>none (passed)</td>
+</tr>
+<tr>
+<td>15 Jan 2026</td>
+<td>Cybersäkerhetslag (2025:1506) (<a href="../29_references/#source-1197">1197, Sveriges riksdag, 2025</a>)</td>
+<td>In force</td>
+<td>none (passed)</td>
+</tr>
+<tr>
+<td>11 Sep 2026</td>
+<td>CRA Art 14 reporting (<a href="../29_references/#source-1200">1200, European Union, 2024</a>)</td>
+<td>In force, applies</td>
+<td>none (passed)</td>
+</tr>
+<tr>
+<td>21 Sep 2026</td>
+<td>Rating act C(2026) 3472 (<a href="../29_references/#source-1054">1054, European Commission, 2026</a>)</td>
+<td>Adopted; scrutiny (two months from notification, extendable); no publication found</td>
+<td>none (passed)</td>
+</tr>
+<tr>
+<td>31 Dec 2026</td>
+<td>ESPR Art 79(1), ecodesign provisions for servers continue until this date (<a href="../29_references/#source-1194">1194, European Union, 2024</a>)</td>
+<td>In force</td>
+<td><em>Expected</em> (dated provision)</td>
+</tr>
+<tr>
+<td>1 Jan 2027</td>
+<td>Digitaliseringsmyndigheten becomes the Swedish authority for digital infrastructure (<a href="../29_references/#source-1198">1198, Sveriges regering, 2025</a>)</td>
+<td>Dated provision of an ordinance in force</td>
+<td><em>Expected</em> (dated provision)</td>
+</tr>
+<tr>
+<td>19 Mar 2027</td>
+<td>Omnibus I transposition (<a href="../29_references/#source-1189">1189, European Union, 2026</a>); Swedish date proposed in Prop. 2026/27:21</td>
+<td>Directive in force; Swedish bill before the civilutskottet, undecided on 2026-12-05</td>
+<td><em>Expected</em> (Directive); Swedish date <em>expected</em> if adopted</td>
+</tr>
+<tr>
+<td>1 Apr 2027</td>
+<td>Swedish 4 a § in lagen (2014:268) (<a href="../29_references/#source-1082">1082, Regeringen, 2026</a>)</td>
+<td>Bill before the näringsutskottet, undecided on 2026-12-05 (<a href="../29_references/#source-1302">1302, Sveriges riksdag, 2026</a>)</td>
+<td><em>Expected</em> if adopted as proposed</td>
+</tr>
+<tr>
+<td>Q2 2027</td>
+<td>Commission proposal on minimum performance standards (<a href="../29_references/#source-976">976, European Commission, 2026</a>)</td>
+<td>Plan</td>
+<td><em>Expected</em> (Commission's plan)</td>
+</tr>
+<tr>
+<td>2 Aug 2027</td>
+<td>AI Act Art 111(3), models placed before 2 Aug 2025 (<a href="../29_references/#source-725">725, European Union, 2026</a>)</td>
+<td>In force</td>
+<td><em>Expected</em> (dated provision)</td>
+</tr>
+<tr>
+<td>15 Aug 2027</td>
+<td>First labels under the rating act (<a href="../29_references/#source-1054">1054, European Commission, 2026</a>)</td>
+<td>Not shown to be in force</td>
+<td><em>Expected</em> once the act is published</td>
+</tr>
+<tr>
+<td>Q4 2027</td>
+<td>Adoption target, Cloud and AI Development Act, COM(2026) 502 (<a href="../29_references/#source-1202">1202, General Secretariat of the Council of the European Union, 2026</a>)</td>
+<td>Proposal</td>
+<td><em>Expected</em> as the institutions' stated plan; adoption on that date <em>speculation</em></td>
+</tr>
+<tr>
+<td>2 Dec 2027; 2 Aug 2028</td>
+<td>AI Act high-risk systems, Annex III and Annex I, as amended by the omnibus (<a href="../29_references/#source-1176">1176, European Union, 2026</a>)</td>
+<td>In force</td>
+<td><em>Expected</em> (dated provision)</td>
+</tr>
+<tr>
+<td>11 Dec 2027</td>
+<td>CRA main obligations (<a href="../29_references/#source-1200">1200, European Union, 2024</a>)</td>
+<td>In force</td>
+<td><em>Expected</em> (dated provision)</td>
+</tr>
+</tbody>
+</table>
+<p>An act in force binds, an act adopted and in scrutiny binds once scrutiny has ended without objection and it is published, and a bill, a proposal and a plan do not. The Cloud and AI Development Act row rests on the Council progress report of 26 November 2026 (16007/26): a target for adoption in Q4 2027 set in the "One Europe, One Market" roadmap of 24 April 2026, a first partial Presidency compromise, no Council position, and a Parliament position planned for 27 April 2027. The target is a stated plan and so <em>expected</em>; adoption on that date is <em>speculation</em>, because neither co-legislator has a position and the compromise lengthens the application date (<a href="../29_references/#source-1202">1202, General Secretariat of the Council of the European Union, 2026</a>).</p>
+<p>Three clocks must be kept apart: reporting duties follow operation and cannot delay a building; transposition and Commission reports are the law's own clock and, when late, leave a design under uncertainty (Article 26(6) in Sweden); permitting and grid connection are the only clock that can delay a facility.</p>
+<p>Of the ten dated duties verified for this chapter (not a sample), five took effect on their date (rows marked passed above: Article 12(1), the first report under Delegated Regulation 2024/1364, AI Act Chapter V, Article 101 and Cyber Resilience Act Article 14). Sweden's lag (2025:570) followed Article 12(1) on 1 July 2025, about 13.5 months after the Union date, and is not counted among the ten. Five were late or moved: the first rating delegated act, due on 31 December 2023 and adopted on 14 March 2024, about two and a half months late; the Commission's Article 12(5) report, due by 15 May 2025 and issued on 21 September 2026, about 16 months late; Sweden's NIS 2 law, in force on 15 January 2026 against 17 October 2024, about 15 months late; Sweden's transposition of Article 26(6), still pending; and the AI Act's Annex III high-risk date, which the omnibus moved from 2 August 2026 to 2 December 2027 (<a href="../29_references/#source-971">971, European Union, 2023</a>) (<a href="../29_references/#source-976">976, European Commission, 2026</a>) (<a href="../29_references/#source-1197">1197, Sveriges riksdag, 2025</a>) (<a href="../29_references/#source-1176">1176, European Union, 2026</a>).</p>
+<p>On permitting the evidence is weaker. The AI Continent Action Plan says that the time for a permit and the related environmental authorisations for a data centre in Europe "often lies upwards of 48 months", the Commission's statement and not an independent measurement (<a href="../29_references/#source-1203">1203, European Commission, 2025</a>). Svenska kraftnät's report of 29 April 2026 says connection lead times "in many cases remain significant" (the book's translation), without a duration for data centres (<a href="../29_references/#source-988">988, Svenska kraftnät, 2026</a>). The proposed Cloud and AI Development Act would cap permit-granting in acceleration zones at 12 months from a comprehensive application (Article 13), while the Presidency compromise would lengthen the date of application from twelve to eighteen months (<a href="../29_references/#source-677">677, European Commission, 2026</a>) (<a href="../29_references/#source-1202">1202, General Secretariat of the Council of the European Union, 2026</a>).</p>
+<p>For T3 the result is open. The reporting and rating clock is slow and often late, but reporting follows operation and does not determine the site; the vendor cadence and accounting life rest on Part II and Chapter 17. For permitting and connection, the clock that can bind a facility, no measured time was read, so whether law, and not grid capacity, power or supply, binds remains open.</p>
+<h2 id="proposition-6-the-security-instruments-split-the-object">Proposition 6: the security instruments split the object</h2>
+<p><strong>Proposition 6.</strong> The security instruments split the object: NIS 2 covers the operator and its cloud service, the Cyber Resilience Act the product, and servers and GPUs are not listed CRA categories. Supplier diversification is a criterion to document for providers in scope, not a duty.</p>
+<p>NIS 2 lists cloud computing service providers and data centre service providers in point 8 of Annex I (Articles 6(30) and 6(31) define them). Whether a rented GPU cluster is a cloud computing service the text does not settle (the book's reading). It applies to Annex I entities that are at least medium-sized (Article 2(1)), under the Member State of their main establishment (Article 26(1)(b)) (<a href="../29_references/#source-1138">1138, European Union, 2022</a>). Article 21(1) requires appropriate and proportionate measures; Article 21(2) bases them on an all-hazards approach covering "the physical environment of those systems" and lists ten minimum areas, among them supply chain security (point (d), limited to direct suppliers). Nothing names accelerator or server vendors. Implementing Regulation (EU) 2024/2690 adds, for cloud and data-centre providers, supplier-selection criteria that include "the ability of the relevant entities to diversify sources of supply and limit vendor lock-in, where applicable" (Annex 5.1.2(d)) (<a href="../29_references/#source-1199">1199, European Commission, 2024</a>). That is where T5 enters the law, as a criterion to document for an entity class and not an obligation to diversify, so T5 is open on this evidence. The January 2026 NIS 2 simplification proposal is at committee stage, so Article 21 stands as adopted (<a href="../29_references/#source-1205">1205, European Parliament, 2026</a>).</p>
+<p>The Cyber Resilience Act defines a product with digital elements to include its remote data-processing solutions (Article 3(1) and (2)), and recital 12 (interpretive) leaves cloud services to NIS 2. No category in Annex III or Annex IV is a server or a GPU, and the technical descriptions in Implementing Regulation (EU) 2025/2392 define neither ("servers" appears there only in other senses) (<a href="../29_references/#source-1200">1200, European Union, 2024</a>) (<a href="../29_references/#source-1201">1201, European Commission, 2025</a>). For the buyer, the server is a product with digital elements under the general requirements, with a support period of at least five years unless the product is expected to be in use for less (Article 13(8)), a stated end of support at purchase (13(19)) and a software bill of materials (Annex I Part II). Article 14 requires an early warning within 24 hours for actively exploited vulnerabilities and has applied since 11 September 2026 through the ENISA Single Reporting Platform, which is operating (<em>observable</em>, E3) (<a href="../29_references/#source-1204">1204, ENISA, 2026</a>). The main obligations apply from 11 December 2027 (<em>expected</em>, a dated provision); Article 69(2) exempts earlier products from them unless substantially modified, but Article 69(3) applies the Article 14 reporting duties to them, so the installed server estate is outside the design requirements and inside the manufacturer's reporting duty, which falls on the manufacturer and not on the buyer. </p>
+<p>Regulation 2019/424 keeps servers with integrated accelerators and HPC servers outside the idle-power and active-state limits (Annex II points 2.1 and 2.2); its review, due by March 2022, was missed and no revised regulation was found (<a href="../29_references/#source-1193">1193, European Commission, 2019</a>) (<a href="../29_references/#source-1196">1196, European Commission, n.d.</a>). Whether data-centre equipment falls within the WEEE exclusion of large-scale fixed installations (Article 2(4)) the text does not answer (<a href="../29_references/#source-1195">1195, European Union, 2012</a>); Chapter 23 holds end-of-life treatment.</p>
+<h2 id="proposition-7-reach-is-territorial-for-facilities-and-follows-the-market-for-models-and-products-the-burden-is-not-measured">Proposition 7: reach is territorial for facilities and follows the market for models and products; the burden is not measured</h2>
+<p><strong>Proposition 7.</strong> The counter-position is that reporting burdens fall on European operators and not on competitors. This chapter can test reach (who is bound) and not burden (the cost of being bound). On reach the evidence supports it for the facility and corporate layers and much less for the model and product layers; on burden it holds no data, so the claim is untested.</p>
+<p>"Competitor" here means an operator or provider outside the Union that sells into the same market or trains elsewhere; "burden", the cost of compliance. The Directive binds a data centre in the Union whoever owns it; the asymmetry is against compute outside the Union.</p>
+<p>At its best the counter-position runs as follows. Training can move outside the Union, beyond the Directive's duty for data centres "in their territory", and the CSRD reaches a non-European group only through an EU subsidiary above EUR 200 million net turnover where the group exceeds EUR 450 million of turnover in the Union in each of the last two financial years, or through a branch above EUR 200 million (Article 40a of the Accounting Directive); the Commission is only to assess an extension by 30 April 2031 (<a href="../29_references/#source-1188">1188, European Union, 2013</a>) (<a href="../29_references/#source-1189">1189, European Union, 2026</a>). National law adds to the Union's: the Commission reports that the German Energieeffizienzgesetz sets PUE targets "between 1.2 and 1.3 in the long term" and a reporting threshold of 300 kW, where the Union scheme sets a label and no minimum (<a href="../29_references/#source-976">976, European Commission, 2026</a>). The federal text of sections 11 to 13 (version of 2 May 2024, official portal, E2) sets a PUE of at most 1.5 from 1 July 2027 and 1.3 from 1 July 2030 for data centres in operation before 1 July 2026 (§ 11(1), <em>expected</em>, dated provisions), at most 1.2 and 10 to 20 % reused energy for those starting later (§ 11(2)), and annual publication by 31 March with no kW figure (§ 13(1)); the 300 kW figure in § 12(3) concerns the validation of management systems for public bodies (<a href="../29_references/#source-1301">1301, Bundesrepublik Deutschland, 2023</a>). A government draft amending these provisions was reported in September 2026 in secondary sources only (E5, not opened, unverified); the text above may not be current. Inside Europe, with about 36 % participation and no known consequence for the rest, on the evidence read the reporting duty falls on those who comply; its cost was not measured.</p>
+<p>The evidence against is also in the instruments. The AI Act applies to providers placing general-purpose AI models on the Union market "irrespective of whether those providers are established or located within the Union or in a third country" (Article 2(1)(a)), who must appoint an authorised representative keeping the Annex XI documentation for ten years (Article 54) (<a href="../29_references/#source-725">725, European Union, 2026</a>). The Cyber Resilience Act applies to products placed on the Union market, wherever the manufacturer sits. Enforcement evidence is thinner: no Article 52(6) list was found, and the Commission's FAQ says only that "most of the relevant providers have signed" the Code of Practice (<a href="../29_references/#source-1179">1179, European Commission, n.d.</a>).</p>
+<p>The concession is on reach: compute rented outside the Union is reached only at the model, by documents on request. No cost data were read, so whether this disadvantages Union operators is not measured; a study of reporting costs would be needed, and none was found. The consultation on minimum performance standards (closing 14 December 2026) and the Commission's proposal planned for Q2 2027 are the channels through which cost evidence could enter.</p>
+<h2 id="proposition-8-the-swedish-statutes-set-no-data-centre-timeline-or-priority">Proposition 8: the Swedish statutes set no data-centre timeline or priority</h2>
+<p><strong>Proposition 8.</strong> In the Swedish statutes read, no provision sets a timeline or a priority for data centres; the order and time of a connection are set by free capacity and by the grid companies' practice, and no duration was measured here.</p>
+<p><strong>Reporting.</strong> Lag (2025:570), in force from 1 July 2025, requires the owner or manager of a data centre with installed IT power of at least 500 kW to report annually to the Article 12 database (3 §); security-sensitive and defence data centres are exempt (4 §); the Energy Agency supervises and may order and fine (7 §) (<a href="../29_references/#source-1182">1182, Sveriges riksdag, 2025</a>) (<a href="../29_references/#source-1183">1183, Sveriges riksdag, 2025</a>). Its page (E3) gives 15 May 2026 as the reporting date (<a href="../29_references/#source-972">972, Swedish Energy Agency (Energimyndigheten), 2026</a>).</p>
+<p><strong>Cybersecurity.</strong> Cybersäkerhetslag (2025:1506), in force from 15 January 2026, "partly" implements NIS 2 (1 kap. 1 §) and covers cloud and data-centre providers with their main establishment in Sweden if at least medium-sized (1 kap. 7 §); an early warning goes within 24 hours, the incident notification within 72 hours (24 hours for trust-service providers) and a final report within one month (2 kap. 5, 6, 8 §§) (<a href="../29_references/#source-1197">1197, Sveriges riksdag, 2025</a>). Post- och telestyrelsen supervises until 31 December 2026, then Digitaliseringsmyndigheten (<a href="../29_references/#source-1198">1198, Sveriges regering, 2025</a>).</p>
+<p><strong>Environment, planning and grid.</strong> Miljöbalken (1998:808) 2 kap. 2, 3 and 7 §§ bind every operator, and 9 kap. 6 § lets the Government require permits or notification for "miljöfarlig verksamhet" (<a href="../29_references/#source-926">926, Sveriges riksdag, 2026</a>). Miljöprövningsförordningen (2013:251) has no entry for data centres; generic entries that can reach one are combustion plants (21 kap. 8 to 11 §§: permit above 20 MW; notification above 500 kW up to 20 MW if fuel other than only fossil oil or biogenic or fossil gas is used, and above 10 MW up to 20 MW if only those fuels are used) and heat pumps or cooling plants drawing or supplying heat from ground, water, groundwater or wastewater above 10 MW (21 kap. 16 §; water intake excluded); emergency-only backup engines are excluded from the notification duty of 21 kap. 11 § but not, in the text read, from the permit entries (<a href="../29_references/#source-927">927, Sveriges riksdag, 2026</a>). Plan- och bygglagen (2010:900) has the municipality test land suitability with a detaljplan (4 kap. 2 §) and requires bygglov for a new building (9 kap. 3 §); it names no data centres (<a href="../29_references/#source-925">925, Sveriges riksdag, 2026</a>). Ellagen (1997:857) 4 kap. 1 § obliges a grid concession holder to connect an installation on objective, non-discriminatory and reasonable terms; 4 kap. 2 § allows departure where there is no free capacity and reinforcement is not socio-economically justified; the connection is to be made "within reasonable time" from the request, which may exceed two years only where the connection's scale and technical design make it necessary or there are other special reasons (4 kap. 5 §), and a time plan is required (4 kap. 8, 8 a §§). The two-year reference is a statutory limit, not a measured connection time. The statute has no queue rule and nothing specific to data centres (<a href="../29_references/#source-906">906, Sveriges riksdag / Regeringskansliet, 2026</a>). Ellagen is repealed with effect from 2027-01-01 by lag (2026:1282); elmarknadslag (2026:1281) and lag (2026:1283) om elektriska ledningar apply from that date (<em>expected</em>, dated provisions) (<a href="../29_references/#source-907">907, Sveriges riksdag / Regeringskansliet, 2026</a>) (<a href="../29_references/#source-974">974, Sveriges riksdag / Regeringskansliet, 2026</a>), so the sections cited may be renumbered; the successors were not compared with them here. In practice Svenska kraftnät allocates transmission capacity mainly in the order of complete applications, which its report says can block later applicants who could connect sooner (<a href="../29_references/#source-988">988, Svenska kraftnät, 2026</a>).</p>
+<p>For the calendar, the statutes read give a data centre a right to a connection on reasonable terms, subject to free capacity, a reasonable-time rule (4 kap. 5 §) and a time plan, and no priority; the real clock is capacity, which no statute read measures. The one instrument that concerns data centres specifically, Prop. 2026/27:20, is a bill. The weight of the municipality, the county board and the grid company against Brussels is not measured.</p>
+<h2 id="from-the-instruments-to-practice">From the instruments to practice</h2>
+<h3 id="what-follows-for-the-architect">What follows for the architect</h3>
+<p>This subsection is the book's own conclusion, not a finding of any source. First, record who the provider, operator and manufacturer are for each rack before it is bought. Second, record the sizes at which a design crosses 500 kW installed IT power and 1 MW total rated energy input (Proposition 4) in the decision record. Third, produce joules and cost per token in the organisation, since the law counts the building's energy and training operations. Fourth, require a colocation operator by contract to exchange metered data at the Regulation's boundaries. Fifth, ask at purchase for the stated end of support and a software bill of materials, which feed the exit conditions of Chapter 24. Sixth, rely on heat reuse only where a sink and a contract exist (Chapter 19).</p>
+<h3 id="across-the-usage-modes">Across the usage modes</h3>
+<p>The table is the book's reading of which obligations each usage mode drives.</p>
+<table>
+<thead>
+<tr>
+<th>Usage mode</th>
+<th>What it demands of hardware</th>
+<th>Obligation made more likely</th>
+<th>Who carries it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mode 0 Ambient AI</td>
+<td>Small embedded inference; no site</td>
+<td>Product instruments for devices (CRA)</td>
+<td>Manufacturer</td>
+</tr>
+<tr>
+<td>Mode 1 Conversational assistants</td>
+<td>Hosted inference at interactive latency</td>
+<td>AI Act Chapter V for the model; NIS 2 for the host</td>
+<td>Model provider; cloud provider</td>
+</tr>
+<tr>
+<td>Mode 2 Embedded workplace assistants</td>
+<td>Hosted inference inside tools</td>
+<td>As Mode 1; the customer's supply-chain duties</td>
+<td>Providers; the customer</td>
+</tr>
+<tr>
+<td>Mode 3 Agentic work tools</td>
+<td>Longer tool-using sessions, more tokens per task</td>
+<td>Facility duties at the provider; the customer's NIS 2 supply-chain measures</td>
+<td>Cloud provider; the customer</td>
+</tr>
+<tr>
+<td>Mode 4 Built AI applications</td>
+<td>Volume inference, possible fine-tuning</td>
+<td>Modification criterion of the guidelines if it fine-tunes at scale; facility duties above 500 kW or 1 MW</td>
+<td>Organisation as operator or modifier</td>
+</tr>
+<tr>
+<td>Mode 5 Autonomous production agents</td>
+<td>Continuous inference with availability targets</td>
+<td>NIS 2 incident clocks; capacity that crosses the facility thresholds</td>
+<td>Operator; the customer</td>
+</tr>
+</tbody>
+</table>
+<h3 id="practical-guide-build-a-data-centre-disclosure-record">Practical guide: build a data-centre disclosure record</h3>
+<p><strong>Purpose.</strong> Hold in version control the data reported under Directive 2023/1791 Article 12 and Delegated Regulation 2024/1364, with the checks of the other instruments and token-ledger fields that no instrument requires. The format is this chapter's own illustration: <code>DCDR</code> (data-centre disclosure record) with the identifier DCDR-NR-22-01 for Nordvik, a record type that is not in the book's identifier list.</p>
+<p><strong>Roles.</strong> The facility operator owns the record; the platform owner supplies server and token counts, legal counsel decides what is confidential, and information security confirms the NIS 2 scope.</p>
+<p><strong>Steps.</strong></p>
+<ol>
+<li>Establish scope with three questions and record each answer, marking an unresolved one <code>unresolved</code>: is installed IT power at least 500 kW (Article 12), is total rated energy input at the electricity delivery boundary exceeding 1 MW in a new or substantially refurbished plan (Article 26(7)(d); Article 26(6) sets the same threshold for the duty to use waste heat), and does the operator offer data-centre or cloud services to others (NIS 2).</li>
+<li>Fix the meter points at the Regulation's boundaries: E_IT at the UPS, E_DC at the input before the supply transfer switchgear, E_REUSE only for energy leaving the boundary, and total water input W_IN (the 2026 act, once in force, replaces potable by freshwater input).</li>
+<li>Read the meters monthly, sum to the calendar year and keep the monthly values beside the record.</li>
+<li>Capture ICT capacity (SERT active-state performance or a defensible equivalent, raw storage petabytes) and, until the 2026 act is in force, data traffic and provisioned bandwidth. Write <code>null</code> and a reason where a figure is unavailable.</li>
+<li>Compute PUE, WUE, ERF and REF, store inputs and results, and have a second person recompute them.</li>
+<li>Optionally add the voluntary token-ledger blocks, one per workload class, each at a stated model, precision, context length and latency target. State how facility energy is allocated to the block (a sub-meter, a stated apportionment, or a site dedicated to one class), because facility energy includes other tenants and non-AI load. The energy boundaries map to the Regulation as the book's reading: <code>it_at_ups</code> is E_IT, <code>facility_at_input</code> is E_DC at the input (not Chapter 2's system "at the wall"), and <code>facility_at_meter</code> is a named facility meter with the share of the building it serves stated (Chapter 23). One MWh is 3.6 × 10^9 J.</li>
+<li>Report by 15 May each year through the national scheme (in Sweden the Energy Agency), after legal counsel has removed trade secrets, and tag the commit.</li>
+<li>When the 2026 rating act enters into force (<em>expected</em>, once published), remove the traffic fields, add the label fields and tag the change.</li>
+</ol>
+<p><strong>Definition of done.</strong> The record parses; every field holds a value or <code>null</code> with a reason; two people have recomputed the indicators; the scope answers are signed by the named roles; and the commit is tagged.</p>
+<pre><code class="language-yaml"># DCDR: this chapter's own illustrative format, not an instrument's.
+# An excerpt of the long record in Appendix A; the keys are the same.
+record: DCDR-NR-22-01
+as_of: 2026-12-04
+reporting_year: 2027            # design case, not a plan: an assumed first full year of operation (Chapter 17 gives a later earliest date)
+status: design_case             # design_case | planned | operating
+site:
+  type: enterprise              # enterprise | colocation | co-hosting
+  member_state: SE
+  owner_or_manager: Nordvik Region
+scope:
+  installed_it_kw: 1200         # assumption: a design case that crosses both thresholds, not a sizing
+  rated_energy_input_mw: 1.8    # assumption: 1,200 kW x PUE 1.5, at the electricity delivery boundary
+  eed_art12_report: true        # installed IT power at least 500 kW
+  eed_art26_cba: true           # rated energy input above 1 MW, new build
+  nis2_service_provider: unresolved
+eed_data:                       # Delegated Regulation 2024/1364
+  period: {from: 2027-01-01, to: 2027-12-31}
+  energy_mwh:
+    e_dc: null                  # input, before transfer switchgear
+    e_it: null                  # at the UPS
+    e_reuse: null               # only energy leaving the boundary
+    e_res_tot: null
+  water_m3: {w_in: null}        # total water input (W_IN)
+  heat_c: {waste_heat_temperature: null, set_point_temperature: null}
+  utilisation: {power_utilisation: null}
+  ict_capacity:
+    servers_sert_sum: null      # SERT active state, or equivalent
+    storage_raw_pb: null
+    traffic_provisioned_gb_s: null   # traffic fields removed once the 2026 act applies
+    traffic_eb: {incoming: null, outgoing: null}
+  indicators:
+    pue: e_dc / e_it
+    wue_m3_per_mwh: w_in / e_it
+    erf: e_reuse / e_dc
+    ref: e_res_tot / e_dc
+token_ledger:                   # voluntary: no instrument requires it
+  energy_allocation: {method: null, basis: null}   # sub_metering | apportionment | dedicated_site
+  blocks:                       # one block per workload class (W1 to W5, Chapter 2)
+    - workload: W3
+      model: null
+      precision: null
+      context_tokens: null
+      latency_target_ms: null
+      tokens_served: null
+      tokens_per_s: {per_user: null, per_accelerator: null, per_rack: null}
+      joules_per_token: {it_at_ups: null, facility_at_input: null, facility_at_meter: null}   # energy x 3.6e9 / tokens
+      euro_per_million_tokens: null
+  evidence_grade: null          # E1 to E5, for the weakest input
+</code></pre>
+<p>Every <code>null</code> is a value to be measured or a reason to be written. The long version, with the obligation checks, the review fields and a change log, is in Appendix A.</p>
+<h3 id="worked-example-obligation-registers">Worked example: obligation registers</h3>
+<p><em>Illustrative. Both organisations are fictional and consistent with <code>docs/EXAMPLE_ORGANISATIONS.md</code>. The registers show which provisions apply to the position the profiles describe; nothing here is legal advice.</em></p>
+<p><strong>Nordvik Region</strong> has no data centre of its own and a candidate site near a district-heating network (distance and temperature are set in Chapter 25). Its register is conditional on a decision to build.</p>
+<table>
+<thead>
+<tr>
+<th>Instrument and provision</th>
+<th>Applies to Nordvik</th>
+<th>Owner (role)</th>
+<th>Date and label</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lag (2025:570) 3 §; EED Art 12</td>
+<td>Only if it owns or manages a data centre of 500 kW or more installed IT power; none today</td>
+<td>Head of the technical department</td>
+<td>Yearly from first operation</td>
+</tr>
+<tr>
+<td>EED Art 26(7)(d); proposed 4 a § in lagen (2014:268)</td>
+<td>A new site above 1 MW at the delivery boundary: cost-benefit analysis, and a duty to reuse if feasible</td>
+<td>Head of the technical department; legal counsel</td>
+<td>1 Apr 2027, <em>expected</em> if the Riksdag adopts Prop. 2026/27:20 as proposed</td>
+</tr>
+<tr>
+<td>Cybersäkerhetslag (2025:1506) 2 kap. 3, 5, 6, 8 §§</td>
+<td>The profile treats Nordvik as an essential operator under the Act; whether its platform makes it a provider of data-centre or cloud services is not settled here</td>
+<td>Security officer</td>
+<td>In force since 15 Jan 2026</td>
+</tr>
+<tr>
+<td>Miljöbalken 2 kap. 2, 3, 7 §§; Miljöprövningsförordningen 21 kap.</td>
+<td>Duties for every operator; no data-centre entry; combustion and cooling entries by threshold, to check against backup plant and heat pump</td>
+<td>Head of the technical department</td>
+<td>At planning</td>
+</tr>
+<tr>
+<td>PBL 4 kap. 2 §, 9 kap. 3 §</td>
+<td>Detaljplan and bygglov for a new building, with the municipality</td>
+<td>Head of regional planning</td>
+<td>At planning</td>
+</tr>
+<tr>
+<td>Ellagen 4 kap. 1, 2, 5, 8 §§</td>
+<td>Request for connection; time plan from the grid company; connection subject to free capacity</td>
+<td>Head of the technical department</td>
+<td>At planning; Ellagen repealed 2027-01-01 (<em>expected</em>, Proposition 8)</td>
+</tr>
+<tr>
+<td>AI Act Arts 51, 53</td>
+<td>Not a provider of a general-purpose AI model on the profile's facts; 1,000 H100-hours of fine-tuning is 1.8 × 10^21 FLOP at the assumptions above, about one nineteenth of 3.3 × 10^22</td>
+<td>Legal counsel</td>
+<td>Re-check if fine-tuning scales</td>
+</tr>
+<tr>
+<td>CADA Art 30(2) and (3), proposed</td>
+<td>Public bodies would have to use services recognised at Union assurance level 1 or higher, and level 2, 3 or 4 where their activities contribute to public order; proposal only</td>
+<td>Procurement</td>
+<td>Proposal, no decision</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Hansa Mutual</strong> runs cloud inside the Union, colocation space in Germany and a research cluster, and has entities outside the Union.</p>
+<table>
+<thead>
+<tr>
+<th>Instrument and provision</th>
+<th>Applies to Hansa</th>
+<th>Owner (role)</th>
+<th>Date and label</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EED Art 12; Delegated Regulation 2024/1364</td>
+<td>The colocation operator reports for its data centre; Hansa as tenant supplies IT-side data, which colocation operators often cannot obtain; German implementing law not verified here</td>
+<td>Third-party risk manager; procurement</td>
+<td>Yearly, 15 May</td>
+</tr>
+<tr>
+<td>AI Act Arts 51 to 53</td>
+<td>A hypothetical 512 accelerators at the assumptions above for 90 days reach about 2.0 × 10^24 FLOP, five times below 10^25 and twenty times above the indicative 10^23; whether a model used only internally is "placed on the market" is not settled by the sources read</td>
+<td>Head of Group Quantitative Research; legal counsel</td>
+<td>Re-estimate before each run</td>
+</tr>
+<tr>
+<td>NIS 2 Art 26(1)(b)</td>
+<td>The cloud provider's jurisdiction is its main establishment in the Union; Hansa's own scope under NIS 2 and DORA is a matter for Chapter 23</td>
+<td>Head of security</td>
+<td>See Chapter 23</td>
+</tr>
+<tr>
+<td>CSRD; revised ESRS E1-7, E3-4</td>
+<td>Wave 2 from financial years starting 1 Jan 2027 only above EUR 450 million turnover and 1,000 employees; employees are about 9,500, turnover is not stated in the book; German transposition not verified</td>
+<td>Chief actuary; finance</td>
+<td>19 Mar 2027 transposition, <em>expected</em></td>
+</tr>
+<tr>
+<td>CRA Arts 13(8), 13(19), 14, 69(3)</td>
+<td>For servers placed on the market from 11 Dec 2027, ask for the stated end of support and a software bill of materials; the manufacturer's Art 14 reporting already covers the installed estate</td>
+<td>Procurement</td>
+<td>11 Dec 2027, <em>expected</em></td>
+</tr>
+<tr>
+<td>Entities outside the Union</td>
+<td>The Directive's duty is territorial; AI Act Art 2(1)(a) reaches providers wherever they sit; export-control review is separate (<em>AI Export Control</em>)</td>
+<td>Compliance</td>
+<td>Separate arrangement</td>
+</tr>
+</tbody>
+</table>
+<h3 id="nordvik-region-and-hansa-mutual">Nordvik Region and Hansa Mutual</h3>
+<p>For Nordvik the first dates lie with the municipality, the county board and the grid company, so the 2027 reporting year in the record is a design case, not a plan: Chapter 17 gives a later earliest date (the book's reading, <em>expected</em>). The nearby district-heating network makes a feasibility finding more likely. For Hansa the research cluster is where the AI Act's compute criteria could be met, so the estimate belongs before a run; DORA is for Chapter 23.</p>
+<h2 id="summary">Summary</h2>
+<p>In the instruments read, the law reaches AI hardware through the model, the facility and the product, with the provider, the operator and the manufacturer as addressees, and almost never names the chip. The compute threshold counts cumulative training operations, which a provider can estimate in advance, and utilisation alone moves the book's arithmetic by more than the permitted error. The facility and corporate regimes measure energy, water, heat and the organisation; no instrument read measures per token, per FLOP or per inference, so any disclosure of the <strong>token ledger</strong> is voluntary and the record in this chapter bridges the building's energy and the organisation's own count.</p>
+<p>For <strong>T3</strong>, the result is open: the reporting and rating clock runs in years and is often late against its own dates (five of ten dated duties on time; the Commission's report about 16 months late), but that is the clock of rules, not of buildings, and no measured permitting or connection time was read, so the <strong>binding constraint</strong> stays open. For <strong>T4</strong>, Article 26(6) is conditional on feasibility, which neither supports nor contradicts the thesis, and the reuse data (67 data centres, about 1.8 % of heat) come from a partial sample and cannot test where heat is reused, so T4 is open. For <strong>T5</strong>, NIS 2 and its implementing regulation make diversification a criterion to document for providers in scope, not a duty, so T5 is open.</p>
+<p>The counter-position, that reporting burdens fall on European operators and not on competitors, was tested only on reach: supported for the facility and corporate layers, open for the model and product layers; the burden is not tested. The evidence is E2 for the instruments, weaker elsewhere. Chapter 23 develops the controls; Chapter 24 uses the dates and thresholds.</p>
+<h2 id="sources">Sources</h2>
+<ol>
+<li><strong>Nordqvist, G.</strong> <em>AI Governance: Governing Artificial Intelligence in European Enterprises and Public Authorities.</em> The Transformed Architecture. (<a href="../29_references/#source-2">2, Nordqvist, 2026</a>)</li>
+<li><strong>Nordqvist, G.</strong> <em>AI Environment.</em> The Transformed Architecture. (<a href="../29_references/#source-7">7, Nordqvist, 2026</a>)</li>
+<li><strong>Nordqvist, G.</strong> <em>AI Export Control.</em> The Transformed Architecture. (<a href="../29_references/#source-8">8, Nordqvist, 2026</a>)</li>
+<li><strong>European Union.</strong> <em>Regulation (EU) 2024/1689 of the European Parliament and of the Council laying down harmonised rules on artificial intelligence (Artificial Intelligence Act), consolidated version of 27 July 2026 (CELEX 02024R1689-20260727).</em> Publications Office of the European Union. (<a href="../29_references/#source-725">725, European Union, 2026</a>)</li>
+<li><strong>European Union.</strong> <em>Regulation (EU) 2026/1744 of the European Parliament and of the Council of 8 July 2026 amending Regulations (EU) 2024/1689, (EU) 2018/1139 and (EU) 2023/1230 as regards the simplification of the implementation of harmonised rules on artificial intelligence (Digital Omnibus on AI).</em> Official Journal of the European Union, OJ L, 2026/1744, 24.7.2026. (<a href="../29_references/#source-1176">1176, European Union, 2026</a>)</li>
+<li><strong>European Commission.</strong> <em>Commission Guidelines on the scope of the obligations for providers of general-purpose AI models established by Regulation (EU) 2024/1689 (AI Act), Communication C(2025) 7719 final, Brussels, 19.11.2025.</em> European Commission. (<a href="../29_references/#source-726">726, European Commission, 2025</a>)</li>
+<li><strong>European Commission, AI Office.</strong> <em>General-Purpose AI Code of Practice, Safety and Security Chapter (final version, 10 July 2025).</em> European Commission. (<a href="../29_references/#source-1177">1177, European Commission, 2025</a>)</li>
+<li><strong>European Commission, AI Office.</strong> <em>General-Purpose AI Code of Practice, Transparency Chapter (final version, 10 July 2025).</em> European Commission. (<a href="../29_references/#source-716">716, European Commission, 2025</a>)</li>
+<li><strong>Hooker, S.</strong> <em>On the limitations of compute thresholds as a governance strategy.</em> arXiv:2407.05694 [cs.AI], v1 8 July 2024, v2 30 July 2024. (<a href="../29_references/#source-1178">1178, Hooker, 2024</a>)</li>
+<li><strong>European Commission, AI Act Service Desk.</strong> <em>Commission's enforcement powers related to AI Act obligations for providers of the most advanced models (FAQ).</em> European Commission. (<a href="../29_references/#source-1179">1179, European Commission, n.d.</a>)</li>
+<li><strong>European Parliament and Council of the European Union.</strong> <em>Directive (EU) 2023/1791 of 13 September 2023 on energy efficiency and amending Regulation (EU) 2023/955 (recast).</em> Official Journal of the European Union, L 231, 20.9.2023. (<a href="../29_references/#source-971">971, European Union, 2023</a>)</li>
+<li><strong>European Commission.</strong> <em>Commission Delegated Regulation (EU) 2024/1364 of 14 March 2024 on the first phase of the establishment of a common Union rating scheme for data centres.</em> Official Journal of the European Union, 17.5.2024. (<a href="../29_references/#source-884">884, European Commission, 2024</a>)</li>
+<li><strong>European Commission.</strong> <em>Commission Recommendation (EU) 2024/2395 of 2 September 2024 setting out guidelines for the interpretation of Article 26 of Directive (EU) 2023/1791 as regards the heating and cooling supply.</em> Official Journal of the European Union, 9.9.2024. (<a href="../29_references/#source-1180">1180, European Commission, 2024</a>)</li>
+<li><strong>European Commission.</strong> <em>Report from the Commission to the European Parliament and the Council on the energy efficiency of data centres in the EU, COM(2026) 500 final, 21 September 2026.</em> Council of the European Union document 13443/26. (<a href="../29_references/#source-976">976, European Commission, 2026</a>)</li>
+<li><strong>European Commission.</strong> <em>Commission Delegated Regulation (EU).../... of 21.9.2026 supplementing Directive (EU) 2023/1791 and amending Delegated Regulation (EU) 2024/1364 as regards the establishment of a common Union rating scheme for data centres, C(2026) 3472 final (adopted, in scrutiny).</em> Council of the European Union document 13444/26. (<a href="../29_references/#source-1054">1054, European Commission, 2026</a>)</li>
+<li><strong>European Commission.</strong> <em>Annexes 1 to 3 to the Commission Delegated Regulation supplementing Directive (EU) 2023/1791 as regards the establishment of a common Union rating scheme for data centres, C(2026) 3472 final.</em> Council of the European Union document 13444/26 ADD 1. (<a href="../29_references/#source-1181">1181, European Commission, 2026</a>)</li>
+<li><strong>European Commission, Directorate-General for Energy.</strong> <em>Energy performance of data centres.</em> European Commission. (<a href="../29_references/#source-978">978, European Commission, 2026</a>)</li>
+<li><strong>Sveriges riksdag.</strong> <em>Lag (2025:570) om offentliggörande av information om datacenters energiprestanda.</em> Svensk författningssamling. (<a href="../29_references/#source-1182">1182, Sveriges riksdag, 2025</a>)</li>
+<li><strong>Sveriges riksdag.</strong> <em>Förordning (2025:784) med instruktion för Statens energimyndighet.</em> Svensk författningssamling. (<a href="../29_references/#source-1183">1183, Sveriges riksdag, 2025</a>)</li>
+<li><strong>Energimyndigheten.</strong> <em>Data centre energy performance reporting.</em> Statens energimyndighet. (<a href="../29_references/#source-972">972, Swedish Energy Agency (Energimyndigheten), 2026</a>)</li>
+<li><strong>Regeringen.</strong> <em>Energieffektivitet i företag och i fjärrvärme- och fjärrkylesektorn</em> (Prop. 2026/27:20, 19 November 2026). Regeringskansliet. (<a href="../29_references/#source-1082">1082, Regeringen, 2026</a>)</li>
+<li><strong>Sveriges riksdag.</strong> <em>Lag (2014:268) om vissa kostnads-nyttoanalyser på energiområdet.</em> Svensk författningssamling. (<a href="../29_references/#source-1184">1184, Sveriges riksdag, 2014</a>)</li>
+<li><strong>Acton, M., Booth, J. and Paci, D.</strong> <em>2025 Best Practice Guidelines for the EU Code of Conduct on Data Centre Energy Efficiency</em> (JRC141521, EUR 40267). Publications Office of the European Union, Joint Research Centre. (<a href="../29_references/#source-1185">1185, Acton et al., 2025</a>)</li>
+<li><strong>Adams, C.</strong> <em>What we've learned about the sustainability of data centres in Europe from the EED.</em> Green Web Foundation. (<a href="../29_references/#source-1186">1186, Adams, 2025</a>)</li>
+<li><strong>Dees, M.</strong> <em>New EU rules stall due to lack of data center data.</em> Techzine Global. (<a href="../29_references/#source-1187">1187, Dees, 2026</a>)</li>
+<li><strong>Bundesrepublik Deutschland.</strong> <em>Gesetz zur Steigerung der Energieeffizienz in Deutschland (Energieeffizienzgesetz, EnEfG) vom 13. November 2023, §§ 11 bis 13, version of 2 May 2024</em> (official federal portal rechtsinformationen.bund.de). (<a href="../29_references/#source-1301">1301, Bundesrepublik Deutschland, 2023</a>)</li>
+<li><strong>European Parliament and Council.</strong> <em>Directive 2013/34/EU on the annual financial statements, consolidated financial statements and related reports of certain types of undertakings (Accounting Directive), consolidated version of 2026-03-18.</em> Official Journal of the European Union. (<a href="../29_references/#source-1188">1188, European Union, 2013</a>)</li>
+<li><strong>European Parliament and Council.</strong> <em>Directive (EU) 2026/470 of the European Parliament and of the Council of 24 February 2026 amending Directives 2006/43/EC, 2013/34/EU, (EU) 2022/2464 and (EU) 2024/1760 as regards certain corporate sustainability reporting requirements and certain corporate sustainability due diligence requirements.</em> Official Journal of the European Union, OJ L, 26.2.2026. (<a href="../29_references/#source-1189">1189, European Union, 2026</a>)</li>
+<li><strong>European Commission.</strong> <em>Commission Delegated Regulation (EU) 2026/1563 of 3 July 2026 amending Delegated Regulation (EU) 2023/2772 as regards the simplification of certain sustainability reporting standards.</em> Official Journal of the European Union, OJ L, 21.9.2026. (<a href="../29_references/#source-1190">1190, European Commission, 2026</a>)</li>
+<li><strong>Regeringen.</strong> <em>Lättnader i kraven på hållbarhetsrapportering, Prop. 2026/27:21, 19 November 2026.</em> Regeringskansliet. (<a href="../29_references/#source-1191">1191, Regeringen, 2026</a>)</li>
+<li><strong>European Commission.</strong> <em>Commission Delegated Regulation (EU) 2021/2139 (EU Taxonomy Climate Delegated Act), consolidated version of 2026-01-01, Annex I section 8.1.</em> Official Journal of the European Union. (<a href="../29_references/#source-1192">1192, European Commission, 2021</a>)</li>
+<li><strong>European Commission.</strong> <em>Commission Regulation (EU) 2019/424 laying down ecodesign requirements for servers and data storage products, consolidated version of 2021-05-01.</em> Official Journal of the European Union. (<a href="../29_references/#source-1193">1193, European Commission, 2019</a>)</li>
+<li><strong>European Parliament and Council.</strong> <em>Regulation (EU) 2024/1781 establishing a framework for the setting of ecodesign requirements for sustainable products (ESPR).</em> Official Journal of the European Union. (<a href="../29_references/#source-1194">1194, European Union, 2024</a>)</li>
+<li><strong>European Parliament and Council.</strong> <em>Directive 2012/19/EU on waste electrical and electronic equipment (WEEE), consolidated version of 2024-04-08.</em> Official Journal of the European Union. (<a href="../29_references/#source-1195">1195, European Union, 2012</a>)</li>
+<li><strong>European Commission.</strong> <em>Ecodesign/Energy Labelling Review: Servers and data storage products.</em> Energy Efficient Products portal. (<a href="../29_references/#source-1196">1196, European Commission, n.d.</a>)</li>
+<li><strong>European Parliament and Council of the European Union.</strong> <em>Directive (EU) 2022/2555 of 14 December 2022 on measures for a high common level of cybersecurity across the Union (NIS 2 Directive).</em> Official Journal of the European Union, L 333. (<a href="../29_references/#source-1138">1138, European Union, 2022</a>)</li>
+<li><strong>Sveriges riksdag.</strong> <em>Cybersäkerhetslag (2025:1506).</em> Svensk författningssamling, issued 11 December 2025. (<a href="../29_references/#source-1197">1197, Sveriges riksdag, 2025</a>)</li>
+<li><strong>Sveriges regering.</strong> <em>Cybersäkerhetsförordning (2025:1507).</em> Svensk författningssamling, issued 11 December 2025. (<a href="../29_references/#source-1198">1198, Sveriges regering, 2025</a>)</li>
+<li><strong>European Commission.</strong> <em>Commission Implementing Regulation (EU) 2024/2690 of 17 October 2024 laying down rules for the application of Directive (EU) 2022/2555 as regards technical and methodological requirements of cybersecurity risk-management measures and further specification of the cases in which an incident is considered to be significant with regard to DNS service providers, TLD name registries, cloud computing service providers, data centre service providers, content delivery network providers, managed service providers, managed security service providers, providers of online market places, of online search engines and of social networking services platforms, and trust service providers.</em> Official Journal of the European Union, L, 18.10.2024. (<a href="../29_references/#source-1199">1199, European Commission, 2024</a>)</li>
+<li><strong>European Parliament and Council of the European Union.</strong> <em>Regulation (EU) 2024/2847 of 23 October 2024 on horizontal cybersecurity requirements for products with digital elements (Cyber Resilience Act).</em> Official Journal of the European Union, L, 20.11.2024. (<a href="../29_references/#source-1200">1200, European Union, 2024</a>)</li>
+<li><strong>European Commission.</strong> <em>Commission Implementing Regulation (EU) 2025/2392 of 28 November 2025 on the technical description of the categories of important and critical products with digital elements pursuant to Regulation (EU) 2024/2847.</em> Official Journal of the European Union, L, 1.12.2025. (<a href="../29_references/#source-1201">1201, European Commission, 2025</a>)</li>
+<li><strong>European Commission.</strong> <em>Proposal for a Regulation of the European Parliament and of the Council establishing a framework of measures for strengthening Europe’s cloud and AI ecosystem (Cloud and AI Development Act), COM(2026) 502 final, 2026/0138 (COD).</em> Brussels, 3 June 2026. (<a href="../29_references/#source-677">677, European Commission, 2026</a>)</li>
+<li><strong>General Secretariat of the Council of the European Union.</strong> <em>Proposal for a Regulation establishing a framework of measures for strengthening Europe's cloud and AI ecosystem (Cloud and AI Development Act): Progress report, document 16007/26.</em> Council of the European Union, 26 November 2026. (<a href="../29_references/#source-1202">1202, General Secretariat of the Council of the European Union, 2026</a>)</li>
+<li><strong>European Commission.</strong> <em>AI Continent Action Plan, COM(2025) 165 final.</em> Communication to the European Parliament, the Council, the European Economic and Social Committee and the Committee of the Regions, 9 April 2025. (<a href="../29_references/#source-1203">1203, European Commission, 2025</a>)</li>
+<li><strong>Sveriges riksdag.</strong> <em>Miljöbalk (1998:808).</em> Svensk författningssamling, current to SFS 2026:2125. (<a href="../29_references/#source-926">926, Sveriges riksdag, 2026</a>)</li>
+<li><strong>Sveriges regering.</strong> <em>Miljöprövningsförordning (2013:251).</em> Svensk författningssamling, current to SFS 2026:943. (<a href="../29_references/#source-927">927, Sveriges riksdag, 2026</a>)</li>
+<li><strong>Sveriges riksdag.</strong> <em>Plan- och bygglag (2010:900).</em> Svensk författningssamling, current to SFS 2026:1583. (<a href="../29_references/#source-925">925, Sveriges riksdag, 2026</a>)</li>
+<li><strong>Sveriges riksdag.</strong> <em>Ellag (1997:857).</em> Svensk författningssamling, current to SFS 2026:1298. (<a href="../29_references/#source-906">906, Sveriges riksdag / Regeringskansliet, 2026</a>)</li>
+<li><strong>European Union Agency for Cybersecurity.</strong> <em>Single Reporting Platform (SRP) under the Cyber Resilience Act.</em> ENISA. (<a href="../29_references/#source-1204">1204, ENISA, 2026</a>)</li>
+<li><strong>European Parliament.</strong> <em>Procedure file 2026/0012(COD): Amending the NIS 2 Directive as regards simplification measures and alignment with the Cybersecurity Act 2.</em> Legislative Observatory. (<a href="../29_references/#source-1205">1205, European Parliament, 2026</a>)</li>
+<li><strong>NVIDIA.</strong> <em>NVIDIA H100 Tensor Core GPU</em> (product page with specifications). NVIDIA Corporation. (<a href="../29_references/#source-43">43, NVIDIA, n.d.</a>)</li>
+<li><strong>Svenska kraftnät.</strong> <em>Se över anslutningsprocessen till elsystemet och tillträdet till elmarknaden</em> (report, Svk 2025/5008, 29 April 2026). Affärsverket svenska kraftnät. (<a href="../29_references/#source-988">988, Svenska kraftnät, 2026</a>)</li>
+<li><strong>Sastry, G., Heim, L., Belfield, H. et al.</strong> <em>Computing Power and the Governance of Artificial Intelligence.</em> arXiv:2402.08797, 13 February 2024. (<a href="../29_references/#source-1206">1206, Sastry et al., 2024</a>)</li>
+<li><strong>Sveriges riksdag.</strong> <em>Lättnader i kraven på hållbarhetsrapportering</em> (Prop. 2026/27:21), case page, checked 2026-12-05. (<a href="../29_references/#source-1295">1295, Sveriges riksdag, 2026</a>)</li>
+<li><strong>Sveriges riksdag / Regeringskansliet.</strong> <em>Elmarknadslag (2026:1281), issued 2026-06-18, in force 2027-01-01.</em> Svensk författningssamling. (<a href="../29_references/#source-907">907, Sveriges riksdag / Regeringskansliet, 2026</a>)</li>
+<li><strong>Sveriges riksdag / Regeringskansliet.</strong> <em>Lag (2026:1283) om elektriska ledningar, issued 2026-06-18, in force 2027-01-01.</em> Svensk författningssamling. (<a href="../29_references/#source-974">974, Sveriges riksdag / Regeringskansliet, 2026</a>)</li>
+<li><strong>European Parliament and Council.</strong> <em>Directive (EU) 2025/794</em> (dates of application of certain CSRD and CSDDD requirements), Article 1. Official Journal of the European Union. (<a href="../29_references/#source-1296">1296, European Union, 2025</a>)</li>
+<li><strong>Sveriges riksdag.</strong> <em>Energieffektivitet i företag och i fjärrvärme- och fjärrkylesektorn</em> (Prop. 2026/27:20), case page read 2026-12-05. (<a href="../29_references/#source-1302">1302, Sveriges riksdag, 2026</a>)</li>
+</ol>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../21_economics/" class="btn btn-neutral float-left" title="Economics: total cost, utilisation and cost per token"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../23_operating_securing_and_retiring/" class="btn btn-neutral float-right" title="Operating, securing and retiring AI hardware">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Geonitab/ai-hardware" class="fa fa-code-fork" style="color: #fcfcfc"> ai-hardware</a>
+        </span>
+    
+    
+      <span><a href="../21_economics/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../23_operating_securing_and_retiring/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mermaid-init.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
