@@ -1,8 +1,8 @@
 round,round_label,date,scenario,vendor,accelerator,accelerators_in_system,system_tokens_per_s,tokens_per_s_per_accelerator,weights_precision,source_id,grade,submitter,in_compatibility_range
-v4.1,v4.1 Aug 2024,2024-08-28,Offline,AMD,MI300X,8,23514.8,2939.3,not stated,785,E1 (derived per accelerator),AMD,yes
+v4.1,v4.1 Aug 2024,2024-08-28,Offline,AMD,MI300X,8,23514.8,2939.3,FP8,785,E1 (derived per accelerator),AMD,yes
 v5.1,v5.1 Sep 2025,2025-09-09,Offline,AMD,MI300X,8,27854.4,3481.8,FP8,786,E1 (derived per accelerator),MangoBoost,yes
 v6.0,v6.0 Apr 2026,2026-04-01,Offline,AMD,MI300X,8,27598.7,3449.8,FP8,787,E1 (derived per accelerator),MangoBoost,yes
-v4.1,v4.1 Aug 2024,2024-08-28,Server,AMD,MI300X,8,21028.23,2628.5,not stated,785,E1 (derived per accelerator),AMD,yes
+v4.1,v4.1 Aug 2024,2024-08-28,Server,AMD,MI300X,8,21028.23,2628.5,FP8,785,E1 (derived per accelerator),AMD,yes
 v5.1,v5.1 Sep 2025,2025-09-09,Server,AMD,MI300X,8,24860.5,3107.6,FP8,786,E1 (derived per accelerator),MangoBoost,yes
 v6.0,v6.0 Apr 2026,2026-04-01,Server,AMD,MI300X,8,25463.1,3182.9,FP8,787,E1 (derived per accelerator),MangoBoost,yes
 v5.0,v5.0 Apr 2025,2025-04-02,Offline,AMD,MI325X,8,33928.1,4241.0,FP8,776,E1 (derived per accelerator),AMD,yes
@@ -35,15 +35,15 @@ v6.0,v6.0 Apr 2026,2026-04-01,Offline,NVIDIA,GB300 NVL72,72,1126850.0,15650.7,FP
 v6.1,v6.1 Sep 2026,2026-09-16,Offline,NVIDIA,GB300 NVL72,72,1136100.0,15779.2,FP4,353,E1 (derived per accelerator),CoreWeave,no
 v6.0,v6.0 Apr 2026,2026-04-01,Server,NVIDIA,GB300 NVL72,72,868278.0,12059.4,FP4,787,E1 (derived per accelerator),NVIDIA,yes
 v6.1,v6.1 Sep 2026,2026-09-16,Server,NVIDIA,GB300 NVL72,72,944902.0,13123.6,FP4,353,E1 (derived per accelerator),CoreWeave,no
-v4.0,v4.0 Mar 2024,2024-03-27,Offline,NVIDIA,H100 SXM,8,22289.7,2786.2,not stated,784,E1 (derived per accelerator),GigaComputing,yes
-v4.1,v4.1 Aug 2024,2024-08-28,Offline,NVIDIA,H100 SXM,8,24524.9,3065.6,not stated,785,E1 (derived per accelerator),NVIDIA,yes
+v4.0,v4.0 Mar 2024,2024-03-27,Offline,NVIDIA,H100 SXM,8,22289.7,2786.2,FP16 with quantisation,784,E1 (derived per accelerator),GigaComputing,yes
+v4.1,v4.1 Aug 2024,2024-08-28,Offline,NVIDIA,H100 SXM,8,24524.9,3065.6,FP16 with quantisation,785,E1 (derived per accelerator),NVIDIA,yes
 v5.0,v5.0 Apr 2025,2025-04-02,Offline,NVIDIA,H100 SXM,8,31306.8,3913.3,FP8,776,E1 (derived per accelerator),NVIDIA,yes
-v4.0,v4.0 Mar 2024,2024-03-27,Server,NVIDIA,H100 SXM,8,21504.11,2688.0,not stated,784,E1 (derived per accelerator),Supermicro,yes
-v4.1,v4.1 Aug 2024,2024-08-28,Server,NVIDIA,H100 SXM,8,23699.66,2962.5,not stated,785,E1 (derived per accelerator),Supermicro,yes
+v4.0,v4.0 Mar 2024,2024-03-27,Server,NVIDIA,H100 SXM,8,21504.11,2688.0,FP16 with quantisation,784,E1 (derived per accelerator),Supermicro,yes
+v4.1,v4.1 Aug 2024,2024-08-28,Server,NVIDIA,H100 SXM,8,23699.66,2962.5,FP16 with quantisation,785,E1 (derived per accelerator),Supermicro,yes
 v5.0,v5.0 Apr 2025,2025-04-02,Server,NVIDIA,H100 SXM,8,31106.3,3888.3,FP8,776,E1 (derived per accelerator),NVIDIA,yes
-v4.1,v4.1 Aug 2024,2024-08-28,Offline,NVIDIA,H200 SXM,8,34864.2,4358.0,not stated,785,E1 (derived per accelerator),NVIDIA,yes
+v4.1,v4.1 Aug 2024,2024-08-28,Offline,NVIDIA,H200 SXM,8,34864.2,4358.0,FP16 with quantisation,785,E1 (derived per accelerator),NVIDIA,yes
 v5.0,v5.0 Apr 2025,2025-04-02,Offline,NVIDIA,H200 SXM,8,35453.0,4431.6,FP8,776,E1 (derived per accelerator),Lenovo,yes
 v5.1,v5.1 Sep 2025,2025-09-09,Offline,NVIDIA,H200 SXM,8,35316.7,4414.6,FP8,786,E1 (derived per accelerator),Dell,yes
-v4.1,v4.1 Aug 2024,2024-08-28,Server,NVIDIA,H200 SXM,8,32789.74,4098.7,not stated,785,E1 (derived per accelerator),NVIDIA,yes
+v4.1,v4.1 Aug 2024,2024-08-28,Server,NVIDIA,H200 SXM,8,32789.74,4098.7,FP16 with quantisation,785,E1 (derived per accelerator),NVIDIA,yes
 v5.0,v5.0 Apr 2025,2025-04-02,Server,NVIDIA,H200 SXM,8,33071.5,4133.9,FP8,776,E1 (derived per accelerator),NVIDIA,yes
 v5.1,v5.1 Sep 2025,2025-09-09,Server,NVIDIA,H200 SXM,8,34029.4,4253.7,FP8,786,E1 (derived per accelerator),Nebius,yes
