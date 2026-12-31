@@ -33,15 +33,15 @@
     "llama2_70b_per_accelerator": {
       "data": "data/llama2_70b_series/tidy.csv",
       "data_files": {
-        "data/llama2_70b_series/tidy.csv": "ef13fc8c5669ded01594b8b68ae4a8425ee131fb6944f48c2d9cf61e08655456"
+        "data/llama2_70b_series/tidy.csv": "0e57090ac2f0373bbf87f4475aae909135fc0c41235808d3d89739b4f503ef38"
       },
-      "data_sha256": "ef13fc8c5669ded01594b8b68ae4a8425ee131fb6944f48c2d9cf61e08655456",
+      "data_sha256": "0e57090ac2f0373bbf87f4475aae909135fc0c41235808d3d89739b4f503ef38",
       "png": "docs/images/chart_llama2_70b_per_accelerator.png",
-      "png_sha256": "4407bfc62cfddb39e3cf86b910eea418fd86de54b5de233cb9dd5e081f80bea2",
+      "png_sha256": "83c7a88c0aacfc135fa589a59ab0d56ca11a66d5c7dca3775c837b1082550390",
       "spec": "charts/llama2_70b_per_accelerator.vl.json",
-      "spec_sha256": "5c580c644f378a33a42f2a2e9aec066017fd902cf408d9c7e60c5d7b8b1ded3d",
+      "spec_sha256": "095663579d2221988bbcb8702aa41c032026f13984731da62fc5d647fbfd46d0",
       "svg": "docs/images/chart_llama2_70b_per_accelerator.svg",
-      "svg_sha256": "82ad904e158e299e82aec12fa6b175813cd3989479bb5fc12cc24478087c2c8d",
+      "svg_sha256": "23a44025a61adb86500741a5ddc7be8c10277e7058997b80dfd46fb232d4d5cb",
       "theme": "/home/user/venv/lib/python3.13/site-packages/bookengine/data/figures/chart_theme.json",
       "theme_sha256": "292851013e8ea659c649185aad986c9901034eabd4ec68149f5d347949e7d26f"
     },

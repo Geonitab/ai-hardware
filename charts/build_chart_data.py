@@ -24,7 +24,7 @@ def llama(num):
         for lab,vendor,key,n in sel:
             if key in r['accelerator'] and int(r['accelerators_in_system'])==n and not (key=='MI300X' and 'MI350' in r['accelerator']):
                 prec=r['precision']
-                prec='not stated' if prec.startswith('not stated') else prec.upper()
+                prec='not stated' if prec.startswith('not stated') else re.sub('^fp','FP',prec)
                 sub=re.search(r'submitter ([^;]+);',r['notes']); sub=sub.group(1).strip() if sub else 'not recorded'
                 out.append([r['round'],label[r['round']],r['date'],r['scenario'],vendor,lab,n,r['system_tokens_per_s'],r['tokens_per_s_per_accelerator'],prec,num[rsrc[r['round']]],'E1 (derived per accelerator)',sub,'no' if r['round']=='v6.1' else 'yes'])
     order={k:i for i,k in enumerate(label)}

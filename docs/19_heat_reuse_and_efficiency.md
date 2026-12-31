@@ -8,7 +8,7 @@ In steady state almost all the electricity that enters a data hall leaves it as 
 
 ![The heat chain from chip to network, with the temperatures at which heat can move and the electricity a heat pump adds](images/diagram_19_heat_reuse.png)
 
-*Figure 19.1: Illustrative heat chain of a liquid-cooled facility. Temperatures are the ranges reported in this chapter's sources (vendor-stated, consultant-estimated or national averages), not measurements of one site. Source: the chapter's tables, with sources 852, 1076, 1077, 1078, 1079 and 1080.*
+*Figure 19.1: Illustrative heat chain of a liquid-cooled facility. Temperatures are the ranges reported in this chapter's sources (vendor-stated, consultant-estimated or national averages), not measurements of one site. Source: the chapter's tables, with sources 852, 1073, 1074, 1075, 1076 and 1077.*
 
 ## Seven propositions
 
@@ -109,7 +109,7 @@ A plant is not a measure of reuse. Fortum's plants can produce 180 MW of heat fr
 
 ## Economics, seasonality and distance
 
-**Who pays whom.** The data centre pays for the heat pump and its own exchangers, the network lays the connection and pipes, and the network pays the data centre for the heat, or does not. Who bears the connection varies: in Stockholm Exergi finances it and the data centres repay it over fifteen years, and under 37 c § of the Swedish act the requester pays the connection investment. Exergi pays about EUR 190,000 a year per MW delivered ([896, EU Covenant of Mayors for Climate and Energy, 2023](29_references.md#source-896)); its own page gives about SEK 2 million, depending on outdoor temperature, and invites contact for details ([1055, Stockholm Exergi, n.d.](29_references.md#source-1055)). The EUR 24 to 29 per MWh used below is the chapter's assumption, not a published price: it divides that capacity payment (one relayed figure, E4, basis not stated) by assumed hours, 8,000 giving about EUR 24 and the 6,541 equivalent hours of the worked example about EUR 29 (derived). The regulated route words the price differently: under 37 d § the compensation "shall correspond to the district heating company's benefit from the heat" ([1080, Sveriges riksdag / Regeringskansliet, 2026](29_references.md#source-1080)), and no Swedish price under it was found. The Finnish model's Espoo buy-in price, EUR 14.3 to 50 per MWh by outdoor temperature, averages about EUR 25 (derived) ([1074, Hyvönen et al., 2024](29_references.md#source-1074)). Helen offers two models: the data centre sells surplus heat that meets Helen's requirements, or Helen builds a recovery system that cools the property and receives the heat "in return", with no price stated ([1059, Helen, n.d.](29_references.md#source-1059)). At Hamina and Tallaght the heat is given away, and no source states what the data centre gains in return.
+**Who pays whom.** The data centre pays for the heat pump and its own exchangers, the network lays the connection and pipes, and the network pays the data centre for the heat, or does not. Who bears the connection varies: in Stockholm Exergi finances it and the data centres repay it over fifteen years, and under 37 c § of the Swedish act the requester pays the connection investment. Exergi pays about EUR 190,000 a year per MW delivered ([896, EU Covenant of Mayors for Climate and Energy, 2023](29_references.md#source-896)); its own page gives about SEK 2 million, depending on outdoor temperature, and invites contact for details ([1055, Stockholm Exergi, n.d.](29_references.md#source-1055)). The EUR 24 to 29 per MWh used below is the chapter's assumption, not a published price: it divides that capacity payment (one relayed figure, E4, basis not stated) by assumed hours, 8,000 giving about EUR 24 and the 6,541 equivalent hours of the worked example about EUR 29 (derived). The regulated route words the price differently: under 37 c § the compensation "shall correspond to the district heating company's benefit from the heat" ([1080, Sveriges riksdag / Regeringskansliet, 2026](29_references.md#source-1080)), and no Swedish price under it was found. The Finnish model's Espoo buy-in price, EUR 14.3 to 50 per MWh by outdoor temperature, averages about EUR 25 (derived) ([1074, Hyvönen et al., 2024](29_references.md#source-1074)). Helen offers two models: the data centre sells surplus heat that meets Helen's requirements, or Helen builds a recovery system that cools the property and receives the heat "in return", with no price stated ([1059, Helen, n.d.](29_references.md#source-1059)). At Hamina and Tallaght the heat is given away, and no source states what the data centre gains in return.
 
 **The ratio.** Per MWh of heat the pump uses 1/COP MWh of electricity, so the operation breaks even when the electricity price equals the heat price times the COP: EUR 24 × 4.5 = EUR 108 per MWh. The Finnish model shows how fast the ratio moves: the 25 MW data centre earned EUR 2.39 million a year at 2019 prices and lost EUR 3.85 million at 2022 prices on unchanged revenue, because pump electricity cost about EUR 49 and then EUR 161 per MWh (derived; one model; investment excluded) ([1074, Hyvönen et al., 2024](29_references.md#source-1074)).
 
@@ -184,12 +184,12 @@ This section describes national law as of 2026-12-04. Sweden's law is meant wher
 |---|---|---|---|
 | Denmark | Energistyrelsen Order no. 1167 of 2 October 2025 ([1086, Energistyrelsen, 2025](29_references.md#source-1086)) | Cost-benefit analysis for data centres above 1 MW total nominal energy input (the Directive's "total rated energy input") when built or substantially renovated; § 6: they "shall use surplus heat or other forms of recovery of surplus heat" unless the analysis shows it is not feasible; exemption where heat is or will be used in a network or on site | In force 11 October 2025 |
 | Denmark | Act no. 738 of 20 June 2025, as listed in the consolidated Heat Supply Act ([1085, Klima- & Energi- og Forsyningsministeriet / Energistyrelsen, 2026](29_references.md#source-1085)) | Repealed the price cap on surplus heat | In force 1 July 2025 |
-| Germany | EnEfG § 11(1) ([945, Bundesrepublik Deutschland, 2023](29_references.md#source-945)) | Existing data centres (operational before 1 July 2026): energy consumption effectiveness at most 1.5 from 1 July 2027 and 1.3 from 1 July 2030 | In force; text as published on 2026-12-04 |
-| Germany | EnEfG § 11(2) | Data centres starting operation from 1 July 2026: at most 1.2 and a reuse share to EN 50600-4-6 of at least 10 %; planned 15 % for centres starting operation from 1 July 2027 and 20 % from 1 July 2028; annual averages within two years of commissioning | In force |
-| Germany | EnEfG § 11(3) | The reuse requirement lapses if the share falls for reasons outside the operator's responsibility, if a written agreement with a nearby municipality or network operator states a concrete intention to build the networks within ten years, with an investment plan, or if a nearby network operator does not accept within six months an offer of reused energy at cost of production although the operator has the infrastructure ready | In force |
-| Germany | Government bill, Drucksache 21/8027 (Bundestag notice of 2026-09-17) ([1088, Deutscher Bundestag, 2026](29_references.md#source-1088)) ([1030, CMS Hasche Sigle, 2026](29_references.md#source-1030)) | New data centres to get four instead of two years; per a law firm's summary of the cabinet draft, PUE limits for existing data centres rise to 1.6 and 1.4, internal use counts as reuse, and an exemption applies where no reasonable connection exists | Bill, not enacted as far as the chapter could show |
+| Germany | EnEfG § 11(1) ([945, Bundesrepublik Deutschland, 2023](29_references.md#source-945)) ([1303, Bundesrepublik Deutschland, 2026](29_references.md#source-1303)) | Existing data centres (operational before 1 July 2026): energy consumption effectiveness at most 1.6 from 1 July 2027 and 1.4 from 1 July 2030 (1.5 and 1.3 before the amendment) | In force as amended from 31 December 2026 |
+| Germany | EnEfG § 11(2) | Data centres starting operation from 1 July 2026: at most 1.2 at 10 MW or more of installed IT power and 1.3 below that, and a reuse share to EN 50600-4-6 of at least 10 %; planned 15 % for centres starting operation from 1 July 2027 and 20 % from 1 July 2028; annual averages within four years of commissioning | In force |
+| Germany | EnEfG § 11(3) | The reuse requirement lapses if the share falls after commissioning through no fault of the operator, if an agreement with a nearby municipality or network operator states a concrete intention to build or permit networks with which the requirement can be met within ten years, if a nearby network operator does not accept within six months an offer of reused energy at cost of production, or if a cost-benefit analysis shows no technically and economically reasonable connection to a heat network | In force |
+| Germany | Act of 22 December 2026, BGBl. 2026 I Nr. 437 ([1303, Bundesrepublik Deutschland, 2026](29_references.md#source-1303)), from the government bill, Drucksache 21/8027 ([1088, Deutscher Bundestag, 2026](29_references.md#source-1088)) ([1030, CMS Hasche Sigle, 2026](29_references.md#source-1030)) | Amended § 11 to the figures in the rows above; new data centres get four instead of two years, internal use counts as reuse, the share may be undershot where a connection to a heat network exists, and an exemption applies where no reasonable connection exists | Promulgated 30 December 2026, in force 31 December 2026 |
 
-Denmark has in force what Sweden has proposed, in the wording of the Directive. Among the four countries examined Germany goes furthest, with numeric shares, and § 11(3) releases the operator when the network does not take the offer. The statute's term "Energieverbrauchseffektivität" is read here as PUE by reference to the standard, which was not opened.
+Denmark has in force what Sweden has proposed, in the wording of the Directive. Among the four countries examined Germany goes furthest, with numeric shares, and § 11(3) releases the operator when the network does not take the offer or no reasonable connection exists. The statute's term "Energieverbrauchseffektivität" is read here as PUE by reference to the standard, which was not opened.
 
 ## Worked example: the heat of a stated facility against the demand of a stated network
 
@@ -198,7 +198,7 @@ Denmark has in force what Sweden has proposed, in the wording of the Directive. 
 | Input | Value | Basis |
 |---|---|---|
 | IT load | 20 MW average over 8,760 h | Assumption |
-| PUE | 1.2, so average facility input 24 MW, 210.2 GWh a year | Assumption; the German limit for new data centres, § 11(2) ([945, Bundesrepublik Deutschland, 2023](29_references.md#source-945)) |
+| PUE | 1.2, so average facility input 24 MW, 210.2 GWh a year | Assumption; the German limit for new data centres of 10 MW or more, § 11(2) ([1303, Bundesrepublik Deutschland, 2026](29_references.md#source-1303)) |
 | Liquid capture | 80 % of IT heat, 16 MW; the rest leaves as air | Assumption; Lenovo's middle tier gives 80 to 85 % without a rear-door exchanger ([1073, Ziegler et al., 2024](29_references.md#source-1073)) |
 | Loop return | 40 °C | Assumption; above the 27 to 32 °C supply of that tier; no verified return temperature |
 | Heat pump | Lift to 70 °C, COP 4.5 | 70 °C is the Danish average supply ([1076, Ramboll for the Danish Energy Agency, 2023](29_references.md#source-1076)); COP rounded down from the catalogue's 4.52 ([1075, Danish Energy Agency, 2026](29_references.md#source-1075)) |
@@ -258,19 +258,19 @@ facility:
   it_load_mw: 20.0            # assumption: annual average
   pue_design: 1.2             # assumption
   boundary_note: "heat pump outside the data-centre boundary"
-  liquid_capture_share: 0.80  # assumption; Lenovo middle tier 0.80-0.85 (source 1076)
+  liquid_capture_share: 0.80  # assumption; Lenovo middle tier 0.80-0.85 (source 1073)
   loop_return_c: 40           # assumption; no verified return temperature
 heat_pump:
-  cop: 4.5                    # assumption; catalogue 4.52 at 70 C (source 1078)
-  supply_c: 70                # Danish average supply (source 1079)
-  capex_meur_per_mw: 1.14     # 0.95 plus 0.19 piping (source 1078), excl. connection
+  cop: 4.5                    # assumption; catalogue 4.52 at 70 C (source 1075)
+  supply_c: 70                # Danish average supply (source 1076)
+  capex_meur_per_mw: 1.14     # 0.95 plus 0.19 piping (source 1075), excl. connection
 network:
   demand_gwh_per_year: 300    # assumption
   season_shares: {winter: 0.60, shoulder: 0.28, summer: 0.12}  # assumption
   acceptance_cap_share: 0.50  # assumption, of period-average demand
 prices:
-  heat_eur_per_mwh: [14.3, 24, 29, 50]  # 24 and 29 derived from source 897 (8,000 h; 6,541 h); range from source 1077
-  electricity_eur_per_mwh: [50, 161]   # 2019 and 2022 Finnish values, source 1077
+  heat_eur_per_mwh: [14.3, 24, 29, 50]  # 24 and 29 derived from source 896 (8,000 h; 6,541 h); range from source 1074
+  electricity_eur_per_mwh: [50, 161]   # 2019 and 2022 Finnish values, source 1074
 results:
   heat_delivered_mw: 20.57
   heat_taken_gwh: 134.6
@@ -352,7 +352,7 @@ The seasonal mismatch lies on the demand side and does not change with the mode.
 
 **Nordvik Region.** Nordvik has no data centre of its own and runs most workloads on a regional shared-services platform and a public cloud contract. A district heating network run by a municipal company lies within reach of its candidate site; the distance and temperature are set in Chapter 25 and not here. Before choosing the site Nordvik asks the municipal company for its buying terms and seasonal profile and records them in the assessment above. Chapter 25's first phase is 1.2 MW of IT load at a PUE of 1.5. Taking 1.8 MW as its rated input is an assumed reading: IT load times PUE is an average, not a rating, Chapter 25 states no rating, and the Swedish bill's "installed power" would be read at the delivery boundary, where Chapter 25's 3 MW reservation is the nearer figure. On the 1.8 MW reading, and on a 3 MW boundary reading, the facility exceeds 1 MW and would face the analysis of Article 26(7)(d) and, only if the bill is adopted (*expected* on that condition), Proposition 2026/27:20; on a capacity reading it may not. With 500 kW or more of IT power it reports under Lag (2025:570). The district heating act gives a right to negotiation (37 §); on the chapter's reading the regulated route of 37 a § is likely closed to heat that needs a pump, so the negotiated price is the one that matters. As a public authority Nordvik treats buying terms and contract length as procurement questions, and the result may be "no sink at a price".
 
-**Hansa Mutual.** Hansa's fixed-size inference estate sits in colocation space in Germany. The requirements of § 11 of the EnEfG (table above) address the operator, but they shape what Hansa can buy, unless an exemption of § 11(3) applies; the pending bill would change the figures (*expected* only if enacted; its stage was not checked). Hansa's colocation contract should ask for the operator's annual PUE and ERF with the pump boundary stated, its reuse arrangement or exemption, and a clause on loop-temperature changes when Hansa's racks change generation.
+**Hansa Mutual.** Hansa's fixed-size inference estate sits in colocation space in Germany. The requirements of § 11 of the EnEfG (table above) address the operator, but they shape what Hansa can buy, unless an exemption of § 11(3) applies; the table gives the figures as amended from 31 December 2026. Hansa's colocation contract should ask for the operator's annual PUE and ERF with the pump boundary stated, its reuse arrangement or exemption, and a clause on loop-temperature changes when Hansa's racks change generation.
 
 ## Summary
 
@@ -429,3 +429,4 @@ The rules point the same way. The Directive makes feasibility the test; Denmark 
 63. **European Commission, Smart Cities Marketplace (2023).** *Excess heat from a datacentre in Val d'Europe, France.* ([1094, European Commission, 2023](29_references.md#source-1094))
 64. **NVIDIA (2025).** *GTC 2025 - Announcements and Live Updates (keynote summary).* ([964, NVIDIA, 2025](29_references.md#source-964))
 65. **CoreWeave Inc (2026).** *Annual Report on Form 10-K for the fiscal year ended 31 December 2025.* ([955, CoreWeave Inc, 2026](29_references.md#source-955))
+66. **Bundesrepublik Deutschland (2026).** *Gesetz zur Beschleunigung der Umsetzung der Energieeffizienzrichtlinie vom 22. Dezember 2026 (BGBl. 2026 I Nr. 437)*, in force 31 December 2026. ([1303, Bundesrepublik Deutschland, 2026](29_references.md#source-1303))

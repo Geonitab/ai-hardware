@@ -125,7 +125,7 @@ card:
   reader_1: architect
   reader_2: second reader               # repeats steps 2 to 7 from the card alone
 source:
-  citation: "Tirumala and Wong, Hot Chips 2024 slides (source 248)"
+  citation: "Tirumala and Wong, Hot Chips 2024 slides (source 42)"
   document_type: vendor presentation    # E4
   grade: E4
   retrieved: 2026-12-04
@@ -197,18 +197,18 @@ class Gpu:
     note: str = ""
 
 GPUS = [
-    Gpu("V100", 2017, 125.0, None, 0.9, 16, "401"),
-    Gpu("A100 40GB", 2020, 312.0, None, 1.555, 40, "402"),
-    Gpu("H100 SXM", 2022, 989.5, 1979.0, 3.35, 80, "407", "dense = sparse / 2 (page lists sparse)"),
-    Gpu("H200 SXM", 2024, 989.5, 1979.0, 4.8, 141, "409"),
-    Gpu("B200 HGX/top", 2025, 2250.0, 5000.0, 8.0, 192, "411,415", "FP16 = HGX board / 8; FP8 and HBM from blog"),
-    Gpu("B300 top", 2025, 2250.0, 5000.0, 8.0, 288, "411,415", "FP8 unchanged from B200"),
-    Gpu("Rubin page", 2026, 4000.0, 17500.0, 19.2, 288, "419", "FP16 row not stated as dense; FP8 = training row"),
-    Gpu("MI250X", 2021, 383.0, None, 3.2, 128, "430"),
-    Gpu("MI300X", 2023, 1307.4, 2614.9, 5.3, 192, "427"),
-    Gpu("MI325X", 2024, 1307.4, 2614.9, 6.0, 256, "429"),
-    Gpu("MI355X", 2025, 2520.0, 5030.0, 8.0, 288, "425"),
-    Gpu("MI455X", 2026, 5000.0, 20100.0, 23.3, 432, "433"),
+    Gpu("V100", 2017, 125.0, None, 0.9, 16, "87"),
+    Gpu("A100 40GB", 2020, 312.0, None, 1.555, 40, "94"),
+    Gpu("H100 SXM", 2022, 989.5, 1979.0, 3.35, 80, "43", "dense = sparse / 2 (page lists sparse)"),
+    Gpu("H200 SXM", 2024, 989.5, 1979.0, 4.8, 141, "148"),
+    Gpu("B200 HGX/top", 2025, 2250.0, 5000.0, 8.0, 192, "44,150", "FP16 = HGX board / 8; FP8 and HBM from blog"),
+    Gpu("B300 top", 2025, 2250.0, 5000.0, 8.0, 288, "44,150", "FP8 unchanged from B200"),
+    Gpu("Rubin page", 2026, 4000.0, 17500.0, 19.2, 288, "153", "FP16 row not stated as dense; FP8 = training row"),
+    Gpu("MI250X", 2021, 383.0, None, 3.2, 128, "161"),
+    Gpu("MI300X", 2023, 1307.4, 2614.9, 5.3, 192, "49"),
+    Gpu("MI325X", 2024, 1307.4, 2614.9, 6.0, 256, "160"),
+    Gpu("MI355X", 2025, 2520.0, 5030.0, 8.0, 288, "48"),
+    Gpu("MI455X", 2026, 5000.0, 20100.0, 23.3, 432, "164"),
 ]
 
 def table_ridge():
@@ -370,16 +370,16 @@ screening_record:
   workload: {class: "W3 Decode", model_parameters: 70000000000, bytes_per_weight: 1, kv_cache_included: false}
   target: {tokens_per_second_per_user: 20}
   candidates:
-    - {name: hbm_gpu_h100_sxm,  memory_gb_per_unit: 80,    bandwidth_gb_s_per_unit: 3350,     source: 677}
-    - {name: wafer_scale_wse3,  memory_gb_per_unit: 44,    bandwidth_gb_s_per_unit: 21000000, source: 601}
-    - {name: sram_rack_lpx,     memory_gb_per_unit: 128,   bandwidth_gb_s_per_unit: 40000000, source: 624}
-    - {name: lp30_chip,         memory_gb_per_unit: 0.5,   bandwidth_gb_s_per_unit: 150000,   source: 624}
-    - {name: groq_gen1_chip,    memory_gb_per_unit: 0.2307, bandwidth_gb_s_per_unit: null,    source: 622}
-    - {name: graphcore_gc200,   memory_gb_per_unit: 0.9,   bandwidth_gb_s_per_unit: null,     source: 637}
-    - {name: sn40l_hbm_tier,    memory_gb_per_unit: 68.72, bandwidth_gb_s_per_unit: 1800,     source: 656}
-    - {name: blackhole_p150_gddr6, memory_gb_per_unit: 32, bandwidth_gb_s_per_unit: 512,     source: 641}
-    - {name: corsair_capacity_mem, memory_gb_per_unit: 256, bandwidth_gb_s_per_unit: null,   source: 647}
-    - {name: fpga_hbm_v80,      memory_gb_per_unit: 32,    bandwidth_gb_s_per_unit: 820,      source: 665}
+    - {name: hbm_gpu_h100_sxm,  memory_gb_per_unit: 80,    bandwidth_gb_s_per_unit: 3350,     source: 43}
+    - {name: wafer_scale_wse3,  memory_gb_per_unit: 44,    bandwidth_gb_s_per_unit: 21000000, source: 282}
+    - {name: sram_rack_lpx,     memory_gb_per_unit: 128,   bandwidth_gb_s_per_unit: 40000000, source: 299}
+    - {name: lp30_chip,         memory_gb_per_unit: 0.5,   bandwidth_gb_s_per_unit: 150000,   source: 299}
+    - {name: groq_gen1_chip,    memory_gb_per_unit: 0.2307, bandwidth_gb_s_per_unit: null,    source: 297}
+    - {name: graphcore_gc200,   memory_gb_per_unit: 0.9,   bandwidth_gb_s_per_unit: null,     source: 309}
+    - {name: sn40l_hbm_tier,    memory_gb_per_unit: 68.72, bandwidth_gb_s_per_unit: 1800,     source: 321}
+    - {name: blackhole_p150_gddr6, memory_gb_per_unit: 32, bandwidth_gb_s_per_unit: 512,     source: 312}
+    - {name: corsair_capacity_mem, memory_gb_per_unit: 256, bandwidth_gb_s_per_unit: null,   source: 317}
+    - {name: fpga_hbm_v80,      memory_gb_per_unit: 32,    bandwidth_gb_s_per_unit: 820,      source: 328}
   review_point: "next generation of any candidate, or a result published under a stated method"
   grade: E5
 ```
@@ -407,8 +407,8 @@ Illustrative. The Python script recomputes every derived number of Chapter 7 (de
 
 ```python
 """Chapter 7 arithmetic: decode ceiling, operations per byte, fibre delay, transfer time."""
-C = 299_792_458.0            # m/s, source 796
-N_GROUP = 1.4682             # 1550 nm group index, source 795
+C = 299_792_458.0            # m/s, source 418
+N_GROUP = 1.4682             # 1550 nm group index, source 417
 
 def decode_ceiling(bw_gb_s, params_b, bits):
     gb = params_b * bits / 8          # weights only, GB
@@ -442,7 +442,7 @@ if __name__ == "__main__":
     print("llm 27/42 %", 1139.51 / 4173.25, 1916.74 / 4613.28)
     for name, s, o in (("H200", 7376.60, 7796.59), ("B300", 20420.4, 21266.1), ("8xB300", 156867, 161767)):
         print("cpu node as % of", name, round(100 * 1139.51 / s, 1), round(100 * 1916.74 / o, 1))
-    # batch regime of the MLPerf CPU result (source 713): 8 GB INT8 weights, two sockets at 844.8 GB/s peak
+    # batch regime of the MLPerf CPU result (source 353): 8 GB INT8 weights, two sockets at 844.8 GB/s peak
     bw_node = 2 * 12 * 8800 * 8 / 1000            # GB/s
     ceiling = bw_node / 8                         # tokens/s at batch 1
     print("batch-1 ceiling", bw_node, round(ceiling, 1), "x Server", round(1139.51 / ceiling, 2), "x Offline", round(1916.74 / ceiling, 2))
@@ -471,10 +471,10 @@ as_of: 2026-12-04
 question: run image analysis at the modality, or on the regional platform?
 workload: {class: W5 Perceive at the edge, data: health records, gdpr_article: 9}
 inputs:
-  payload_mb:     {low: 8.4, high: 53.5, source: 798, grade: E5, note: "2007 mammography"}
+  payload_mb:     {low: 8.4, high: 53.5, source: 420, grade: E5, note: "2007 mammography"}
   uplink_mbit_s:  {value: 1000, basis: assumption, sensitivity: [100, 10000]}
   distance_km:    {value: 500, basis: assumption, sensitivity: [50]}
-  fibre_index:    {value: 1.4682, source: 795, grade: E3}
+  fibre_index:    {value: 1.4682, source: 417, grade: E3}
   module_memory_gb: {value: 16, basis: assumption}
   usable_share:   {value: 0.5, basis: assumption}
   model_gb:       {value: 2.0, basis: assumption, note: "imaging model, not sourced"}
@@ -531,7 +531,7 @@ entries:                     # best_result_grade: best grade of a figure in Tabl
     workload_classes: [W1, W3]
     readiness: limited_product   # vendor statements move an entry one class at most
     best_result_grade: E4
-    sources: [837, 838, 839, 841, 842, 844]
+    sources: [452, 453, 454, 455, 456, 458]
     note: three vendor statements on different products and metrics (3.5x, 5x, up to 5x; 10x, 15x); not comparable
     promote_when: field data on power and failure rate from a second operator
     second_source_condition: a second supplier offered in the platform bought
@@ -541,7 +541,7 @@ entries:                     # best_result_grade: best grade of a figure in Tabl
     workload_classes: [W3]
     readiness: limited_product
     best_result_grade: E4
-    sources: [816, 817, 818, 819, 826]
+    sources: [436, 318, 437, 438, 444]
     note: one speedup at equal energy (Gimlet Labs, partly modelled), no joules per token
     promote_when: E1 energy per token at equal accuracy on a decoder model
   - id: W-03
@@ -549,9 +549,9 @@ entries:                     # best_result_grade: best grade of a figure in Tabl
     layer: L1
     workload_classes: [W3, W4]
     readiness: limited_product
-    best_result_grade: E2        # laboratory results (830, 832); the offered product is E5
+    best_result_grade: E2        # laboratory results (445, 447); the offered product is E5
     offered_product_grade: E5
-    sources: [830, 831, 832, 833, 834, 835, 836]
+    sources: [445, 446, 447, 448, 449, 450, 451]
     note: per-channel rate only; modified model in the hybrid demonstration; LRZ reports 50 to 84 percent lower power between generations without a workload or boundary
     promote_when: E1 node-level result including conversion, memory and host
   - id: W-04
@@ -560,7 +560,7 @@ entries:                     # best_result_grade: best grade of a figure in Tabl
     workload_classes: [W5]
     readiness: demonstrator
     best_result_grade: E2
-    sources: [801, 814, 815]
+    sources: [421, 434, 435]
     note: weight-stationary; attention digitised
     promote_when: transformer attention mapped without digital fallback
   - id: W-05
@@ -569,7 +569,7 @@ entries:                     # best_result_grade: best grade of a figure in Tabl
     workload_classes: [W5]
     readiness: demonstrator
     best_result_grade: E4        # NorthPole efficiency, Innatera, Akida; Hala Point specification is E3
-    sources: [802, 805, 809, 811]
+    sources: [422, 425, 429, 431]
     note: edge parts vendor-reported only
     promote_when: matched transformer-class task at E1
   - id: W-06
@@ -578,7 +578,7 @@ entries:                     # best_result_grade: best grade of a figure in Tabl
     workload_classes: []
     readiness: research
     best_result_grade: E5
-    sources: [845, 846]
+    sources: [459, 460]
     promote_when: published chip energy with cooling power inside the boundary
   - id: W-07
     approach: quantum for AI
@@ -586,7 +586,7 @@ entries:                     # best_result_grade: best grade of a figure in Tabl
     workload_classes: []
     readiness: research
     best_result_grade: E2
-    sources: [847, 849, 851, 852, 857, 865]
+    sources: [461, 463, 465, 466, 471, 478]
     note: access through EuroHPC for evaluation only
     promote_when: end-to-end resource estimate for a named machine-learning task
 review_log:
@@ -598,7 +598,7 @@ review_log:
 #### A.8.2 From TOPS/W to joules per token, with sensitivity (illustrative)
 
 ```python
-# Inputs from source 801 (Ambrogio et al., 2023) unless marked A (assumption).
+# Inputs from source 421 (Ambrogio et al., 2023) unless marked A (assumption).
 eff = 12.4e12                # operations per joule, best of five chips, 8-bit inputs
 eff_sys = 6.7e12             # the paper's estimated system-sustained figure
 dev_per_chip = 35e6
@@ -613,7 +613,7 @@ for label, w, dpw, e in cases:
     chips = w * dpw / dev_per_chip
     mj = w * 2 / e * 1e3     # A2: two operations per weight (weight matrices only)
     print(f"{label}: {chips:,.0f} chips, {mj:.2f} mJ per token")
-print(f"A5, 9e6 weights per chip (45e6 weights / 5 chips, derived from 801): {70e9 / 9e6:,.0f} chips")
+print(f"A5, 9e6 weights per chip (45e6 weights / 5 chips, derived from 421): {70e9 / 9e6:,.0f} chips")
 layers, width = 80, 8192     # A4
 for ctx in (8192, 131072):
     ops = 4 * layers * width * ctx   # score and value products, two operations each, unscaled
@@ -642,25 +642,25 @@ assumptions:
   contexts: [8192, 32768, 131072]
 node:
   accelerators: 8
-  hbm_gb_each: 80                  # NVIDIA H100 SXM, specification (source 910)
-  peak_bw_tb_s_each: 3.35          # specification, peak (source 910)
+  hbm_gb_each: 80                  # NVIDIA H100 SXM, specification (source 43)
+  peak_bw_tb_s_each: 3.35          # specification, peak (source 43)
 models:
-  llama-3.1-70b:                   # sources 953, 954
+  llama-3.1-70b:                   # sources 15, 506
     attention: gqa
     parameters: 70000000000        # nominal
     layers: 80
     kv_heads: 8
     head_dim: 128                  # derived: 8192 / 64
-  llama-3.1-405b:                  # source 953
+  llama-3.1-405b:                  # source 15
     attention: gqa
     parameters: 405000000000       # nominal
     layers: 126
     kv_heads: 8
     head_dim: 128                  # derived: 16384 / 128
-  deepseek-v2:                     # sources 955, 956
+  deepseek-v2:                     # sources 507, 508
     attention: mla
     parameters: null               # not verified in the evidence base
-    context_stated: 131072         # 128K by the authors (source 955); the config file allows 163840 (source 956)
+    context_stated: 131072         # 128K by the authors (source 507); the config file allows 163840 (source 508)
     layers: 60
     kv_lora_rank: 512
     qk_rope_head_dim: 64
@@ -793,7 +793,7 @@ def context_cases():
 
 
 def measured_fraction(measured_tok_s=198, weights_gib=8.5, bandwidth_tbs=3.35):
-    """Llama 3.1 8B, FP8, one H100, batch 1 (source 1090); SXM bandwidth assumed."""
+    """Llama 3.1 8B, FP8, one H100, batch 1 (source 564); SXM bandwidth assumed."""
     ceiling_tok_s = bandwidth_tbs * 1e12 / (weights_gib * 1024 ** 3)
     return ceiling_tok_s, measured_tok_s / ceiling_tok_s
 
@@ -902,7 +902,7 @@ Peak specifications from the cited vendor pages, as recorded in the ledger (`res
 | A100 | BF16 312, INT8 624, INT4 1,248 (dense) | C10-B04 |
 | H100, H200 | With sparsity: FP8 3,958, BF16 1,979 TFLOPS; dense is half, derived | C10-B07 |
 | HGX B200, B300 | Eight-GPU baseboards, as printed (sparse unless marked; dense is half): B200 FP4 144 sparse and 72 dense, FP8/FP6 72 sparse and 36 dense (derived), FP16/BF16 36 sparse and 18 dense (derived) PFLOPS; B300 FP4 dense 108, with FP8/FP6 and FP16/BF16 as B200. Ratios: FP8 : BF16 = 72/36 = 36/18 = 2.0 on either convention; FP4 dense : FP8 dense = 72/36 = 2.0 (B200) and 108/36 = 3.0 (B300) | C10-B11, C10-B15 |
-| Vera Rubin | Per GPU (page 1041 and the HGX NVL8 page 1027): FP8/FP6 training 17.5, FP16/BF16 4, NVFP4 training 35 (dense) and NVFP4 inference 50 (sparse) PFLOPS, INT8 250 TOPS (1027 only); HGX NVL8 system 400 and 270 PFLOPS, so 270/8 = 33.75, not 35 | C10-B16, C10-F02, C10-G01, C10-G02 |
+| Vera Rubin | Per GPU (source 153 and the HGX NVL8 source 44): FP8/FP6 training 17.5, FP16/BF16 4, NVFP4 training 35 (dense) and NVFP4 inference 50 (sparse) PFLOPS, INT8 250 TOPS (44 only); HGX NVL8 system 400 and 270 PFLOPS, so 270/8 = 33.75, not 35 | C10-B16, C10-F02, C10-G01, C10-G02 |
 | MI355X | FP8 5.0332, BF16 2.5166, FP4 10.0663 PFLOPS (dense) | C10-B24 |
 | TPU v5p, v6e, Ironwood | v5p 459 and v6e 918 TFLOPS, FP8 row equal to BF16; Ironwood FP8 4,614, BF16 2,307 TFLOPS | C10-B27, C10-B28 |
 | Trainium2 | FP8 1,299, BF16 667, sparse 2,563 TFLOPS | C10-B30 |
@@ -923,7 +923,7 @@ GB = 1e9
 
 
 def busbw_factor(collective: str, n: int) -> float:
-    """NCCL-tests correction factors (source 1131)."""
+    """NCCL-tests correction factors (source 583)."""
     if collective == "allreduce":
         return 2 * (n - 1) / n
     if collective in ("reducescatter", "allgather", "alltoall"):
@@ -937,18 +937,18 @@ def time_from_busbw_s(collective: str, size_bytes: float, n: int, busbw_gbs: flo
 
 
 def ring_allreduce_s(size_bytes: float, p: int, alpha_s: float, beta_s_per_byte: float) -> float:
-    """Alpha-beta cost of a ring all-reduce without the reduction term (source 1129)."""
+    """Alpha-beta cost of a ring all-reduce without the reduction term (source 581)."""
     return 2 * (p - 1) * alpha_s + 2 * (p - 1) / p * size_bytes * beta_s_per_byte
 
 
 def halving_doubling_allreduce_s(size_bytes: float, p: int, alpha_s: float, beta_s_per_byte: float) -> float:
-    """Rabenseifner cost for a power-of-two p, without the reduction term (source 1129)."""
+    """Rabenseifner cost for a power-of-two p, without the reduction term (source 581)."""
     if p & (p - 1):
         raise ValueError("p must be a power of two")
     return 2 * log2(p) * alpha_s + 2 * (p - 1) / p * size_bytes * beta_s_per_byte
 
 
-CASES = [  # operator-run busbw at 16 GB message (source 1150), E4
+CASES = [  # operator-run busbw at 16 GB message (source 595), E4
     {"name": "8 GPUs, one node", "n": 8, "busbw_gbs": 481.42},
     {"name": "1,024 GPUs, 128 nodes", "n": 1024, "busbw_gbs": 354.20},
 ]
@@ -1016,7 +1016,7 @@ tests:
     ceiling_before_run: "nics_per_node * nic_gbit_per_s / 8 GB/s per node, stated before the run"
     pass: multi-node busbw >= 0.80 * ceiling at 16G
     stretch: 0.90 * ceiling
-    anchor: source 1150, E4, one operator and one vendor stack; 88.6 to 91.8 percent of a 400 GB/s ceiling; Microsoft expected about 330 (82.5 percent) by default
+    anchor: source 595, E4, one operator and one vendor stack; 88.6 to 91.8 percent of a 400 GB/s ceiling; Microsoft expected about 330 (82.5 percent) by default
     note_ceiling: in-node results can differ from link rates; the formula assumes one NIC per GPU
   alltoall:
     tool: nccl-tests alltoall_perf    # same flags; the name follows src/Makefile (BIN_FILES_LIST alltoall, built as alltoall_perf)
@@ -1144,32 +1144,32 @@ Revised 2026-12-04 (round 1). Five scripts and one record back the worked number
 
 #### A.13.1 Sizing of a dense run (`training_sizing.py`)
 
-Compute from 6ND, model state at 16 bytes per parameter, accelerator-hours at an assumed MFU, and the pipeline bubble. The bubble is the source's ratio of bubble time to ideal compute time, (p - 1)/m; the idle share of the step is (p - 1)/(m + p - 1). Sources: 1301, 1302, 1303, 1305, 1368.
+Compute from 6ND, model state at 16 bytes per parameter, accelerator-hours at an assumed MFU, and the pipeline bubble. The bubble is the source's ratio of bubble time to ideal compute time, (p - 1)/m; the idle share of the step is (p - 1)/(m + p - 1). Sources: 18, 19, 688, 210, 726.
 
 ```python
 """Sizing of a dense training run: compute, memory, time, pipeline bubble.
-Grades: formulas E2 (1301, 1302, 1303, 1305); H100 peak E2 as used by the Commission
-guidelines (1368); MFU is an ASSUMPTION; every result is E5."""
+Grades: formulas E2 (18, 19, 688, 210); H100 peak E2 as used by the Commission
+guidelines (726); MFU is an ASSUMPTION; every result is E5."""
 import math
 
-def compute_flop(params, tokens):            # 6ND (1301, 1302), dense model
+def compute_flop(params, tokens):            # 6ND (18, 19), dense model
     return 6 * params * tokens
 
-def model_state_bytes(params, bytes_per_param=16):   # 2 + 2 + 12 bytes (1303); a recipe, not a law
+def model_state_bytes(params, bytes_per_param=16):   # 2 + 2 + 12 bytes (688); a recipe, not a law
     return bytes_per_param * params
 
 def accelerator_hours(flop, peak_flops, mfu):
     return flop / (peak_flops * mfu) / 3600
 
 def bubble(stages, microbatches):
-    """Non-interleaved schedule, equal stage times (1305, section 2.2). Returns
+    """Non-interleaved schedule, equal stage times (210, section 2.2). Returns
     (bubble time as a fraction of ideal compute time, idle share of the step)."""
     ratio = (stages - 1) / microbatches                       # t_pb / t_id
     return ratio, (stages - 1) / (microbatches + stages - 1)  # idle / (idle + ideal)
 
 if __name__ == "__main__":
-    N, D = 70e9, 1.4e12                      # Chinchilla-shaped dense model (1302)
-    PEAK = 989e12                            # H100 dense BF16, FLOP/s (1368)
+    N, D = 70e9, 1.4e12                      # Chinchilla-shaped dense model (19)
+    PEAK = 989e12                            # H100 dense BF16, FLOP/s (726)
     C = compute_flop(N, D)
     print(f"tokens per parameter      : {D / N:.0f}")
     print(f"training compute          : {C:.3g} FLOP")
@@ -1201,13 +1201,13 @@ pipeline p=16, m=256: bubble 5.9% of ideal time; idle share of step 5.5%
 
 #### A.13.2 Checkpoint size and overhead (`checkpoint_model.py`)
 
-Checkpoint size for 12, 14 and 16 bytes per parameter, write time at three bandwidths, the Llama 3 interruption rate, the Meta cluster failure rate, and the first-order and exact interval models with a 5-minute restart (assumption). Sources: 1303, 1312, 1322.
+Checkpoint size for 12, 14 and 16 bytes per parameter, write time at three bandwidths, the Llama 3 interruption rate, the Meta cluster failure rate, and the first-order and exact interval models with a 5-minute restart (assumption). Sources: 688, 15, 699.
 
 ```python
 """Checkpoint size and checkpoint overhead for a large dense run.
-Inputs: 1303 (bytes per parameter), 1312 (failure counts, 54-day window, 16,384 GPUs),
-1322 (node failure rate, MTTF projection). The interval rule is the first-order rule that
-1322 attributes to Young and Daly; the primary papers were not read. The exact model assumes
+Inputs: 688 (bytes per parameter), 15 (failure counts, 54-day window, 16,384 GPUs),
+699 (node failure rate, MTTF projection). The interval rule is the first-order rule that
+699 attributes to Young and Daly; the primary papers were not read. The exact model assumes
 exponentially distributed failures, a restart R after each failure and a write of delta
 after each interval tau: effective = tau / (M e^(R/M) (e^((tau + delta)/M) - 1)). E5."""
 import math
@@ -1229,11 +1229,11 @@ if __name__ == "__main__":
         print(f"{b} B/param: {tb:.2f} TB; {tb * 1e6 / GPUS:.0f} MB per GPU if sharded evenly")
     for bw in (2e12, 100e9, 10e9):                      # whole fabric, 100 GB/s, 10 GB/s
         print(f"write at {bw / 1e9:,.0f} GB/s: {checkpoint_tb(P, 12) * 1e12 / bw:.1f} s (12 B/param)")
-    per_day = 419 / 54                                  # unexpected interruptions per day (1312)
+    per_day = 419 / 54                                  # unexpected interruptions per day (15)
     m_llama = 24 / per_day * 3600
     print(f"Llama 3 window: {per_day:.1f} per day, one per {24 / per_day:.1f} h, "
           f"one per {GPUS * 54 * 24 / 419:,.0f} GPU-hours")
-    node_rate = 6.50 / 1000 * (GPUS / 8)               # RSC-1 node failures per day (1322)
+    node_rate = 6.50 / 1000 * (GPUS / 8)               # RSC-1 node failures per day (699)
     print(f"RSC-1 rate at {GPUS} GPUs: {node_rate:.1f} per day, MTTF {24 / node_rate:.1f} h")
     print(f"writing 4.86 TB in 30 s needs {4.86e12 / 30 / 1e9:.0f} GB/s, "
           f"{4.86e12 / 30 / 2e12:.0%} of 2 TB/s")
@@ -1269,14 +1269,14 @@ M=3.1 h, write 10 s: first order 8 min, 0.93; exact best 8 min, 0.93
 
 #### A.13.3 Energy at stated boundaries and the ledger pre-view (`energy_full.py`)
 
-The MLPerf Training Llama 3.1 405B rows at 512 accelerators (E1, vendor-run), the time ratios and the software factor, the energy of the slice at stated boundaries (E3 inputs, E5 results, including the v5.1 GB200 row of 1,208 kWh), the full-run bracket and a pre-view of the training ledger terms for Llama 3.1 405B from Meta's model card (E4 inputs; Chapter 15 owns the record), and the Patterson cross-check with its PUE basis. Sources: 1312, 1323, 1335, 1342, 1356, 1359, 1392.
+The MLPerf Training Llama 3.1 405B rows at 512 accelerators (E1, vendor-run), the time ratios and the software factor, the energy of the slice at stated boundaries (E3 inputs, E5 results, including the v5.1 GB200 row of 1,208 kWh), the full-run bracket and a pre-view of the training ledger terms for Llama 3.1 405B from Meta's model card (E4 inputs; Chapter 15 owns the record), and the Patterson cross-check with its PUE basis. Sources: 15, 53, 708, 710, 718, 149, 741.
 
 ```python
 """Appendix A, Chapter 13: MLPerf Training Llama 3.1 405B at 512 accelerators, time and
 energy at stated boundaries, and a pre-view of the training ledger terms (Chapter 15 owns
-the record). Time derived from E1 (source 1335, retrieved 2026-12-04); power E3 (1356,
-1359, 1392) and one E1 measurement of another run (1335, v4.0 GPT-3); full-run inputs E4
-(1312, 1342). Everything computed here is E5. Energy is before facility overhead."""
+the record). Time derived from E1 (source 708, retrieved 2026-12-04); power E3 (718,
+149, 741) and one E1 measurement of another run (708, v4.0 GPT-3); full-run inputs E4
+(15, 710). Everything computed here is E5. Energy is before facility overhead."""
 
 N = 512
 RUNS = [  # (round, accelerator, submitter, minutes)
@@ -1310,7 +1310,7 @@ print(f"  GB200 v5.1 rack nominal (newer software) {kwh('GB200 rack nominal', 'G
 for a, b in [("H100 node maximum", "GB200 rack provisioned"), ("H100 measured, other run", "GB200 rack nominal")]:
     print(f"  ratio {a} / {b}: {kwh(a, 'H100') / kwh(b, 'GB200 v5.0'):.2f}")
 
-# full run, Meta model card (1342) and paper (1312): a pre-view of the training ledger terms
+# full run, Meta model card (710) and paper (15): a pre-view of the training ledger terms
 GPU_HOURS, TOKENS, FLOP = 30.84e6, 15.6e12, 3.8e25
 print("full Llama 3.1 405B run, before facility overhead; boundary beside each figure")
 for label, kw, boundary in [("GPU board power", 0.700, "accelerator only"),
@@ -1368,19 +1368,19 @@ full Llama 3.1 405B run, before facility overhead; boundary beside each figure
 
 #### A.13.4 Compute plan and notification check (`notification_check.py`)
 
-Recomputes the architecture-based and hardware-based estimates of a run record, applies the thresholds of Article 51(2) and the Commission's guidelines (indicative criterion, 30% margin, modification fraction) and names the allocation mode. The guidelines state 6PD for dense models with P the total number of parameters (paragraph 129) and contain no treatment of a mixture of experts, so a sparse model is computed on both readings (activated and total parameters). A planning aid, not legal advice; the role question (provider of a general-purpose AI model) stays with the compliance lead. Sources: 1367, 1368, 1380 to 1382, 1387, 1389. Run it as `python3 -I notification_check.py HWD-NR-1301.yaml`.
+Recomputes the architecture-based and hardware-based estimates of a run record, applies the thresholds of Article 51(2) and the Commission's guidelines (indicative criterion, 30% margin, modification fraction) and names the allocation mode. The guidelines state 6PD for dense models with P the total number of parameters (paragraph 129) and contain no treatment of a mixture of experts, so a sparse model is computed on both readings (activated and total parameters). A planning aid, not legal advice; the role question (provider of a general-purpose AI model) stays with the compliance lead. Sources: 725, 726, 733 to 735, 737, 519. Run it as `python3 -I notification_check.py HWD-NR-1301.yaml`.
 
 ```python
 """Check a planned run against the AI Act compute thresholds and size the allocation.
 Reads a run record (YAML as in Chapter 13) or uses the built-in cases. Sources: AI Act
-Article 51(2) (1367); Commission guidelines C(2025) 7719, paragraphs 30-31, 59-61, 116-130
-(1368); AI Factories access modes (1380 to 1382). A planning aid, not legal advice. E5.
+Article 51(2) (725); Commission guidelines C(2025) 7719, paragraphs 30-31, 59-61, 116-130
+(726); AI Factories access modes (733 to 735). A planning aid, not legal advice. E5.
 The guidelines state 6PD for dense models with P the total number of parameters (paragraph
 129) and say nothing on sparse models, so a mixture of experts is computed on both readings."""
 import sys
 import yaml
 
-PEAK = {"A100": 312e12, "H100": 989e12, "GH200": 990e12}   # dense BF16 FLOP/s (1387, 1368, 1389)
+PEAK = {"A100": 312e12, "H100": 989e12, "GH200": 990e12}   # dense BF16 FLOP/s (737, 726, 519)
 INDICATIVE, PRESUMPTION, MARGIN = 1e23, 1e25, 0.30
 
 def architecture_based(params, tokens, active_params=None):
@@ -1464,18 +1464,18 @@ run:
   tokens: 2.0e+9              # assumption
   accelerator: H100-80GB
   gpu_hours_planned: 64      # assumption: 8 GPUs for 8 hours; the compute implies 59
-  mfu_planned: 0.40          # assumption; Llama 3 reports 0.38 to 0.43 (1312)
+  mfu_planned: 0.40          # assumption; Llama 3 reports 0.38 to 0.43 (15)
 estimates:                   # FLOP, cumulative training compute
-  architecture_based: 8.4e+19   # 6 x parameters x tokens (1368, paragraphs 127 to 129)
-  hardware_based: 9.1e+19       # GPU hours x 3600 x 9.89e14 x 0.40 (1368, paragraphs 123 to 126)
-  margin_accepted: 0.30        # guidelines: overall error margin of 30% (1368)
+  architecture_based: 8.4e+19   # 6 x parameters x tokens (726, paragraphs 127 to 129)
+  hardware_based: 9.1e+19       # GPU hours x 3600 x 9.89e14 x 0.40 (726, paragraphs 123 to 126)
+  margin_accepted: 0.30        # guidelines: overall error margin of 30% (726)
   methods_agree: true          # |9.1e+19 - 8.4e+19| / 8.4e+19 = 0.08, divided by the architecture value
   excluded: [evaluation, red-teaming, reward models, activation recomputation]
 thresholds:                    # FLOP
-  indicative_general_purpose_model: 1.0e+23    # guidelines (1368); indicative, not a duty threshold
-  systemic_risk_presumption: 1.0e+25           # AI Act Article 51(2) (1367)
+  indicative_general_purpose_model: 1.0e+23    # guidelines (726); indicative, not a duty threshold
+  systemic_risk_presumption: 1.0e+25           # AI Act Article 51(2) (725)
   action_band_lower: 7.7e+24                   # book default: 1e25 / 1.3
-  modification_fraction_of_original: 0.3333   # guidelines (1368)
+  modification_fraction_of_original: 0.3333   # guidelines (726)
   modification_fallback_if_original_unknown: 3.3e+22
 result:
   ratio_to_indicative_criterion: 0.0008       # 8.4e+19 / 1e23
@@ -1493,11 +1493,11 @@ review:
 
 #### A.13.6 Epoch model count (`epoch_count.py`)
 
-The filter behind the counts of models at or above 10^25 FLOP in the chapter (source 1361).
+The filter behind the counts of models at or above 10^25 FLOP in the chapter (source 721).
 
 ```python
 """Count models in Epoch AI's published CSV files at or above a training compute (FLOP).
-Files downloaded 2026-12-04 from https://epoch.ai/data/<name>.csv (source 1361). Filter:
+Files downloaded 2026-12-04 from https://epoch.ai/data/<name>.csv (source 721). Filter:
 column "Training compute (FLOP)" parsed as a number, empty values excluded, no other column
 used, flagged rows not treated separately. The "Frontier AI models" file also carries a
 status flag ("Estimated over 1e25 FLOP": 23 rows on 2026-12-04) that is a different filter
@@ -1543,7 +1543,7 @@ pue: 1.3                          # ASSUMPTION; Google reports 1.09 for its own 
 electricity_eur_per_kwh:          # Eurostat nrg_pc_205, band IG, 2026-S1, excl. VAT [803]
   SE: 0.0881
   DE: 0.1267
-depreciation_years: 6             # Alphabet Form 10-K 2025 [141]; Amazon 5 to 6 [1147]
+depreciation_years: 6             # Alphabet Form 10-K 2025 [141]; Amazon 5 to 6 [1144]
 capex_eur_per_accelerator: null   # no purchase price in the ledger: supply a quote (whole 8-GPU system / 8); the text's EUR 10,000 is a unit step, not a price
 sweep_bases: [aws_stockholm_on_demand, nebius_on_demand]
 accelerators:
@@ -1668,7 +1668,7 @@ capex  40000 EUR  u=0.3  capex/h 0.761  EUR per Mtok 0.0680  electricity share 1
 
 ### Appendix A, Chapter 18: power-supply plan (long versions)
 
-Illustrative. Every input is cited or marked as an assumption. Source numbers refer to the bibliography of Chapter 18 (1801 to 1899); ledger identifiers refer to `research/claims_18_a.md` to `claims_18_d.md`. The short record is in Chapter 18; this is the long version, with the routes, the claim, the reporting duties, the ride-through data and the evidence list.
+Illustrative. Every input is cited or marked as an assumption. Source numbers are those of the bibliography; ledger identifiers refer to `research/claims_18_a.md` to `claims_18_d.md`. The short record is in Chapter 18; this is the long version, with the routes, the claim, the reporting duties, the ride-through data and the evidence list.
 
 #### A.18.1 Power-supply record for Hansa Mutual (YAML)
 
@@ -1739,10 +1739,10 @@ ride_through:
     post_fault_active_power_share: [0.8, 1.0]
     oscillation_limit_hz: [0.01, 50]
 evidence:
-  - {ledger: C18-B01, source: 1821, grade: E2, note: Swedish queue 8200 MW on 2026-11-01}
-  - {ledger: C18-A27, source: 1817, grade: E5, note: use is 30 to 44 percent of rating}
-  - {ledger: C18-B44, source: 1839, grade: E5, note: grid intensity by country, 2025}
-  - {ledger: C18-B39, source: 1831, grade: E2, note: renewable energy factor, annual volume basis}
+  - {ledger: C18-B01, source: 910, grade: E2, note: Swedish queue 8200 MW on 2026-12-01}
+  - {ledger: C18-A27, source: 987, grade: E5, note: use is 30 to 44 percent of rating}
+  - {ledger: C18-B44, source: 1000, grade: E5, note: grid intensity by country, 2025}
+  - {ledger: C18-B39, source: 884, grade: E2, note: renewable energy factor, annual volume basis}
 review:
   interval_days: 90
   triggers: [rule_change, queue_status_change, contract_change, ride_through_requirement_published]
@@ -1793,15 +1793,15 @@ for e in joules_per_token:
     tokens = joules / e
     print("J per token", e, "| tokens per year: %.3g" % tokens,
           "| average tokens per second (millions):", round(tokens / (HOURS * 3600) / 1e6, 2))
-print("Svenska kraftnät queue: data centres of use queue %:", round(8200 / 26700 * 100, 1),
-      "| SE3 of data-centre queue %:", round(6000 / 8200 * 100, 1), "| rise since Nov 2025 %:", round((8200 - 5500) / 5500 * 100, 1),
+print("Svenska kraftnät queue: data centres of use queue %:", round(8200 / 28250 * 100, 1),
+      "| SE3 of data-centre queue %:", round(5100 / 8200 * 100, 1), "| rise since Nov 2025 %:", round((8200 - 5500) / 5500 * 100, 1),
       "| of national peak %:", round(8200 / 22500 * 100, 1))
 print("German first cycle: offers as % of power applied for:", round(23.4 / 156 * 100, 1), "| storage share Q3 2025 %:", round(211 / 270 * 100, 1))
 ```
 
 ### Appendix A, Chapter 19: heat-reuse assessment (long versions)
 
-Illustrative. Every input is cited or marked as an assumption. Source numbers refer to the bibliography of Chapter 19 (1901 to 1988). The short record is in Chapter 19; this is the long version, with the seasonal table and the metrics under both boundary choices.
+Illustrative. Every input is cited or marked as an assumption. Source numbers are those of the bibliography. The short record is in Chapter 19; this is the long version, with the seasonal table and the metrics under both boundary choices.
 
 #### A.19.1 Heat-reuse assessment record (YAML)
 
@@ -1814,17 +1814,17 @@ owner_role: facility owner
 facility:
   it_load_mw: 20.0              # assumption: annual average
   hours_per_year: 8760
-  pue_design: 1.2               # assumption; German limit for new data centres, EnEfG 11(2), source 1976
+  pue_design: 1.2               # assumption; German limit for new data centres of 10 MW or more, EnEfG 11(2), source 1303
   facility_input_mw: 24.0       # derived: it_load_mw * pue_design
   boundary_note: "heat pump outside the data-centre boundary; sensitivity with it inside"
-  liquid_capture_share: 0.80    # assumption; Lenovo middle tier 0.80-0.85 without rear-door exchanger (supply 27-32 C), source 1940
+  liquid_capture_share: 0.80    # assumption; Lenovo middle tier 0.80-0.85 without rear-door exchanger (supply 27-32 C), source 1073
   loop_return_c: 40             # assumption, above the 27-32 C supply of that tier; no verified return temperature
 heat_pump:
-  supply_c: 70                  # Danish average supply, source 1949
-  cop: 4.5                      # assumption; catalogue 4.52 at 70 C from a 30-20 C source, source 1947
-  cop_sensitivity: [3.0, 3.7, 4.5]   # 3.0 Stockholm design (1922); 3.7 Finnish annual implied (1945)
-  capex_meur_per_mw_heat: 1.14  # 0.95 heat pump plus 0.19 piping, source 1947; excludes connection and exchangers
-  life_years: 25                # source 1947
+  supply_c: 70                  # Danish average supply, source 1076
+  cop: 4.5                      # assumption; catalogue 4.52 at 70 C from a 30-20 C source, source 1075
+  cop_sensitivity: [3.0, 3.7, 4.5]   # 3.0 Stockholm design (1056); 3.7 Finnish annual implied (1074)
+  capex_meur_per_mw_heat: 1.14  # 0.95 heat pump plus 0.19 piping, source 1075; excludes connection and exchangers
+  life_years: 25                # source 1075
 network:
   demand_gwh_per_year: [300, 100]    # assumptions
   acceptance_cap_share: [0.50, 0.30] # assumption: share of period-average demand the network will take
@@ -1834,8 +1834,8 @@ network:
     - {name: summer,   days: 92,  hours: 2208, demand_share: 0.12}   # June to August
   profile_basis: "assumption; no source gives a monthly profile (open issue)"
 prices:
-  heat_eur_per_mwh: [14.3, 24, 29, 50]   # 24: source 1921 EUR 190,000 per MW at an assumed 8,000 h; 29: same payment at the example's 6,541 equivalent hours; 14.3 and 50: Espoo buy-in range, source 1945
-  electricity_eur_per_mwh: [50, 161]   # 2019 and 2022 values of the Finnish model, source 1945
+  heat_eur_per_mwh: [14.3, 24, 29, 50]   # 24: source 896 EUR 190,000 per MW at an assumed 8,000 h; 29: same payment at the example's 6,541 equivalent hours; 14.3 and 50: Espoo buy-in range, source 1074
+  electricity_eur_per_mwh: [50, 161]   # 2019 and 2022 values of the Finnish model, source 1074
 results_300_gwh_cap_50:
   heat_delivered_mw: 20.57
   heat_deliverable_gwh: 180.2
@@ -3060,24 +3060,24 @@ metrics_definition:
       metric: "gen_ai.client.inference.usage.output_tokens"
       unit: "{token}"
       note: "counter; includes reasoning tokens; do not sum token attributes over all spans"
-      defined_by: "OpenTelemetry GenAI conventions [2315]"
+      defined_by: "OpenTelemetry GenAI conventions [1215]"
       boundary: "API client or gateway; tokens as reported by software"
       maturity: "Development; names have changed"
     - term: tokens_counted_input
       metric: "gen_ai.client.inference.usage.input_tokens"
       unit: "{token}"
       note: "counter; includes cached tokens"
-      defined_by: "OpenTelemetry GenAI conventions [2315]"
+      defined_by: "OpenTelemetry GenAI conventions [1215]"
       boundary: "API client or gateway"
       maturity: "Development"
     - term: time_to_first_token
       metric: "histogram, seconds"
-      defined_by: "OpenTelemetry GenAI conventions [2314]"
+      defined_by: "OpenTelemetry GenAI conventions [1214]"
       boundary: "request"
       maturity: "Development"
     - term: time_per_output_token
       metric: "histogram, seconds; (request duration - time to first token) / output tokens after the first"
-      defined_by: "OpenTelemetry GenAI conventions [2314]"
+      defined_by: "OpenTelemetry GenAI conventions [1214]"
       boundary: "request, decode phase"
       maturity: "Development"
     - term: tokens_per_second_per_user
@@ -3097,77 +3097,77 @@ metrics_definition:
       maturity: "derived"
     - term: gpu_board_power
       metric: "DCGM field 155 (BOARD_POWER_WATTS in current documentation)"
-      defined_by: "NVIDIA DCGM [2312]"
+      defined_by: "NVIDIA DCGM [1212]"
       boundary: "gpu: GPU board; not wall power"
       maturity: "vendor documentation; names differ by DCGM release"
     - term: gpu_energy
       metric: "DCGM field 156, millijoules since the driver was loaded"
-      defined_by: "NVIDIA DCGM [2312]"
+      defined_by: "NVIDIA DCGM [1212]"
       boundary: "gpu: GPU board; resets at driver reload, so use deltas"
       maturity: "vendor documentation"
     - term: joules_per_token_gpu
       metric: "DCGM total energy (mJ) delta / tokens_counted_output delta"
-      defined_by: "NVIDIA DCGM [2312], derived"
+      defined_by: "NVIDIA DCGM [1212], derived"
       boundary: "gpu: GPU board only; excludes host CPU, memory, network, conversion, cooling"
       maturity: "vendor documentation; derived"
     - term: joules_per_token_system
       metric: "system energy under the MLPerf Power method / tokens"
-      defined_by: "MLPerf Power [2316]"
+      defined_by: "MLPerf Power [28]"
       boundary: "system: system as submitted; cooling excluded; switches estimated at 10,000-GPU scale"
       maturity: "published method"
     - term: joules_per_token_it_at_ups
       metric: "E_IT, energy at the UPS output, / tokens"
-      defined_by: "Delegated Regulation (EU) 2024/1364 for E_IT [2226]"
+      defined_by: "Delegated Regulation (EU) 2024/1364 for E_IT [884]"
       boundary: "it_at_ups: IT equipment energy at the UPS output; cooling and conversion before the UPS excluded"
       maturity: "defined for reporting; the token join is the book's"
     - term: joules_per_token_wall
       metric: "facility energy at the supply input / tokens"
-      defined_by: "none; E_DC of Regulation 2024/1364 [2226] is the facility-side figure"
+      defined_by: "none; E_DC of Regulation 2024/1364 [884] is the facility-side figure"
       boundary: "facility_at_wall: supply input before the transfer switchgear, whole building or a stated share"
       maturity: "no source gives a published fleet method"
     - term: joules_per_token_meter
       metric: "facility energy at a named meter / tokens"
-      defined_by: "named meter; PUE categories in ISO/IEC 30134-2 [2324]"
+      defined_by: "named meter; PUE categories in ISO/IEC 30134-2 [1219]"
       boundary: "facility_at_meter: state the meter, the PUE category and the share of the building it serves"
       maturity: "no source gives a published fleet method; edition in force unverified"
     - term: gpu_utilisation_driver
       metric: "DCGM field 203 (GPU_UTIL_RATIO in current documentation)"
-      defined_by: "NVIDIA DCGM [2312]"
+      defined_by: "NVIDIA DCGM [1212]"
       boundary: "gpu: share of time a kernel runs; not FLOPs achieved"
-      maturity: "vendor documentation; a weak indicator [2303]"
+      maturity: "vendor documentation; a weak indicator [1168]"
     - term: tensor_pipe_activity
       metric: "DCGM profiling field 1004"
-      defined_by: "NVIDIA DCGM [2312]"
+      defined_by: "NVIDIA DCGM [1212]"
       boundary: "gpu: cycles any tensor pipe is active over peak sustained elapsed cycles"
       maturity: "vendor documentation; name differs by version"
     - term: scheduler_allocation
       metric: "allocated GPU-hours / available GPU-hours"
-      defined_by: "as in [2302]"
+      defined_by: "as in [699]"
       boundary: "allocation, not use"
       maturity: "operator-defined"
     - term: goodput
       metric: "one of: Meta ETTR, ByteDance effective training time, Google ML Productivity Goodput"
-      defined_by: "[2302], [2304], [2317]"
+      defined_by: "[699], [600], [1216]"
       boundary: "name the definition; state what counts as productive and as elapsed; never compare across definitions"
       maturity: "authors' definitions; not interchangeable"
     - term: model_flops_utilisation
       metric: "observed tokens per second / theoretical maximum at peak FLOPs, forward and backward only"
-      defined_by: "PaLM [2318]"
+      defined_by: "PaLM [17]"
       boundary: "peak depends on the precision and the published peak used"
       maturity: "authors' definition"
     - term: interruption_rate
       metric: "unexpected interruptions per day; MTTF by job size"
-      defined_by: "[2301], [2302]"
+      defined_by: "[15], [699]"
       boundary: "one fleet and one health-check policy"
       maturity: "operator-defined"
     - term: sdc_suspects
       metric: "count of devices quarantined after a replay or screening mismatch"
-      defined_by: "derived by the book from [2309], [2310]"
+      defined_by: "derived by the book from [1209], [1210]"
       boundary: "detected devices only; a lower bound"
       maturity: "derived"
     - term: device_error_counters
       metric: "DCGM XID (230), ECC single and double bit (310 to 313), retired pages (390 to 392), row remapping (393 to 396)"
-      defined_by: "NVIDIA DCGM [2312]"
+      defined_by: "NVIDIA DCGM [1212]"
       boundary: "gpu: GPU-reported"
       maturity: "vendor documentation"
     - term: euro_per_million_tokens

@@ -87,22 +87,22 @@ metrics_definition:
   terms:
     - term: tokens_counted_output
       metric: "gen_ai.client.inference.usage.output_tokens"
-      defined_by: "OpenTelemetry GenAI conventions [1218]"
+      defined_by: "OpenTelemetry GenAI conventions [1215]"
       boundary: "API client or gateway; tokens as reported by software"
       maturity: "Development; names have changed"
     - term: joules_per_token_gpu
       metric: "DCGM total energy (mJ) delta / tokens_counted_output delta"
-      defined_by: "NVIDIA DCGM [1215], derived"
+      defined_by: "NVIDIA DCGM [1212], derived"
       boundary: "gpu: GPU board only; excludes host CPU, memory, network, conversion, cooling"
       maturity: "vendor documentation; derived"
     - term: joules_per_token_facility_input
       metric: "facility energy at the supply input / tokens"
-      defined_by: "E_DC of Regulation 2024/1364 [885]; the token join is the book's"
+      defined_by: "E_DC of Regulation 2024/1364 [884]; the token join is the book's"
       boundary: "facility_at_input: before the supply transfer switchgear, whole building or a stated share"
       maturity: "no source gives a published fleet method"
     - term: goodput
       metric: "one of: Meta ETTR, ByteDance effective training time, Google ML Productivity Goodput"
-      defined_by: "[699], [600], [1219]"
+      defined_by: "[699], [600], [1216]"
       boundary: "name the definition; state what counts as productive and as elapsed; never compare across definitions"
       maturity: "authors' definitions; not interchangeable"
 ```
@@ -145,7 +145,7 @@ The counter-position is that confidential computing on accelerators is ready for
 
 ### The case for adoption
 
-NVIDIA documents Hopper and Blackwell confidential computing as an extension of a confidential virtual machine on the CPU (AMD SEV-SNP or Intel TDX). CPU-to-GPU traffic crosses PCIe through encrypted bounce buffers, and keys sit where the hypervisor cannot read them and are destroyed at teardown or reset (E3) ([1244, NVIDIA, 2025](29_references.md#source-1244)). Blackwell adds encrypted NVLink for up to eight GPUs per virtual machine, and a standardised route (TDISP and IDE) removes the bounce buffer where CPU, GPU, switch and firmware support it ([1245, NVIDIA (n.d.), n.d.](29_references.md#source-1245)). These are vendor design statements and not independent tests. Microsoft announced general availability of Azure confidential virtual machines with H100 GPUs on 24 September 2024, initially in East US 2 and West Europe (regions at launch; E3) ([1251, Microsoft, 2024](29_references.md#source-1251)). Google Cloud's page on confidential virtual machines with GPUs carries no general-availability label, so that status is unverified ([1252, Google Cloud, n.d.](29_references.md#source-1252)). Intel reports a 2025 review of TDX Module 1.5 with Google, which found five vulnerabilities, all patched, and flagged 35 further weaknesses or suggestions (E3, Intel's account) ([1256, Intel, 2026](29_references.md#source-1256)). For an operator that controls its facility, access to the memory bus is already restricted by physical security, which is the strongest practical argument for adoption (the book's reading).
+NVIDIA documents Hopper and Blackwell confidential computing as an extension of a confidential virtual machine on the CPU (AMD SEV-SNP or Intel TDX). CPU-to-GPU traffic crosses PCIe through encrypted bounce buffers, and keys sit where the hypervisor cannot read them and are destroyed at teardown or reset (E3) ([1244, NVIDIA, 2025](29_references.md#source-1244)). Blackwell adds encrypted NVLink for up to eight GPUs per virtual machine, and a standardised route (TDISP and IDE) removes the bounce buffer where CPU, GPU, switch and firmware support it ([1245, NVIDIA (n.d.), n.d.](29_references.md#source-1245)) ([1244, NVIDIA, 2025](29_references.md#source-1244)). These are vendor design statements and not independent tests. Microsoft announced general availability of Azure confidential virtual machines with H100 GPUs on 24 September 2024, initially in East US 2 and West Europe (regions at launch; E3) ([1251, Microsoft, 2024](29_references.md#source-1251)). Google Cloud's page on confidential virtual machines with GPUs carries no general-availability label, so that status is unverified ([1252, Google Cloud, n.d.](29_references.md#source-1252)). Intel reports a 2025 review of TDX Module 1.5 with Google, which found five vulnerabilities, all patched, and flagged 35 further weaknesses or suggestions (E3, Intel's account) ([1256, Intel, 2026](29_references.md#source-1256)). For an operator that controls its facility, access to the memory bus is already restricted by physical security, which is the strongest practical argument for adoption (the book's reading).
 
 The measured cost can be low. A benchmark study on H100 NVL and H200 NVL GPUs reports an average throughput overhead below 9 per cent, falling towards zero for larger models and longer sequences, and attributes it to encrypted CPU-GPU transfers and not to computation on the GPU. Other studies find more, so the three are set side by side:
 
@@ -200,7 +200,7 @@ The rung follows tenant trust, the book's rule. Workloads of one team under one 
 
 ### Sanitisation, and what is publicly documented
 
-NIST SP 800-88 Revision 2 (September 2025) defines three sanitisation methods: clear, purge and destroy. For flash media overwriting is insufficient; cryptographic erase is a purge technique whose assurance depends on key strength and the absence of recoverable key copies. For items with several memory types the guideline tells the reader to ask the vendor for a statement of volatility (E2) ([1267, Chandramouli & R. and Hibbard, 2025](29_references.md#source-1267)). It does not name high-bandwidth memory or accelerator boards, so applying it to them is the book's inference. No statement of volatility for a data-centre accelerator was found, and no vendor document found lists the persistent state of a GPU baseboard, a network card or a data-processing unit; that those hold persistent state is the book's inference. AWS publishes that all data-storing media is sanitised before demanufacturing, a self-reported statement (E4) that concerns storage media and does not mention accelerator baseboards ([1218, AWS, 2023](29_references.md#source-1218)).
+NIST SP 800-88 Revision 2 (September 2025) defines three sanitisation methods: clear, purge and destroy. For flash media overwriting is insufficient; cryptographic erase is a purge technique whose assurance depends on key strength and the absence of recoverable key copies. For items with several memory types the guideline tells the reader to ask the vendor for a statement of volatility (E2) ([1267, Chandramouli & Hibbard, 2025](29_references.md#source-1267)). It does not name high-bandwidth memory or accelerator boards, so applying it to them is the book's inference. No statement of volatility for a data-centre accelerator was found, and no vendor document found lists the persistent state of a GPU baseboard, a network card or a data-processing unit; that those hold persistent state is the book's inference. AWS publishes that all data-storing media is sanitised before demanufacturing, a self-reported statement (E4) that concerns storage media and does not mention accelerator baseboards ([1218, AWS, 2023](29_references.md#source-1218)).
 
 | Item | What is documented | Limit |
 |---|---|---|
@@ -438,7 +438,7 @@ For T3 the chapter adds one datum and no test: facility protection settings are 
 76. **NVIDIA (n.d.).** *Multi-Process Service: when to use MPS.* NVIDIA Corporation. ([1258, NVIDIA (n.d.), n.d.](29_references.md#source-1258))
 77. **CERT Coordination Center (2024).** *VU#446598: GPU kernel implementations susceptible to memory leak (LeftoverLocals).* Carnegie Mellon University. ([1260, CERT Coordination Center, 2024](29_references.md#source-1260))
 78. **Naghibijouybari, H., Neupane, A., Qian, Z. and Abu-Ghazaleh, N. (2018).** *Rendered Insecure: GPU Side Channel Attacks are Practical.* ACM Conference on Computer and Communications Security (CCS 2018). ([1233, Naghibijouybari et al., 2018](29_references.md#source-1233))
-79. **Chandramouli, R. and Hibbard, E. A. (2025).** *Guidelines for Media Sanitization (NIST Special Publication 800-88 Revision 2).* National Institute of Standards and Technology. ([1267, Chandramouli & R. and Hibbard, 2025](29_references.md#source-1267))
+79. **Chandramouli, R. & Hibbard, E. A. (2025).** *Guidelines for Media Sanitization (NIST Special Publication 800-88 Revision 2).* National Institute of Standards and Technology. ([1267, Chandramouli & Hibbard, 2025](29_references.md#source-1267))
 80. **Amazon Web Services (2023).** *How AWS data centers reuse retired hardware.* About Amazon, 6 June 2023. ([1218, AWS, 2023](29_references.md#source-1218))
 81. **NVIDIA (2023).** *Confidential Compute on NVIDIA Hopper H100 (white paper WP-11459-001, version 1.0).* NVIDIA Corporation. ([1268, NVIDIA, 2023](29_references.md#source-1268))
 82. **NVIDIA (n.d.).** *NVIDIA DGX H100/H200 User Guide: Security (Secure Data Deletion).* NVIDIA Corporation. ([1269, NVIDIA (n.d.), n.d.](29_references.md#source-1269))
