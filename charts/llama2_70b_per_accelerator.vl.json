@@ -228,13 +228,11 @@
       "scale": {
        "domain": [
         "FP8",
-        "FP4",
-        "FP16 with quantisation"
+        "FP4"
        ],
        "range": [
         "circle",
-        "square",
-        "cross"
+        "square"
        ]
       },
       "title": "Weights precision",
