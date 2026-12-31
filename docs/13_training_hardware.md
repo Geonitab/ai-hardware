@@ -75,12 +75,12 @@ Model FLOPs utilisation (MFU, defined in Chapter 2) is observed model FLOP/s ove
 | MegaScale, 175B | 2024 | 12,288 Ampere GPUs | MFU 55.2%, down from 59.1% as GPUs grow at fixed batch ([600, Jiang et al., 2024](29_references.md#source-600)) | Production MFU not reported |
 | Llama 3 405B | 2024 | 8,192 and 16,384 H100 | BF16 MFU 43%, 41% and 38% at 131,072 tokens; 430, 400 and 380 TFLOP/s ([15, Llama Team, 2024](29_references.md#source-15)) | Peak value not stated; the TFLOP/s are 43.5%, 40.4% and 38.4% of 989, so the 41% does not follow from 989 |
 | Olmo 3 | 2025 | H100 | About 43% (7B) and 41% (32B) ([695, Olmo Team, 2025](29_references.md#source-695)) | Denominator not quoted |
-| DeepSeek-V3 | 2024 | 2,048 H800, FP8 | No MFU; 343 TFLOP/s per GPU averaged over the 2.664 million pre-training GPU-hours (E5; 328 on the 2.788 million total) ([22, DeepSeek-AI, 2024](29_references.md#source-22)) | Not an MFU: FP8 and BF16 mixed, H800 peak not read |
+| DeepSeek-V3 | 2024 | 2,048 H800, FP8 | No MFU; 343 TFLOP/s per GPU averaged over the 2.664 million pre-training GPU-hours (E5; 327 on the 2.788 million total) ([22, DeepSeek-AI, 2024](29_references.md#source-22)) | Not an MFU: FP8 and BF16 mixed, H800 peak not read |
 | Llama 4 Behemoth | 2025 | 32K GPUs, FP8 | 390 TFLOP/s per GPU ([704, Meta, 2025](29_references.md#source-704)) | No GPU model, peak or MFU; "still training" in April 2025, later status not verified |
 
 *Table 13.3: Reported utilisation of large training runs. Developer-reported (E4) unless marked. Source: as cited in each row.*
 
-The highest stated MFU is 56.3% (Korthikanti et al., A100), then 55.2% (MegaScale); the lowest are the large open reports on H100 at 38% to 43%. The 57.0% and 57.8% are HFU. No source examined measures an LLM run's MFU independently of its developer. The 38% to 56% is the set of rows in this table; for completed runs it is 38% to about 47% (PaLM, Llama 3, Olmo 3, OPT), and the higher values are vendor-run throughput benchmarks, a time estimate and MegaScale. Chapter 2's 21.3% to 46.2% is a narrower set: the models of the PaLM table (GPT-3, Gopher, Megatron-Turing NLG, PaLM) with Llama 3. The ranges differ because the sets differ, not because a source disagrees.
+The highest MFU stated in the table for a paper's largest configuration is 56.3% (Korthikanti et al., A100), then 55.2% (MegaScale, which reports 59.1% to 65.3% at smaller scales); the lowest are the large open reports on H100 at 38% to 43%. The 57.0% and 57.8% are HFU. No source examined measures an LLM run's MFU independently of its developer. The 38% to 56% is the range of the rows in this table at each paper's largest configuration; for completed runs it is 38% to about 47% (PaLM, Llama 3, Olmo 3, OPT), and the higher values are vendor-run throughput benchmarks, a time estimate and MegaScale. Chapter 2's 21.3% to 46.2% is a narrower set: the models of the PaLM table (GPT-3, Gopher, Megatron-Turing NLG, PaLM) with Llama 3. The ranges differ because the sets differ, not because a source disagrees.
 
 Four things keep the numbers apart. The formula differs (PaLM's 46.2% is 45.7% without attention FLOPs). The denominator differs: a reseller's copy of NVIDIA's September 2022 H100 datasheet shows 2,000 TFLOP/s "with sparsity" and says the figure is half without ([738, NVIDIA, 2022](29_references.md#source-738)). The precision differs: the GH200 datasheet gives 1,979 TFLOP/s dense for FP8 against 990 for BF16 ([519, NVIDIA Corporation, 2025](29_references.md#source-519)), so the same FLOP/s is half the MFU against an FP8 peak, and DeepSeek-V3 and Llama 4 train in FP8. An MFU does not rank chips.
 
@@ -135,7 +135,7 @@ The limits are specific.
 
 The closest same-round, same-size pair is H100 and GB200 in v5.0, 269.12 against 121.76 minutes, a ratio of 2.21 (derived from E1 times). Both are NVIDIA submissions with different NeMo releases (25.01 and 25.04), so it is not shown to be a silicon effect. If software alone had cut the time as much as between v5.0 and v5.1 on GB200 (a factor of 1.43), the silicon-only ratio would be 1.54; the silicon share lies between about 1.5 and 2.2 (E5, the book's inference). Ratios across rounds (H200 over GB200 in v5.1, 2.80; H200 over GB300 in v5.1, 3.68; H100 v5.0 over GB300 v6.0, 4.61) mix silicon, software, precision and submitter.
 
-Two comparisons across chip families exist, both on other benchmarks. On DeepSeek-V3 in v6.1, 8,192 GB300 took 1.53 minutes and 8,192 TPU7x 1.70, 11% apart, both vendor-run, Google on a single interconnect slice, with no energy or cost. On the 8B benchmark at eight accelerators, vendor-tuned, the AMD MI355X took 86.84 to 92.83 minutes in v6.0 against 82.21 to 85.37 for B200, 5.6% to 8.7% longer; in v6.1 it took 72.94 to 78.34, inside the 69.68 to 78.25 range of eight B300, so that gap had closed, while the 8-accelerator GB300 rows (52.40 to 63.68) and Rubin rows (36.24 to 38.22) stayed faster (NVIDIA states that Vera Rubin NVL72 has shipped; no delivery count is public). A 128-accelerator MI355X entry took 14.07 minutes (Crusoe, cloud, over Ethernet) ([708, MLCommons, 2026](29_references.md#source-708)). This is audited evidence on one small, vendor-tuned benchmark; it does not test fit across W1 at scale.
+Two comparisons across chip families exist, both on other benchmarks. On DeepSeek-V3 in v6.1, 8,192 GB300 took 1.53 minutes and 8,192 TPU7x 1.70, 11% apart, both vendor-run, Google on a single interconnect slice, with no energy or cost. On the 8B benchmark at eight accelerators, vendor-tuned, the AMD MI355X took 86.84 to 92.83 minutes in v6.0 against 82.21 to 85.37 for B200, 5.6% to 8.7% longer; in v6.1 it took 72.94 to 78.34, against 69.68 to 78.25 for eight B300, so that gap had closed, while the 8-accelerator GB300 rows (52.40 to 63.68) and Rubin rows (36.24 to 38.22) stayed faster (NVIDIA states that Vera Rubin NVL72 has shipped; no delivery count is public). A 128-accelerator MI355X entry took 14.07 minutes (Crusoe, cloud, over Ethernet) ([708, MLCommons, 2026](29_references.md#source-708)). This is audited evidence on one small, vendor-tuned benchmark; it does not test fit across W1 at scale.
 
 ## Training energy: a worked example and what is published
 
@@ -145,8 +145,8 @@ The run is the Llama 3.1 405B slice of MLPerf Training on 512 accelerators, H100
 
 ```python
 """Energy bracket for the MLPerf Training Llama 3.1 405B slice on 512 accelerators.
-Time: derived from E1 (MLPerf Training, Closed, Available; source 1335). Power: E3 ratings
-(1356, 1359, 1392) or one E1 measurement of another run (1335). Results: E5, estimates.
+Time: derived from E1 (MLPerf Training, Closed, Available; source 708). Power: E3 ratings
+(718, 149, 741) or one E1 measurement of another run (708). Results: E5, estimates.
 They are not measurements and not a full training run."""
 
 N = 512  # accelerators in each submission
@@ -272,11 +272,11 @@ HPL, the TOP500's benchmark, is a double-precision (FP64) benchmark (the book's 
 
 *Table 13.10: Large European systems, TOP500 of November 2026. Source: EuroHPC JU, TOP500.org and NSC, as cited in the text.*
 
-Accelerators and status are EuroHPC's statements (E4) ([683, EuroHPC JU, 2026](29_references.md#source-683)); ranks and Rmax are TOP500 entries (E1 as defined above) ([199, TOP500.org, 2026](29_references.md#source-199)); LUMI's chip count was not found. The smaller EuroHPC systems are mostly A100 (MeluXina, Karolina, Vega, Deucalion), with Discoverer on H200 and Daedalus on GH200. No source examined states the training compute of the European regions of the large clouds or of a European commercial lab, so this chapter does not say how much commercial compute exists in the Union. Every accelerator in the systems read is by NVIDIA or AMD; that is an observation about these sources, not a market share, and it bears on T5 as a dependency, not yet as an effect on delivery or cost.
+Accelerators and status are EuroHPC's statements (E4) ([683, EuroHPC JU, 2026](29_references.md#source-683)); ranks and Rmax are TOP500 entries (E1 as defined above) ([199, TOP500.org, 2026](29_references.md#source-199)); LUMI-G has 11,912 MI250X GPUs by its operator's account (Chapter 12). The smaller EuroHPC systems are mostly A100 (MeluXina, Karolina, Vega, Deucalion), with Discoverer on H200 and Daedalus on GH200. No source examined states the training compute of the European regions of the large clouds or of a European commercial lab, so this chapter does not say how much commercial compute exists in the Union. Every accelerator in the systems read is by NVIDIA or AMD; that is an observation about these sources, not a market share, and it bears on T5 as a dependency, not yet as an effect on delivery or cost.
 
 **What has been trained.** The sources examined do not list the models trained on EuroHPC systems, their FLOP or GPU-hours, and no Article 52(1) notification is public. Two precedents exist. Berzelius trained GPT-SW3, with no FLOP given (E4) ([742, Knut and Alice Wallenberg Foundation, 2024](29_references.md#source-742)). BLOOM (176 billion parameters) trained on 384 A100 on Jean Zay, a French national supercomputer, for about 118 days and 1,082,990 GPU-hours in 2022 ([712, Luccioni et al., 2022](29_references.md#source-712)), ([694, BigScience Workshop, 2022](29_references.md#source-694)); at its fastest-configuration 156 TFLOP/s that is up to about 6.1 × 10^23 FLOP (E5). "Mid-size" here means 10^22 to 10^24 FLOP (the book's definition), where BLOOM falls. No source examined documents a European public-system run at 10^25.
 
-**AI Factories.** EuroHPC states that 19 AI Factories and 13 antennas offer free, customised support to SMEs and start-ups ([732, EuroHPC JU, 2026](29_references.md#source-732)), and in November 2025 that older systems integrate AI Factories with "additional AI-optimised computing resources" to be added soon ([730, EuroHPC JU, 2025](29_references.md#source-730)). Fast Lane gives up to 50,000 GPU-hours for at most three months; Large Scale gives more than 50,000 GPU-hours for three, six or twelve months, peer reviewed. They are free for AI SMEs and pay-per-use for other industrial users; a separate science mode is free for eligible users ([733, EuroHPC JU, 2026](29_references.md#source-733)), ([734, EuroHPC JU, 2026](29_references.md#source-734)), ([735, EuroHPC JU, 2026](29_references.md#source-735)). These are the programme's own terms (E4). On 4 December 2026 the call pages marked Leonardo Booster and LUMI-G unavailable for new Large Scale allocations, and in Fast Lane MareNostrum 5 ACC, JUPITER Booster, Arrhenius GPU and MeluXina GPU, because of exceptionally high demand. The Large Scale page gives 4,644,864 GPU-hours as the largest allocation per proposal on MareNostrum 5 ACC and 339,000 GPU-hours available a month, 13.7 months by arithmetic, while the page itself states a minimum project duration of 12 months.
+**AI Factories.** EuroHPC states that 19 AI Factories and 13 antennas offer free, customised support to SMEs and start-ups ([732, EuroHPC JU, 2026](29_references.md#source-732)), and in November 2025 that older systems integrate AI Factories with "additional AI-optimised computing resources" to be added soon ([730, EuroHPC JU, 2025](29_references.md#source-730)). Fast Lane gives up to 50,000 GPU-hours for at most three months; Large Scale gives more than 50,000 GPU-hours for three, six or twelve months, peer reviewed. They are free for AI SMEs and pay-per-use for other industrial users; a separate science mode is free for eligible users ([733, EuroHPC JU, 2026](29_references.md#source-733)), ([734, EuroHPC JU, 2026](29_references.md#source-734)), ([735, EuroHPC JU, 2026](29_references.md#source-735)). These are the programme's own terms (E4). On 4 December 2026 the call pages marked Leonardo Booster and LUMI-G unavailable for new Large Scale allocations, and in Fast Lane MareNostrum 5 ACC, JUPITER Booster, Arrhenius GPU and MeluXina GPU, because of exceptionally high demand; by 30 December the Large Scale page marked all its systems unavailable for new allocations. The Large Scale page gives 4,644,864 GPU-hours as the largest allocation per proposal on MareNostrum 5 ACC and 339,000 GPU-hours available a month, 13.7 months by arithmetic, while the page itself states a minimum project duration of 12 months.
 
 That allocation delivers 6.6 × 10^24 FLOP in BF16 at MFU 0.4 on H100-class chips, 66% of the presumption (10^25 needs MFU 0.60); at the FP8 dense peak of 1,979 TFLOP/s (GH200 datasheet, taken here as the H100's) the same hours and MFU give 1.3 × 10^25, though no source shows an MFU of 0.4 against an FP8 peak. A Fast Lane request of 50,000 GPU-hours delivers 7.1 × 10^22 in BF16, 0.7% of the presumption (E5). "No allocation reaches 10^25" is shown only for the largest MareNostrum 5 ACC allocation, in BF16.
 
@@ -320,18 +320,18 @@ run:
   tokens: 2.0e+9              # assumption
   accelerator: H100-80GB
   gpu_hours_planned: 64      # assumption: 8 GPUs for 8 hours; the compute implies 59
-  mfu_planned: 0.40          # assumption; Llama 3 reports 0.38 to 0.43 (1312)
+  mfu_planned: 0.40          # assumption; Llama 3 reports 0.38 to 0.43 (15)
 estimates:                   # FLOP, cumulative training compute
-  architecture_based: 8.4e+19   # 6 x parameters x tokens (1368, paragraphs 127 to 129)
-  hardware_based: 9.1e+19       # GPU hours x 3600 x 9.89e14 x 0.40 (1368, paragraphs 123 to 126)
-  margin_accepted: 0.30        # guidelines: overall error margin of 30% (1368)
+  architecture_based: 8.4e+19   # 6 x parameters x tokens (726, paragraphs 127 to 129)
+  hardware_based: 9.1e+19       # GPU hours x 3600 x 9.89e14 x 0.40 (726, paragraphs 123 to 126)
+  margin_accepted: 0.30        # guidelines: overall error margin of 30% (726)
   methods_agree: true          # |9.1e+19 - 8.4e+19| / 8.4e+19 = 0.08, divided by the architecture value
   excluded: [evaluation, red-teaming, reward models, activation recomputation]
 thresholds:                    # FLOP
-  indicative_general_purpose_model: 1.0e+23    # guidelines (1368); indicative, not a duty threshold
-  systemic_risk_presumption: 1.0e+25           # AI Act Article 51(2) (1367)
+  indicative_general_purpose_model: 1.0e+23    # guidelines (726); indicative, not a duty threshold
+  systemic_risk_presumption: 1.0e+25           # AI Act Article 51(2) (725)
   action_band_lower: 7.7e+24                   # book default: 1e25 / 1.3
-  modification_fraction_of_original: 0.3333   # guidelines (1368)
+  modification_fraction_of_original: 0.3333   # guidelines (726)
   modification_fallback_if_original_unknown: 3.3e+22
 result:
   ratio_to_indicative_criterion: 0.0008       # 8.4e+19 / 1e23

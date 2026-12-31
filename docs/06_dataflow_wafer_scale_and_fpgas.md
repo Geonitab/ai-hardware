@@ -109,10 +109,10 @@ screening_record:
   workload: {class: "W3 Decode", model_parameters: 70000000000, bytes_per_weight: 1, kv_cache_included: false}
   target: {tokens_per_second_per_user: 20}         # stretch target, stricter than the 12.5 tokens/s of TKL-NR-2501 (assumption)
   candidates:
-    - {name: hbm_gpu_h100_sxm, memory_gb_per_unit: 80, bandwidth_gb_s_per_unit: 3350, source: 677}
-    - {name: wafer_scale_wse3, memory_gb_per_unit: 44, bandwidth_gb_s_per_unit: 21000000, source: 601}
-    - {name: sram_rack_lpx, memory_gb_per_unit: 128, bandwidth_gb_s_per_unit: 40000000, source: 624}
-    - {name: fpga_hbm_v80, memory_gb_per_unit: 32, bandwidth_gb_s_per_unit: 820, source: 665}
+    - {name: hbm_gpu_h100_sxm, memory_gb_per_unit: 80, bandwidth_gb_s_per_unit: 3350, source: 43}
+    - {name: wafer_scale_wse3, memory_gb_per_unit: 44, bandwidth_gb_s_per_unit: 21000000, source: 282}
+    - {name: sram_rack_lpx, memory_gb_per_unit: 128, bandwidth_gb_s_per_unit: 40000000, source: 299}
+    - {name: fpga_hbm_v80, memory_gb_per_unit: 32, bandwidth_gb_s_per_unit: 820, source: 328}
   derived:                       # units = ceil(70 GB / memory); ceiling = units * bandwidth / 70 GB
     hbm_gpu_h100_sxm:  {units: 1, ceiling_tokens_s: 47.9, margin_over_target: 2.4}
     wafer_scale_wse3:  {units: 2, ceiling_tokens_s: 600000, margin_over_target: 30000}
@@ -229,7 +229,7 @@ A field-programmable gate array is reconfigurable logic: the arithmetic and memo
 
 **IT4LIA at Cineca (Italy).** On 22 April 2026 EuroHPC JU signed a procurement contract, within a co-funded total budget of EUR 290 million, with E4 Computer Engineering and Dell for an AI Factory system: an NVIDIA GB200 NVL4 system and a dedicated European inference partition with SiPearl CPUs and Axelera AI inference accelerators; EuroHPC funds 50 per cent (E2) ([77, European High Performance Computing Joint Undertaking, 2026](29_references.md#source-77)). It is a public procurement of a non-GPU European accelerator in a minority role beside a GPU system, not a wafer-scale or SRAM-dataflow one; the release gives no number of accelerators, and a signature is not delivery.
 
-**EPCC and LRZ.** The University of Edinburgh's EPCC runs four Cerebras CS-3 systems, in service from 8 April 2025, which it offers as a regional AI service for academia, public-sector bodies and companies and which the vendor says runs Cerebras Inference; the United Kingdom is in Europe but not in the European Union (E4) ([342, Cerebras Systems, 2025](29_references.md#source-342)). The Leibniz Supercomputing Centre in Germany made a CS-2 available to researchers on 15 December 2022 by case-by-case assessment (E2) ([343, Leibniz-Rechenzentrum, 2022](29_references.md#source-343)); its present status was not verified.
+**EPCC and LRZ.** The University of Edinburgh's EPCC runs four Cerebras CS-3 systems, in service from 8 April 2025, which it offers as a regional AI service for academia, public-sector bodies and companies and which the vendor says runs Cerebras Inference; the United Kingdom is in Europe but not in the European Union (E4) ([342, Cerebras Systems, 2025](29_references.md#source-342)). The Leibniz Supercomputing Centre in Germany made a CS-2 available to researchers on 16 December 2022 by case-by-case assessment (E2) ([343, Leibniz-Rechenzentrum, 2022](29_references.md#source-343)); its present status was not verified.
 
 **Hosted capacity in Europe.** Groq announced in July 2025 a European footprint in Helsinki hosted by Equinix, without stating capacity (E4) ([344, Groq, 2025](29_references.md#source-344)). Cerebras announced in March 2025 an unnamed European site for the fourth quarter of 2025 ([295, Cerebras Systems, 2025](29_references.md#source-295)) and in November 2026 signed contracts for capacity in Norway and Finland ([292, Cerebras Systems Inc, 2026](29_references.md#source-292)); whether European capacity operates was not verified. For a European buyer these items concern where a service runs and who controls it (T5), not chip architecture.
 

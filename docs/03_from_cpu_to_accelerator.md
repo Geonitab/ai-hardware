@@ -105,14 +105,14 @@ NVIDIA's revenue is a supply-side figure: it records what was sold, not what was
 | 2025 (26 January 2025) | 115,186 | 2.4 | ([122, NVIDIA Corporation, 2025](29_references.md#source-122)), E2 |
 | 2026 (25 January 2026) | 193,737 | 1.7 | ([123, NVIDIA Corporation, 2026](29_references.md#source-123)), E2 |
 
-Data Center is NVIDIA's end-market line, Compute plus Networking: revenue, not units or tokens. Fiscal 2026 ended on 25 January 2026, so it is mostly calendar 2025 ([123, NVIDIA Corporation, 2026](29_references.md#source-123)). For fiscal 2026 the filing states that Data Center computing grew 59 percent and networking 142 percent ([123, NVIDIA Corporation, 2026](29_references.md#source-123)); the Compute and Networking amounts in the ledger do not sum to the printed total, so only the total and the rates are used. For the quarter ended 25 October 2026 (13 weeks, inferred from the fiscal calendar) NVIDIA reports Data Center revenue of USD 107.6 billion, up 110 percent on a year earlier ([125, NVIDIA, 2026](29_references.md#source-125)); the release is unaudited (E4), and the quarter is 2.3 times the whole of fiscal 2024 (the book's arithmetic). NVIDIA's own outlook for the fourth quarter of fiscal 2027 is total revenue of USD 130.0 billion plus or minus 3 percent ([125, NVIDIA, 2026](29_references.md#source-125)), an *expected* company figure.
+Data Center is NVIDIA's end-market line, Compute plus Networking: revenue, not units or tokens. Fiscal 2026 ended on 25 January 2026, so it is mostly calendar 2025 ([123, NVIDIA Corporation, 2026](29_references.md#source-123)). For fiscal 2026 the filing states that Data Center computing grew 59 percent and networking 142 percent ([123, NVIDIA Corporation, 2026](29_references.md#source-123)); the Compute (162,361) and Networking (31,376) amounts sum to the printed total. For the quarter ended 25 October 2026 (13 weeks, inferred from the fiscal calendar) NVIDIA reports Data Center revenue of USD 107.6 billion, up 110 percent on a year earlier ([125, NVIDIA, 2026](29_references.md#source-125)); the release is unaudited (E4), and the quarter is 2.3 times the whole of fiscal 2024 (the book's arithmetic). NVIDIA's own outlook for the fourth quarter of fiscal 2027 is total revenue of USD 130.0 billion plus or minus 3 percent ([125, NVIDIA, 2026](29_references.md#source-125)), an *expected* company figure.
 
 The steep rise from fiscal 2024 is consistent with a demand shock; it does not prove one. Rival causes are not tested: model releases other than ChatGPT, cloud roadmaps already under way, and limits on production. The split does not show a steady shift to the fabric: Networking grew 1.5 times against 2.6 times for Compute in fiscal 2025, and 142 against 59 percent in fiscal 2026. Revenue is not a limit, and Networking includes products inside racks, so the series says nothing about which layer binds.
 
 | Company | Measure and period | Latest figures as filed, USD billion | 2026, company expectation | Definition to note | Source |
 |---|---|---|---|---|---|
 | Alphabet | Capital expenditures, calendar year | 52.5 (2024); 91.4 (2025) | "Significantly increase" on 2025; no figure | Cash line for property and equipment; not AI-only | ([141, Alphabet, 2026](29_references.md#source-141)) |
-| Amazon | Cash capital expenditures, calendar year | 77.7 (2024); 128.3 (2025) | About 220; "meaningfully increase in 2027" | Cash, net of proceeds and incentives; includes fulfilment network; not AI-only | ([141, Alphabet, 2026](29_references.md#source-141)) ([143, Meta, 2026](29_references.md#source-143)) |
+| Amazon | Cash capital expenditures, calendar year | 77.7 (2024); 128.3 (2025) | About 220; "meaningfully more in 2027" | Cash, net of proceeds and incentives; includes fulfilment network; not AI-only | ([1298, Amazon, 2026](29_references.md#source-1298)) ([276, Amazon, 2026](29_references.md#source-276)) |
 
 The capital expenditure data in the ledger begin in 2024, so they cannot show a shock. Alphabet's grew 1.7 times from 2024 to 2025 and Amazon's 1.7 times; both companies expect more in 2026 (*expected*).
 
@@ -261,19 +261,19 @@ e1_available: false   # no independent measurement exists for a status claim
 dates:
   announced:
     value: "unveiled in fiscal 2026 (27 January 2025 to 25 January 2026); day not found"
-    stated_by: "NVIDIA, 10-K (source 373)"
+    stated_by: "NVIDIA, 10-K (source 123)"
   first_shipped:
     value: "fiscal Q3 2027 (27 July to 25 October 2026)"
-    stated_by: "NVIDIA, earnings release (source 375)"
+    stated_by: "NVIDIA, earnings release (source 125)"
   generally_available:
     value: "not found"
-    vendor_reported: "Oracle Cloud Infrastructure and Google Cloud A5X instances, source 375"
+    vendor_reported: "Oracle Cloud Infrastructure and Google Cloud A5X instances, source 125"
     region: "not stated"
-    stated_by: "NVIDIA, earnings release (source 375), vendor-reported"
+    stated_by: "NVIDIA, earnings release (source 125), vendor-reported"
 future_statements:
   - text: "Production shipments in the second half of fiscal 2027"
     label: expected
-    stated_by: "NVIDIA, 10-K (source 373)"
+    stated_by: "NVIDIA, 10-K (source 123)"
     note: "Met inside the stated window (26 July 2026 to 31 January 2027) by the shipping statement above"
 owner: "architect (role)"
 verified_by: "second reviewer (role)"
@@ -327,7 +327,7 @@ This section holds the book's own conclusions from the evidence above.
 
 **On Europe and T5.** As a statement about where lithography tools are made, the sentence is supported at E4 and E5, with qualitative corroboration at E2 from the ECA ("key competitive advantage", not "only"); the control and export decisions that affect the tools are not tested beyond the ECA's sentence. For IP the same standard applies: Arm is a United Kingdom company controlled by SoftBank, and its cores need export licences under United States and United Kingdom controls. For data-centre accelerator volume the sentence is supported only by absence in the evidence base built for this chapter, with the search stated above, and it is not secure: Axelera AI accelerators appear in two documented AI Factory systems, with no volume stated, beside NVIDIA hardware in all three. Whether the Chips Act and the compute programmes will change the picture is *speculation*, since no source in the ledger estimates their effect. T5 is open here: a sole supplier of optics, export controls on IP and tools, and public AI Factory systems built on NVIDIA hardware are sourced dependencies, and their effect is not measured.
 
-**For buyers.** Three filed production steps (H100, Blackwell, Blackwell Ultra, the last dated by derivation) and one vendor-reported step in an unaudited release (Vera Rubin NVL72) fall between fiscal 2023 and the third quarter of fiscal 2027, at most four years and nine months (the book's arithmetic). That is data for T3 (buildings are slower than the vendor cadence of chips; the test is in Chapter 17), and it means a claim about a generation needs its date recorded before it is used. *Expected*, on Amazon's own statement, capital expenditure will "meaningfully increase in 2027" ([143, Meta, 2026](29_references.md#source-143)); the book makes no forecast of its own.
+**For buyers.** Three filed production steps (H100, Blackwell, Blackwell Ultra, the last dated by derivation) and one vendor-reported step in an unaudited release (Vera Rubin NVL72) fall between fiscal 2023 and the third quarter of fiscal 2027, at most four years and nine months (the book's arithmetic). That is data for T3 (buildings are slower than the vendor cadence of chips; the test is in Chapter 17), and it means a claim about a generation needs its date recorded before it is used. *Expected*, on Amazon's own statement, capital expenditure will be "meaningfully more in 2027" ([276, Amazon, 2026](29_references.md#source-276)); the book makes no forecast of its own.
 
 ### Across the usage modes
 
@@ -441,4 +441,5 @@ For Europe, the Chips Act has no 20 percent figure; the target is in Decision (E
 81. **Intel (2025).** *Intel to Expand AI Accelerator Portfolio with New GPU.* Intel Newsroom, 14 October 2025. ([139, Intel, 2025](29_references.md#source-139))
 82. **European Union (2024).** *Regulation (EU) 2024/1689 of the European Parliament and of the Council of 13 June 2024 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act), Article 51, consolidated version of 27 July 2026 (CELEX 02024R1689-20260727).* Publications Office of the European Union, Cellar. ([140, European Union, 2024](29_references.md#source-140))
 83. **Alphabet Inc. (2026).** *Annual Report on Form 10-K for the fiscal year ended December 31, 2025.* U.S. Securities and Exchange Commission, filed 5 February 2026. ([141, Alphabet, 2026](29_references.md#source-141))
-84. **Amazon.com, Inc. (2026).** *Quarterly Report on Form 10-Q for the quarterly period ended September 30, 2026.* U.S. Securities and Exchange Commission, filed 30 October 2026. ([143, Meta, 2026](29_references.md#source-143))
+84. **Amazon.com, Inc. (2026).** *Amazon.com, Inc., Form 10-K for the fiscal year ended December 31, 2025.* U.S. Securities and Exchange Commission. ([1298, Amazon, 2026](29_references.md#source-1298))
+85. **Amazon.com, Inc. (2026).** *Amazon.com Inc. Q3 2026 earnings call transcript, 29 October 2026* (third-party transcript by The Singju Post; not Amazon's own). The Singju Post. ([276, Amazon, 2026](29_references.md#source-276))
