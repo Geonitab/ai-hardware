@@ -249,7 +249,7 @@ The design is sensitive to price. The facility charge is a hyperscale build cost
 
 ### Step 5: portability and exit
 
-The owned variant of Chapter 12's test runs on the estate, on the cloud route as the candidate and on a third platform as the exit rehearsal, with joules per token at the wall and the largest job the contract covers. The thresholds are Chapter 12's defaults; the exit rehearsal of at most 48 hours is evidence for the tested exit strategy that Article 28(8) of DORA requires for ICT services supporting a critical or important function, where the estate supports one ([687, European Union, 2022](29_references.md#source-687)). The exit conditions are the book's own: no workload depends on one hosted provider without a second route; the estate leaves the colocation if its operator cannot state PUE and reuse data (as Chapter 19 reads § 11 EnEfG; the German text was not opened, unverified 2026-12-05) or the successor is offered only as a rack; the supplier gives notice of any change of format, engine or kernel (Chapter 10).
+The owned variant of Chapter 12's test runs on the estate, on the cloud route as the candidate and on a third platform as the exit rehearsal, with joules per token at the wall and the largest job the contract covers. The thresholds are Chapter 12's defaults; the exit rehearsal of at most 48 hours is evidence for the tested exit strategy that Article 28(8) of DORA requires for ICT services supporting a critical or important function, where the estate supports one ([687, European Union, 2022](29_references.md#source-687)). The exit conditions are the book's own: no workload depends on one hosted provider without a second route; the estate leaves the colocation if its operator cannot state PUE and reuse data (as Chapter 19 reads § 11 EnEfG) or the successor is offered only as a rack; the supplier gives notice of any change of format, engine or kernel (Chapter 10).
 
 ### Step 6: review point
 
@@ -456,5 +456,5 @@ Chapter 26 judges T0 to T5 against the evidence of the whole book.
 30. **European Union (2024).** *Regulation (EU) 2024/2847 (Cyber Resilience Act).* ([1200, European Union, 2024](29_references.md#source-1200))
 31. **European Parliament and Council (2026).** *Regulation (EU) 2024/1689 (AI Act), consolidated version of 27 July 2026.* ([725, European Union, 2026](29_references.md#source-725))
 32. **European Parliament and Council of the European Union (2014).** *Directive 2014/24/EU on public procurement.* ([675, European Union, 2014](29_references.md#source-675))
-33. **Sveriges riksdag (2009).** *Offentlighets- och sekretesslag (2009:400), as amended by SFS 2023:335.* ([761, Sveriges riksdag, 2009](29_references.md#source-761))
+33. **Sveriges riksdag (2009).** *Offentlighets- och sekretesslag (2009:400), 10 kap. 2 a § as amended by SFS 2023:335.* ([761, Sveriges riksdag, 2009](29_references.md#source-761))
 34. **Bundesrepublik Deutschland (2026).** *Gesetz zur Beschleunigung der Umsetzung der Energieeffizienzrichtlinie vom 22. Dezember 2026 (BGBl. 2026 I Nr. 437)*, in force 31 December 2026. ([1303, Bundesrepublik Deutschland, 2026](29_references.md#source-1303))

@@ -154,7 +154,7 @@ Table 7.2 lists the devices of this chapter. The year is that of first availabil
 | Instrument | Provision | Reading for an edge product | Date or status |
 |---|---|---|---|
 | AI Act, as amended by Regulation (EU) 2026/1744 | Articles 2(1)(e), 3(3), 3(4), 6(1), 6(1a) to 6(1c), 26, 113; Annex I | Manufacturer as provider; deployer duties under Article 26; high-risk only through Annex I and third-party assessment | Chapter III Sections 1 to 3 from 2 Dec 2027 (Annex III) and 2 Aug 2028 (Annex I), *expected*, basis Article 113(c) |
-| Machinery Regulation (EU) 2023/1230 | Articles 3(3), 25(2), 54; Annex I Part A, Annex III 1.2.1, 1.1.9 | ML safety components get notified-body procedures; decision record one year; version log five years | Applies from 14 Jan 2027, *expected*; AI delegated acts *expected* by 2 Aug 2028 |
+| Machinery Regulation (EU) 2023/1230 | Articles 3(3), 25(2), 54; Annex I Part A, Annex III 1.2.1, 1.1.9 | ML safety components get notified-body procedures; decision record one year; version log five years | Applies from 20 Jan 2027, *expected*; AI delegated acts *expected* by 2 Aug 2028 |
 | Cyber Resilience Act (EU) 2024/2847 | Articles 2, 3(1), 12, 13, 14, 71; Annexes I and III | Separately marketed components in scope; MDR and vehicle products out; five-year support | Reporting from 11 Sep 2026; application 11 Dec 2027, *expected* |
 | Radio Equipment Directive 2014/53/EU; Delegated Regulation 2022/30 | Article 3(3)(d) to (f); 2022/30 Article 2 | Internet-connected radio equipment; EN 18031 with restrictions; MDR equipment exempt | Applies from 1 Aug 2025 |
 | Medical Devices Regulation (EU) 2017/745 | Article 2(1) | Diagnostic software is a device; outside the CRA | In force; class rules not read |
